@@ -77,7 +77,7 @@ static int dummyfunc(void)
 {
 	GCPDPRINT_CORE("dummyfunc() of LibGCP called\n");
 
-	return GGI_ENOFUNC;
+	return -1;
 }	/* dummyfunc */
 
 
@@ -316,7 +316,7 @@ int gcpExit(void)
 {
 	int rc;
     
-	if (!_gcpLibIsUp) return GGI_ENOTALLOC;
+	if (!_gcpLibIsUp) return -1;
 
 	if (_gcpLibIsUp > 1) {
 		/* Exit only at last call */
