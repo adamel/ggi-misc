@@ -1,3 +1,4 @@
+AM_CFLAGS = -DDEBUG_NAMESPACE='"libggiwmh:display:X"'
 INCLUDES = -I$(top_srcdir)/include $(extra_includes) $(X_CFLAGS)
 X_wmh_la_LIBADD = $(top_builddir)/wmh/libggiwmh.la -lgg \
 	$(X_LIBS) -lX11 -lXext $(X_EXTRA_LIBS)

@@ -1,7 +1,7 @@
-/* $Id: ggi-defs.h,v 1.1 2004/02/23 14:25:30 pekberg Exp $
+/* $Id: wmh-defs.h,v 1.1 2004/03/25 09:51:23 pekberg Exp $
 ******************************************************************************
 
-   LibGGI API header file
+   LibGGIWMH API header file
  
    Copyright (C) 2004      Peter Ekberg		[peda@lysator.liu.se]
 

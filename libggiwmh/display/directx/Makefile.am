@@ -1,3 +1,4 @@
+AM_CFLAGS = -DDEBUG_NAMESPACE='"libggiwmh:display:directx"'
 INCLUDES = -I$(top_srcdir)/include $(extra_includes)
 directx_wmh_la_LIBADD = $(top_builddir)/wmh/libggiwmh.la -lgg
 directx_wmh_la_LDFLAGS = $(extra_libraries) -module -no-undefined -avoid-version \

@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.4 2004/10/31 18:19:07 cegger Exp $
+/* $Id: init.c,v 1.5 2004/11/14 23:49:39 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -31,6 +31,11 @@
 
 #include "config.h"
 #include <ggi/internal/wmh.h>
+
+/* Exported variables
+ */
+
+uint32 _wmhDebug = 0;
 
 /* Static variables 
  */
@@ -91,7 +96,7 @@ static void clearfuncs(wmhpriv *priv)
 static int changed(ggi_visual_t vis,int whatchanged)
 {
 #if 0
-	GGIDPRINT("changed(%p, %i) called for misc extension\n",
+	DPRINT("changed(%p, %i) called for misc extension\n",
 		  vis, whatchanged);
 #endif
 
@@ -104,7 +109,7 @@ static int changed(ggi_visual_t vis,int whatchanged)
 		wmhpriv *priv;
 
 #if 0
-		GGIDPRINT("changed() APILIST \n");
+		DPRINT("changed() APILIST \n");
 #endif
 
 		priv = LIBGGI_WMHEXT(vis);
@@ -137,10 +142,24 @@ int ggiWmhInit(void)
 	int err;
 	const char *confdir;
 	char *conffile;
+	char *str;
 
 	_WmhLibIsUp++;
 	if (_WmhLibIsUp > 1) return 0; /* Initialize only at first call. */
-
+	
+	str = getenv("WMH_DEBUGSYNC");
+        if (str != NULL) {
+                _wmhDebug |= DEBUG_SYNC;
+        }
+	
+        str = getenv("WMH_DEBUG");
+        if (str != NULL) {
+                _wmhDebug |= atoi(str) & DEBUG_ALL;
+                DPRINT_CORE("%s Debugging=%d\n",
+                            DEBUG_ISSYNC ? "sync" : "async",
+                            _wmhDebug);
+        }
+	
 	confdir = ggiWmhGetConfDir();
 	conffile = malloc(strlen(confdir) + 1 + strlen(WMHCONFFILE)+1);
 	if (!conffile) {
@@ -210,7 +229,7 @@ int ggiWmhAttach(ggi_visual_t vis)
 	rc = ggiExtensionAttach(vis, _WmhID);
 	if (rc < 0) {
 #if 0
-		GGIDPRINT_CORE("Failed to attach myself to this visual.\n");
+		DPRINT_CORE("Failed to attach myself to this visual.\n");
 #endif
 		goto err0;
 	}	/* if */

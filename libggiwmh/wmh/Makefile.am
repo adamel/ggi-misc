@@ -1,4 +1,5 @@
-INCLUDES = -DBUILDING_LIBWMH  -I$(top_srcdir)/include $(extra_includes)
+AM_CFLAGS = -DBUILDING_LIBWMH  -DDEBUG_NAMESPACE='"libggiwmh"'
+INCLUDES  = -I$(top_srcdir)/include $(extra_includes)
 libggiwmh_la_LIBADD = -lggi -lgg
 
 lib_LTLIBRARIES = libggiwmh.la
