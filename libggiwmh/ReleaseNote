@@ -1,7 +1,7 @@
 version: 0.1.0
 date: 2002-12-10
-http://www.ggi-project.org/ftp/extensions/libwmh/libwmh-0.1.0.tar.bz2
-ftp://ftp.ggi-project.org/pub/ggi/extensions/libwmh/libwmh-0.1.0.tar.bz2
+http://www.ggi-project.org/ftp/extensions/libwmh/libggiwmh-0.1.0.tar.bz2
+ftp://ftp.ggi-project.org/pub/ggi/extensions/libwmh/libggiwmh-0.1.0.tar.bz2
 
 Currently, there's only the X-target supported. Everybody is welcome
 adding further window system based targets.
