@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.7 2004/03/24 11:53:13 pekberg Exp $
+/* $Id: wmhtest.c,v 1.8 2005/01/03 12:49:37 pekberg Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -66,17 +66,7 @@ static int ggi_resize(ggi_visual_t vis, ggi_mode *mode)
 
 	ggiFlush(vis);
 	fprintf(stderr,"Want resize to %dx%d\n",mode->visible.x,mode->visible.y);
-	while( ggiEventPoll(vis, emAll, &tv) ) {
-		ggiEventRead(vis, &ev, emAll);
-		fprintf(stderr,"Got in poll1: %d\n",ev.any.type);
-	}	/* while */
-#if 0
-	ggUSleep(1000000);
-	while( ggiEventPoll(vis, emAll, &tv) ) {
-		ggiEventRead(vis, &ev, emAll);
-		fprintf(stderr,"Got in poll2: %d\n",ev.any.type);
-	}	/* while */
-#endif
+
 	return 0;
 }	/* ggi_resize */
 
@@ -85,27 +75,36 @@ static int ggi_waitevent(ggi_visual_t vis)
 {
 
 	struct timeval tv={0,0};
-	ggi_event ev;
+	ggi_event ev, reqev;
+	int reqswitch = 0;
+	int n;
 
-	while( ggiEventPoll(vis, emAll, &tv) ) {
-		
+again:
+	reqswitch = 0;
+	ggiEventPoll(vis, emAll, &tv);
+	n = ggiEventsQueued(vis, emAll);
+	while( n-- ) {
 		ggiEventRead(vis, &ev, emAll);
+		fprintf(stderr,"Got in poll: %d\n",ev.any.type);
 		switch(ev.any.type) {
-			case evCommand:
-				if (ev.cmd.code==GGICMD_REQUEST_SWITCH) {
-					ggi_cmddata_switchrequest *req;
-					req = (ggi_cmddata_switchrequest *)&ev.cmd.data;
-					ggi_resize(vis,&(req->mode));
-
-					while( ggiEventPoll(vis, emAll, &tv) ) {
-						ggiEventRead(vis, &ev, emAll);
-					}	/* while */
-				}	/* if */
-				return 0;
-			case evKeyPress:
-				return 1;
+		case evCommand:
+			if (ev.cmd.code==GGICMD_REQUEST_SWITCH) {
+				reqev = ev;
+				reqswitch = 1;
+			}
+			break;
+		case evKeyPress:
+			return 1;
 		}	/* switch */
 	}	/* while */
+
+	if (reqswitch) {
+		ggi_cmddata_switchrequest *req;
+		req = (ggi_cmddata_switchrequest *)&reqev.cmd.data;
+		ggi_resize(vis,&(req->mode));
+		goto again;
+	}
+
 	return 0;
 }	/* ggi_waitevent */
 
