@@ -48,7 +48,7 @@ LibGGIWmh.
 Return value
 ------------
 
-`ggiWmhInit` returns `0` for OK, otherwise an error code.
+`ggiWmhInit` returns `0` for OK, otherwise an :man:`ggi-error(3)` code.
 
 
 `ggiWmhExit` returns:
@@ -63,7 +63,7 @@ Return value
     `ggiWmhInit`s will return `1`.
 
 `<0`
-    error, especially if more `ggiWmhExit` calls have been done than
+    :man:`ggi-error(3)`, especially if more `ggiWmhExit` calls have been done than
     `ggiWmhInit` calls.
 
 
@@ -74,7 +74,7 @@ Return value
     0 means the first time.
 
 `<0`
-    indicates an error.
+    indicates an :man:`ggi-error(3)`.
 
 
 `ggiWmhDetach` returns:
@@ -89,8 +89,8 @@ Return value
     `ggiWmhInit`s will return `1`.
 
 `<0`
-    error, especially if more `ggiWmhDetach` calls have been done than
-    `ggiWmhAttach` calls.
+    :man:`ggi-error(3)`, especially if more `ggiWmhDetach` calls have been
+    done than `ggiWmhAttach` calls.
 
 
 Examples
@@ -168,7 +168,7 @@ percentage of the screen height.
 Return values
 -------------
 
-All six return `0` for success and an error code on failure.
+All six return `0` for success and an :man:`ggi-error(3)` code on failure.
 
 
 See Also
@@ -204,8 +204,8 @@ Description
 Return value
 ------------
 
-`ggiWmhSetTitle` returns `0` for success and an error code
-on failure.
+`ggiWmhSetTitle` returns `0` for success and an :man:`ggi-error(3)`
+code on failure.
 
 
 See Also
@@ -251,8 +251,8 @@ level up or down.
 Return value
 ------------
 
-`ggiWmhZOrder` returns `0` for success and an error code
-on failure.
+`ggiWmhZOrder` returns `0` for success and an :man:`ggi-error(3)`
+code on failure.
 
 
 
@@ -292,5 +292,5 @@ icon.
 Return value
 ------------
 
-All three functions return `0` for success and an error code
-on failure.
+All three functions return `0` for success and an :man:`ggi-error(3)`
+code on failure.
