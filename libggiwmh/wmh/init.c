@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.6 2004/11/27 22:29:46 soyt Exp $
+/* $Id: init.c,v 1.7 2004/12/04 20:11:52 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -80,17 +80,17 @@ static int dummyfunc(void)
 /*-* Reset all function pointers to dummyfunc */
 static void clearfuncs(wmhpriv *priv)
 {
-	priv->move		= (void *) dummyfunc;
-	priv->resize		= (void *) dummyfunc;
-	priv->getpos		= (void *) dummyfunc;
-	priv->getsize		= (void *) dummyfunc;
-	priv->maximize		= (void *) dummyfunc;
-	priv->moveicon		= (void *) dummyfunc;
-	priv->settitle		= (void *) dummyfunc;
-	priv->seticontitle	= (void *) dummyfunc;
-	priv->zorder		= (void *) dummyfunc;
-	priv->iconify		= (void *) dummyfunc;
-	priv->allowresize	= (void *) dummyfunc;
+	priv->move		= (ggiwmhfunc_move *) dummyfunc;
+	priv->resize		= (ggiwmhfunc_resize *) dummyfunc;
+	priv->getpos		= (ggiwmhfunc_getpos *) dummyfunc;
+	priv->getsize		= (ggiwmhfunc_getsize *) dummyfunc;
+	priv->maximize		= (ggiwmhfunc_maximize *) dummyfunc;
+	priv->moveicon		= (ggiwmhfunc_moveicon *) dummyfunc;
+	priv->settitle		= (ggiwmhfunc_settitle *) dummyfunc;
+	priv->seticontitle	= (ggiwmhfunc_seticontitle *) dummyfunc;
+	priv->zorder		= (ggiwmhfunc_zorder *) dummyfunc;
+	priv->iconify		= (ggiwmhfunc_iconify *) dummyfunc;
+	priv->allowresize	= (ggiwmhfunc_allowresize *) dummyfunc;
 }	/* clearfuncs */
 
 
