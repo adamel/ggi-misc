@@ -1,4 +1,4 @@
-AM_CFLAGS = -DBUILDING_LIBWMH  -DDEBUG_NAMESPACE='"libggiwmh"'
+AM_CPPFLAGS = -DBUILDING_LIBWMH  -DDEBUG_NAMESPACE='"libggiwmh"'
 INCLUDES  = -I$(top_srcdir)/include $(extra_includes)
 libggiwmh_la_LIBADD = -lggi -lgg
 
