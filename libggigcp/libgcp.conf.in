@@ -1,0 +1,18 @@
+# Mapping file for suggest-strings to libraries
+.root: @ggi_libdir@/ggi/gcp
+#
+# suggest_name			library_name			versions
+# ------------			------------------------	--------
+# Displays
+
+# Stubs library - generic drawing code goes here
+#generic-stubs-gcp		default/stubs.@DLLEXT@
+
+# Color library
+generic-color-gcp		default/color.@DLLEXT@
+
+# Linear framebuffers
+# area reserved for future developments
+
+# Planar framebuffers
+# area reserved for future developments

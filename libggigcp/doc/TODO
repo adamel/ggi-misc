@@ -1,0 +1,14 @@
+o implement Dithering
+
+o document the API (how about man-pages?)
+
+o fix the YUV-conversion
+
+o Map/Unmapping is wrong because of a bug in libggi/default/color.c
+
+o fix blending. It is _not_ 100% correctly
+  (I don't know, if this is caused by the Map/Unmapping-Bug above)
+
+o lightning should be correct (confirmation wanted)
+
+o write a demo testing the gamma-functions

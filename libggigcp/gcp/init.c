@@ -1,0 +1,306 @@
+/*
+   ******************************************************************************
+
+   LIBGCP: extension initialization.
+
+   Copyright (C) 2000 Christoph Egger   [Christoph_Egger@t-online.de]
+
+   Permission is hereby granted, free of charge, to any person obtaining a
+   copy of this software and associated documentation files (the "Software"),
+   to deal in the Software without restriction, including without limitation
+   the rights to use, copy, modify, merge, publish, distribute, sublicense,
+   and/or sell copies of the Software, and to permit persons to whom the
+   Software is furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+   THE AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+   IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+   CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+   ******************************************************************************
+ */
+
+#include <stdio.h>
+#include <string.h>
+
+#include <ggi/internal/gcp.h>
+
+#include <ggi/gg.h> /* We use LibGG to manage config files */
+
+
+/* Static variables 
+ */
+static int 	 _gcpLibIsUp       = 0;
+static void	*_gcpConfigHandle  = NULL;
+static char      _gcpconfstub[512] = GCPCONFFILE;
+static char     *_gcpconffile      = _gcpconfstub+GCPTAGLEN;
+
+
+int _gcpDebugSync = 0;
+uint32 _gcpDebugState = 0;
+
+
+
+/* Extension ID. Defaulting to -1 should make segfault on abuse more likely...
+   This is exported so that sublibs can use it.
+ */
+EXPORTVAR ggi_extid _gcpID = -1;
+
+
+/* Dummy function which returns -1
+   We use this to reset the function pointers */
+static int dummyfunc(void)
+{
+	GCPDPRINT_CORE("dummyfunc() of LibGCP called\n");
+
+	return -1;
+}	/* dummyfunc */
+
+
+
+/* Reset all function pointers to dummyfunc */
+static void clearfuncs(gcppriv *priv)
+{
+        /* Color palette manipulation
+         */
+
+        /* RGBA */
+	priv->MapRGBAColor = (void *) dummyfunc;
+	priv->UnmapRGBAPixel = (void *) dummyfunc;
+
+	priv->PackRGBAColors = (void *) dummyfunc;
+	priv->UnpackRGBAPixels = (void *) dummyfunc;
+	priv->GetRGBAPalette = (void *) dummyfunc;
+	priv->SetRGBAPalette = (void *) dummyfunc;
+
+
+        /* YUV */
+	priv->MapYUVColor = (void *) dummyfunc;
+	priv->UnmapYUVPixel = (void *) dummyfunc;
+
+	priv->PackYUVColors = (void *) dummyfunc;
+	priv->UnpackYUVPixels = (void *) dummyfunc;
+
+	priv->GetYUVPalette = (void *) dummyfunc;
+	priv->SetYUVPalette = (void *) dummyfunc;
+
+
+        /* CMYK */
+	priv->MapCMYKColor = (void *) dummyfunc;
+	priv->UnmapCMYKPixel = (void *) dummyfunc;
+
+	priv->PackCMYKColors = (void *) dummyfunc;
+	priv->UnpackCMYKPixels = (void *) dummyfunc;
+
+	priv->GetCMYKPalette = (void *) dummyfunc;
+	priv->SetCMYKPalette = (void *) dummyfunc;
+
+
+        /* HSV */
+	priv->MapHSVColor = (void *) dummyfunc;
+	priv->UnmapHSVPixel = (void *) dummyfunc;
+
+	priv->PackHSVColors = (void *) dummyfunc;
+	priv->UnpackHSVPixels = (void *) dummyfunc;
+
+	priv->GetHSVPalette = (void *) dummyfunc;
+	priv->SetHSVPalette = (void *) dummyfunc;
+
+
+        /* Gamma map manipulation
+         */
+
+        /* RGBA */
+	priv->GetRGBAGamma = (void *) dummyfunc;
+	priv->SetRGBAGamma = (void *) dummyfunc;
+
+	priv->GetRGBAGammaMap = (void *) dummyfunc;
+	priv->SetRGBAGammaMap = (void *) dummyfunc;
+
+
+        /* YUV */
+	priv->GetYUVGamma = (void *) dummyfunc;
+	priv->SetYUVGamma = (void *) dummyfunc;
+
+	priv->GetYUVGammaMap = (void *) dummyfunc;
+	priv->SetYUVGammaMap = (void *) dummyfunc;
+
+
+        /* CMYK */
+	priv->GetCMYKGamma = (void *) dummyfunc;
+	priv->SetCMYKGamma = (void *) dummyfunc;
+
+	priv->GetCMYKGammaMap = (void *) dummyfunc;
+	priv->SetCMYKGammaMap = (void *) dummyfunc;
+
+
+        /* HSV */
+	priv->GetHSVGamma = (void *) dummyfunc;
+	priv->SetHSVGamma = (void *) dummyfunc;
+
+	priv->GetHSVGammaMap = (void *) dummyfunc;
+	priv->SetHSVGammaMap = (void *) dummyfunc;
+
+
+
+        /* Blending manipulation
+         */
+
+        /* Color blending */
+	priv->BlendColor = (void *) dummyfunc;
+
+
+        /* Lightning manipulation
+         */
+
+	priv->SetIntensity = (void *) dummyfunc;
+	priv->GetIntensity = (void *) dummyfunc;
+
+}	/* clearfuncs */
+
+
+/* This function is called by LibGGI when the API-list changes */
+static int changed(ggi_visual_t vis, int whatchanged)
+{
+	int i;
+	const char *fname;
+	ggi_dlhandle *lib;
+	char api[GGI_MAX_APILEN], args[GGI_MAX_APILEN];
+
+
+	GCPDPRINT_LIBS("changed(%p, 0x%x) of LibGCP called\n",
+		vis, whatchanged);
+
+	switch (whatchanged) {
+	case GGI_CHG_APILIST:
+
+		clearfuncs(LIBGGI_GCPEXT(vis));
+
+		for (i = 0; ggiGetAPI(vis, i, api, args) == 0; i++) {
+			strcat(api,"-gcp");
+			GCPDPRINT_LIBS("Trying #%d: %s(%s)\n", i, api, args);
+
+			fname = ggMatchConfig(_gcpConfigHandle, api, NULL);
+			if (fname == NULL) {
+				/* No special implementation for this sublib */
+				continue;
+			}	/* if */
+			lib = ggiExtensionLoadDL(vis, fname, args, NULL, "GGIdl_");
+		}	/* for */
+		break;
+	}	/* switch */
+
+	return 0;
+}	/* changed */
+
+
+
+/* Initialize the extension
+ */
+int gcpInit(void)
+{
+	int err;
+	char *str;
+
+	str = getenv("GCP_DEBUG");
+	if (str != NULL) {
+		_gcpDebugState = atoi(str);
+		GCPDPRINT_CORE("Debugging=%d\n", _gcpDebugState);
+	}	/* if */
+
+	str = getenv("GCP_DEBUGSYNC");
+	if (str != NULL) {
+		_gcpDebugSync = 1;
+	}	/* if */
+
+	_gcpLibIsUp++;
+	if (_gcpLibIsUp > 1) return 0; /* Initialize only at first call. */
+
+	err = ggLoadConfig(_gcpconffile, &_gcpConfigHandle);
+	if (err != GGI_OK) {
+		fprintf(stderr,"LibGCP: couldn't open %s\n",
+			_gcpconffile);
+		_gcpLibIsUp--;
+		return err;
+	}	/* if */
+
+
+	_gcpID = ggiExtensionRegister("GCP", sizeof(gcppriv), changed);
+
+	if (_gcpID < 0) {
+		fprintf(stderr,
+			"LibGCP: failed to register as extension.\n");
+		_gcpLibIsUp--;
+		ggFreeConfig(_gcpConfigHandle);
+		return _gcpID;
+	}	/* if */
+
+	return 0;
+}	/* gcpInit */
+
+
+
+/* Deinitialize the extension
+ */
+int gcpExit(void)
+{
+	int rc;
+    
+	if (!_gcpLibIsUp) return -1;
+
+	if (_gcpLibIsUp > 1) {
+		/* Exit only at last call */
+		_gcpLibIsUp--;
+		return 0;
+	}	/* if */
+	
+	rc = ggiExtensionUnregister(_gcpID);
+	ggFreeConfig(_gcpConfigHandle);
+
+	_gcpLibIsUp = 0;
+
+	return rc;
+}	/* gcpExit */
+
+
+
+/* Attach the extension to a visual
+ */
+int gcpAttach(ggi_visual_t vis)
+{
+	int rc;
+
+	GCPDPRINT_CORE("gcpAttach(%p) called\n", vis);
+
+	rc = ggiExtensionAttach(vis, _gcpID);
+	if (rc == 0) {
+		/* We are actually creating the primary instance. */
+		memset(LIBGGI_GCPEXT(vis), 0, sizeof(gcppriv));
+		LIBGGI_GCPEXT(vis)->priv = NULL;
+
+		/* Now fake an "API change" so the right libs get loaded */
+		changed(vis, GGI_CHG_APILIST);
+	}	/* if */
+
+	return rc;
+}	/* gcpAttach */
+
+
+
+/* Detach the extension from a visual
+ */
+int gcpDetach(ggi_visual_t vis)
+{
+	GCPDPRINT_CORE("gcpDetach(%p) called\n", vis);
+
+	return ggiExtensionDetach(vis, _gcpID);
+}	/* gcpDetach */
+
+
+/* This should be included by exactly _one_ file in each extension library. */
+#include <ggi/internal/ggilibinit.h>
