@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.1.1.1 2001/04/22 19:00:38 cegger Exp $
+/* $Id: init.c,v 1.2 2001/06/27 13:09:05 ggibecka Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -29,6 +29,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "config.h"
 #include "wmh_int.h"
 
 #define GGI_SYMNAME_PREFIX  "GGIdl_"
