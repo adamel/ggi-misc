@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.1 2002/11/28 18:35:12 cegger Exp $
+/* $Id: init.c,v 1.2 2004/03/25 09:51:24 pekberg Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -55,7 +55,7 @@ ggi_extid _WmhID = -1;
 
 const char *ggiWmhGetConfDir(void)
 {
-#ifdef __WIN32__
+#if defined(__WIN32__) && !defined(__CYGWIN__)
 	/* On Win32 we allow overriding of the compiled in path. */
 	const char *envdir = getenv("GGI_CONFDIR");
 	if (envdir) return envdir;
