@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.2 2004/11/14 23:49:39 cegger Exp $
+/* $Id: texts.c,v 1.1 2004/12/30 16:04:52 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -65,7 +65,8 @@ int GGIwmh_quartz_iconify(ggi_visual *vis,int newstate)
 		return GGI_OK;
 
 	case GGI_WMH_MAPSTATE_ICON:
-		return GGI_ENOFUNC;
+		CollapseWindow(priv->theWindow, TRUE);
+		return GGI_OK;
 
 	case GGI_WMH_MAPSTATE_WITHDRAWN:
 		HideWindow(priv->theWindow);
