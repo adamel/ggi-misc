@@ -60,7 +60,7 @@ Return value
     the number of 'open' `ggiWmhInit` calls, if there has been more than
     one call to `ggiWmhInit`. As `ggiWmhInit` and `ggiWmhExit` must be
     used in properly nested pairs, e.g. the first `ggiWmhExit` after two
-    `ggiWmhInit`s will return `1`.
+    `ggiWmhInit`'s will return `1`.
 
 `<0`
     :man:`ggi-error(3)`, especially if more `ggiWmhExit` calls have been done than
@@ -143,25 +143,25 @@ Synopsis
 Description
 -----------
 
-`ggiWmhMove` moves the window to the specified x,y position, where
-x,y specifies the top-left corner.
+`ggiWmhMove` moves the window to the specified :p:`x`,:p:`y` position, where
+:p:`x`,:p:`y` specifies the top-left corner.
 
 `ggiWmhGetPos` returns the window position, whereas
-x,y specifies the top-left corner.
+:p:`x`,:p:`y` specifies the top-left corner.
 
-`ggiWmhResize` resizes the window, whereas x,y specifies the
+`ggiWmhResize` resizes the window, whereas :p:`x`,:p:`y` specifies the
 new width and height.
 
-`ggiWmhGetSize` returns the window size, whereas x,y specifies
+`ggiWmhGetSize` returns the window size, whereas :p:`x`,:p:`y` specifies
 the window width and height.
 
 `ggiWmhAllowResize` enables the window attributes to allow
-resizing. xmin, ymin specifies the minimized window width and height.
-xmax, ymax specifies the maximized window width and height.
-xstep, ystep specifies the resizing steps.
+resizing. :p:`xmin`, :p:`ymin` specifies the minimized window width and height.
+:p:`xmax`, :p:`ymax` specifies the maximized window width and height.
+:p:`xstep`, :p:`ystep` specifies the resizing steps.
 
-`ggiWmhMaximize` maximizes the window. xperc is the horizontal
-percentage of the screen width and yperc is the vertical
+`ggiWmhMaximize` maximizes the window. :p:`xperc` is the horizontal
+percentage of the screen width and :p:`yperc` is the vertical
 percentage of the screen height.
 
 
@@ -189,7 +189,7 @@ Synopsis
 
 ::
 
-  #include <ggi/wmh.>
+  #include <ggi/wmh.h>
 
   int ggiWmhSetTitle(ggi_visual_t vis, const char *title);
 
@@ -204,7 +204,7 @@ Description
 Return value
 ------------
 
-`ggiWmhSetTitle` returns `0` for success and an :man:`ggi-error(3)`
+`ggiWmhSetTitle` returns `0` for success, otherwise an :man:`ggi-error(3)`
 code on failure.
 
 
@@ -235,7 +235,7 @@ Description
 -----------
 
 `ggiWmhZOrder` raises windows up or lowers down as specified
-in the command arg:
+in the :p:`command` arg:
 
 `ZO_TOP` raises the window to the top. It overlaps all windows,
 including non-GGI ones.
@@ -251,7 +251,7 @@ level up or down.
 Return value
 ------------
 
-`ggiWmhZOrder` returns `0` for success and an :man:`ggi-error(3)`
+`ggiWmhZOrder` returns `0` for success, otherwise an :man:`ggi-error(3)`
 code on failure.
 
 
@@ -283,7 +283,7 @@ Description
 states: Normal, iconified and withdrawn (invisible).
 
 `ggiWmhMoveIcon` moves the icon to the position, where
-x,y specifies the top-left icon corner.
+:p:`x`,:p:`y` specifies the top-left icon corner.
 
 `ggiWmhSetIconTitle` sets the name to be displayed in a window's
 icon.
@@ -292,5 +292,5 @@ icon.
 Return value
 ------------
 
-All three functions return `0` for success and an :man:`ggi-error(3)`
+All three functions return `0` for success, otherwise an :man:`ggi-error(3)`
 code on failure.
