@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.7 2002/11/27 22:08:14 cegger Exp $
+dnl $Id: configure.in,v 1.8 2002/11/28 18:29:41 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.13)
@@ -28,10 +28,15 @@ build_x_target="auto"
 dnl ========================================================================
 dnl Checks for programs.
 
+AC_PROG_AWK
 AC_PROG_CC
+AC_PROG_CPP
+AC_PROG_INSTALL
+AC_PROG_LN_S
+AC_PROG_MAKE_SET
+
 AC_LIBTOOL_WIN32_DLL
 AM_PROG_LIBTOOL
-AC_PROG_INSTALL
 
 
 dnl ========================================================================
@@ -87,9 +92,13 @@ ggi_missing_part=no
 AC_CHECK_LIB(ggi,ggiInit,foo=bar,ggi_missing_part=yes)
 
 if test "$ac_cv_header_ggi_ggi_h" != "yes" -o \
-	"$ac_cv_header_ggi_gii_h" != "yes"; then
-  ggi_missing_part=yes
+	"$ac_cv_header_ggi_gii_h" != "yes" -o \
+	"$ggi_missing_part" = "yes" ; then
+  AC_MSG_ERROR([Either wrong include path is used or LibGGI is
+		not properly installed on the system. You need LibGGI for
+		building LibWMH. Please compile LibGGI first.])
 fi
+
 
 
 dnl ========================================================================
@@ -107,7 +116,7 @@ fi
 dnl ========================================================================
 dnl Check for targets
 
-AC_MSG_CHECKING(if we should build x/xlib   target)
+AC_MSG_CHECKING(if we should build x        target)
 if test "x$build_x_target" = "xno"; then
   AC_MSG_RESULT(no)
 else
@@ -178,10 +187,3 @@ demos/Makefile
 m4/Makefile
 libwmh.conf
 )
-
-if test "$ggi_missing_part" = "yes"; then 
-  AC_MSG_WARN([
-LibGGI is not properly installed on the system. You need LibGGI for
-building the wmh extension. Please compile LibGGI first.
-])
-fi
