@@ -1,7 +1,5 @@
 o implement Dithering
 
-o document the API (how about man-pages?)
-
 o fix blending. It is _not_ 100% correctly
   (I don't know, if this is caused by the Map/Unmapping-Bug above)
 
