@@ -1,4 +1,4 @@
-AM_CFLAGS = -DDEBUG_NAMESPACE='"libggigcp:default:color"'
+AM_CPPFLAGS = -DDEBUG_NAMESPACE='"libggigcp.default.color"'
 INCLUDES = -I$(top_srcdir)/include $(extra_includes)
 color_gcp_la_LIBADD = $(top_builddir)/gcp/libggigcp.la -lggi -lgg -lm
 color_gcp_la_LDFLAGS = $(extra_libraries) -module -no-undefined \
