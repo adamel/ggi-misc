@@ -46,6 +46,13 @@ Environment Variables
     Turn on synchronous debugging output, flushing the output buffers
     before returning from `GCPDPRINT` calls.
 
+`GGI_CONFDIR`
+    Override compiled-in path to global config files (Win32 only,
+    but not Cygwin).
+
+Note that the last environment variable really begin with `GGI`,
+and not `GCP`.
+
 
 See Also
 --------
