@@ -1,4 +1,4 @@
 internincludedir = $(includedir)/ggi/internal
-interninclude_HEADERS = gcp.h color.h debug.h
+interninclude_HEADERS = gcp.h
 
-noinst_HEADERS = debug.h color.h
+noinst_HEADERS = gcp_debug.h color.h

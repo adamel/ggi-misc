@@ -29,6 +29,7 @@
 #include <string.h>
 
 #include <ggi/internal/gcp.h>
+#include <ggi/internal/gcp_debug.h>
 
 #include <ggi/gg.h> /* We use LibGG to manage config files */
 

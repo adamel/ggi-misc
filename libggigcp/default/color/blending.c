@@ -31,7 +31,6 @@
 #include "color.h"
 
 
-
 /* Blending manipulation
  */
 

@@ -30,7 +30,7 @@
 
 #include <ggi/internal/internal.h>
 #include <ggi/gcp.h>
-#include <ggi/internal/debug.h>
+
 
 __BEGIN_DECLS
 

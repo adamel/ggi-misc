@@ -29,6 +29,7 @@
 #define _LIBGCP_DEFAULT_COLOR_H
 
 #include <ggi/internal/gcp.h>
+#include <ggi/internal/gcp_debug.h>
 #include <ggi/internal/color.h>
 
 

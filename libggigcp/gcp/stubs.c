@@ -26,6 +26,7 @@
  */
 
 #include <ggi/internal/gcp.h>
+#include <ggi/internal/gcp_debug.h>
 
 
 /* Color palette manipulation
