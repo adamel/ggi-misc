@@ -116,7 +116,7 @@ Examples
 Moving and Resizing Windows
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. manpage:: 3 ggiWmhMove ggiWmhGetPos ggiWmhResize ggiWmhGetSize ggiWmhAllowResize
+.. manpage:: 3 ggiWmhMove ggiWmhGetPos ggiWmhResize ggiWmhGetSize ggiWmhAllowResize ggiWmhMaximize
 
 
 Synopsis
@@ -143,16 +143,16 @@ Synopsis
 Description
 -----------
 
-`ggiWmhMove` moves the window to the specified :p:`x`,:p:`y` position, where
+`ggiWmhMove` moves the window to the specified :p:`x`, :p:`y` position, where
 :p:`x`,:p:`y` specifies the top-left corner.
 
 `ggiWmhGetPos` returns the window position, whereas
-:p:`x`,:p:`y` specifies the top-left corner.
+:p:`x`, :p:`y` specifies the top-left corner.
 
-`ggiWmhResize` resizes the window, whereas :p:`x`,:p:`y` specifies the
+`ggiWmhResize` resizes the window, whereas :p:`x`, :p:`y` specifies the
 new width and height.
 
-`ggiWmhGetSize` returns the window size, whereas :p:`x`,:p:`y` specifies
+`ggiWmhGetSize` returns the window size, whereas :p:`x`, :p:`y` specifies
 the window width and height.
 
 `ggiWmhAllowResize` enables the window attributes to allow
@@ -279,11 +279,17 @@ Synopsis
 Description
 -----------
 
-`ggiWmhIconfiy` switches the window into one of three different
-states: Normal, iconified and withdrawn (invisible).
+`ggiWmhIconify` switches the window into one of three different
+states according to the :p:`icon` argument: 
+
+  `GGI_WMH_MAPSTATE_NORMAL`: Normal state. 
+  
+  `GGI_WMH_MAPSTATE_ICON`: Iconified state.
+  
+  `GGI_WMH_MAPSTATE_WITHDRAWN`: Withdrawn state (invisible).
 
 `ggiWmhMoveIcon` moves the icon to the position, where
-:p:`x`,:p:`y` specifies the top-left icon corner.
+:p:`x`, :p:`y` specifies the top-left icon corner.
 
 `ggiWmhSetIconTitle` sets the name to be displayed in a window's
 icon.
