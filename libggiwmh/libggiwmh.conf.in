@@ -6,6 +6,7 @@
 # Displays
 
 display-x-wmh			display/X_wmh.@DLLEXT@
+display-directx-wmh		display/directx_wmh.@DLLEXT@
 
 # Stubs library - code for pseudo targets goes here
 generic-pseudo-stubs-wmh	display/pseudo_stubs_wmh.@DLLEXT@

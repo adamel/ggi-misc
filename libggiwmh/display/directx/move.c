@@ -1,0 +1,140 @@
+/* $Id: move.c,v 1.5 2003/11/27 20:40:35 cegger Exp $
+******************************************************************************
+
+   Graphics library for GGI. WMH stuff.
+
+   Copyright (C) 2004 Peter Ekberg	[peda@lysator.liu.se]
+   Copyright (C) 1998 Andreas Beck	[becka@ggi-project.org]
+
+   Permission is hereby granted, free of charge, to any person obtaining a
+   copy of this software and associated documentation files (the "Software"),
+   to deal in the Software without restriction, including without limitation
+   the rights to use, copy, modify, merge, publish, distribute, sublicense,
+   and/or sell copies of the Software, and to permit persons to whom the
+   Software is furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+   THE AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+   IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+   CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+******************************************************************************
+*/
+
+#include "directxwmh.h"
+
+int GGIwmh_directx_move(ggi_visual *vis,int x,int y)
+{
+	directx_priv *priv;                                                   
+	RECT r;
+	int width, height;
+	DWORD ws_flags = WS_OVERLAPPEDWINDOW & ~WS_MAXIMIZEBOX;
+	priv=LIBGGI_PRIVATE(vis);
+
+	EnterCriticalSection(&priv->cs);
+	GetWindowRect(priv->hWnd, &r);
+	AdjustWindowRectEx(&r, ws_flags, FALSE, 0);
+	width    = r.right  - r.left;
+	height   = r.bottom - r.top;
+	if(x < 0) x = 0;
+	if(y < 0) y = 0;
+	r.left   = x;
+	r.top    = y;
+	r.right  = x + width;
+	r.bottom = y + height;
+	MoveWindow(priv->hWnd, r.left, r.top, width, height, TRUE);
+	LeaveCriticalSection(&priv->cs);
+
+	return 0;
+}
+
+static int _ggiwmh_getgeometry(ggi_visual *vis,int *x,int *y,int *w,int *h) {
+
+	directx_priv *priv;
+	RECT r;
+	DWORD ws_flags = WS_OVERLAPPEDWINDOW & ~WS_MAXIMIZEBOX;
+	priv=LIBGGI_PRIVATE(vis);
+
+	EnterCriticalSection(&priv->cs);
+	GetWindowRect(priv->hWnd, &r);
+	AdjustWindowRectEx(&r, ws_flags, FALSE, 0);
+	LeaveCriticalSection(&priv->cs);
+	if (x) *x=r.left;
+	if (y) *y=r.top;
+	if (w) *w=r.right  - r.left;
+	if (h) *h=r.bottom - r.top;
+	return 0;
+}
+
+int GGIwmh_directx_getpos(ggi_visual *vis,int *x,int *y)
+{
+	return _ggiwmh_getgeometry(vis,x,y,NULL,NULL);
+}
+
+int GGIwmh_directx_getsize(ggi_visual *vis,int *x,int *y)
+{
+	return _ggiwmh_getgeometry(vis,NULL,NULL,x,y);
+}
+
+int GGIwmh_directx_resize(ggi_visual *vis,int x,int y)
+{
+	directx_priv *priv;
+	RECT r1, r2;
+	DWORD ws_flags = WS_OVERLAPPEDWINDOW & ~WS_MAXIMIZEBOX;
+	priv=LIBGGI_PRIVATE(vis);
+
+	EnterCriticalSection(&priv->cs);
+	GetWindowRect(priv->hWnd, &r1);
+	r2 = r1;
+	AdjustWindowRectEx(&r2, ws_flags, FALSE, 0);
+	MoveWindow(priv->hWnd, r1.left, r1.top,
+	           x + (r2.right - r2.left) - (r1.right - r1.left),
+	           y + (r2.bottom - r2.top) - (r1.bottom - r1.top),
+	           TRUE);
+	LeaveCriticalSection(&priv->cs);
+
+	return 0;
+}
+
+int GGIwmh_directx_allowresize(ggi_visual *vis, int xmin, int ymin,
+			 int xmax, int ymax, int xstep, int ystep)
+{
+	directx_priv *priv;
+	priv=LIBGGI_PRIVATE(vis);
+
+	if (xmin<0  || ymin<0  || xstep<1 || ystep<1 || 
+	    xmin>xmax || ymin>ymax ) return -1;
+
+	EnterCriticalSection(&priv->cs);
+	EnterCriticalSection(&priv->sizingcs);
+	priv->xmin = xmin;
+	priv->ymin = ymin;
+	priv->xmax = xmax;
+	priv->ymax = ymax;
+	priv->xstep = xstep;
+	priv->ystep = ystep;
+	LeaveCriticalSection(&priv->sizingcs);
+	LeaveCriticalSection(&priv->cs);
+
+	return 0;
+}
+
+int GGIwmh_directx_maximize(ggi_visual *vis,int x,int y)
+{
+	RECT r;
+	SystemParametersInfo(SPI_GETWORKAREA, 0, &r, 0);
+	GGIwmh_directx_resize(vis,
+		x * (r.right - r.left) / 100,
+		y * (r.bottom - r.top) / 100);
+	return -1;
+}
+
+int GGIwmh_directx_moveicon(ggi_visual *vis,int x,int y)
+{
+	return -1;
+}
