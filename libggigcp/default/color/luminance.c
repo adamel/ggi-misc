@@ -3,7 +3,7 @@
 
    Generic color default library implementation
 
-   Copyright (C) 2000 Christoph Eggerg	[Christoph_Egger@t-online.de]
+   Copyright (C) 2001 Christoph Eggerg	[Christoph_Egger@t-online.de]
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
@@ -31,51 +31,32 @@
 #include "color.h"
 
 
-
-/* Lightning manipulation
+/* ATTENTION:
+ *
+ * This computation assumes that the luminance spectral weighting can be
+ * formed as a linear combination of the scanner curves, and assumes that the
+ * component signals represent linear-light. Either or both of these
+ * conditions can be relaxed to some extent depending on the application.
  */
 
-gcp_pixel GGI_color_SetIntensity(ggi_visual_t vis,
-			const gcp_pixel *pix1, const gcp_pixel *light_color)
+
+ggi_float GGI_color_GetLuminance(ggi_visual_t vis, const gcp_pixel pix)
 {
-	int rc;
-	gcp_RGBAcolor base_col;
-	gcp_RGBAcolor light_col;
-	gcp_RGBAcolor dst_col;
+	gcp_RGBAcolor rgba;
+	ggi_float r,g,b,y;
 
-	rc = gcpUnmapRGBAPixel(vis, *pix1, &base_col);
-	LIB_ASSERT(rc == 0);
-	rc = gcpUnmapRGBAPixel(vis, *light_color, &light_col);
-	LIB_ASSERT(rc == 0);
+/* Formula:
+ *
+ *  Y = 0.212671 * R + 0.715160 * G + 0.072169 * B;
+ */
 
+	gcpUnmapRGBAPixel(vis, pix, &rgba);
 
-	dst_col.r = (base_col.r * light_col.r) / 0xFFFF;
-	dst_col.g = (base_col.g * light_col.g) / 0xFFFF;
-	dst_col.b = (base_col.b * light_col.b) / 0xFFFF;
-	dst_col.a = (base_col.a * light_col.a) / 0xFFFF;
+	r = (ggi_float)rgba.r / 65536.0f;
+	g = (ggi_float)rgba.g / 65536.0f;
+	b = (ggi_float)rgba.b / 65536.0f;
 
-	return gcpMapRGBAColor(vis, &dst_col);
-}	/* GGI_color_SetIntensity */
+	y = 0.212671 * r + 0.715160 * g + 0.072169 * b;
 
-
-gcp_pixel GGI_color_GetIntensity(ggi_visual_t vis,
-			const gcp_pixel *pix1, const gcp_pixel *pix2)
-{
-	int rc;
-	gcp_RGBAcolor base_col;
-	gcp_RGBAcolor light_col;
-	gcp_RGBAcolor dst_col;
-
-	rc = gcpUnmapRGBAPixel(vis, *pix1, &base_col);
-	LIB_ASSERT(rc == 0);
-	rc = gcpUnmapRGBAPixel(vis, *pix2, &dst_col);
-	LIB_ASSERT(rc == 0);
-
-
-	light_col.r = abs(dst_col.r - base_col.r);
-	light_col.g = abs(dst_col.g - base_col.g);
-	light_col.b = abs(dst_col.b - base_col.b);
-
-
-	return gcpMapRGBAColor(vis, &light_col);
-}	/* GGI_color_GetIntensity */
+	return y;
+}	/* GGI_color_GetLuminance */
