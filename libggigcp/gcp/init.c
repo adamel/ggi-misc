@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.9 2004/10/27 10:21:22 pekberg Exp $
+/* $Id: init.c,v 1.10 2004/11/14 23:36:47 cegger Exp $
    ******************************************************************************
 
    LIBGCP: extension initialization.
@@ -42,11 +42,7 @@ static void	*_gcpConfigHandle  = NULL;
 static char      _gcpconfstub[512] = GCPCONFDIR;
 static char     *_gcpconfdir       = _gcpconfstub+GCPTAGLEN;
 
-
-int _gcpDebugSync = 0;
-uint32 _gcpDebugState = 0;
-
-
+uint32 _gcpDebug = 0;
 
 /* Extension ID. Defaulting to -1 should make segfault on abuse more likely...
    This is exported so that sublibs can use it.
@@ -75,7 +71,7 @@ const char *gcpGetConfDir(void)
    We use this to reset the function pointers */
 static int dummyfunc(void)
 {
-	GCPDPRINT_CORE("dummyfunc() of LibGCP called\n");
+	DPRINT_CORE("dummyfunc() of LibGCP called\n");
 
 	return GGI_ENOFUNC;
 }	/* dummyfunc */
@@ -217,7 +213,7 @@ static int changed(ggi_visual_t vis, int whatchanged)
 	char api[GGI_MAX_APILEN], args[GGI_MAX_APILEN];
 
 
-	GCPDPRINT_LIBS("changed(%p, 0x%x) of LibGCP called\n",
+	DPRINT_LIBS("changed(%p, 0x%x) of LibGCP called\n",
 		vis, whatchanged);
 
 	switch (whatchanged) {
@@ -227,7 +223,7 @@ static int changed(ggi_visual_t vis, int whatchanged)
 
 		for (i = 0; ggiGetAPI(vis, i, api, args) == 0; i++) {
 			strcat(api,"-gcp");
-			GCPDPRINT_LIBS("Trying #%d: %s(%s)\n", i, api, args);
+			DPRINT_LIBS("Trying #%d: %s(%s)\n", i, api, args);
 
 			fname = ggMatchConfig(_gcpConfigHandle, api, NULL);
 			if (fname == NULL) {
@@ -256,22 +252,20 @@ int gcpInit(void)
 
 	_gcpLibIsUp++;
 	if (_gcpLibIsUp > 1) return 0; /* Initialize only at first call. */
-
-
+	
 	str = getenv("GCP_DEBUGSYNC");
-	if (str != NULL) {
-		_gcpDebugSync = 1;
-	}	/* if */
-
-	str = getenv("GCP_DEBUG");
-	if (str != NULL) {
-		_gcpDebugState = atoi(str);
-		GCPDPRINT_CORE("%s Debugging=%d\n",
-				_gcpDebugSync ? "sync" : "async",
-				_gcpDebugState);
-	}	/* if */
-
-
+        if (str != NULL) {
+                _gcpDebug |= DEBUG_SYNC;
+        }
+	
+        str = getenv("GCP_DEBUG");
+        if (str != NULL) {
+                _gcpDebug |= atoi(str) & DEBUG_ALL;
+                DPRINT_CORE("%s Debugging=%d\n",
+                            DEBUG_ISSYNC ? "sync" : "async",
+                            _gcpDebug);
+        }
+	
 	confdir = gcpGetConfDir();
 	conffile = malloc(strlen(confdir) + 1 + strlen(GCPCONFFILE)+1);
 	if (!conffile) {
@@ -340,7 +334,7 @@ int gcpAttach(ggi_visual_t vis)
 {
 	int rc;
 
-	GCPDPRINT_CORE("gcpAttach(%p) called\n", vis);
+	DPRINT_CORE("gcpAttach(%p) called\n", vis);
 
 	rc = ggiExtensionAttach(vis, _gcpID);
 	if (rc == 0) {
@@ -361,7 +355,7 @@ int gcpAttach(ggi_visual_t vis)
  */
 int gcpDetach(ggi_visual_t vis)
 {
-	GCPDPRINT_CORE("gcpDetach(%p) called\n", vis);
+	DPRINT_CORE("gcpDetach(%p) called\n", vis);
 
 	return ggiExtensionDetach(vis, _gcpID);
 }	/* gcpDetach */

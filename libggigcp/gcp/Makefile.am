@@ -1,4 +1,5 @@
-INCLUDES = -DBUILDING_LIBGCP  -I$(top_srcdir)/include $(extra_includes)
+AM_CFLAGS = -DBUILDING_LIBGCP -DDEBUG_NAMESPACE='"libggigcp"'
+INCLUDES  = -I$(top_srcdir)/include $(extra_includes)
 libggigcp_la_LIBADD = -lggi -lgg -lm
 
 lib_LTLIBRARIES = libggigcp.la

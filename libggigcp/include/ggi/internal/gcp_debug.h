@@ -1,10 +1,11 @@
-/* $Id: init.c,v 1.19 2004/09/15 18:32:42 cegger Exp $
+/* $Id: ggi_debug.h,v 1.5 2004/11/27 18:46:07 soyt Exp $
 ******************************************************************************
 
-   LIBGCP debugging macros
-
-   Copyright (C) 2000-2001 Christoph Egger	[Christoph_Egger@t-online.de]
-  
+   LibGGIGCP debugging macros
+   
+   Copyright (C) 2004      Eric Faurot	        [eric.faurot@info.unicaen.fr]
+   Copyright (C) 1998-1999 Marcus Sundberg	[marcus@ggi-project.org]
+   
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
    to deal in the Software without restriction, including without limitation
@@ -25,237 +26,35 @@
 ******************************************************************************
 */
 
-#ifndef _GCP_INTERNAL_DEBUG_H
-#define _GCP_INTERNAL_DEBUG_H
+#ifndef _GGI_INTERNAL_GCP_DEBUG_H
+#define _GGI_INTERNAL_GCP_DEBUG_H
 
-#include <stdio.h>
-#include <stdarg.h>
-#include <ggi/types.h>
-#include <ggi/gg.h>
-#include <ggi/gcp-defs.h>
+#include <ggi/ggi-defs.h>
+#include <ggi/internal/debug_macros.h>
 
+#define DEBUG_ISSYNC   (_gcpDebug&DEBUG_SYNC)
 
-__BEGIN_DECLS
-
-/* Exported variables */
-GGIGCPAPIVAR uint32  _gcpDebugState;
-GGIGCPAPIVAR int     _gcpDebugSync;
-__END_DECLS
-
-
-/* Debugging types
- * bit 0 is reserved! */
-
-#define GCPDEBUG_CORE		(1<<1)	/*   2 */
-#define GCPDEBUG_MODE		(1<<2)	/*   4 */
-#define GCPDEBUG_COLOR		(1<<3)	/*   8 */
-#define GCPDEBUG_DRAW		(1<<4)	/*  16 */
-#define GCPDEBUG_MISC		(1<<5)	/*  32 */
-#define GCPDEBUG_LIBS		(1<<6)	/*  64 */
-#define GCPDEBUG_EVENTS		(1<<7)	/* 128 */
-
-#define GCPDEBUG_ALL	0xffffffff
-
-#define DEBUG_INFO      __FILE__,__PRETTY_FUNCTION__,__LINE__
-
-#ifdef DEBUG
-#define LIB_ASSERT(x)   if (x) {} else { ggDPrintf(_gcpDebugSync, "LIBGCP", "%s:%s:%d assertion \"%s\" failed.\n", DEBUG_INFO, #x); }
-#else
-#define LIB_ASSERT(x)   do{}while(0)
-#endif
-
-
-
-#ifdef __GNUC__
-
-#ifdef DEBUG
-#define GCPDPRINT(args...)	   if (_gcpDebugState) { ggDPrintf(_gcpDebugSync, "LibGCP",args); }
-#define GCPDPRINT_CORE(args...)   if (_gcpDebugState & GCPDEBUG_CORE) { ggDPrintf(_gcpDebugSync,"LibGCP",args); }
-#define GCPDPRINT_MODE(args...)   if (_gcpDebugState & GCPDEBUG_MODE) { ggDPrintf(_gcpDebugSync,"LibGCP",args); }
-#define GCPDPRINT_COLOR(args...)  if (_gcpDebugState & GCPDEBUG_COLOR) { ggDPrintf(_gcpDebugSync,"LibGCP",args); }
-#define GCPDPRINT_DRAW(args...)   if (_gcpDebugState & GCPDEBUG_DRAW) { ggDPrintf(_gcpDebugSync,"LibGCP",args); }
-#define GCPDPRINT_MISC(args...)   if (_gcpDebugState & GCPDEBUG_MISC) { ggDPrintf(_gcpDebugSync,"LibGCP",args); }
-#define GCPDPRINT_LIBS(args...)   if (_gcpDebugState & GCPDEBUG_LIBS) { ggDPrintf(_gcpDebugSync,"LibGCP",args); }
-#define GCPDPRINT_EVENTS(args...) if (_gcpDebugState & GCPDEBUG_EVENTS) { ggDPrintf(_gcpDebugSync,"LibGCP",args); }
-#else /* DEBUG */
-#define GCPDPRINT(args...)		do{}while(0)
-#define GCPDPRINT_CORE(args...)		do{}while(0)
-#define GCPDPRINT_MODE(args...)		do{}while(0)
-#define GCPDPRINT_COLOR(args...)	do{}while(0)
-#define GCPDPRINT_DRAW(args...)		do{}while(0)
-#define GCPDPRINT_MISC(args...)		do{}while(0)
-#define GCPDPRINT_LIBS(args...)		do{}while(0)
-#define GCPDPRINT_EVENTS(args...)	do{}while(0)
-#endif /* DEBUG */
-
-#else /* __GNUC__ */
+#define DEBUG_CORE     (1<<1)	/*   2 */
+#define DEBUG_MODE     (1<<2)	/*   4 */
+#define DEBUG_COLOR    (1<<3)	/*   8 */
+#define DEBUG_DRAW     (1<<4)	/*  16 */
+#define DEBUG_MISC     (1<<5)	/*  32 */
+#define DEBUG_LIBS     (1<<6)	/*  64 */
+#define DEBUG_EVENTS   (1<<7)	/* 128 */
 
 __BEGIN_DECLS
 
-static inline void GCPDPRINT(const char *form,...)
-{
-#ifdef DEBUG
-	if (_gcpDebugState) {
-		va_list args;
+GGIGCPAPIVAR uint32   _gcpDebug;
 
-		fprintf(stderr, "GCP: ");
-		va_start(args, form);
-		vfprintf(stderr, form, args);
-		va_end(args);
-		if (_gcpDebugSync) fflush(stderr);
-	}
-#endif
-}
-
-static inline void GCPDPRINT_CORE(const char *form,...)
-{
-#ifdef DEBUG
-	if (_gcpDebugState & GCPDEBUG_CORE) {
-		va_list args;
-
-		fprintf(stderr, "GCP: ");
-		va_start(args, form);
-		vfprintf(stderr, form, args);
-		va_end(args);
-		if (_gcpDebugSync) fflush(stderr);
-	}
-#endif
-}
-
-static inline void GCPDPRINT_MODE(const char *form,...)
-{
-#ifdef DEBUG
-	if (_gcpDebugState & GCPDEBUG_MODE) {
-		va_list args;
-
-		fprintf(stderr, "GCP: ");
-		va_start(args, form);
-		vfprintf(stderr, form, args);
-		va_end(args);
-		if (_gcpDebugSync) fflush(stderr);
-	}
-#endif
-}
-
-static inline void GCPDPRINT_COLOR(const char *form,...)
-{
-#ifdef DEBUG
-	if (_gcpDebugState & GCPDEBUG_COLOR) {
-		va_list args;
-
-		fprintf(stderr, "GCP: ");
-		va_start(args, form);
-		vfprintf(stderr, form, args);
-		va_end(args);
-		if (_gcpDebugSync) fflush(stderr);
-	}
-#endif
-}
-
-static inline void GCPDPRINT_DRAW(const char *form,...)
-{
-#ifdef DEBUG
-	if (_gcpDebugState & GCPDEBUG_DRAW) {
-		va_list args;
-
-		fprintf(stderr, "GCP: ");
-		va_start(args, form);
-		vfprintf(stderr, form, args);
-		va_end(args);
-		if (_gcpDebugSync) fflush(stderr);
-	}
-#endif
-}
-
-static inline void GCPDPRINT_MISC(const char *form,...)
-{
-#ifdef DEBUG
-	if (_gcpDebugState & GCPDEBUG_MISC) {
-		va_list args;
-
-		fprintf(stderr, "GCP: ");
-		va_start(args, form);
-		vfprintf(stderr, form, args);
-		va_end(args);
-		if (_gcpDebugSync) fflush(stderr);
-	}
-#endif
-}
-
-static inline void GCPDPRINT_LIBS(const char *form,...)
-{
-#ifdef DEBUG
-	if (_gcpDebugState & GCPDEBUG_LIBS) {
-		va_list args;
-
-		fprintf(stderr, "GCP: ");
-		va_start(args, form);
-		vfprintf(stderr, form, args);
-		va_end(args);
-		if (_gcpDebugSync) fflush(stderr);
-	}
-#endif
-}
-
-static inline void GCPDPRINT_EVENTS(const char *form,...)
-{
-#ifdef DEBUG
-	if (_gcpDebugState & GCPDEBUG_EVENTS) {
-		va_list args;
-
-		fprintf(stderr, "GCP: ");
-		va_start(args, form);
-		vfprintf(stderr, form, args);
-		va_end(args);
-		if (_gcpDebugSync) fflush(stderr);
-	}
-#endif
-}
+static inline void DPRINT(const char *form,...)        { DPRINTIF(_gcpDebug,DEBUG_ALL);    }
+static inline void DPRINT_CORE(const char *form,...)   { DPRINTIF(_gcpDebug,DEBUG_CORE);   }
+static inline void DPRINT_MODE(const char *form,...)   { DPRINTIF(_gcpDebug,DEBUG_MODE);   }
+static inline void DPRINT_COLOR(const char *form,...)  { DPRINTIF(_gcpDebug,DEBUG_COLOR);  }
+static inline void DPRINT_DRAW(const char *form,...)   { DPRINTIF(_gcpDebug,DEBUG_DRAW);   }
+static inline void DPRINT_MISC(const char *form,...)   { DPRINTIF(_gcpDebug,DEBUG_MISC);   }
+static inline void DPRINT_LIBS(const char *form,...)   { DPRINTIF(_gcpDebug,DEBUG_LIBS);   }
+static inline void DPRINT_EVENTS(const char *form,...) { DPRINTIF(_gcpDebug,DEBUG_EVENTS); }
 
 __END_DECLS
 
-#endif /* __GNUC__ */
-
-#ifdef DEBUG
-#define GCP_ASSERT(x,str) \
-{ if (!(x)) { \
-	fprintf(stderr,"GCP:%s:%d: INTERNAL ERROR: %s\n",__FILE__,__LINE__,str); \
-	exit(1); \
-} }
-#define GCP_APPASSERT(x,str) \
-{ if (!(x)) { \
-	fprintf(stderr,"GCP:%s:%d: APPLICATION ERROR: %s\n",__FILE__,__LINE__,str); \
-	exit(1); \
-} }
-#else /* DEBUG */
-#define GCP_ASSERT(x,str)	do{}while(0)
-#define GCP_APPASSERT(x,str)	do{}while(0)
-#endif /* DEBUG */
-
-#ifdef DEBUG
-# define GCPD0(x)	x
-#else
-# define GCPD0(x)	/* empty */
-#endif
-
-#ifdef GCPDLEV
-# if GCPDLEV == 1
-#  define GCPD1(x)	x
-#  define GCPD2(x)	/* empty */
-#  define GCPD3(x)	/* empty */
-# elif GCPDLEV == 2
-#  define GCPD1(x)	x
-#  define GCPD2(x)	x
-#  define GCPD3(x)	/* empty */
-# elif GCPDLEV > 2
-#  define GCPD1(x)	x
-#  define GCPD2(x)	x
-#  define GCPD3(x)	x
-# endif
-#else
-# define GCPD1(x)	/* empty */
-# define GCPD2(x)	/* empty */
-# define GCPD3(x)	/* empty */
-#endif
-
-#endif /* _GCP_INTERNAL_DEBUG_H */
+#endif /* _GGI_INTERNAL_GCP_DEBUG_H */

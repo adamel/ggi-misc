@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.19 2004/09/15 18:32:42 cegger Exp $
+/* $Id: init.c,v 1.6 2004/09/18 12:00:30 cegger Exp $
    ******************************************************************************
 
    LIBGCP: default color
@@ -35,7 +35,7 @@ static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
 {
 	gcppriv *priv = LIBGGI_GCPEXT(vis);
 
-	GCPDPRINT_CORE("GGIopen(%p, %p, %s, %p, %p) called for color sublib\n",
+	DPRINT_CORE("GGIopen(%p, %p, %s, %p, %p) called for color sublib\n",
 	       vis, dlh, args ? args : "(NULL)", argptr, dlret);
 
 #if 0
@@ -180,7 +180,7 @@ static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
 
 static int GGIclose(ggi_visual *vis, struct ggi_dlhandle *dlh)
 {
-	GCPDPRINT_CORE("GGIclose(%p, %p) called for color sublib\n",
+	DPRINT_CORE("GGIclose(%p, %p) called for color sublib\n",
 	       vis, dlh);
 
 #if 0
@@ -198,7 +198,7 @@ int GCPdl_color_gcp(int func, void **funcptr);
 
 int GCPdl_color_gcp(int func, void **funcptr)
 {
-	GCPDPRINT_CORE("GGIdl_color called\n");
+	DPRINT_CORE("GGIdl_color called\n");
 
 	switch (func) {
 	case GGIFUNC_open:

@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.19 2004/09/15 18:32:42 cegger Exp $
+/* $Id: blending.c,v 1.4 2004/09/18 12:00:30 cegger Exp $
 ******************************************************************************
 
    Generic color default library implementation
@@ -54,9 +54,9 @@ gcp_pixel GGI_color_BlendColor(ggi_visual_t vis,
 	LIB_ASSERT(rc == 0);
 
 
-	GCPDPRINT_CORE("base_col: (0x%X,0x%X,0x%X,0x%X)\n",
+	DPRINT_CORE("base_col: (0x%X,0x%X,0x%X,0x%X)\n",
 		base_col.r, base_col.g, base_col.b, base_col.a);
-	GCPDPRINT_CORE("color_col: (0x%X,0x%X,0x%X,0x%X)\n",
+	DPRINT_CORE("color_col: (0x%X,0x%X,0x%X,0x%X)\n",
 		color_col.r, color_col.g, color_col.b, color_col.a);
 
 #if 0	/* comparison is always false due to limited range of datatype */
@@ -101,11 +101,11 @@ gcp_pixel GGI_color_BlendColor(ggi_visual_t vis,
 	color_col.a = a;
 
 
-	GCPDPRINT_CORE("blended_col: (0x%X,0x%X,0x%X,0x%X)\n",
+	DPRINT_CORE("blended_col: (0x%X,0x%X,0x%X,0x%X)\n",
 		color_col.r, color_col.g, color_col.b, color_col.a);
 
 	blended_pix = gcpMapRGBAColor(vis, &color_col);
-	GCPDPRINT_CORE("blended_pix: %i\n", blended_pix);
+	DPRINT_CORE("blended_pix: %i\n", blended_pix);
 
 
 	return blended_pix;
