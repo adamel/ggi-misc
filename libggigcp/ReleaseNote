@@ -9,5 +9,19 @@ New in 0.8:
     * added Kodak's PhotoCD colorspace (YCC)
     * added luminance calculation from any color
 
-It requires libggi 2beta4 or newer to work properly. See the TODO-file for
-known issues to solve.
+It requires libggi 2beta4 or newer to work properly. 
+
+
+The TODO-list:
+
+	* implement Dithering
+
+	* document libgcp
+
+	* fix blending. It is _not_ 100% correctly
+
+	* lightness should be correct (confirmation wanted)
+
+	* Kodak PhotoCD colorspace (YCC) conversion needs some bugfixing
+
+	* write a demo testing the gamma-functions
