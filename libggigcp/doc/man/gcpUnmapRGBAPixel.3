@@ -33,9 +33,9 @@ int gcpUnpackYCCPixels(ggi_visual_t vis,
 .fi
 
 .SH DESCRIPTION
-\fBggiUnmap*Pixel\fR gets the color associated with the given pixelvalue.
+\fBgcpUnmap*Pixel\fR gets the color associated with the given pixelvalue.
 
-\fBggiUnpack*Pixels\fR converts the pixelvalues in \fIbuf\fR to individual
+\fBgcpUnpack*Pixels\fR converts the pixelvalues in \fIbuf\fR to individual
 elements of \fIcols\fR.  This function may be used to convert buffers
 output by the \fBggiGet{HLine,VLine,Box}\fR functions from the pixelvalue
 representation to their actual colors as defined by \fBgcp_color(3)\fR.
@@ -43,7 +43,7 @@ representation to their actual colors as defined by \fBgcp_color(3)\fR.
 Try to cache the results of color lookups in your application for
 efficiency purposes.
 .SH RETURN VALUE
-\fBggiUnmap*Pixel\fR and \fBggiUnpack*Pixels\fR return \fB0\fR
+\fBgcpUnmap*Pixel\fR and \fBgcpUnpack*Pixels\fR return \fB0\fR
 for OK, otherwise an \fBggi-error(3)\fR code.
 .SH SEE ALSO
 \fBgcp_color(3)\fR, \fBgcp_pixel(3)\fR,

@@ -23,37 +23,37 @@ man_MANS = \
            gcpUnpackHSVPixels.3 \
            gcpUnmapYCCPixel.3 \
            gcpUnpackYCCPixels.3 \
-           ggiSetRGBAPalette.3 \
-           ggiGetRGBAPalette.3 \
-           ggiSetYUVPalette.3 \
-           ggiGetYUVPalette.3 \
-           ggiSetCMYKPalette.3 \
-           ggiGetCMYKPalette.3 \
-           ggiSetHSVPalette.3 \
-           ggiGetHSVPalette.3 \
-           ggiSetYCCPalette.3 \
-           ggiGetYCCPalette.3 \
+           gcpSetRGBAPalette.3 \
+           gcpGetRGBAPalette.3 \
+           gcpSetYUVPalette.3 \
+           gcpGetYUVPalette.3 \
+           gcpSetCMYKPalette.3 \
+           gcpGetCMYKPalette.3 \
+           gcpSetHSVPalette.3 \
+           gcpGetHSVPalette.3 \
+           gcpSetYCCPalette.3 \
+           gcpGetYCCPalette.3 \
            gcpSetColorfulPalette.3 \
-           ggiGetRGBAGamma.3 \
-           ggiSetRGBAGamma.3 \
-           ggiGetRGBAGammaMap.3 \
-           ggiSetRGBAGammaMap.3 \
-           ggiGetYUVGamma.3 \
-           ggiSetYUVGamma.3 \
-           ggiGetYUVGammaMap.3 \
-           ggiSetYUVGammaMap.3 \
-           ggiGetCMYKGamma.3 \
-           ggiSetCMYKGamma.3 \
-           ggiGetCMYKGammaMap.3 \
-           ggiSetCMYKGammaMap.3 \
-           ggiGetHSVGamma.3 \
-           ggiSetHSVGamma.3 \
-           ggiGetHSVGammaMap.3 \
-           ggiSetHSVGammaMap.3 \
-           ggiGetYCCGamma.3 \
-           ggiSetYCCGamma.3 \
-           ggiGetYCCGammaMap.3 \
-           ggiSetYCCGammaMap.3 \
+           gcpGetRGBAGamma.3 \
+           gcpSetRGBAGamma.3 \
+           gcpGetRGBAGammaMap.3 \
+           gcpSetRGBAGammaMap.3 \
+           gcpGetYUVGamma.3 \
+           gcpSetYUVGamma.3 \
+           gcpGetYUVGammaMap.3 \
+           gcpSetYUVGammaMap.3 \
+           gcpGetCMYKGamma.3 \
+           gcpSetCMYKGamma.3 \
+           gcpGetCMYKGammaMap.3 \
+           gcpSetCMYKGammaMap.3 \
+           gcpGetHSVGamma.3 \
+           gcpSetHSVGamma.3 \
+           gcpGetHSVGammaMap.3 \
+           gcpSetHSVGammaMap.3 \
+           gcpGetYCCGamma.3 \
+           gcpSetYCCGamma.3 \
+           gcpGetYCCGammaMap.3 \
+           gcpSetYCCGammaMap.3 \
            gcpBlendColor.3 \
            gcpGetLuminance.3 \
            gcpSetIntensity.3 \
