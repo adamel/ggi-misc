@@ -1,6 +1,4 @@
 dnl libggi (un)installed path
-dnl Before using GGI_CHECKLIB, GGI_THREADLIBS macro must run before
-dnl in order to get $THREADLIBS defined.
 
 
 AC_DEFUN([GGI_INST_PATH],
@@ -56,6 +54,5 @@ if test "$ac_cv_header_ggi_ggi_h" != "yes" -o \
                 not properly installed on the system. You need LibGGI for
                 building $1. Please compile LibGGI first.])
 fi
-
 
 ])
