@@ -57,6 +57,5 @@ gcpSetHSVGammaMap
 gcpBlendColor
 gcpSetIntensity
 gcpGetIntensity
-_gcpDebugState
-_gcpDebugSync
+_gcpDebug
 gcpGetConfDir
