@@ -1,4 +1,4 @@
-/* $Id$
+/* $Id: move.c,v 1.2.2.1 2004/11/14 23:53:27 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -41,7 +41,6 @@ int GGIwmh_directx_move(ggi_visual *vis,int x,int y)
 
 	EnterCriticalSection(&priv->cs);
 	GetWindowRect(priv->hWnd, &r);
-	AdjustWindowRectEx(&r, ws_flags, FALSE, 0);
 	width    = r.right  - r.left;
 	height   = r.bottom - r.top;
 	if(x < 0) x = 0;
