@@ -48,7 +48,7 @@ LibGGIGCP.
 Return value
 ------------
 
-`gcpInit` returns `0` for OK, otherwise an error code.
+`gcpInit` returns `0` for OK, otherwise an :man:`ggi-error(3)` code.
 
 
 `gcpExit` returns:
@@ -63,7 +63,7 @@ Return value
     `gcpInit`s will return `1`.
 
 `<0`
-    error, especially if more `gcpExit` calls have been done than
+    :man:`ggi-error(3)`, especially if more `gcpExit` calls have been done than
     `gcpInit` calls.
 
 `gcpAttach` returns:
@@ -73,7 +73,7 @@ Return value
     0 means the first time.
 
 `<0`
-    indicates an error.
+    indicates an :man:`ggi-error(3)`.
 
 
 `gcpDetach` returns:
@@ -88,7 +88,7 @@ Return value
     `gcpInit`s will return `1`.
 
 `<0`
-    error, especially if more `gcpDetach` calls have been done than
+    :man:`ggi-error(3)`, especially if more `gcpDetach` calls have been done than
     `gcpAttach` calls.
 
 
@@ -172,7 +172,7 @@ Return value
 
 `gcpMap*Color` returns a :man:`gcp_pixel(3)`.
 
-`ggiPackColors` returns `0` for OK, otherwise an error code.
+`ggiPackColors` returns `0` for OK, otherwise an :man:`ggi-error(3)` code.
 
 
 See Also
@@ -246,7 +246,7 @@ Return value
 ------------
 
 `ggiUnmapPixel` and `ggiUnpackPixels` returns `0`
-for OK, otherwise an error code.
+for OK, otherwise an :man:`ggi-error(3)` code.
 
 
 See Also
@@ -325,12 +325,13 @@ Return value
 ------------
 
 `ggiSet*Palette` returns the number of the first entry changed.
-`<0` indicate error.
+`<0` indicate :man:`ggi-error(3)`.
 
 
-`ggiGet*Palette` returns `0` for OK, otherwise an error code. When
-called with len=0 this function will not automatically succeed, but
-the return code will indicate whether there is a readable CLUT.
+`ggiGet*Palette` returns `0` for OK, otherwise an :man:`ggi-error(3)`
+code. When called with len=0 this function will not automatically
+succeed, but the return code will indicate whether there is a
+readable CLUT.
 
 
 See Also
@@ -375,7 +376,7 @@ Return value
 ------------
 
 `gcpSetColorfulPalette` returns the number of the first entry changed.
-`<0` indicate error.
+`<0` indicate :man:`ggi-error(3)`.
 
 
 See Also
@@ -472,7 +473,7 @@ undefined on read.
 Return value
 ------------
 
-All functions returns 0 for success, otherwise an error code.
+All functions returns 0 for success, otherwise an :man:`ggi-error(3)` code.
 
 
 
