@@ -166,7 +166,7 @@ static int GGIclose(ggi_visual *vis, struct ggi_dlhandle *dlh)
 	return 0;
 }
 
-int GGIdl_color(int func, void **funcptr)
+int GCPdl_color(int func, void **funcptr)
 {
 	GCPDPRINT_CORE("GGIdl_color called\n");
 

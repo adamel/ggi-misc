@@ -51,6 +51,8 @@ uint32 _gcpDebugState = 0;
  */
 EXPORTVAR ggi_extid _gcpID = -1;
 
+#define SUBLIB_PREFIX	"GCPdl_"
+
 
 /* Dummy function which returns -1
    We use this to reset the function pointers */
@@ -190,7 +192,8 @@ static int changed(ggi_visual_t vis, int whatchanged)
 				/* No special implementation for this sublib */
 				continue;
 			}	/* if */
-			lib = ggiExtensionLoadDL(vis, fname, args, NULL, "GGIdl_");
+			lib = ggiExtensionLoadDL(vis, fname, args,
+						 NULL, SUBLIB_PREFIX);
 		}	/* for */
 		break;
 	}	/* switch */

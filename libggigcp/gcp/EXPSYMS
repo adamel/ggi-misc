@@ -2,7 +2,7 @@ gcpInit
 gcpExit
 gcpAttach
 gcpDetach
-gcpID
+_gcpID
 
 gcpMapRGBAColor
 gcpUnmapRGBAPixel
