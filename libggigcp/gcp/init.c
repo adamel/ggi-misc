@@ -28,6 +28,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "config.h"
 #include <ggi/internal/gcp.h>
 #include <ggi/internal/gcp_debug.h>
 
