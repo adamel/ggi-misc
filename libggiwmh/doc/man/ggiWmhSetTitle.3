@@ -1,10 +1,10 @@
-.TH "ggiWmhSetTitle" 3 "2004-11-15" "libggiwmh-0.2.x" GGI
+.TH "ggiWmhSetTitle" 3 "2004-11-17" "libggiwmh-0.2.x" GGI
 .SH NAME
 \fBggiWmhSetTitle\fR : Set the window title
 .SH SYNOPSIS
 .nb
 .nf
-#include <ggi/wmh.>
+#include <ggi/wmh.h>
 
 int ggiWmhSetTitle(ggi_visual_t vis, const char *title);
 .fi
@@ -12,7 +12,7 @@ int ggiWmhSetTitle(ggi_visual_t vis, const char *title);
 .SH DESCRIPTION
 \fBggiWmhSetTitle\fR sets a new title to the window.
 .SH RETURN VALUE
-\fBggiWmhSetTitle\fR returns \fB0\fR for success and an \fBggi-error(3)\fR
+\fBggiWmhSetTitle\fR returns \fB0\fR for success, otherwise an \fBggi-error(3)\fR
 code on failure.
 .SH SEE ALSO
 \fBggiWmhMove(3)\fR
