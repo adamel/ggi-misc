@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.6 2000/05/17 21:29:35 becka Exp $
+/* $Id: init.c,v 1.7 2000/05/20 19:30:35 becka Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -70,9 +70,9 @@ static int changed(ggi_visual_t vis,int whatchanged)
 		case GGI_CHG_APILIST: {
 			int temp;
 			char api[256], args[256];
-			int err;
 			const char *fname;
 			ggi_dlhandle *lib;
+
 			GGIDPRINT("changed() APILIST \n");
 			
 			clearfuncs(LIBGGI_WMHEXT(vis));
