@@ -1,4 +1,4 @@
-/* $Id: order.c,v 1.1 2004/03/25 10:43:25 pekberg Exp $
+/* $Id: order.c,v 1.2 2004/09/24 14:11:26 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -34,7 +34,7 @@ int GGIwmh_directx_zorder  (ggi_visual_t vis,enum ordercmd command)
 	priv=LIBGGI_PRIVATE(vis);
 
 	if (priv->fullscreen)
-		return -1;
+		return GGI_ENOMATCH;
 
 	switch(command)
 	{
@@ -51,8 +51,8 @@ int GGIwmh_directx_zorder  (ggi_visual_t vis,enum ordercmd command)
 			LeaveCriticalSection(&priv->cs);
 			return 0;
 		default:
-			return -1;
+			return GGI_ENOMATCH;
 	}
-	return -1;
+	return GGI_EUNKNOWN;
 }
 

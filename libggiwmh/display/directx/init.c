@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.5 2002/12/08 02:05:23 skids Exp $
+/* $Id: init.c,v 1.1 2004/03/25 10:43:25 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -37,7 +37,7 @@ static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
 
 	/* Cannot use WMH on a window which is in the root window. */
 	if (dxpriv->hParent == GetDesktopWindow())
-	    return -1;
+	    return GGI_ENOMATCH;
 
 	priv->move     = GGIwmh_directx_move;
 	priv->resize   = GGIwmh_directx_resize;

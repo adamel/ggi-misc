@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.5 2003/11/27 20:40:35 cegger Exp $
+/* $Id: move.c,v 1.6 2004/09/19 13:04:34 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -98,7 +98,7 @@ int GGIwmh_x_allowresize(ggi_visual *vis, int xmin, int ymin,
 	ggi_x_priv *priv = GGIX_PRIV(vis);
 
 	if (xmin<0  || ymin<0  || xstep<1 || ystep<1 || 
-	    xmin>xmax || ymin>ymax ) return -1;
+	    xmin>xmax || ymin>ymax ) return GGI_ENOSPACE;
 
 	ggLock(priv->xliblock);
 
@@ -145,5 +145,5 @@ int GGIwmh_x_maximize(ggi_visual *vis,int x,int y)
 
 int GGIwmh_x_moveicon(ggi_visual *vis,int x,int y)
 {
-	return -1;
+	return GGI_ENOFUNC;
 }

@@ -1,4 +1,4 @@
-/* $Id: order.c,v 1.2 2002/12/08 01:56:52 skids Exp $
+/* $Id: order.c,v 1.3 2004/09/19 13:04:34 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -46,9 +46,9 @@ int GGIwmh_x_zorder(ggi_visual_t vis,enum ordercmd command)
 		ggUnlock(priv->xliblock);
 		return 0;
 	default:
-		return -1;
+		return GGI_ENOMATCH;
 	}
 
-	return -1;
+	return GGI_EUNKNOWN;
 }
 

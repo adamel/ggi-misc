@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.1 2004/03/25 10:43:25 pekberg Exp $
+/* $Id: move.c,v 1.2 2004/09/24 14:11:25 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -37,7 +37,7 @@ int GGIwmh_directx_move(ggi_visual *vis,int x,int y)
 	priv=LIBGGI_PRIVATE(vis);
 
 	if (priv->fullscreen)
-		return -1;
+		return GGI_ENOMATCH;
 
 	EnterCriticalSection(&priv->cs);
 	GetWindowRect(priv->hWnd, &r);
@@ -92,7 +92,7 @@ int GGIwmh_directx_resize(ggi_visual *vis,int x,int y)
 	priv=LIBGGI_PRIVATE(vis);
 
 	if (priv->fullscreen)
-		return -1;
+		return GGI_ENOMATCH;
 
 	EnterCriticalSection(&priv->cs);
 	GetWindowRect(priv->hWnd, &r1);
@@ -114,10 +114,10 @@ int GGIwmh_directx_allowresize(ggi_visual *vis, int xmin, int ymin,
 	priv=LIBGGI_PRIVATE(vis);
 
 	if (priv->fullscreen)
-		return -1;
+		return GGI_ENOMATCH;
 
 	if (xmin<0  || ymin<0  || xstep<1 || ystep<1 || 
-	    xmin>xmax || ymin>ymax ) return -1;
+	    xmin>xmax || ymin>ymax ) return GGI_ENOSPACE;
 
 	EnterCriticalSection(&priv->cs);
 	EnterCriticalSection(&priv->sizingcs);
@@ -140,10 +140,10 @@ int GGIwmh_directx_maximize(ggi_visual *vis,int x,int y)
 	GGIwmh_directx_resize(vis,
 		x * (r.right - r.left) / 100,
 		y * (r.bottom - r.top) / 100);
-	return -1;
+	return GGI_ENOMATCH;
 }
 
 int GGIwmh_directx_moveicon(ggi_visual *vis,int x,int y)
 {
-	return -1;
+	return GGI_ENOFUNC;
 }

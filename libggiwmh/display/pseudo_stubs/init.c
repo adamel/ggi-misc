@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.5 2002/12/08 02:05:23 skids Exp $
+/* $Id: init.c,v 1.1 2004/03/25 10:00:11 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -36,7 +36,7 @@ static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
 
 	sscanf(args, "%p", &priv->priv);
 	if(priv->priv == NULL)
-		return -1;
+		return GGI_EARGREQ;
 
 	ggiWmhAttach(priv->priv);
 

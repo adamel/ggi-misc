@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.3 2003/04/14 00:01:28 ggibecka Exp $
+/* $Id: texts.c,v 1.1 2004/03/25 10:43:25 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -42,7 +42,7 @@ int GGIwmh_directx_settitle(ggi_visual *vis,const char *title)
 
 int GGIwmh_directx_seticontitle(ggi_visual *vis,const char *title)
 {
-	return -1;
+	return GGI_ENOFUNC;
 }
 
 int GGIwmh_directx_iconify(ggi_visual *vis,int newstate)
