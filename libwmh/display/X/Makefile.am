@@ -4,7 +4,7 @@ X_wmh_la_LIBADD = $(top_builddir)/ggiwmh/libggiwmh.la -lgg \
 X_wmh_la_LDFLAGS = $(extra_libraries) -module -no-undefined -avoid-version \
 	-export-symbols $(srcdir)/EXPSYMS
 
-sublib_LTLIBRARIES = X-wmh.la
+sublib_LTLIBRARIES = X_wmh.la
 
 X_wmh_la_SOURCES = init.c move.c texts.c order.c
 

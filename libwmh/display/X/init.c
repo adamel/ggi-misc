@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.3 1999/03/21 23:02:36 marcus Exp $
+/* $Id: init.c,v 1.4 1999/06/08 00:41:10 marcus Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -28,7 +28,8 @@
 #include "xwmh.h"
 
 
-int GGIdlinit(ggi_visual *vis, const char *args, void *argptr)
+static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
+		   const char *args, void *argptr, uint32 *dlret)
 {
 	ggiwmhext *priv = LIBGGI_WMHEXT(vis);
 
@@ -41,12 +42,25 @@ int GGIdlinit(ggi_visual *vis, const char *args, void *argptr)
 	priv->moveicon = GGIwmh_x_moveicon;
 	priv->seticontitle = GGIwmh_x_seticontitle;
 	
-	return GGI_DL_EXTENSION;
+	*dlret = GGI_DL_EXTENSION;
+	return 0;
 }
 
-int GGIdlcleanup(ggi_visual *vis)
+int GGIdl_X_wmh(int func, void **funcptr)
 {
-	return 0;
+	switch (func) {
+	case GGIFUNC_open:
+		*funcptr = GGIopen;
+		return 0;
+	case GGIFUNC_exit:
+	case GGIFUNC_close:
+		*funcptr = NULL;
+		return 0;
+	default:
+		*funcptr = NULL;
+	}
+
+	return GGI_ENOTFOUND;
 }
 
 #include <ggi/internal/ggidlinit.h>

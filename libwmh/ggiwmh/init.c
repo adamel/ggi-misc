@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.4 1999/05/23 23:29:39 marcus Exp $
+/* $Id: init.c,v 1.5 1999/06/08 00:38:20 marcus Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -31,6 +31,7 @@
 
 #include "wmh_int.h"
 
+#define GGI_SYMNAME_PREFIX  "GGIdl_"
 
 /* Static variables 
  */
@@ -44,32 +45,54 @@ static char     *ggiwmhconffile=ggiwmhconfstub+GGIWMHTAGLEN;
  */
 EXPORTVAR ggi_extid ggiWmhID = -1;
 
+
+static int dummyfunc(void) { return -1; }
+
+static void clearfuncs(ggiwmhext *ext)
+{
+	ext->move		= (void *) dummyfunc;
+	ext->resize		= (void *) dummyfunc;
+	ext->maximize		= (void *) dummyfunc;
+	ext->moveicon		= (void *) dummyfunc;
+	ext->settitle		= (void *) dummyfunc;
+	ext->seticontitle	= (void *) dummyfunc;
+	ext->zorder		= (void *) dummyfunc;
+	ext->iconify		= (void *) dummyfunc;
+}
+
 static int changed(ggi_visual_t vis,int whatchanged)
 {
-	switch(whatchanged) {
-	case GGI_CHG_APILIST: {
-		int i;
-		const char *fname;
-		ggi_dlhandle *lib;
-		char api[256], args[256];
+	GGIDPRINT("changed(%p, %i) called for misc extension\n",
+		  vis, whatchanged);
 
-		for(i=0; ggiGetAPI(vis, i, api, args) == 0; i++) {
-			strcat(api,"-wmh");
-			fname = ggMatchConfig(_ggiwmhConfigHandle, api, NULL);
-			if (fname == NULL) {
-				/* No special implementation for this sublib */
-				continue;
+	switch(whatchanged) {
+		case GGI_CHG_APILIST: {
+			int temp;
+			char api[256], args[256];
+			int err;
+			const char *fname;
+			ggi_dlhandle *lib;
+			GGIDPRINT("changed() APILIST \n");
+			
+			clearfuncs(LIBGGI_WMHEXT(vis));
+			for(temp=0; ggiGetAPI(vis, temp, api, args) == 0; temp++) {
+				strcat(api,"-wmh");
+				GGIDPRINT("Trying #%d: %s(%s)\n",
+					  temp, api, args);
+				fname = ggMatchConfig(_ggiwmhConfigHandle, api, NULL);
+			
+				if (fname == NULL) {
+					/* No special implementation for this sublib */
+					continue;
+				}
+				lib = ggiExtensionLoadDL(vis, fname, args, NULL, GGI_SYMNAME_PREFIX);
 			}
-			lib = ggiExtensionLoadDL(vis, fname, args, NULL);
 		}
-	}
-	break;
+		break;
 	}
                                 
 	return 0;
 }
-
-static int _ggi_error(void) { return -1; }
 
 int ggiWmhInit(void)
 {
@@ -128,18 +151,6 @@ int ggiWmhAttach(ggi_visual_t vis)
 	if (rc == 0) {
 		/* We are actually creating the primary instance. */
 		memset(LIBGGI_WMHEXT(vis), 0, sizeof(ggiwmhext));
-		LIBGGI_WMHEXT(vis)->move=
-		LIBGGI_WMHEXT(vis)->resize=
-		LIBGGI_WMHEXT(vis)->maximize=
-		LIBGGI_WMHEXT(vis)->moveicon=
-			(void *) _ggi_error;
-		LIBGGI_WMHEXT(vis)->settitle=
-		LIBGGI_WMHEXT(vis)->seticontitle=
-			(void *) _ggi_error;
-		LIBGGI_WMHEXT(vis)->zorder=
-			(void *) _ggi_error;
-		LIBGGI_WMHEXT(vis)->iconify=
-			(void *) _ggi_error;
                         
 		/* Now fake an "API change" so the right libs get loaded */
 		changed(vis, GGI_CHG_APILIST);
