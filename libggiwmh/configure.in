@@ -1,11 +1,11 @@
-dnl $Id: configure.in,v 1.23 2004/09/10 06:20:15 cegger Exp $
+dnl $Id: configure.in,v 1.24 2004/10/14 19:09:01 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.13)
 
 AC_INIT(include/ggi/wmh.h)
 
-AM_INIT_AUTOMAKE(libggiwmh,0.1.0,-)
+AM_INIT_AUTOMAKE(libggiwmh,0.2.0,-)
 
 AM_MAINTAINER_MODE
 AM_DISABLE_STATIC

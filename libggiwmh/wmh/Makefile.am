@@ -4,7 +4,7 @@ libggiwmh_la_LIBADD = -lggi -lgg
 lib_LTLIBRARIES = libggiwmh.la
 
 libggiwmh_la_SOURCES = init.c stubs.c
-libggiwmh_la_LDFLAGS = $(extra_libraries) -version-info 0:1:0 -no-undefined \
+libggiwmh_la_LDFLAGS = $(extra_libraries) -version-info 0:2:0 -no-undefined \
 	-export-symbols $(srcdir)/EXPSYMS
 
 EXTRA_DIST = EXPSYMS
