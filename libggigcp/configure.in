@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.25 2004/08/17 06:57:41 pekberg Exp $
+dnl $Id: configure.in,v 1.26 2004/09/10 06:19:15 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.13)
@@ -200,6 +200,7 @@ default/Makefile
 default/color/Makefile
 demos/Makefile
 doc/Makefile
+doc/man/Makefile
 m4/Makefile
 libggigcp.conf
 )
