@@ -1,32 +1,69 @@
+/* $Id: misc_int.h,v 1.3 1999/06/01 19:45:57 marcus Exp $
+******************************************************************************
+
+   LibGGI WMH extension internals
+
+   Copyright (C) 1999 Andreas Beck	[becka@ggi-project.org]
+   Copyright (C) 1999 Marcus Sundberg	[marcus@ggi-project.org]
+  
+   Permission is hereby granted, free of charge, to any person obtaining a
+   copy of this software and associated documentation files (the "Software"),
+   to deal in the Software without restriction, including without limitation
+   the rights to use, copy, modify, merge, publish, distribute, sublicense,
+   and/or sell copies of the Software, and to permit persons to whom the
+   Software is furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+   THE AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+   IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+   CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+******************************************************************************
+*/
+
 #ifndef _GGI_WMH_INT_H
 #define _GGI_WMH_INT_H
 
 #include <ggi/internal/internal.h>
 #include "wmh.h"
 
-extern ggi_extid ggiWmhID;
+__BEGIN_DECLS
 
-int GGIwmhmove    (ggi_visual *vis,int x,int y);
-int GGIwmhresize  (ggi_visual *vis,int x,int y);
-int GGIwmhsettitle(ggi_visual *vis,const char *title);
-int GGIwmhmaximize(ggi_visual_t vis,int xperc,int yperc);
-int GGIwmhzorder  (ggi_visual_t vis,enum ordercmd command);
-int GGIwmhiconify (ggi_visual_t vis,int icon);
-int GGIwmhmoveicon(ggi_visual_t vis,int x,int y);
-int GGIwmhseticontitle(ggi_visual_t vis, const char *title);
+/* Exported variables */
+#ifdef BUILDING_LIBGGIWMH
+extern ggi_extid    ggiWmhID;
+#else
+IMPORTVAR ggi_extid ggiWmhID;
+#endif
+
+__END_DECLS
+
+typedef int (ggiwmhfunc_move)(ggi_visual *vis,int x,int y);
+typedef int (ggiwmhfunc_resize)(ggi_visual *vis,int x,int y);
+typedef int (ggiwmhfunc_settitle)(ggi_visual *vis,const char *title);
+typedef int (ggiwmhfunc_maximize)(ggi_visual_t vis,int xperc,int yperc);
+typedef int (ggiwmhfunc_zorder)(ggi_visual_t vis,enum ordercmd command);
+typedef int (ggiwmhfunc_iconify)(ggi_visual_t vis,int icon);
+typedef int (ggiwmhfunc_moveicon)(ggi_visual_t vis,int x,int y);
+typedef int (ggiwmhfunc_seticontitle)(ggi_visual_t vis, const char *title);
 
 typedef struct wmh_ext {
-	int (*move)    (ggi_visual *vis,int x,int y);
-	int (*resize)  (ggi_visual *vis,int x,int y);
-	int (*settitle)(ggi_visual *vis,const char *title);
-	int (*maximize)(ggi_visual_t vis,int xperc,int yperc);
-	int (*zorder)  (ggi_visual_t vis,enum ordercmd command);
-	int (*iconify) (ggi_visual_t vis,int icon);
-	int (*moveicon)(ggi_visual_t vis,int x,int y);
-	int (*seticontitle)(ggi_visual_t vis, const char *title);
+	ggiwmhfunc_move		*move;
+	ggiwmhfunc_resize	*resize;
+	ggiwmhfunc_settitle	*settitle;
+	ggiwmhfunc_maximize	*maximize;
+	ggiwmhfunc_zorder	*zorder;
+	ggiwmhfunc_iconify	*iconify;
+	ggiwmhfunc_moveicon	*moveicon;
+	ggiwmhfunc_seticontitle *seticontitle;
 	void *private;
-}	wmhext;
+} ggiwmhext;
 
-#define LIBGGI_WMHEXT(vis) ((wmhext *)LIBGGI_EXT(vis,ggiWmhID))
+#define LIBGGI_WMHEXT(vis) ((ggiwmhext *)LIBGGI_EXT(vis,ggiWmhID))
 
 #endif /* _GGI_WMH_INT_H */

@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.3 1999/03/21 23:02:37 marcus Exp $
+/* $Id: init.c,v 1.4 1999/05/23 23:29:39 marcus Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -40,8 +40,9 @@ static void	*_ggiwmhConfigHandle;
 static char      ggiwmhconfstub[512]=GGIWMHCONFFILE;
 static char     *ggiwmhconffile=ggiwmhconfstub+GGIWMHTAGLEN;
 
-/* Extension ID. Defaulting to -1 should make segfault on abuse more likely ... */
-ggi_extid ggiWmhID = -1;
+/* Extension ID. Defaulting to -1 should make segfault on abuse more likely...
+ */
+EXPORTVAR ggi_extid ggiWmhID = -1;
 
 static int changed(ggi_visual_t vis,int whatchanged)
 {
@@ -126,7 +127,7 @@ int ggiWmhAttach(ggi_visual_t vis)
 	rc = ggiExtensionAttach(vis, ggiWmhID);
 	if (rc == 0) {
 		/* We are actually creating the primary instance. */
-		memset(LIBGGI_WMHEXT(vis), 0, sizeof(wmhext));
+		memset(LIBGGI_WMHEXT(vis), 0, sizeof(ggiwmhext));
 		LIBGGI_WMHEXT(vis)->move=
 		LIBGGI_WMHEXT(vis)->resize=
 		LIBGGI_WMHEXT(vis)->maximize=
