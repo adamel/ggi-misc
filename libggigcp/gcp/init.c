@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.7 2004/09/18 12:00:31 cegger Exp $
+/* $Id: init.c,v 1.8 2004/10/14 22:15:31 cegger Exp $
    ******************************************************************************
 
    LIBGCP: extension initialization.
@@ -62,7 +62,7 @@ ggi_extid _gcpID = -1;
 
 const char *gcpGetConfDir(void)
 {
-#ifdef __WIN32__
+#if defined(__WIN32__) && !defined(__CYGWIN__)
 	/* On Win32 we allow overriding of the compiled in path. */
 	const char *envdir = getenv("GGI_CONFDIR");
 	if (envdir) return envdir;
