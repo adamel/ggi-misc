@@ -3,7 +3,7 @@
 
    Generic color default library implementation
 
-   Copyright (C) 2000 Christoph Eggerg	[Christoph_Egger@t-online.de]
+   Copyright (C) 2000-2001 Christoph Egger	[Christoph_Egger@t-online.de]
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
@@ -79,7 +79,7 @@ int GGI_color_GetYUVGamma(ggi_visual_t vis,ggi_float *y,ggi_float *u,ggi_float *
 	rgba.b = b;
 	rgba.a = 0xFFFF;
 
-	rc = gcpRGBA2YUV(&rgba, &yuv);
+	rc = gcpRGBA2YUV(vis, &rgba, &yuv);
 	LIB_ASSERT(rc == 0);
 
 	*y = yuv.y;
@@ -102,7 +102,7 @@ int GGI_color_SetYUVGamma(ggi_visual_t vis,ggi_float y,ggi_float u,ggi_float v)
 	yuv.u = u;
 	yuv.v = v;
 
-	rc = gcpYUV2RGBA(&yuv, &rgba);
+	rc = gcpYUV2RGBA(vis, &yuv, &rgba);
 	if (rc != 0) goto err0;
 
 	r = rgba.r;
@@ -132,7 +132,7 @@ int GGI_color_GetYUVGammaMap(ggi_visual_t vis,int s,int len,gcp_YUVcolor *gammam
 	if (rc != 0) goto err1;
 
 	for (i = 0; i < len; i++) {
-			rc = gcpRGBA2YUV(&gmap[i], &gammamap[i]);
+			rc = gcpRGBA2YUV(vis, &gmap[i], &gammamap[i]);
 			LIB_ASSERT(rc == 0);
 	}	/* for */
 
@@ -156,7 +156,7 @@ int GGI_color_SetYUVGammaMap(ggi_visual_t vis,int s,int len,gcp_YUVcolor *gammam
 	}	/* if */
 
 	for (i = 0; i < len; i++) {
-		rc = gcpYUV2RGBA(&gammamap[i], &gmap[i]);
+		rc = gcpYUV2RGBA(vis, &gammamap[i], &gmap[i]);
 		LIB_ASSERT(rc == 0);
 	}	/* for */
 
@@ -187,7 +187,7 @@ int GGI_color_GetCMYKGamma(ggi_visual_t vis,ggi_float *c,ggi_float *m,ggi_float 
 	rgba.b = b;
 	rgba.a = 0xFFFF;
 
-	rc = gcpRGBA2CMYK(&rgba, &cmyk);
+	rc = gcpRGBA2CMYK(vis, &rgba, &cmyk);
 	LIB_ASSERT(rc == 0);
 
 	*c = cmyk.c;
@@ -212,7 +212,7 @@ int GGI_color_SetCMYKGamma(ggi_visual_t vis,ggi_float c,ggi_float m,ggi_float y,
 	cmyk.y = y;
 	cmyk.k = k;
 
-	rc = gcpCMYK2RGBA(&cmyk, &rgba);
+	rc = gcpCMYK2RGBA(vis, &cmyk, &rgba);
 	if (rc != 0) goto err0;
 
 	r = rgba.r;
@@ -242,7 +242,7 @@ int GGI_color_GetCMYKGammaMap(ggi_visual_t vis,int s,int len,gcp_CMYKcolor *gamm
 	if (rc != 0) goto err1;
 
 	for (i = 0; i < len; i++) {
-			rc = gcpRGBA2CMYK(&gmap[i], &gammamap[i]);
+			rc = gcpRGBA2CMYK(vis, &gmap[i], &gammamap[i]);
 			LIB_ASSERT(rc == 0);
 	}	/* for */
 
@@ -266,7 +266,7 @@ int GGI_color_SetCMYKGammaMap(ggi_visual_t vis,int s,int len,gcp_CMYKcolor *gamm
 	}	/* if */
 
 	for (i = 0; i < len; i++) {
-		rc = gcpCMYK2RGBA(&gammamap[i], &gmap[i]);
+		rc = gcpCMYK2RGBA(vis, &gammamap[i], &gmap[i]);
 		LIB_ASSERT(rc == 0);
 	}	/* for */
 
@@ -297,7 +297,7 @@ int GGI_color_GetHSVGamma(ggi_visual_t vis,ggi_float *h,ggi_float *s,ggi_float *
 	rgba.b = b;
 	rgba.a = 0xFFFF;
 
-	rc = gcpRGBA2HSV(&rgba, &hsv);
+	rc = gcpRGBA2HSV(vis, &rgba, &hsv);
 	LIB_ASSERT(rc == 0);
 
 	*h = hsv.h;
@@ -320,7 +320,7 @@ int GGI_color_SetHSVGamma(ggi_visual_t vis,ggi_float h,ggi_float s,ggi_float v)
 	hsv.s = s;
 	hsv.v = v;
 
-	rc = gcpHSV2RGBA(&hsv, &rgba);
+	rc = gcpHSV2RGBA(vis, &hsv, &rgba);
 	if (rc != 0) goto err0;
 
 	r = rgba.r;
@@ -350,7 +350,7 @@ int GGI_color_GetHSVGammaMap(ggi_visual_t vis,int s,int len,gcp_HSVcolor *gammam
 	if (rc != 0) goto err1;
 
 	for (i = 0; i < len; i++) {
-			rc = gcpRGBA2HSV(&gmap[i], &gammamap[i]);
+			rc = gcpRGBA2HSV(vis, &gmap[i], &gammamap[i]);
 			LIB_ASSERT(rc == 0);
 	}	/* for */
 
@@ -374,7 +374,7 @@ int GGI_color_SetHSVGammaMap(ggi_visual_t vis,int s,int len,gcp_HSVcolor *gammam
 	}	/* if */
 
 	for (i = 0; i < len; i++) {
-		rc = gcpHSV2RGBA(&gammamap[i], &gmap[i]);
+		rc = gcpHSV2RGBA(vis, &gammamap[i], &gmap[i]);
 		LIB_ASSERT(rc == 0);
 	}	/* for */
 
@@ -384,3 +384,110 @@ int GGI_color_SetHSVGammaMap(ggi_visual_t vis,int s,int len,gcp_HSVcolor *gammam
 err0:
 	return rc;
 }	/* GGI_color_SetHSVGammaMap */
+
+
+
+/* Kodak PhotoCD */
+int GGI_color_GetYCCGamma(ggi_visual_t vis,ggi_float *y,ggi_float *c1,ggi_float *c2)
+{
+	int rc;
+	ggi_float r,g,b;
+	gcp_RGBAcolor rgba;
+	gcp_YCCcolor ycc;
+
+	rc = gcpGetRGBAGamma(vis, &r,&g,&b);
+	if (rc != 0) goto err0;
+
+	rgba.r = r;
+	rgba.g = g;
+	rgba.b = b;
+	rgba.a = 0xFFFF;
+
+	rc = gcpRGBA2YCC(vis, &rgba, &ycc);
+	LIB_ASSERT(rc == 0);
+
+	*y = ycc.y;
+	*c1 = ycc.c1;
+	*c2 = ycc.c2;
+
+err0:
+	return rc;
+}	/* GGI_color_GetYCCGamma */
+
+
+int GGI_color_SetYCCGamma(ggi_visual_t vis,ggi_float y,ggi_float c1,ggi_float c2)
+{
+	int rc;
+	ggi_float r,g,b;
+	gcp_RGBAcolor rgba;
+	gcp_YCCcolor ycc;
+
+	ycc.y = y;
+	ycc.c1 = c1;
+	ycc.c2 = c2;
+
+	rc = gcpYCC2RGBA(vis, &ycc, &rgba);
+	if (rc != 0) goto err0;
+
+	r = rgba.r;
+	g = rgba.g;
+	b = rgba.b;
+
+	rc = gcpSetRGBAGamma(vis, r,g,b);
+
+err0:
+	return rc;
+}	/* GGI_color_SetYCCGamma */
+
+
+int GGI_color_GetYCCGammaMap(ggi_visual_t vis,int s,int len,gcp_YCCcolor *gammamap)
+{
+	int rc;
+	int i;
+	gcp_RGBAcolor *gmap;
+
+	gmap = malloc(sizeof(gcp_RGBAcolor) * len);
+	if (!gmap) {
+		rc = -1;
+		goto err0;
+	}	/* if */
+
+	rc = gcpGetRGBAGammaMap(vis, s, len, gmap);
+	if (rc != 0) goto err1;
+
+	for (i = 0; i < len; i++) {
+			rc = gcpRGBA2YCC(vis, &gmap[i], &gammamap[i]);
+			LIB_ASSERT(rc == 0);
+	}	/* for */
+
+err1:
+	free(gmap);
+err0:
+	return rc;
+}	/* GGI_color_GetYCCGammaMap */
+
+
+int GGI_color_SetYCCGammaMap(ggi_visual_t vis,int s,int len,gcp_YCCcolor *gammamap)
+{
+	int rc;
+	int i;
+	gcp_RGBAcolor *gmap;
+
+	gmap = malloc(sizeof(gcp_RGBAcolor) * len);
+	if (!gmap) {
+		rc = -1;
+		goto err0;
+	}	/* if */
+
+	for (i = 0; i < len; i++) {
+		rc = gcpYCC2RGBA(vis, &gammamap[i], &gmap[i]);
+		LIB_ASSERT(rc == 0);
+	}	/* for */
+
+	rc = gcpSetRGBAGammaMap(vis, s, len, gmap);
+
+	free(gmap);
+err0:
+	return rc;
+}	/* GGI_color_SetYCCGammaMap */
+

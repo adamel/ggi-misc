@@ -2,7 +2,7 @@
 *****************************************************************************
    LIBGCP: extension internals
 
-   Copyright (C) 2000 Christoph Egger   [Christoph_Egger@t-online.de]
+   Copyright (C) 2000-2001 Christoph Egger	[Christoph_Egger@t-online.de]
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
@@ -102,6 +102,18 @@ typedef int (gcpfunc_GetHSVPalette)(ggi_visual_t vis,int s,int len,gcp_HSVcolor 
 typedef int (gcpfunc_SetHSVPalette)(ggi_visual_t vis,int s,int len,gcp_HSVcolor *cmap);
 
 
+/* Kodak PhotoCD */
+typedef gcp_pixel (gcpfunc_MapYCCColor)(ggi_visual_t vis, gcp_YCCcolor *col);
+typedef int (gcpfunc_UnmapYCCPixel)(ggi_visual_t vis, gcp_pixel pixel, gcp_YCCcolor *col);
+
+typedef int (gcpfunc_PackYCCColors)(ggi_visual_t vis,void *buf,gcp_YCCcolor *cols,int len);
+typedef int (gcpfunc_UnpackYCCPixels)(ggi_visual_t vis,void *buf,gcp_YCCcolor *cols,int len);
+
+typedef int (gcpfunc_GetYCCPalette)(ggi_visual_t vis,int s,int len,gcp_YCCcolor *cmap);
+typedef int (gcpfunc_SetYCCPalette)(ggi_visual_t vis,int s,int len,gcp_YCCcolor *cmap);
+
+
+
 /* Gamma map manipulation
  */
 
@@ -137,6 +149,14 @@ typedef int (gcpfunc_GetHSVGammaMap)(ggi_visual_t vis,int s,int len,gcp_HSVcolor
 typedef int (gcpfunc_SetHSVGammaMap)(ggi_visual_t vis,int s,int len,gcp_HSVcolor *gammamap);
 
 
+/* Kodak PhotoCD */
+typedef int (gcpfunc_GetYCCGamma)(ggi_visual_t vis,ggi_float *y,ggi_float *c1,ggi_float *c2);
+typedef int (gcpfunc_SetYCCGamma)(ggi_visual_t vis,ggi_float y,ggi_float c1,ggi_float c2);
+
+typedef int (gcpfunc_GetYCCGammaMap)(ggi_visual_t vis,int s,int len,gcp_YCCcolor *gammamap);
+typedef int (gcpfunc_SetYCCGammaMap)(ggi_visual_t vis,int s,int len,gcp_YCCcolor *gammamap);
+
+
 
 /* Blending manipulation
  */
@@ -145,7 +165,13 @@ typedef int (gcpfunc_SetHSVGammaMap)(ggi_visual_t vis,int s,int len,gcp_HSVcolor
 typedef gcp_pixel (gcpfunc_BlendColor)(ggi_visual_t vis, const gcp_pixel *pix1, const gcp_pixel *pix2, uint16 alpha);
 
 
-/* Lightning manipulation
+/* Luminance manipulation
+ */
+
+typedef ggi_float (gcpfunc_GetLuminance)(ggi_visual_t vis, const gcp_pixel pix);
+
+
+/* Lightness manipulation
  */
 
 typedef gcp_pixel (gcpfunc_SetIntensity)(ggi_visual_t vis, const gcp_pixel *pix1, const gcp_pixel *light_color);
@@ -203,6 +229,17 @@ typedef struct gcppriv {
 	gcpfunc_SetHSVPalette		*SetHSVPalette;
 
 
+	/* Kodak PhotoCD */
+	gcpfunc_MapYCCColor		*MapYCCColor;
+	gcpfunc_UnmapYCCPixel		*UnmapYCCPixel;
+
+	gcpfunc_PackYCCColors		*PackYCCColors;
+	gcpfunc_UnpackYCCPixels		*UnpackYCCPixels;
+
+	gcpfunc_GetYCCPalette		*GetYCCPalette;
+	gcpfunc_SetYCCPalette		*SetYCCPalette;
+
+
 	/* Gamma map manipulation
 	 */
 
@@ -238,6 +275,14 @@ typedef struct gcppriv {
 	gcpfunc_SetHSVGammaMap		*SetHSVGammaMap;
 
 
+	/* Kodak PhotoCD */
+	gcpfunc_GetYCCGamma		*GetYCCGamma;
+	gcpfunc_SetYCCGamma		*SetYCCGamma;
+
+	gcpfunc_GetYCCGammaMap		*GetYCCGammaMap;
+	gcpfunc_SetYCCGammaMap		*SetYCCGammaMap;
+
+
 
 	/* Blending manipulation
 	 */
@@ -246,7 +291,13 @@ typedef struct gcppriv {
 	gcpfunc_BlendColor		*BlendColor;
 
 
-	/* Lightning manipulation
+	/* Luminance manipulation
+	 */
+
+	gcpfunc_GetLuminance		*GetLuminance;
+
+
+	/* Lightness manipulation
 	 */
 
 	gcpfunc_SetIntensity		*SetIntensity;

@@ -45,7 +45,7 @@ AUTOCONF = autoconf
 AUTOMAKE = automake
 AUTOHEADER = autoheader
 
-INSTALL = /usr/bin/ginstall -c
+INSTALL = /usr/bin/install -c
 INSTALL_PROGRAM = ${INSTALL} $(AM_INSTALL_PROGRAM_FLAGS)
 INSTALL_DATA = ${INSTALL} -m 644
 INSTALL_SCRIPT = ${INSTALL_PROGRAM}
@@ -57,26 +57,31 @@ POST_INSTALL = :
 NORMAL_UNINSTALL = :
 PRE_UNINSTALL = :
 POST_UNINSTALL = :
-host_alias = i586-pc-linux
+host_alias = i586-pc-linux-gnu
 host_triplet = i586-pc-linux-gnu
-AS = 
+AS = as
 CC = gcc
 DEFAULTSUBDIRS = color
 DISPLAYSUBDIRS = 
 DLLEXT = so
-DLLTOOL = 
+DLLTOOL = dlltool
+ECHO = echo
+EXEEXT = 
 LIBTOOL = $(SHELL) $(top_builddir)/libtool
 LN_S = ln -s
 MAINT = #
 MAKEINFO = makeinfo
-OBJDUMP = 
+OBJDUMP = objdump
+OBJEXT = o
 PACKAGE = libgcp
 RANLIB = ranlib
+STRIP = strip
 VERSION = 0.7
 extra_includes = 
 extra_libraries = 
-ggi_confdir = /usr/local/etc/ggi
-ggi_libdir = /usr/local/lib
+ggi_subdir = ggi
+static_libdir = /usr/local/lib
+static_sysconfdir = /usr/local/etc
 
 SUBDIRS = ggi
 mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
@@ -87,7 +92,7 @@ DIST_COMMON =  Makefile.am Makefile.in
 
 DISTFILES = $(DIST_COMMON) $(SOURCES) $(HEADERS) $(TEXINFOS) $(EXTRA_DIST)
 
-TAR = gtar
+TAR = tar
 GZIP_ENV = --best
 all: all-redirect
 .SUFFIXES:
@@ -201,7 +206,7 @@ distdir: $(DISTFILES)
 	@for file in $(DISTFILES); do \
 	  d=$(srcdir); \
 	  if test -d $$d/$$file; then \
-	    cp -pr $$/$$file $(distdir)/$$file; \
+	    cp -pr $$d/$$file $(distdir)/$$file; \
 	  else \
 	    test -f $(distdir)/$$file \
 	    || ln $$d/$$file $(distdir)/$$file 2> /dev/null \

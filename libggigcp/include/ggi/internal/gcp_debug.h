@@ -3,7 +3,7 @@
 
    LIBGCP debugging macros
 
-   Copyright (C) 2000 Christoph Egger	[Christoph_Egger@t-online.de]
+   Copyright (C) 2000-2001 Christoph Egger	[Christoph_Egger@t-online.de]
   
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),

@@ -79,6 +79,18 @@ gcpfunc_GetHSVPalette		GGI_color_GetHSVPalette;
 gcpfunc_SetHSVPalette		GGI_color_SetHSVPalette;
 
 
+/* Kodak PhotoCD */
+gcpfunc_MapYCCColor		GGI_color_MapYCCColor;
+gcpfunc_UnmapYCCPixel		GGI_color_UnmapYCCPixel;
+
+gcpfunc_PackYCCColors		GGI_color_PackYCCColors;
+gcpfunc_UnpackYCCPixels		GGI_color_UnpackYCCPixels;
+
+gcpfunc_GetYCCPalette		GGI_color_GetYCCPalette;
+gcpfunc_SetYCCPalette		GGI_color_SetYCCPalette;
+
+
+
 
 /* Gamma map manipulation
  */
@@ -115,6 +127,14 @@ gcpfunc_GetHSVGammaMap		GGI_color_GetHSVGammaMap;
 gcpfunc_SetHSVGammaMap		GGI_color_SetHSVGammaMap;
 
 
+/* Kodak PhotoCD */
+gcpfunc_GetYCCGamma		GGI_color_GetYCCGamma;
+gcpfunc_SetYCCGamma		GGI_color_SetYCCGamma;
+
+gcpfunc_GetYCCGammaMap		GGI_color_GetYCCGammaMap;
+gcpfunc_SetYCCGammaMap		GGI_color_SetYCCGammaMap;
+
+
 
 
 /* Blending manipulation
@@ -124,9 +144,13 @@ gcpfunc_SetHSVGammaMap		GGI_color_SetHSVGammaMap;
 gcpfunc_BlendColor		GGI_color_BlendColor;
 
 
+/* Luminance manipulation
+ */
+
+gcpfunc_GetLuminance		GGI_color_GetLuminance;
 
 
-/* Lightning manipulation
+/* Lightness manipulation
  */
 
 gcpfunc_SetIntensity		GGI_color_SetIntensity;

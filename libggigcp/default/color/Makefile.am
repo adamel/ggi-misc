@@ -5,7 +5,8 @@ color_la_LDFLAGS = $(extra_libraries) -module -no-undefined \
 
 sublib_LTLIBRARIES = color.la
 
-color_la_SOURCES = init.c color.c gamma.c blending.c lightning.c
+color_la_SOURCES = init.c color.c gamma.c blending.c lightness.c \
+		   luminance.c
 
 sublibdir = $(libdir)/ggi/gcp/default
 

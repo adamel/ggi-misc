@@ -32,6 +32,7 @@ void do_demo(ggi_visual_t vis)
 	gcp_YUVcolor yuv;
 	gcp_CMYKcolor cmyk;
 	gcp_HSVcolor hsv;
+	gcp_YCCcolor ycc;
 
 	gcp_pixel pixel;
 
@@ -70,14 +71,18 @@ void do_demo(ggi_visual_t vis)
 	printf("hsv (%.03f,%.03f,%.03f)\n",
 		hsv.h,hsv.s,hsv.v);
 
+	gcpUnmapYCCPixel(vis, pixel, &ycc);
+	printf("ycc (%X,%X,%X)\n",
+		ycc.y,ycc.c1,ycc.c2);
 
-	printf("\nConvert back the origin color-space:\n\n");
+
+	printf("\nConvert back to the origin color-space:\n\n");
 
 	printf("pixel-value (converted from RGBA): %i\n", gcpMapRGBAColor(vis, &rgba));
 	printf("pixel-value (converted from YUV): %i\n", gcpMapYUVColor(vis, &yuv));
 	printf("pixel-value (converted from CMYK): %i\n", gcpMapCMYKColor(vis, &cmyk));
 	printf("pixel-value (converted from HSV): %i\n", gcpMapHSVColor(vis, &hsv));
-
+	printf("pixel-value (converted from YCC): %i\n", gcpMapYCCColor(vis, &ycc));
 
 
 }	/* do_demo */

@@ -3,7 +3,7 @@
 
    LIBGCP: default color
 
-   Copyright (C) 2000 Christoph Egger   [Christoph_Egger@t-online.de]
+   Copyright (C) 2000-2001 Christoph Egger	[Christoph_Egger@t-online.de]
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
@@ -93,6 +93,18 @@ static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
 
 
 
+	/* Kodak PhotoCD */
+	priv->MapYCCColor = GGI_color_MapYCCColor;
+	priv->UnmapYCCPixel = GGI_color_UnmapYCCPixel;
+
+	priv->PackYCCColors = GGI_color_PackYCCColors;
+	priv->UnpackYCCPixels = GGI_color_UnpackYCCPixels;
+
+	priv->GetYCCPalette = GGI_color_GetYCCPalette;
+	priv->SetYCCPalette = GGI_color_SetYCCPalette;
+
+
+
 
         /* Gamma map manipulation
          */
@@ -133,6 +145,15 @@ static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
 
 
 
+	/* Kodak PhotoCD */
+	priv->GetYCCGamma = GGI_color_GetYCCGamma;
+	priv->SetYCCGamma = GGI_color_SetYCCGamma;
+
+	priv->GetYCCGammaMap = GGI_color_GetYCCGammaMap;
+	priv->SetYCCGammaMap = GGI_color_SetYCCGammaMap;
+
+
+
 	/* Blending manipulation
 	 */
 
@@ -140,7 +161,12 @@ static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
 	priv->BlendColor = GGI_color_BlendColor;
 
 
-	/* Lightning manipulation
+	/* Luminance manipulation
+	 */
+	priv->GetLuminance = GGI_color_GetLuminance;
+
+
+	/* Lightness manipulation
 	 */
 	priv->SetIntensity = GGI_color_SetIntensity;
 	priv->GetIntensity = GGI_color_GetIntensity;
@@ -149,7 +175,7 @@ static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
 
 	*dlret = ( GGI_DL_EXTENSION | GGI_DL_OPCOLOR );
 	return 0;
-}
+}	/* GGIopen */
 
 
 static int GGIclose(ggi_visual *vis, struct ggi_dlhandle *dlh)
@@ -164,7 +190,7 @@ static int GGIclose(ggi_visual *vis, struct ggi_dlhandle *dlh)
 #endif
 
 	return 0;
-}
+}	/* GGIclose */
 
 int GCPdl_color(int func, void **funcptr)
 {
@@ -182,10 +208,10 @@ int GCPdl_color(int func, void **funcptr)
 		return 0;
 	default:
 		*funcptr = NULL;
-	}
+	}	/* switch */
 
 	return GGI_ENOTFOUND;
-}
+}	/* GCPdl_color */
 
 /* This should be included by exactly _one_ file in each sublib. */
 #include <ggi/internal/ggidlinit.h>

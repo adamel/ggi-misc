@@ -3,7 +3,7 @@
 
    LIBGCP: extension initialization.
 
-   Copyright (C) 2000 Christoph Egger   [Christoph_Egger@t-online.de]
+   Copyright (C) 2000-2001 Christoph Egger	[Christoph_Egger@t-online.de]
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
@@ -115,6 +115,18 @@ static void clearfuncs(gcppriv *priv)
 	priv->SetHSVPalette = (void *) dummyfunc;
 
 
+	/* Kodak PhotoCD */
+	priv->MapYCCColor = (void *) dummyfunc;
+	priv->UnmapYCCPixel = (void *) dummyfunc;
+
+	priv->PackYCCColors = (void *) dummyfunc;
+	priv->UnpackYCCPixels = (void *) dummyfunc;
+
+	priv->GetYCCPalette = (void *) dummyfunc;
+	priv->SetYCCPalette = (void *) dummyfunc;
+
+
+
         /* Gamma map manipulation
          */
 
@@ -150,6 +162,14 @@ static void clearfuncs(gcppriv *priv)
 	priv->SetHSVGammaMap = (void *) dummyfunc;
 
 
+        /* Kodak PhotoCD */
+	priv->GetYCCGamma = (void *) dummyfunc;
+	priv->SetYCCGamma = (void *) dummyfunc;
+
+	priv->GetYCCGammaMap = (void *) dummyfunc;
+	priv->SetYCCGammaMap = (void *) dummyfunc;
+
+
 
         /* Blending manipulation
          */
@@ -158,8 +178,13 @@ static void clearfuncs(gcppriv *priv)
 	priv->BlendColor = (void *) dummyfunc;
 
 
-        /* Lightning manipulation
-         */
+	/* Luminance manipulation
+	 */
+	priv->GetLuminance = (void *) dummyfunc;
+
+
+	/* Lightness manipulation
+	 */
 
 	priv->SetIntensity = (void *) dummyfunc;
 	priv->GetIntensity = (void *) dummyfunc;

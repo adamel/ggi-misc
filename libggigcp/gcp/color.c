@@ -35,7 +35,8 @@
 
 /*  Converts from RGBA colorspace to YUV values.
  */
-int gcpRGBA2YUV(const gcp_RGBAcolor *rgba, gcp_YUVcolor *yuv)
+int gcpRGBA2YUV(ggi_visual_t vis,
+		const gcp_RGBAcolor *rgba, gcp_YUVcolor *yuv)
 {
 	ggi_float r,g,b;
 
@@ -62,7 +63,8 @@ int gcpRGBA2YUV(const gcp_RGBAcolor *rgba, gcp_YUVcolor *yuv)
 
 /*  Converts from YUV colorspace to RGBA values.
  */
-int gcpYUV2RGBA(const gcp_YUVcolor *yuv, gcp_RGBAcolor *rgba)
+int gcpYUV2RGBA(ggi_visual_t vis,
+		const gcp_YUVcolor *yuv, gcp_RGBAcolor *rgba)
 {
 
 	ggi_float r,g,b;
@@ -97,7 +99,8 @@ int gcpYUV2RGBA(const gcp_YUVcolor *yuv, gcp_RGBAcolor *rgba)
 
 /*  Converts from RGBA colorspace to CMYK values.
  */
-int gcpRGBA2CMYK(const gcp_RGBAcolor *rgba, gcp_CMYKcolor *cmyk)
+int gcpRGBA2CMYK(ggi_visual_t vis,
+		const gcp_RGBAcolor *rgba, gcp_CMYKcolor *cmyk)
 {
 
 
@@ -129,7 +132,8 @@ int gcpRGBA2CMYK(const gcp_RGBAcolor *rgba, gcp_CMYKcolor *cmyk)
 
 /*  Converts from CMYK colorspace to RGBA values.
  */
-int gcpCMYK2RGBA(const gcp_CMYKcolor *cmyk, gcp_RGBAcolor *rgba)
+int gcpCMYK2RGBA(ggi_visual_t vis,
+		const gcp_CMYKcolor *cmyk, gcp_RGBAcolor *rgba)
 {
 
 /* Formula:
@@ -152,7 +156,8 @@ int gcpCMYK2RGBA(const gcp_CMYKcolor *cmyk, gcp_RGBAcolor *rgba)
 
 /*  Converts from HSV colorspace to RGBA values.
  */
-int gcpHSV2RGBA(const gcp_HSVcolor *hsv, gcp_RGBAcolor *rgba)
+int gcpHSV2RGBA(ggi_visual_t vis,
+		const gcp_HSVcolor *hsv, gcp_RGBAcolor *rgba)
 {
 	ggi_float f, x, y, z;
 	ggi_float h, v;
@@ -227,7 +232,8 @@ int gcpHSV2RGBA(const gcp_HSVcolor *hsv, gcp_RGBAcolor *rgba)
 
 /*  Converts an RGBA value into the HSV colorspace.
  */
-int gcpRGBA2HSV(const gcp_RGBAcolor *rgba, gcp_HSVcolor *hsv)
+int gcpRGBA2HSV(ggi_visual_t vis,
+		const gcp_RGBAcolor *rgba, gcp_HSVcolor *hsv)
 {
 	ggi_float min, max, delta, rc, gc, bc;
 
@@ -268,3 +274,136 @@ int gcpRGBA2HSV(const gcp_RGBAcolor *rgba, gcp_HSVcolor *hsv)
 	return 0;
 
 }	/* gcpRGBA2HSV */
+
+
+
+/*  Converts from YCC (Kodak PhotoCD) colorspace to RGBA values.
+ */
+int gcpYCC2RGBA(ggi_visual_t vis,
+		const gcp_YCCcolor *ycc, gcp_RGBAcolor *rgba)
+{
+	ggi_float r,g,b;
+	ggi_float y,c1,c2;
+
+/* Formula:
+ *
+ * Y'    = 1.3584 * Y;
+ * C1'   = 2.2179 * (C1 - 156);
+ * C2'   = 1.8215 * (C2 - 137);
+ *
+ * Red   = Y' + C2'
+ * Green = Y' - 0.194 * C1' - 0.509 * C2'
+ * Blue  = Y' + C1'
+ */
+
+
+	/* Note this formula assumes, that rgb and ycc have a
+	 * range from 0 to 255. So we have to modify it a little.
+	 */
+	y  = (ggi_float)ycc->y  / 255.0f;
+	c1 = (ggi_float)ycc->c1 / 255.0f;
+	c2 = (ggi_float)ycc->c2 / 255.0f;
+
+
+	y  = 1.3584 * y;
+	c1 = 2.2179 * (c1 - 156);
+	c2 = 1.8215 * (c2 - 137);
+
+	r = y + c2;
+	g = y - 0.194 * c1 - 0.509 * c2;
+	b = y + c1;
+
+	rgba->r = (uint16)r;
+	rgba->g = (uint16)g;
+	rgba->b = (uint16)b;
+	rgba->a = 0xFFFF;
+
+	printf("rgba (%X,%X,%X,%X)\n",
+		rgba->r, rgba->g, rgba->b, rgba->a);
+
+	rgba->r = (rgba->r << 8) | rgba->r;
+	rgba->g = (rgba->g << 8) | rgba->g;
+	rgba->b = (rgba->b << 8) | rgba->b;
+	rgba->a = 0xFFFF;
+
+	printf("rgba (%X,%X,%X,%X)\n",
+		rgba->r, rgba->g, rgba->b, rgba->a);
+	
+	return 0;
+
+}	/* gcpYCC2RGBA */
+
+
+/*  Converts an RGBA value into the YCC (Kodak PhotoCD) colorspace.
+ */
+int gcpRGBA2YCC(ggi_visual_t vis,
+		const gcp_RGBAcolor *rgba, gcp_YCCcolor *ycc)
+{
+	ggi_float r,g,b;
+	ggi_float y,c1,c2;
+
+/* Formula:
+ *
+ *  Red  =f(red')
+ *  Green=f(Green')
+ *  Blue =f(Blue')
+ *  where { f(t)=-1.099*abs(t)^0.45+0.999 if t<=-0.018
+ *	  { f(t)=4.5*t if -0.018<t<0.018
+ * 	  { f(t)=1.099*t^0.45-0.999 if t>=0.018
+ *
+ * Y'  =  0.299 * Red + 0.587 * Green + 0.114 * Blue
+ * C1' = -0.299 * Red - 0.587 * Green + 0.886 * Blue
+ * C2' =  0.701 * Red - 0.587 * Green - 0.114 * Blue
+ *
+ * Y   = (255 / 1.402) * Y'
+ * C1  = 111.40 * C1'  + 156
+ * C2  = 135.64 * C2'  + 137
+ */
+
+#if 0
+
+#define f(x)						\
+	if (x <= -0.018) {				\
+		x = -1.099 * (fabs(x)^0.45) + 0.999;	\
+	} else if (x >= 0.018) {			\
+		x = 1.099 * (x^0.45) - 0.999;		\
+	} else {					\
+		x = 4.5 * x;				\
+	}	/* if */
+
+	r = (ggi_float)rgba->r;
+	g = (ggi_float)rgba->g;
+	b = (ggi_float)rgba->b;
+
+	gcpGetRGBAGamma(vis, &r, &g, &b);
+
+	r /= 255.0f;
+	g /= 255.0f;
+	b /= 255.0f;
+
+	f(r); f(g); f(b);
+#else
+	r = (ggi_float)(rgba->r / 255.0f);
+	g = (ggi_float)(rgba->g / 255.0f);
+	b = (ggi_float)(rgba->b / 255.0f);
+#endif
+
+	y  =  0.299 * r + 0.587 * g + 0.114 * b;
+	c1 = -0.299 * r - 0.587 * g + 0.886 * b;
+	c2 =  0.701 * r - 0.587 * g - 0.114 * b;
+
+	y  = (255 / 1.402) * y;
+	c1 = 111.40 * c1 + 156;
+	c2 = 135.64 * c2 + 137;
+
+	ycc->y  = (uint16)y;
+	ycc->c1 = (uint16)c1;
+	ycc->c2 = (uint16)c2;
+
+	ycc->y  = (ycc->y  << 8) | ycc->y;
+	ycc->c1 = (ycc->c1 << 8) | ycc->c1;
+	ycc->c2 = (ycc->c2 << 8) | ycc->c2;
+
+	return 0;
+
+}	/* gcpRGBA2YCC */

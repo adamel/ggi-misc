@@ -2,7 +2,7 @@
 *****************************************************************************
    LIBGCP: extension API header file
 
-   Copyright (C) 2000 Christoph Egger   [Christoph_Egger@t-online.de]
+   Copyright (C) 2000-2001 Christoph Egger	[Christoph_Egger@t-online.de]
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
@@ -54,6 +54,7 @@ typedef ggi_color gcp_RGBAcolor;
 typedef struct { ggi_float y,u,v; } gcp_YUVcolor;
 typedef struct { uint16 c,m,y,k; } gcp_CMYKcolor;
 typedef struct { ggi_float h,s,v; } gcp_HSVcolor;
+typedef struct { uint16 y,c1,c2; } gcp_YCCcolor;
 
 
 #define GCP_COLOR_PRECISION	GGI_COLOR_PRECISION
@@ -106,6 +107,18 @@ int gcpGetHSVPalette(ggi_visual_t vis,int s,int len,gcp_HSVcolor *cmap);
 int gcpSetHSVPalette(ggi_visual_t vis,int s,int len,gcp_HSVcolor *cmap);
 
 
+/* Kodak PhotoCD */
+gcp_pixel gcpMapYCCColor(ggi_visual_t vis, gcp_YCCcolor *col);
+int gcpUnmapYCCPixel(ggi_visual_t vis, gcp_pixel pixel, gcp_YCCcolor *col);
+
+int gcpPackYCCColors(ggi_visual_t vis,void *buf,gcp_YCCcolor *cols,int len);
+int gcpUnpackYCCPixels(ggi_visual_t vis,void *buf,gcp_YCCcolor *cols,int len);
+
+int gcpGetYCCPalette(ggi_visual_t vis,int s,int len,gcp_YCCcolor *cmap);
+int gcpSetYCCPalette(ggi_visual_t vis,int s,int len,gcp_YCCcolor *cmap);
+
+
+
 int gcpSetColorfulPalette(ggi_visual_t vis);
 
 #define GCP_PALETTE_DONTCARE	GGI_PALETTE_DONTCARE
@@ -147,6 +160,13 @@ int gcpGetHSVGammaMap(ggi_visual_t vis,int s,int len,gcp_HSVcolor *gammamap);
 int gcpSetHSVGammaMap(ggi_visual_t vis,int s,int len,gcp_HSVcolor *gammamap);
 
 
+/* Kodak PhotoCD */
+int gcpGetYCCGamma(ggi_visual_t vis,ggi_float *y,ggi_float *c1,ggi_float *c2);
+int gcpSetYCCGamma(ggi_visual_t vis,ggi_float y,ggi_float c1,ggi_float c2);
+
+int gcpGetYCCGammaMap(ggi_visual_t vis,int s,int len,gcp_YCCcolor *gammamap);
+int gcpSetYCCGammaMap(ggi_visual_t vis,int s,int len,gcp_YCCcolor *gammamap);
+
 
 /* Blending manipulation
  *   Note: You can also use this for transluency effects
@@ -157,7 +177,13 @@ gcp_pixel gcpBlendColor(ggi_visual_t vis, const gcp_pixel *pix1, const gcp_pixel
 
 
 
-/* Lightning manipulation
+/* Luminance manipulation
+ */
+
+ggi_float gcpGetLuminance(ggi_visual_t vis, const gcp_pixel pix);
+
+
+/* Lightness manipulation
  */
 
 gcp_pixel gcpSetIntensity(ggi_visual_t vis, const gcp_pixel *pix1, const gcp_pixel *light_color);
