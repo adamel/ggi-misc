@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.19 2004/09/15 18:32:42 cegger Exp $
+/* $Id: lightness.c,v 1.2 2004/09/18 12:00:30 cegger Exp $
 ******************************************************************************
 
    Generic color default library implementation
@@ -44,9 +44,9 @@ gcp_pixel GGI_color_SetIntensity(ggi_visual_t vis,
 	gcp_RGBAcolor dst_col;
 
 	rc = gcpUnmapRGBAPixel(vis, *pix1, &base_col);
-	LIB_ASSERT(rc == 0);
+	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel(vis, pix1, base_col) failed");
 	rc = gcpUnmapRGBAPixel(vis, *light_color, &light_col);
-	LIB_ASSERT(rc == 0);
+	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel(vis, light_color, light_col) failed");
 
 
 	dst_col.r = (base_col.r * light_col.r) / 0xFFFF;
@@ -67,9 +67,9 @@ gcp_pixel GGI_color_GetIntensity(ggi_visual_t vis,
 	gcp_RGBAcolor dst_col;
 
 	rc = gcpUnmapRGBAPixel(vis, *pix1, &base_col);
-	LIB_ASSERT(rc == 0);
+	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel(vis, pix1, base_col) failed");
 	rc = gcpUnmapRGBAPixel(vis, *pix2, &dst_col);
-	LIB_ASSERT(rc == 0);
+	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel(vis, pix2, dst_col) failed");
 
 
 	light_col.r = abs(dst_col.r - base_col.r);

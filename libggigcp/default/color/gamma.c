@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.19 2004/09/15 18:32:42 cegger Exp $
+/* $Id: gamma.c,v 1.3 2004/09/18 12:00:30 cegger Exp $
 ******************************************************************************
 
    Generic color default library implementation
@@ -80,7 +80,7 @@ int GGI_color_GetYUVGamma(ggi_visual_t vis,ggi_float *y,ggi_float *u,ggi_float *
 	rgba.a = 0xFFFF;
 
 	rc = gcpRGBA2YUV(vis, &rgba, &yuv);
-	LIB_ASSERT(rc == 0);
+	LIB_ASSERT(rc == 0, "gcpRGBA2YUV() failed");
 
 	*y = yuv.y;
 	*u = yuv.u;
@@ -133,7 +133,7 @@ int GGI_color_GetYUVGammaMap(ggi_visual_t vis,int s,int len,gcp_YUVcolor *gammam
 
 	for (i = 0; i < len; i++) {
 			rc = gcpRGBA2YUV(vis, &gmap[i], &gammamap[i]);
-			LIB_ASSERT(rc == 0);
+			LIB_ASSERT(rc == 0, "gcpRGBA2YUV() failed");
 	}	/* for */
 
 err1:
@@ -157,7 +157,7 @@ int GGI_color_SetYUVGammaMap(ggi_visual_t vis,int s,int len,gcp_YUVcolor *gammam
 
 	for (i = 0; i < len; i++) {
 		rc = gcpYUV2RGBA(vis, &gammamap[i], &gmap[i]);
-		LIB_ASSERT(rc == 0);
+		LIB_ASSERT(rc == 0, "gcpYUV2RGBA() failed");
 	}	/* for */
 
 	rc = gcpSetRGBAGammaMap(vis, s, len, gmap);
@@ -188,7 +188,7 @@ int GGI_color_GetCMYKGamma(ggi_visual_t vis,ggi_float *c,ggi_float *m,ggi_float 
 	rgba.a = 0xFFFF;
 
 	rc = gcpRGBA2CMYK(vis, &rgba, &cmyk);
-	LIB_ASSERT(rc == 0);
+	LIB_ASSERT(rc == 0, "gcpRGBA2CMYK() failed");
 
 	*c = cmyk.c;
 	*m = cmyk.m;
@@ -243,7 +243,7 @@ int GGI_color_GetCMYKGammaMap(ggi_visual_t vis,int s,int len,gcp_CMYKcolor *gamm
 
 	for (i = 0; i < len; i++) {
 			rc = gcpRGBA2CMYK(vis, &gmap[i], &gammamap[i]);
-			LIB_ASSERT(rc == 0);
+			LIB_ASSERT(rc == 0, "gcpRGBA2CMYK() failed");
 	}	/* for */
 
 err1:
@@ -267,7 +267,7 @@ int GGI_color_SetCMYKGammaMap(ggi_visual_t vis,int s,int len,gcp_CMYKcolor *gamm
 
 	for (i = 0; i < len; i++) {
 		rc = gcpCMYK2RGBA(vis, &gammamap[i], &gmap[i]);
-		LIB_ASSERT(rc == 0);
+		LIB_ASSERT(rc == 0, "gcpCMYK2RGBA() failed");
 	}	/* for */
 
 	rc = gcpSetRGBAGammaMap(vis, s, len, gmap);
@@ -298,7 +298,7 @@ int GGI_color_GetHSVGamma(ggi_visual_t vis,ggi_float *h,ggi_float *s,ggi_float *
 	rgba.a = 0xFFFF;
 
 	rc = gcpRGBA2HSV(vis, &rgba, &hsv);
-	LIB_ASSERT(rc == 0);
+	LIB_ASSERT(rc == 0, "gcpRGBA2HSV() failed");
 
 	*h = hsv.h;
 	*s = hsv.s;
@@ -351,7 +351,7 @@ int GGI_color_GetHSVGammaMap(ggi_visual_t vis,int s,int len,gcp_HSVcolor *gammam
 
 	for (i = 0; i < len; i++) {
 			rc = gcpRGBA2HSV(vis, &gmap[i], &gammamap[i]);
-			LIB_ASSERT(rc == 0);
+			LIB_ASSERT(rc == 0, "gcpRGBA2HSV() failed");
 	}	/* for */
 
 err1:
@@ -375,7 +375,7 @@ int GGI_color_SetHSVGammaMap(ggi_visual_t vis,int s,int len,gcp_HSVcolor *gammam
 
 	for (i = 0; i < len; i++) {
 		rc = gcpHSV2RGBA(vis, &gammamap[i], &gmap[i]);
-		LIB_ASSERT(rc == 0);
+		LIB_ASSERT(rc == 0, "gcpHSV2RGBA() failed");
 	}	/* for */
 
 	rc = gcpSetRGBAGammaMap(vis, s, len, gmap);
@@ -404,7 +404,7 @@ int GGI_color_GetYCCGamma(ggi_visual_t vis,ggi_float *y,ggi_float *c1,ggi_float 
 	rgba.a = 0xFFFF;
 
 	rc = gcpRGBA2YCC(vis, &rgba, &ycc);
-	LIB_ASSERT(rc == 0);
+	LIB_ASSERT(rc == 0, "gcpRGBA2YCC() failed");
 
 	*y = ycc.y;
 	*c1 = ycc.c1;
@@ -457,7 +457,7 @@ int GGI_color_GetYCCGammaMap(ggi_visual_t vis,int s,int len,gcp_YCCcolor *gammam
 
 	for (i = 0; i < len; i++) {
 			rc = gcpRGBA2YCC(vis, &gmap[i], &gammamap[i]);
-			LIB_ASSERT(rc == 0);
+			LIB_ASSERT(rc == 0, "gcpRGBA2YCC() failed");
 	}	/* for */
 
 err1:
@@ -481,7 +481,7 @@ int GGI_color_SetYCCGammaMap(ggi_visual_t vis,int s,int len,gcp_YCCcolor *gammam
 
 	for (i = 0; i < len; i++) {
 		rc = gcpYCC2RGBA(vis, &gammamap[i], &gmap[i]);
-		LIB_ASSERT(rc == 0);
+		LIB_ASSERT(rc == 0, "gcpYCC2RGBA() failed");
 	}	/* for */
 
 	rc = gcpSetRGBAGammaMap(vis, s, len, gmap);

@@ -1,4 +1,4 @@
-/* $Id: blending.c,v 1.4 2004/09/18 12:00:30 cegger Exp $
+/* $Id: blending.c,v 1.5 2004/11/27 22:29:43 soyt Exp $
 ******************************************************************************
 
    Generic color default library implementation
@@ -49,9 +49,9 @@ gcp_pixel GGI_color_BlendColor(ggi_visual_t vis,
 
 
 	rc = gcpUnmapRGBAPixel(vis, *pix1, &base_col);
-	LIB_ASSERT(rc == 0);
+	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel() failed");
 	rc = gcpUnmapRGBAPixel(vis, *pix2, &color_col);
-	LIB_ASSERT(rc == 0);
+	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel() failed");
 
 
 	DPRINT_CORE("base_col: (0x%X,0x%X,0x%X,0x%X)\n",
