@@ -1,4 +1,4 @@
-/* $Id: misctest.c,v 1.9 1998/12/21 23:06:56 marcus Exp $
+/* $Id: wmhtest.c,v 1.1 1999/01/12 18:11:55 becka Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -89,18 +89,63 @@ int main(void)
 	/* ...and flush the screen */
 	ggiFlush(vis);
 
-	ggiWmhSetTitle(vis,"This is LibWMH !");
+	/* Now test the window stuff */
+	ggiWmhSetTitle(vis,"This is LibWMH resizing !");
+	ggiWmhSetIconTitle(vis,"WMH Icon Title");
 
 	for (temp = 1; temp < height; temp+=10) { 
 		ggiWmhResize(vis, temp, temp);
+		ggiFlush(vis);
 		usleep(100000);
 	}
 
-	/* Now test the window stuff */
+	ggiWmhSetTitle(vis,"This is LibWMH moving !");
 	for (temp = 0; temp < height; temp+=10) { 
 		ggiWmhMove(vis, temp, temp);
+		ggiFlush(vis);
 		usleep(100000);
 	}
+
+	ggiWmhSetTitle(vis,"This is LibWMH at the bottom !");
+	ggiWmhZOrder(vis,ZO_BOTTOM);
+	ggiFlush(vis);
+	sleep(1);
+
+	ggiWmhSetTitle(vis,"This is LibWMH at the top !");
+	ggiWmhZOrder(vis,ZO_TOP);
+	ggiFlush(vis);
+	sleep(1);
+
+	ggiWmhSetTitle(vis,"This is LibWMH iconified !");
+	ggiWmhIconify(vis,1);
+	ggiFlush(vis);
+	sleep(1);
+
+	ggiWmhSetTitle(vis,"This is LibWMH big again !");
+	ggiWmhIconify(vis,0);
+	ggiFlush(vis);
+	sleep(1);
+
+	ggiWmhSetTitle(vis,"This is LibWMH 100x10 % !");
+	ggiWmhMaximize(vis,100,10);
+	ggiFlush(vis);
+	sleep(1);
+
+	ggiWmhSetTitle(vis,"This is LibWMH 10x100 % !");
+	ggiWmhMaximize(vis,10,100);
+	ggiFlush(vis);
+	sleep(1);
+
+	ggiWmhSetTitle(vis,"This is LibWMH 100x100 % !");
+	ggiWmhMaximize(vis,100,100);
+	ggiFlush(vis);
+	sleep(1);
+
+
+	ggiWmhSetTitle(vis,"This is LibWMH at the top !");
+	ggiWmhZOrder(vis,ZO_TOP);
+	ggiFlush(vis);
+	sleep(1);
 
 	/* Detach extension from visual */
 	ggiWmhDetach(vis);

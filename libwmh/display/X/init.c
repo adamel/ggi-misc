@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.7 1998/12/18 21:36:24 marcus Exp $
+/* $Id: init.c,v 1.1 1999/01/12 18:11:55 becka Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -40,6 +40,11 @@ int GGIdlinit(ggi_visual *vis,const char *args,void *argptr)
 	me->move    =GGIwmhmove;
 	me->resize  =GGIwmhresize;
 	me->settitle=GGIwmhsettitle;
+	me->maximize=GGIwmhmaximize;
+	me->zorder  =GGIwmhzorder;
+	me->iconify =GGIwmhiconify;
+	me->moveicon=GGIwmhmoveicon;
+	me->seticontitle=GGIwmhseticontitle;
 	
 	return GGI_DL_EXTENSION;
 }

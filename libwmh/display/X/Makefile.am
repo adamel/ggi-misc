@@ -6,6 +6,6 @@ LDFLAGS = ${extra_libraries} -sublib -export-symbols ${srcdir}/EXPSYMS
 
 sublib_LTLIBRARIES = X-wmh.la
 
-X_wmh_la_SOURCES = init.c move.c texts.c
+X_wmh_la_SOURCES = init.c move.c texts.c order.c
 
 sublibdir = ${libdir}/ggi/display

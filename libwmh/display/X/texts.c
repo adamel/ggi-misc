@@ -1,4 +1,4 @@
-/* $Id: crt.c,v 1.5 1998/12/18 21:36:24 marcus Exp $
+/* $Id: texts.c,v 1.1 1999/01/12 18:11:55 becka Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -39,6 +39,36 @@ int GGIwmhsettitle(ggi_visual *vis,const char *title)
 
 	ggLock(xhook->XLibLock);
 	XStoreName(xhook->display, xhook->window, title);
+        XSync(xhook->display,0);
+	ggUnlock(xhook->XLibLock);
+
+	return 0;
+}
+
+int GGIwmhseticontitle(ggi_visual *vis,const char *title)
+{
+	struct Xhooks *xhook;                                                   
+	xhook=LIBGGI_PRIVATE(vis);
+
+	ggLock(xhook->XLibLock);
+	XSetIconName(xhook->display, xhook->window, title);
+        XSync(xhook->display,0);
+	ggUnlock(xhook->XLibLock);
+
+	return 0;
+}
+
+int GGIwmhiconify(ggi_visual *vis,int onoff)
+{
+	struct Xhooks *xhook;                                                   
+	xhook=LIBGGI_PRIVATE(vis);
+
+	ggLock(xhook->XLibLock);
+	if (onoff) {
+		XIconifyWindow(xhook->display, xhook->window, xhook->screen);
+	} else {
+		XMapWindow(xhook->display, xhook->window);
+	}
         XSync(xhook->display,0);
 	ggUnlock(xhook->XLibLock);
 
