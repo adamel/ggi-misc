@@ -1,7 +1,7 @@
-dnl $Id: configure.in,v 1.25 2004/10/14 21:53:24 cegger Exp $
+dnl $Id: configure.in,v 1.26 2004/10/18 11:55:26 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
-AC_PREREQ(2.13)
+AC_PREREQ([2.59])
 
 AC_INIT(include/ggi/wmh.h)
 
