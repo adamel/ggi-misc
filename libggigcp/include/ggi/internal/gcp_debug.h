@@ -1,9 +1,9 @@
-/* $Id: ggi_debug.h,v 1.5 2004/11/27 18:46:07 soyt Exp $
+/* $Id: gcp_debug.h,v 1.8 2004/11/27 22:29:44 soyt Exp $
 ******************************************************************************
 
    LibGGIGCP debugging macros
    
-   Copyright (C) 2004      Eric Faurot	        [eric.faurot@info.unicaen.fr]
+   Copyright (C) 2004      Eric Faurot	        [eric.faurot@gmail.com]
    Copyright (C) 1998-1999 Marcus Sundberg	[marcus@ggi-project.org]
    
    Permission is hereby granted, free of charge, to any person obtaining a
