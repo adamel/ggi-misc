@@ -178,13 +178,13 @@ Return value
 See Also
 --------
 
-:man:`gcp_color(3)`, :man:`gcp_pixel(3)`,
-:man:`gcpUnmapRGBAPixel(3)`, :man:`cpUnpackRGBAPixels(3)`,
-:man:`gcpUnmapYUVPixel(3)`, :man:`cpUnpackYUVPixels(3)`,
-:man:`gcpUnmapCMYKPixel(3)`, :man:`cpUnpackCMYKPixels(3)`,
-:man:`gcpUnmapHSVPixel(3)`, :man:`cpUnpackHSVPixels(3)`,
-:man:`gcpUnmapYCCPixel(3)`, :man:`cpUnpackYCCPixels(3)`
-:man:`ggiPutBox(3)`, :man:`ggiPutHLine(3)`, :man:`ggiVLine(3)`
+:man:`gcp_pixel(3)`,
+:man:`gcpUnmapRGBAPixel(3)`, :man:`gcpUnpackRGBAPixels(3)`,
+:man:`gcpUnmapYUVPixel(3)`, :man:`gcpUnpackYUVPixels(3)`,
+:man:`gcpUnmapCMYKPixel(3)`, :man:`gcpUnpackCMYKPixels(3)`,
+:man:`gcpUnmapHSVPixel(3)`, :man:`gcpUnpackHSVPixels(3)`,
+:man:`gcpUnmapYCCPixel(3)`, :man:`gcpUnpackYCCPixels(3)`
+:man:`ggiPutBox(3)`, :man:`ggiPutHLine(3)`, :man:`ggiPutVLine(3)`
 
 
 Convert from gcp_pixel(s) to gcp_*colors(s)
@@ -361,7 +361,7 @@ Description
 -----------
 
 LibGGIGCP guarantees that there will be a default palette when a
-palettized mode is set.  What this default is, however, dependent
+palettized mode is set.  What this default is, however, is dependent
 on the visual.  For example, the X target deliberately avoids setting
 all colors to avoid color-flashing when moving between windows.
 
@@ -491,7 +491,8 @@ Synopsis
   #include <ggi/gcp.h>
 
   gcp_pixel gcpBlendColor(ggi_visual_t vis,
-                const gcp_pixel *pix1, const gcp_pixel *pix2, uint16 alpha);
+                          const gcp_pixel *pix1, const gcp_pixel *pix2, 
+                          uint16 alpha);
 
 
 Description
@@ -521,8 +522,7 @@ Synopsis
 
   #include <ggi/gcp.h>
 
-  ggi_float gcpGetLuminance(ggi_visual_t vis,
-                const gcp_pixel pix);
+  ggi_float gcpGetLuminance(ggi_visual_t vis, const gcp_pixel pix);
 
 
 Description
@@ -537,8 +537,8 @@ Return value
 `gcpGetLuminance` returns the luminance of the pixel.
 
 
-Manipulate Lightning
-~~~~~~~~~~~~~~~~~~~~
+Manipulate Lighting
+~~~~~~~~~~~~~~~~~~~
 
 .. manpage:: 3 gcpSetIntensity gcpGetIntensity
 
