@@ -1,5 +1,5 @@
 INCLUDES = -DBUILDING_LIBGCP  -I$(top_srcdir)/include $(extra_includes)
-libggigcp_la_LIBADD = -lggi -lgg
+libggigcp_la_LIBADD = -lggi -lgg -lm
 
 lib_LTLIBRARIES = libggigcp.la
 
