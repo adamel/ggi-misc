@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.7 2004/12/04 20:11:52 cegger Exp $
+/* $Id: init.c,v 1.8 2005/01/09 12:58:42 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -96,10 +96,8 @@ static void clearfuncs(wmhpriv *priv)
 
 static int changed(ggi_visual_t vis,int whatchanged)
 {
-#if 0
-	DPRINT("changed(%p, %i) called for misc extension\n",
+	DPRINT("changed(%p, %i) called for wmh extension\n",
 		  vis, whatchanged);
-#endif
 
 	switch(whatchanged) {
 	case GGI_CHG_APILIST: {
@@ -109,9 +107,7 @@ static int changed(ggi_visual_t vis,int whatchanged)
 		char api[GGI_MAX_APILEN], args[GGI_MAX_APILEN];
 		wmhpriv *priv;
 
-#if 0
 		DPRINT("changed() APILIST \n");
-#endif
 
 		priv = LIBGGI_WMHEXT(vis);
 
@@ -229,9 +225,7 @@ int ggiWmhAttach(ggi_visual_t vis)
 
 	rc = ggiExtensionAttach(vis, _WmhID);
 	if (rc < 0) {
-#if 0
 		DPRINT_CORE("Failed to attach myself to this visual.\n");
-#endif
 		goto err0;
 	}	/* if */
 
