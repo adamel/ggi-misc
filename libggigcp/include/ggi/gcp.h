@@ -30,16 +30,21 @@
 #define _GGI_GCP_H
 
 #include <ggi/ggi.h>
+#include <ggi/gcp-defs.h>
 
 __BEGIN_DECLS
 
+/* Get the master config dir
+ */
+GGIGCPAPIFUNC const char *gcpGetConfDir(void);
+
 /* Extension management
  */
-int gcpInit(void);
-int gcpExit(void);
+GGIGCPAPIFUNC int gcpInit(void);
+GGIGCPAPIFUNC int gcpExit(void);
 
-int gcpAttach(ggi_visual_t vis);
-int gcpDetach(ggi_visual_t vis);
+GGIGCPAPIFUNC int gcpAttach(ggi_visual_t vis);
+GGIGCPAPIFUNC int gcpDetach(ggi_visual_t vis);
 
 
 
@@ -64,62 +69,92 @@ typedef struct { uint16 y,c1,c2; } gcp_YCCcolor;
  */
 
 /* RGBA */
-gcp_pixel gcpMapRGBAColor(ggi_visual_t vis, gcp_RGBAcolor *col);
-int gcpUnmapRGBAPixel(ggi_visual_t vis, gcp_pixel pixel, gcp_RGBAcolor *col);
+GGIGCPAPIFUNC gcp_pixel gcpMapRGBAColor(ggi_visual_t vis,
+		gcp_RGBAcolor *col);
+GGIGCPAPIFUNC int gcpUnmapRGBAPixel(ggi_visual_t vis,
+		gcp_pixel pixel,gcp_RGBAcolor *col);
 
-int gcpPackRGBAColors(ggi_visual_t vis,void *buf,gcp_RGBAcolor *cols,int len);
-int gcpUnpackRGBAPixels(ggi_visual_t vis,void *buf,gcp_RGBAcolor *cols,int len);
+GGIGCPAPIFUNC int gcpPackRGBAColors(ggi_visual_t vis,
+		void *buf,gcp_RGBAcolor *cols,int len);
+GGIGCPAPIFUNC int gcpUnpackRGBAPixels(ggi_visual_t vis,
+		void *buf,gcp_RGBAcolor *cols,int len);
 
-int gcpGetRGBAPalette(ggi_visual_t vis,int s,int len,gcp_RGBAcolor *cmap);
-int gcpSetRGBAPalette(ggi_visual_t vis,int s,int len,gcp_RGBAcolor *cmap);
+GGIGCPAPIFUNC int gcpGetRGBAPalette(ggi_visual_t vis,
+		int s,int len,gcp_RGBAcolor *cmap);
+GGIGCPAPIFUNC int gcpSetRGBAPalette(ggi_visual_t vis,
+		int s,int len,gcp_RGBAcolor *cmap);
 
 
 /* YUV */
-gcp_pixel gcpMapYUVColor(ggi_visual_t vis, gcp_YUVcolor *col);
-int gcpUnmapYUVPixel(ggi_visual_t vis, gcp_pixel pixel, gcp_YUVcolor *col);
+GGIGCPAPIFUNC gcp_pixel gcpMapYUVColor(ggi_visual_t vis,
+		gcp_YUVcolor *col);
+GGIGCPAPIFUNC int gcpUnmapYUVPixel(ggi_visual_t vis,
+		gcp_pixel pixel, gcp_YUVcolor *col);
 
-int gcpPackYUVColors(ggi_visual_t vis,void *buf,gcp_YUVcolor *cols,int len);
-int gcpUnpackYUVPixels(ggi_visual_t vis,void *buf,gcp_YUVcolor *cols,int len);
+GGIGCPAPIFUNC int gcpPackYUVColors(ggi_visual_t vis,
+		void *buf,gcp_YUVcolor *cols,int len);
+GGIGCPAPIFUNC int gcpUnpackYUVPixels(ggi_visual_t vis,
+		void *buf,gcp_YUVcolor *cols,int len);
 
-int gcpGetYUVPalette(ggi_visual_t vis,int s,int len,gcp_YUVcolor *cmap);
-int gcpSetYUVPalette(ggi_visual_t vis,int s,int len,gcp_YUVcolor *cmap);
+GGIGCPAPIFUNC int gcpGetYUVPalette(ggi_visual_t vis,
+		int s,int len,gcp_YUVcolor *cmap);
+GGIGCPAPIFUNC int gcpSetYUVPalette(ggi_visual_t vis,
+		int s,int len,gcp_YUVcolor *cmap);
 
 
 /* CMYK */
-gcp_pixel gcpMapCMYKColor(ggi_visual_t vis, gcp_CMYKcolor *col);
-int gcpUnmapCMYKPixel(ggi_visual_t vis, gcp_pixel pixel, gcp_CMYKcolor *col);
+GGIGCPAPIFUNC gcp_pixel gcpMapCMYKColor(ggi_visual_t vis,
+		gcp_CMYKcolor *col);
+GGIGCPAPIFUNC int gcpUnmapCMYKPixel(ggi_visual_t vis,
+		gcp_pixel pixel, gcp_CMYKcolor *col);
 
-int gcpPackCMYKColors(ggi_visual_t vis,void *buf,gcp_CMYKcolor *cols,int len);
-int gcpUnpackCMYKPixels(ggi_visual_t vis,void *buf,gcp_CMYKcolor *cols,int len);
+GGIGCPAPIFUNC int gcpPackCMYKColors(ggi_visual_t vis,
+		void *buf,gcp_CMYKcolor *cols,int len);
+GGIGCPAPIFUNC int gcpUnpackCMYKPixels(ggi_visual_t vis,
+		void *buf,gcp_CMYKcolor *cols,int len);
 
-int gcpGetCMYKPalette(ggi_visual_t vis,int s,int len,gcp_CMYKcolor *cmap);
-int gcpSetCMYKPalette(ggi_visual_t vis,int s,int len,gcp_CMYKcolor *cmap);
+GGIGCPAPIFUNC int gcpGetCMYKPalette(ggi_visual_t vis,
+		int s,int len,gcp_CMYKcolor *cmap);
+GGIGCPAPIFUNC int gcpSetCMYKPalette(ggi_visual_t vis,
+		int s,int len,gcp_CMYKcolor *cmap);
 
 
 /* HSV */
-gcp_pixel gcpMapHSVColor(ggi_visual_t vis, gcp_HSVcolor *col);
-int gcpUnmapHSVPixel(ggi_visual_t vis, gcp_pixel pixel, gcp_HSVcolor *col);
+GGIGCPAPIFUNC gcp_pixel gcpMapHSVColor(ggi_visual_t vis,
+		gcp_HSVcolor *col);
+GGIGCPAPIFUNC int gcpUnmapHSVPixel(ggi_visual_t vis,
+		gcp_pixel pixel, gcp_HSVcolor *col);
 
-int gcpPackHSVColors(ggi_visual_t vis,void *buf,gcp_HSVcolor *cols,int len);
-int gcpUnpackHSVPixels(ggi_visual_t vis,void *buf,gcp_HSVcolor *cols,int len);
+GGIGCPAPIFUNC int gcpPackHSVColors(ggi_visual_t vis,
+		void *buf,gcp_HSVcolor *cols,int len);
+GGIGCPAPIFUNC int gcpUnpackHSVPixels(ggi_visual_t vis,
+		void *buf,gcp_HSVcolor *cols,int len);
 
-int gcpGetHSVPalette(ggi_visual_t vis,int s,int len,gcp_HSVcolor *cmap);
-int gcpSetHSVPalette(ggi_visual_t vis,int s,int len,gcp_HSVcolor *cmap);
+GGIGCPAPIFUNC int gcpGetHSVPalette(ggi_visual_t vis,
+		int s,int len,gcp_HSVcolor *cmap);
+GGIGCPAPIFUNC int gcpSetHSVPalette(ggi_visual_t vis,
+		int s,int len,gcp_HSVcolor *cmap);
 
 
 /* Kodak PhotoCD */
-gcp_pixel gcpMapYCCColor(ggi_visual_t vis, gcp_YCCcolor *col);
-int gcpUnmapYCCPixel(ggi_visual_t vis, gcp_pixel pixel, gcp_YCCcolor *col);
+GGIGCPAPIFUNC gcp_pixel gcpMapYCCColor(ggi_visual_t vis,
+		gcp_YCCcolor *col);
+GGIGCPAPIFUNC int gcpUnmapYCCPixel(ggi_visual_t vis,
+		gcp_pixel pixel, gcp_YCCcolor *col);
 
-int gcpPackYCCColors(ggi_visual_t vis,void *buf,gcp_YCCcolor *cols,int len);
-int gcpUnpackYCCPixels(ggi_visual_t vis,void *buf,gcp_YCCcolor *cols,int len);
+GGIGCPAPIFUNC int gcpPackYCCColors(ggi_visual_t vis,
+		void *buf,gcp_YCCcolor *cols,int len);
+GGIGCPAPIFUNC int gcpUnpackYCCPixels(ggi_visual_t vis,
+		void *buf,gcp_YCCcolor *cols,int len);
 
-int gcpGetYCCPalette(ggi_visual_t vis,int s,int len,gcp_YCCcolor *cmap);
-int gcpSetYCCPalette(ggi_visual_t vis,int s,int len,gcp_YCCcolor *cmap);
+GGIGCPAPIFUNC int gcpGetYCCPalette(ggi_visual_t vis,
+		int s,int len,gcp_YCCcolor *cmap);
+GGIGCPAPIFUNC int gcpSetYCCPalette(ggi_visual_t vis,
+		int s,int len,gcp_YCCcolor *cmap);
 
 
 
-int gcpSetColorfulPalette(ggi_visual_t vis);
+GGIGCPAPIFUNC int gcpSetColorfulPalette(ggi_visual_t vis);
 
 #define GCP_PALETTE_DONTCARE	GGI_PALETTE_DONTCARE
 
@@ -129,43 +164,63 @@ int gcpSetColorfulPalette(ggi_visual_t vis);
  */
 
 /* RGBA */
-int gcpGetRGBAGamma(ggi_visual_t vis,ggi_float *r,ggi_float *g,ggi_float *b);
-int gcpSetRGBAGamma(ggi_visual_t vis,ggi_float r,ggi_float g,ggi_float b);
+GGIGCPAPIFUNC int gcpGetRGBAGamma(ggi_visual_t vis,
+		ggi_float *r,ggi_float *g,ggi_float *b);
+GGIGCPAPIFUNC int gcpSetRGBAGamma(ggi_visual_t vis,
+		ggi_float r,ggi_float g,ggi_float b);
 
-int gcpGetRGBAGammaMap(ggi_visual_t vis,int s,int len,gcp_RGBAcolor *gammamap);
-int gcpSetRGBAGammaMap(ggi_visual_t vis,int s,int len,gcp_RGBAcolor *gammamap);
+GGIGCPAPIFUNC int gcpGetRGBAGammaMap(ggi_visual_t vis,
+		int s,int len,gcp_RGBAcolor *gammamap);
+GGIGCPAPIFUNC int gcpSetRGBAGammaMap(ggi_visual_t vis,
+		int s,int len,gcp_RGBAcolor *gammamap);
 
 
 /* YUV */
-int gcpGetYUVGamma(ggi_visual_t vis,ggi_float *y,ggi_float *u,ggi_float *v);
-int gcpSetYUVGamma(ggi_visual_t vis,ggi_float y,ggi_float u,ggi_float v);
+GGIGCPAPIFUNC int gcpGetYUVGamma(ggi_visual_t vis,
+		ggi_float *y,ggi_float *u,ggi_float *v);
+GGIGCPAPIFUNC int gcpSetYUVGamma(ggi_visual_t vis,
+		ggi_float y,ggi_float u,ggi_float v);
 
-int gcpGetYUVGammaMap(ggi_visual_t vis,int s,int len,gcp_YUVcolor *gammamap);
-int gcpSetYUVGammaMap(ggi_visual_t vis,int s,int len,gcp_YUVcolor *gammamap);
+GGIGCPAPIFUNC int gcpGetYUVGammaMap(ggi_visual_t vis,
+		int s,int len,gcp_YUVcolor *gammamap);
+GGIGCPAPIFUNC int gcpSetYUVGammaMap(ggi_visual_t vis,
+		int s,int len,gcp_YUVcolor *gammamap);
 
 
 /* CMYK */
-int gcpGetCMYKGamma(ggi_visual_t vis,ggi_float *c,ggi_float *m,ggi_float *y,ggi_float *k);
-int gcpSetCMYKGamma(ggi_visual_t vis,ggi_float c,ggi_float m,ggi_float y,ggi_float k);
+GGIGCPAPIFUNC int gcpGetCMYKGamma(ggi_visual_t vis,
+		ggi_float *c,ggi_float *m,ggi_float *y,ggi_float *k);
+GGIGCPAPIFUNC int gcpSetCMYKGamma(ggi_visual_t vis,
+		ggi_float c,ggi_float m,ggi_float y,ggi_float k);
 
-int gcpGetCMYKGammaMap(ggi_visual_t vis,int s,int len,gcp_CMYKcolor *gammamap);
-int gcpSetCMYKGammaMap(ggi_visual_t vis,int s,int len,gcp_CMYKcolor *gammamap);
+GGIGCPAPIFUNC int gcpGetCMYKGammaMap(ggi_visual_t vis,
+		int s,int len,gcp_CMYKcolor *gammamap);
+GGIGCPAPIFUNC int gcpSetCMYKGammaMap(ggi_visual_t vis,
+		int s,int len,gcp_CMYKcolor *gammamap);
 
 
 /* HSV */
-int gcpGetHSVGamma(ggi_visual_t vis,ggi_float *h,ggi_float *s,ggi_float *v);
-int gcpSetHSVGamma(ggi_visual_t vis,ggi_float h,ggi_float s,ggi_float v);
+GGIGCPAPIFUNC int gcpGetHSVGamma(ggi_visual_t vis,
+		ggi_float *h,ggi_float *s,ggi_float *v);
+GGIGCPAPIFUNC int gcpSetHSVGamma(ggi_visual_t vis,
+		ggi_float h,ggi_float s,ggi_float v);
 
-int gcpGetHSVGammaMap(ggi_visual_t vis,int s,int len,gcp_HSVcolor *gammamap);
-int gcpSetHSVGammaMap(ggi_visual_t vis,int s,int len,gcp_HSVcolor *gammamap);
+GGIGCPAPIFUNC int gcpGetHSVGammaMap(ggi_visual_t vis,
+		int s,int len,gcp_HSVcolor *gammamap);
+GGIGCPAPIFUNC int gcpSetHSVGammaMap(ggi_visual_t vis,
+		int s,int len,gcp_HSVcolor *gammamap);
 
 
 /* Kodak PhotoCD */
-int gcpGetYCCGamma(ggi_visual_t vis,ggi_float *y,ggi_float *c1,ggi_float *c2);
-int gcpSetYCCGamma(ggi_visual_t vis,ggi_float y,ggi_float c1,ggi_float c2);
+GGIGCPAPIFUNC int gcpGetYCCGamma(ggi_visual_t vis,
+		ggi_float *y,ggi_float *c1,ggi_float *c2);
+GGIGCPAPIFUNC int gcpSetYCCGamma(ggi_visual_t vis,
+		ggi_float y,ggi_float c1,ggi_float c2);
 
-int gcpGetYCCGammaMap(ggi_visual_t vis,int s,int len,gcp_YCCcolor *gammamap);
-int gcpSetYCCGammaMap(ggi_visual_t vis,int s,int len,gcp_YCCcolor *gammamap);
+GGIGCPAPIFUNC int gcpGetYCCGammaMap(ggi_visual_t vis,
+		int s,int len,gcp_YCCcolor *gammamap);
+GGIGCPAPIFUNC int gcpSetYCCGammaMap(ggi_visual_t vis,
+		int s,int len,gcp_YCCcolor *gammamap);
 
 
 /* Blending manipulation
@@ -173,21 +228,25 @@ int gcpSetYCCGammaMap(ggi_visual_t vis,int s,int len,gcp_YCCcolor *gammamap);
  */
 
 /* Color blending */
-gcp_pixel gcpBlendColor(ggi_visual_t vis, const gcp_pixel *pix1, const gcp_pixel *pix2, uint16 alpha);
+GGIGCPAPIFUNC gcp_pixel gcpBlendColor(ggi_visual_t vis,
+		const gcp_pixel *pix1, const gcp_pixel *pix2, uint16 alpha);
 
 
 
 /* Luminance manipulation
  */
 
-ggi_float gcpGetLuminance(ggi_visual_t vis, const gcp_pixel pix);
+GGIGCPAPIFUNC ggi_float gcpGetLuminance(ggi_visual_t vis,
+		const gcp_pixel pix);
 
 
 /* Lightness manipulation
  */
 
-gcp_pixel gcpSetIntensity(ggi_visual_t vis, const gcp_pixel *pix1, const gcp_pixel *light_color);
-gcp_pixel gcpGetIntensity(ggi_visual_t vis, const gcp_pixel *pix1, const gcp_pixel *pix2);
+GGIGCPAPIFUNC gcp_pixel gcpSetIntensity(ggi_visual_t vis,
+		const gcp_pixel *pix1, const gcp_pixel *light_color);
+GGIGCPAPIFUNC gcp_pixel gcpGetIntensity(ggi_visual_t vis,
+		const gcp_pixel *pix1, const gcp_pixel *pix2);
 
 
 __END_DECLS

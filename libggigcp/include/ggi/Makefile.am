@@ -1,5 +1,5 @@
 SUBDIRS = internal
 
 ggiincludedir = ${includedir}/ggi
-ggiinclude_HEADERS = gcp.h
+ggiinclude_HEADERS = gcp.h gcp-defs.h
 

@@ -32,18 +32,14 @@
 #include <stdarg.h>
 #include <ggi/types.h>
 #include <ggi/gg.h>
+#include <ggi/gcp-defs.h>
 
 
 __BEGIN_DECLS
 
 /* Exported variables */
-#ifdef BUILDING_LIBGCP
-extern uint32     _gcpDebugState;
-extern int        _gcpDebugSync;
-#else
-IMPORTVAR uint32  _gcpDebugState;
-IMPORTVAR int     _gcpDebugSync;
-#endif
+GGIGCPAPIVAR uint32  _gcpDebugState;
+GGIGCPAPIVAR int     _gcpDebugSync;
 __END_DECLS
 
 

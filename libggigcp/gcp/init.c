@@ -39,8 +39,8 @@
  */
 static int 	 _gcpLibIsUp       = 0;
 static void	*_gcpConfigHandle  = NULL;
-static char      _gcpconfstub[512] = GCPCONFFILE;
-static char     *_gcpconffile      = _gcpconfstub+GCPTAGLEN;
+static char      _gcpconfstub[512] = GCPCONFDIR;
+static char     *_gcpconfdir       = _gcpconfstub+GCPTAGLEN;
 
 
 int _gcpDebugSync = 0;
@@ -51,9 +51,24 @@ uint32 _gcpDebugState = 0;
 /* Extension ID. Defaulting to -1 should make segfault on abuse more likely...
    This is exported so that sublibs can use it.
  */
-EXPORTVAR ggi_extid _gcpID = -1;
+ggi_extid _gcpID = -1;
 
 #define SUBLIB_PREFIX	"GCPdl_"
+
+
+/* 
+ * Returns the directory where global config files are kept
+ */
+
+const char *gcpGetConfDir(void)
+{
+#ifdef __WIN32__
+	/* On Win32 we allow overriding of the compiled in path. */
+	const char *envdir = getenv("GGI_CONFDIR");
+	if (envdir) return envdir;
+#endif
+	return _gcpconfdir;
+}
 
 
 /* Dummy function which returns -1
@@ -235,6 +250,8 @@ static int changed(ggi_visual_t vis, int whatchanged)
 int gcpInit(void)
 {
 	int err;
+	const char *confdir;
+	char *conffile;
 	char *str;
 
 	str = getenv("GCP_DEBUG");
@@ -251,13 +268,27 @@ int gcpInit(void)
 	_gcpLibIsUp++;
 	if (_gcpLibIsUp > 1) return 0; /* Initialize only at first call. */
 
-	err = ggLoadConfig(_gcpconffile, &_gcpConfigHandle);
-	if (err != GGI_OK) {
-		fprintf(stderr,"LibGCP: couldn't open %s\n",
-			_gcpconffile);
-		_gcpLibIsUp--;
-		return err;
-	}	/* if */
+	confdir = gcpGetConfDir();
+	conffile = malloc(strlen(confdir) + 1 + strlen(GCPCONFFILE)+1);
+	if (!conffile) {
+		fprintf(stderr, "LibGCP: unable to allocate memory for config filename.\n");
+	} else {
+#ifdef HAVE_SNPRINTF
+		snprintf(conffile, strlen(confdir) + strlen(GCPCONFFILE) + 2,
+			"%s/%s", confdir, GCPCONFFILE);
+#else
+		sprintf(conffile, "%s/%s", confdir, GCPCONFFILE);
+#endif
+		err = ggLoadConfig(conffile, &_gcpConfigHandle);
+		if (err != GGI_OK) {
+			fprintf(stderr,"LibGCP: couldn't open %s\n",
+				conffile);
+			_gcpLibIsUp--;
+			free(conffile);
+			return err;
+		}
+		free(conffile);
+	}
 
 
 	_gcpID = ggiExtensionRegister("GCP", sizeof(gcppriv), changed);

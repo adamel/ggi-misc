@@ -40,13 +40,13 @@ __BEGIN_DECLS
 
 /*  Converts from RGBA colorspace to YUV values.
  */
-int gcpRGBA2YUV(ggi_visual_t vis,
+GGIGCPAPIFUNC int gcpRGBA2YUV(ggi_visual_t vis,
 		const gcp_RGBAcolor *rgba, gcp_YUVcolor *yuv);
 
 
 /*  Converts from YUV colorspace to RGBA values.
  */
-int gcpYUV2RGBA(ggi_visual_t vis,
+GGIGCPAPIFUNC int gcpYUV2RGBA(ggi_visual_t vis,
 		const gcp_YUVcolor *yuv, gcp_RGBAcolor *rgba);
 
 
@@ -54,13 +54,13 @@ int gcpYUV2RGBA(ggi_visual_t vis,
 
 /*  Converts from RGBA colorspace to CMYK values.
  */
-int gcpRGBA2CMYK(ggi_visual_t vis,
+GGIGCPAPIFUNC int gcpRGBA2CMYK(ggi_visual_t vis,
 		const gcp_RGBAcolor *rgba, gcp_CMYKcolor *cmyk);
 
 
 /*  Converts from CMYK colorspace to RGBA values.
  */
-int gcpCMYK2RGBA(ggi_visual_t vis,
+GGIGCPAPIFUNC int gcpCMYK2RGBA(ggi_visual_t vis,
 		const gcp_CMYKcolor *cmyk, gcp_RGBAcolor *rgba);
 
 
@@ -68,13 +68,13 @@ int gcpCMYK2RGBA(ggi_visual_t vis,
 
 /*  Converts from HSV colorspace to RGBA values.
  */
-int gcpHSV2RGBA(ggi_visual_t vis,
+GGIGCPAPIFUNC int gcpHSV2RGBA(ggi_visual_t vis,
 		const gcp_HSVcolor *hsv, gcp_RGBAcolor *rgba);
 
 
 /*  Converts an RGBA value into the HSV colorspace.
  */
-int gcpRGBA2HSV(ggi_visual_t vis,
+GGIGCPAPIFUNC int gcpRGBA2HSV(ggi_visual_t vis,
 		const gcp_RGBAcolor *rgba, gcp_HSVcolor *hsv);
 
 
@@ -82,13 +82,13 @@ int gcpRGBA2HSV(ggi_visual_t vis,
 
 /*  Converts from YCC (Kodak PhotoCD) colorspace to RGBA values.
  */
-int gcpYCC2RGBA(ggi_visual_t vis,
+GGIGCPAPIFUNC int gcpYCC2RGBA(ggi_visual_t vis,
 		const gcp_YCCcolor *ycc, gcp_RGBAcolor *rgba);
 
 
 /*  Converts an RGBA value into the YCC (Kodak PhotoCD) colorspace.
  */
-int gcpRGBA2YCC(ggi_visual_t vis,
+GGIGCPAPIFUNC int gcpRGBA2YCC(ggi_visual_t vis,
 		const gcp_RGBAcolor *rgba, gcp_YCCcolor *ycc);
 
 

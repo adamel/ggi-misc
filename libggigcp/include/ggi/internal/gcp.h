@@ -30,16 +30,13 @@
 
 #include <ggi/internal/internal.h>
 #include <ggi/gcp.h>
+#include <ggi/gcp-defs.h>
 
 
 __BEGIN_DECLS
 
 /* Exported variables */
-#ifdef BUILDING_LIBGCP
-extern ggi_extid    _gcpID;
-#else
-IMPORTVAR ggi_extid _gcpID;
-#endif
+GGIGCPAPIVAR ggi_extid _gcpID;
 
 __END_DECLS
 
