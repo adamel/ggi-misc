@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.7 2002/01/12 16:47:08 cegger Exp $
+dnl $Id: configure.in,v 1.8 2002/11/17 12:17:33 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.13)
@@ -6,7 +6,7 @@ AC_PREREQ(2.13)
 AC_INIT(include/ggi/gcp.h)
 
 dnl Put the name and version of the package here
-AM_INIT_AUTOMAKE(libgcp,0.8,-)
+AM_INIT_AUTOMAKE(libgcp,0.8.1,-)
 
 AM_MAINTAINER_MODE
 AM_DISABLE_STATIC
