@@ -22,3 +22,5 @@ echo "Running automake..."
 automake --add-missing
 echo "Running autoconf..."
 autoconf
+
+exit $?
