@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.3 2002/11/28 18:29:41 cegger Exp $
+/* $Id: init.c,v 1.4 2002/12/08 01:56:52 skids Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -32,8 +32,6 @@ static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
 {
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 	ggi_x_priv *xpriv = LIBGGI_PRIVATE(vis);
-
-  fprintf(stderr, "Here XXXX!\n");
 
 	/* Cannot use WMH on an X window which is in the root window. */
 	if (xpriv->parentwin == 
