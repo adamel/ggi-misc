@@ -5,4 +5,5 @@
 # ------------			------------------------	--------
 # Displays
 
-display-X-wmh			display/X-wmh.@DLLEXT@
+display-x-wmh			display/X-wmh.@DLLEXT@
+display-xlib-wmh		display/X-wmh.@DLLEXT@
