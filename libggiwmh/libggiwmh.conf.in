@@ -1,5 +1,5 @@
 # Mapping file for suggest-strings to libraries
-.root: @ggi_libdir@/ggi/wmh
+.root: @libdir@/ggi/wmh
 #
 # suggest_name			library_name			versions
 # ------------			------------------------	--------
