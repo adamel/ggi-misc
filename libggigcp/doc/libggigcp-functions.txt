@@ -229,10 +229,10 @@ Synopsis
 Description
 -----------
 
-`ggiUnmap*Pixel` gets the color associated with the given pixelvalue.
+`gcpUnmap*Pixel` gets the color associated with the given pixelvalue.
 
 
-`ggiUnpack*Pixels` converts the pixelvalues in :p:`buf` to individual
+`gcpUnpack*Pixels` converts the pixelvalues in :p:`buf` to individual
 elements of :p:`cols`.  This function may be used to convert buffers
 output by the `ggiGet{HLine,VLine,Box}` functions from the pixelvalue
 representation to their actual colors as defined by :man:`gcp_color(3)`.
@@ -245,7 +245,7 @@ efficiency purposes.
 Return value
 ------------
 
-`ggiUnmap*Pixel` and `ggiUnpack*Pixels` return `0`
+`gcpUnmap*Pixel` and `gcpUnpack*Pixels` return `0`
 for OK, otherwise an :man:`ggi-error(3)` code.
 
 
@@ -265,7 +265,7 @@ See Also
 Manipulate the palette of a visual
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. manpage:: 3 ggiSetRGBAPalette ggiGetRGBAPalette ggiSetYUVPalette ggiGetYUVPalette ggiSetCMYKPalette ggiGetCMYKPalette ggiSetHSVPalette ggiGetHSVPalette ggiSetYCCPalette ggiGetYCCPalette
+.. manpage:: 3 gcpSetRGBAPalette gcpGetRGBAPalette gcpSetYUVPalette gcpGetYUVPalette gcpSetCMYKPalette gcpGetCMYKPalette gcpSetHSVPalette gcpGetHSVPalette gcpSetYCCPalette gcpGetYCCPalette
 
 
 Synopsis
@@ -304,11 +304,11 @@ Synopsis
 Description
 -----------
 
-LibGGI visuals in `GT_PALETTE` mode map all pixelvalues to the
-corresponding `gcp_color` entry in the visual's palette.
+LibGGIGCP visuals in `GT_PALETTE` mode map all pixelvalues to the
+corresponding :man:`gcp_color(3)` entry in the visual's palette.
 
 
-`ggiSet*Palette` sets a range of palette values of length :p:`len`,
+`gcpSet*Palette` sets a range of palette values of length :p:`len`,
 starting at index number :p:`s`.  The index can be
 `GCP_PALETTE_DONTCARE` to indicate that the palette can be
 installed anywhere in the CLUT.  This allows optimized use in
@@ -316,7 +316,7 @@ windowing environments (to minimize color flashing between windows)
 and should be used if possible.
 
 
-`ggiGet*Palette` copies the specified colors (starting from :p:`s`, for
+`gcpGet*Palette` copies the specified colors (starting from :p:`s`, for
 :p:`len` colors) from the visual's palette to the array pointed by
 :p:`cmap`.
 
@@ -324,11 +324,11 @@ and should be used if possible.
 Return value
 ------------
 
-`ggiSet*Palette` returns the number of the first entry changed.
+`gcpSet*Palette` returns the number of the first entry changed.
 `<0` indicate :man:`ggi-error(3)`.
 
 
-`ggiGet*Palette` returns `0` for OK, otherwise an :man:`ggi-error(3)`
+`gcpGet*Palette` returns `0` for OK, otherwise an :man:`ggi-error(3)`
 code. When called with len=0 this function will not automatically
 succeed, but the return code will indicate whether there is a
 readable CLUT.
@@ -382,16 +382,16 @@ Return value
 See Also
 --------
 
-:man:`ggiSetRGBAPalette(3)`, :man:`ggiSetYUVPalette(3)`,
-:man:`ggiSetCMYKPalette(3)`, :man:`ggiSetHSVPalette(3)`,
-:man:`ggiSetYCCPalette(3)`
+:man:`gcpSetRGBAPalette(3)`, :man:`gcpSetYUVPalette(3)`,
+:man:`gcpSetCMYKPalette(3)`, :man:`gcpSetHSVPalette(3)`,
+:man:`gcpSetYCCPalette(3)`
 
 
 
 Manipulate the gamma maps and the gamma correction of a visual
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. manpage:: 3 ggiGetRGBAGamma ggiSetRGBAGamma ggiGetRGBAGammaMap ggiSetRGBAGammaMap ggiGetYUVGamma ggiSetYUVGamma ggiGetYUVGammaMap ggiSetYUVGammaMap ggiGetCMYKGamma ggiSetCMYKGamma ggiGetCMYKGammaMap ggiSetCMYKGammaMap ggiGetHSVGamma ggiSetHSVGamma ggiGetHSVGammaMap ggiSetHSVGammaMap ggiGetYCCGamma ggiSetYCCGamma ggiGetYCCGammaMap ggiSetYCCGammaMap
+.. manpage:: 3 gcpGetRGBAGamma gcpSetRGBAGamma gcpGetRGBAGammaMap gcpSetRGBAGammaMap gcpGetYUVGamma gcpSetYUVGamma gcpGetYUVGammaMap gcpSetYUVGammaMap gcpGetCMYKGamma gcpSetCMYKGamma gcpGetCMYKGammaMap gcpSetCMYKGammaMap gcpGetHSVGamma gcpSetHSVGamma gcpGetHSVGammaMap gcpSetHSVGammaMap gcpGetYCCGamma gcpSetYCCGamma gcpGetYCCGammaMap gcpSetYCCGammaMap
 
 
 Synopsis
