@@ -1,4 +1,4 @@
-/* $Id: directxwmh.h,v 1.1 2004/03/25 10:43:25 pekberg Exp $
+/* $Id: quartzwmh.h,v 1.1 2004/12/30 16:04:52 cegger Exp $
 ******************************************************************************
 
    WMH extension - quartz sublib header
@@ -44,5 +44,9 @@ ggiwmhfunc_iconify	GGIwmh_quartz_iconify;
 ggiwmhfunc_moveicon	GGIwmh_quartz_moveicon;
 ggiwmhfunc_seticontitle GGIwmh_quartz_seticontitle;
 ggiwmhfunc_allowresize	GGIwmh_quartz_allowresize;
+
+
+int enableResize(ggi_visual *vis);
+
 
 #endif /* _GGI_DISPLAY_QUARTZWMH_H */

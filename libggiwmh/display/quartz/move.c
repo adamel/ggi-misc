@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.1 2004/12/30 16:04:52 cegger Exp $
+/* $Id: move.c,v 1.2 2005/01/19 07:56:49 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -44,85 +44,6 @@ int GGIwmh_quartz_move(ggi_visual *vis,int x,int y)
 	MoveWindow(priv->theWindow, x, y, FALSE);
 
 	return GGI_OK;
-}
-
-static OSStatus _ggiwmh_getgeometry(ggi_visual *vis, Rect *bounds)
-{
-	ggi_quartz_priv *priv;
-
-	priv = QUARTZ_PRIV(vis);
-
-	/* kWindowContentRgn gets bounds w/o and,
-	 * kWindowStructureRgn gets bounds with window decoration
-	 */
-	return GetWindowBounds(priv->theWindow, kWindowContentRgn, bounds);
-}
-
-int GGIwmh_quartz_getpos(ggi_visual *vis,int *x,int *y)
-{
-	int err;
-	Rect bounds;
-
-	err = _ggiwmh_getgeometry(vis, &bounds);
-	LIB_ASSERT(err == noErr, "Could not figure window position\n");
-
-	*x = bounds.left;
-	*y = bounds.top;
-
-	return GGI_OK;
-}
-
-int GGIwmh_quartz_getsize(ggi_visual *vis,int *x,int *y)
-{
-	int err;
-	Rect bounds;
-
-	err = _ggiwmh_getgeometry(vis, &bounds);
-	LIB_ASSERT(err == noErr, "Could not figure window size\n");
-
-	*x = bounds.right - bounds.left;
-	*y = bounds.bottom - bounds.top;
-
-	return GGI_OK;
-}
-
-int GGIwmh_quartz_resize(ggi_visual *vis,int x,int y)
-{
-	ggi_quartz_priv *priv;
-	priv = QUARTZ_PRIV(vis);
-
-	if (priv->fullscreen)
-		return GGI_ENOMATCH;
-
-	SizeWindow(priv->theWindow, x, y, 1);
-	GGI_quartz_updateWindowContext(vis);
-
-	return GGI_OK;
-}
-
-int GGIwmh_quartz_allowresize(ggi_visual *vis, int xmin, int ymin,
-			 int xmax, int ymax, int xstep, int ystep)
-{
-	ggi_quartz_priv *priv;
-	priv = QUARTZ_PRIV(vis);
-
-	if (priv->fullscreen)
-		return GGI_ENOMATCH;
-
-	if ((xmin < 0)  || (ymin < 0)
-	   || (xstep < 1) || (ystep < 1)
-	   || (xmin > xmax) || (ymin > ymax) )
-	{
-		return GGI_ENOSPACE;
-	}
-
-
-	return GGI_ENOFUNC;
-}
-
-int GGIwmh_quartz_maximize(ggi_visual *vis,int x,int y)
-{
-	return GGI_ENOFUNC;
 }
 
 int GGIwmh_quartz_moveicon(ggi_visual *vis,int x,int y)

@@ -7,7 +7,7 @@ quartz_wmh_la_LDFLAGS = $(extra_libraries) -module -no-undefined \
 
 sublib_LTLIBRARIES = quartz_wmh.la
 
-quartz_wmh_la_SOURCES = init.c move.c order.c texts.c
+quartz_wmh_la_SOURCES = init.c move.c order.c size.c texts.c
 
 
 sublibdir = $(libdir)/$(ggi_subdir)/wmh/display
