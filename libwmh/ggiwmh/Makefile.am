@@ -1,5 +1,5 @@
 INCLUDES = -DBUILDING_LIBGGIWMH  -I$(top_srcdir)/include $(extra_includes)
-libggiwmh_la_LIBADD = -lggi
+libggiwmh_la_LIBADD = -lggi -lgg
 
 lib_LTLIBRARIES = libggiwmh.la
 
