@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.8 2005/01/09 12:58:42 cegger Exp $
+/* $Id: init.c,v 1.9 2005/01/28 21:51:32 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -70,7 +70,7 @@ const char *ggiWmhGetConfDir(void)
 }
 
 
-/* Dummy function which returns -1
+/* Dummy function which returns GGI_ENOFUNC
    We use this to reset the function pointers */
 static int dummyfunc(void)
 {
