@@ -7,6 +7,8 @@ New in 0.8.2:
 
     * more compiling/linking fixes found on Darwin
     * buildsystem fixes and cleanups
+    (This release is mostly intended to make packager's life easier
+    and for users, who have compiling problems with earlier versions.)
 
 New in 0.8.1:
 
