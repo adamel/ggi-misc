@@ -4,7 +4,7 @@ AC_DEFUN(GGI_DLLEXT,
 [
 
 AC_MSG_CHECKING(for shared library extension)
-case "${target}" in
+case "${host}" in
   *-*-mingw* | *-*-cygwin*)
 	DLLEXT="dll"
         ;;
