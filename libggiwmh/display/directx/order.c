@@ -1,4 +1,4 @@
-/* $Id: order.c,v 1.2 2002/12/08 01:56:52 skids Exp $
+/* $Id: order.c,v 1.1 2004/03/25 10:43:25 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -32,6 +32,9 @@ int GGIwmh_directx_zorder  (ggi_visual_t vis,enum ordercmd command)
 {
 	directx_priv *priv;                                                   
 	priv=LIBGGI_PRIVATE(vis);
+
+	if (priv->fullscreen)
+		return -1;
 
 	switch(command)
 	{
