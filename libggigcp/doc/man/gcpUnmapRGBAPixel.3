@@ -1,4 +1,4 @@
-.TH "gcpUnmapRGBAPixel" 3 "2004-10-16" "libggigcp-0.9.x" GGI
+.TH "gcpUnmapRGBAPixel" 3 "2004-11-15" "libggigcp-0.9.x" GGI
 .SH NAME
 \fBgcpUnmapRGBAPixel\fR, \fBgcpUnpackRGBAPixels\fR, \fBgcpUnmapYUVPixel\fR, \fBgcpUnpackYUVPixels\fR, \fBgcpUnmapCMYKPixel\fR, \fBgcpUnpackCMYKPixels\fR, \fBgcpUnmapHSVPixel\fR, \fBgcpUnpackHSVPixels\fR, \fBgcpUnmapYCCPixel\fR, \fBgcpUnpackYCCPixels\fR : Convert from gcp_pixel(s) to gcp_*colors(s)
 .SH SYNOPSIS
@@ -44,7 +44,7 @@ Try to cache the results of color lookups in your application for
 efficiency purposes.
 .SH RETURN VALUE
 \fBggiUnmapPixel(3)\fR and \fBggiUnpackPixels(3)\fR returns \fB0\fR
-for OK, otherwise an error code.
+for OK, otherwise an \fBggi-error(3)\fR code.
 .SH SEE ALSO
 \fBgcp_color(3)\fR, \fBgcp_pixel(3)\fR,
 
