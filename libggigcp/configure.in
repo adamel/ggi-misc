@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.34 2004/10/23 17:20:11 cegger Exp $
+dnl $Id: configure.in,v 1.35 2004/10/28 06:25:20 pekberg Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
@@ -81,6 +81,14 @@ dnl Support the --with-extra-libs and --with-extra-includes command line
 dnl options to 'configure'.
 GGI_EXTRA_PATHS
 
+dnl
+dnl ========================================================================
+dnl Checks for platform specificas
+
+GGI_CHECK_STRING_FUNCS
+GGI_CC_CHECK4_OPTION([pedantic])
+GGI_CHECK_IMPLICIT_DECLARATIONS
+
 
 dnl ========================================================================
 dnl Checks for header files.
@@ -141,7 +149,9 @@ if test "x$use_debug" = "xyes"; then
 
     # Advanced warning flags
     CFLAGS="$CFLAGS -Wnested-externs -Wredundant-decls"
-    CFLAGS="$CFLAGS -Werror-implicit-function-declaration"
+    if test "x$cc_has_werror_implicit_function_declaration" = "xyes"; then
+      CFLAGS="$CFLAGS -Werror-implicit-function-declaration"
+    fi
 
     # Buggy warning flag
     # CFLAGS="$CFLAGS -Wconversion"
