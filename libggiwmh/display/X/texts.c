@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.1.1.1 2001/04/22 19:00:37 cegger Exp $
+/* $Id: texts.c,v 1.2 2002/12/08 01:56:52 skids Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -54,17 +54,24 @@ int GGIwmh_x_seticontitle(ggi_visual *vis,const char *title)
 	return 0;
 }
 
-int GGIwmh_x_iconify(ggi_visual *vis,int onoff)
+int GGIwmh_x_iconify(ggi_visual *vis,int newstate)
 {
 	ggi_x_priv *priv;                                                   
 	priv=LIBGGI_PRIVATE(vis);
 
 	ggLock(priv->xliblock);
-	if (onoff) {
-		XIconifyWindow(priv->disp, priv->parentwin, 
+	switch(newstate) {
+		case GGI_WMH_MAPSTATE_NORMAL:
+			XMapWindow(priv->disp, priv->parentwin);
+			break;
+		case GGI_WMH_MAPSTATE_ICON:
+			XIconifyWindow(priv->disp, priv->parentwin, 
 			       priv->vilist[priv->viidx].vi->screen);
-	} else {
-		XMapWindow(priv->disp, priv->parentwin);
+			break;
+		case GGI_WMH_MAPSTATE_WITHDRAWN:
+			XWithdrawWindow(priv->disp, priv->parentwin, 
+			       priv->vilist[priv->viidx].vi->screen);
+			break;
 	}
         XSync(priv->disp,0);
 	ggUnlock(priv->xliblock);

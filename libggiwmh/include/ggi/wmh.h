@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.2 2001/06/27 13:09:05 ggibecka Exp $
+/* $Id: wmh.h,v 1.1 2002/11/28 18:29:41 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension API header file
@@ -59,6 +59,10 @@ int ggiWmhZOrder	(ggi_visual_t vis,enum ordercmd command);
 
 /* Icon stuff.
  */
+#define GGI_WMH_MAPSTATE_NORMAL		0
+#define GGI_WMH_MAPSTATE_ICON		1
+#define GGI_WMH_MAPSTATE_WITHDRAWN	2
+
 int ggiWmhIconify	(ggi_visual_t vis,int icon);
 int ggiWmhMoveIcon	(ggi_visual_t vis,int x,int y);
 int ggiWmhSetIconTitle	(ggi_visual_t vis, const char *title);

@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.1.1.1 2001/04/22 19:00:37 cegger Exp $
+/* $Id: wmhtest.c,v 1.2 2002/11/28 18:29:41 cegger Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -166,7 +166,7 @@ int main(void)
 
 	ggiWmhAllowResize(vis,1,1,2000,2000,1,1);
 
-	for (temp = 10; temp < height; temp+=10) { 
+	for (temp = 10; temp < height; temp+=(height-10)/30) { 
 		ggiWmhResize(vis, temp, temp);
 		ggiFlush(vis);
 		if (ggi_waitevent(vis)) goto cleanup;
@@ -174,36 +174,49 @@ int main(void)
 	}	/* for */
 
 	ggiWmhSetTitle(vis,"This is LibWMH moving !");
-	for (temp = 0; temp < height; temp+=10) { 
+	for (temp = 0; temp < height/3; temp+=(height/3)/30) { 
 		ggiWmhMove(vis, temp, temp);
 		ggiFlush(vis);
 		if (ggi_waitevent(vis)) goto cleanup;
 		ggUSleep(100000);
 	}	/* for */
+	ggiWmhMove(vis, 40,40);
 
 	ggiWmhSetTitle(vis,"This is LibWMH at the bottom !");
 	ggiWmhZOrder(vis,ZO_BOTTOM);
 	ggiFlush(vis);
 	if (ggi_waitevent(vis)) goto cleanup;
-	sleep(1);
+	sleep(2);
 
 	ggiWmhSetTitle(vis,"This is LibWMH at the top !");
 	ggiWmhZOrder(vis,ZO_TOP);
 	ggiFlush(vis);
 	if (ggi_waitevent(vis)) goto cleanup;
-	sleep(1);
+	sleep(2);
 
 	ggiWmhSetTitle(vis,"This is LibWMH iconified !");
-	ggiWmhIconify(vis,1);
+	ggiWmhIconify(vis,GGI_WMH_MAPSTATE_ICON);
 	ggiFlush(vis);
 	if (ggi_waitevent(vis)) goto cleanup;
-	sleep(1);
+	sleep(2);
 
 	ggiWmhSetTitle(vis,"This is LibWMH big again !");
-	ggiWmhIconify(vis,0);
+	ggiWmhIconify(vis,GGI_WMH_MAPSTATE_NORMAL);
 	ggiFlush(vis);
 	if (ggi_waitevent(vis)) goto cleanup;
-	sleep(1);
+	sleep(2);
+
+	ggiWmhSetTitle(vis,"This is LibWMH withdrawn !");
+	ggiWmhIconify(vis,GGI_WMH_MAPSTATE_WITHDRAWN);
+	ggiFlush(vis);
+	if (ggi_waitevent(vis)) goto cleanup;
+	sleep(2);
+
+	ggiWmhSetTitle(vis,"This is LibWMH big again !");
+	ggiWmhIconify(vis,GGI_WMH_MAPSTATE_NORMAL);
+	ggiFlush(vis);
+	if (ggi_waitevent(vis)) goto cleanup;
+	sleep(2);
 
 	ggiWmhSetTitle(vis,"This is LibWMH 100x10 % !");
 	ggiWmhMaximize(vis,100,10);
