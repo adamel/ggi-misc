@@ -1,0 +1,207 @@
+dnl $Id: configure.in,v 1.50 1998/12/21 04:55:06 marcus Exp $
+dnl Process this file with autoconf to produce a configure script.
+
+AC_INIT(ggiwmh/wmh.h)
+
+AM_INIT_AUTOMAKE(libwmh,2.0,-)
+
+AM_MAINTAINER_MODE
+AM_DISABLE_STATIC
+
+dnl ========================================================================
+dnl Set some defaults
+
+PATHTAG="pAtHTAg"
+TAGLEN="7"
+wmh_confdir="/etc/ggi"
+wmh_conffile="libggiwmh.conf"
+DLLEXT="so"
+
+use_debug="yes"
+
+sublib_libs=""
+dynload_libs="-lgii -lgg"
+
+dnl Targets
+build_x_target="auto"
+build_xlib_target="no"
+build_sub_target="no"
+build_tile_target="no"
+
+dnl ========================================================================
+dnl Checks for programs.
+
+AC_PROG_CC
+AM_PROG_LIBTOOL
+AC_PROG_INSTALL
+AC_PROG_LN_S
+
+dnl ========================================================================
+dnl User selectable options
+
+AC_ARG_WITH(gii,
+[  --with-gii=DIR          use the LibGII installed with prefix DIR],
+CFLAGS="$CFLAGS -I$withval/include"
+CPPFLAGS="$CPPFLAGS -I$withval/include"
+LDFLAGS="$LDFLAGS -L$withval/lib")
+
+AC_ARG_ENABLE(confdir,
+[  --enable-confdir=NAME   specify the directory where to put libggi.conf
+                          [default=/etc/ggi]],
+ggi_confdir="$enable_confdir")
+
+AC_ARG_ENABLE(debug,
+[  --disable-debug         don't build with run-time debugging (speed freaks)],
+use_debug=$enableval)
+
+dnl TARGETS:
+
+AC_ARG_ENABLE(x,
+[  --disable-x             don't build the X target],
+build_x_target=$enableval)
+AC_ARG_ENABLE(xlib,
+[  --disable-xlib          don't build the Xlib target],
+build_xlib_target=$enableval)
+AC_ARG_ENABLE(sub,
+[  --disable-sub           don't build the sub target],
+build_sub_target=$enableval)
+AC_ARG_ENABLE(tile,
+[  --disable-tile          don't build the tile target],
+build_tile_target=$enableval)
+
+GGI_EXTRA_PATHS
+
+dnl Use the include paths we might have gotten from --with-extra-includes
+ORIGCPPFLAGS="$CPPFLAGS"
+CPPFLAGS="$CPPFLAGS $extra_includes"
+
+dnl ========================================================================
+dnl Checks for header files.
+
+AC_HEADER_DIRENT
+AC_HEADER_STDC
+AC_HEADER_SYS_WAIT
+AC_CHECK_HEADERS(ggi/gii.h limits.h strings.h unistd.h fcntl.h sys/select.h \
+pthread.h sys/ioctl.h signal.h sys/time.h sys/shm.h sys/wait.h \
+linux/vt.h linux/joystick.h asm/io.h sys/io.h )
+
+dnl ========================================================================
+dnl Checks for typedefs, structures, and compiler characteristics.
+
+AC_C_CONST
+AC_C_INLINE
+AC_TYPE_SIZE_T
+AC_STRUCT_ST_RDEV
+
+dnl ========================================================================
+dnl Checks for library functions.
+AC_FUNC_ALLOCA
+AC_FUNC_MEMCMP
+AC_FUNC_MMAP
+AC_FUNC_VPRINTF
+AC_CHECK_FUNCS(gettimeofday select strdup strerror)
+
+
+dnl ========================================================================
+dnl Checks for target-specific libraries and headers
+
+DISPLAYSUBDIRS=""
+
+if test "x$build_x_target" != "xno" \
+	-o "x$build_xlib_target" != "xno" \
+	-o "x$build_dga_target" != "xno"; then
+  AC_PATH_XTRA
+  if test "x$no_x" = "xyes"; then
+    build_x_target="no"
+    build_xlib_target="no"
+    build_dga_target="no"
+  fi
+fi
+
+dnl ========================================================================
+dnl Check for targets
+
+AC_MSG_CHECKING(if we should build x        target)
+if test "x$build_x_target" = "xno"; then
+  AC_MSG_RESULT(no)
+else
+  DISPLAYSUBDIRS="$DISPLAYSUBDIRS X"
+  DISPMISCEXTSUBDIRS="$DISPMISCEXTSUBDIRS X"
+  build_x_target="yes"
+  AC_MSG_RESULT(yes)
+fi
+
+AC_MSG_CHECKING(if we should build xlib     target)
+if test "x$build_xlib_target" = "xno"; then
+  AC_MSG_RESULT(no)
+else
+  DISPLAYSUBDIRS="$DISPLAYSUBDIRS Xlib"
+  build_xlib_target="yes"
+  AC_MSG_RESULT(yes)
+fi
+
+AC_MSG_CHECKING(if we should build sub      target)
+if test "x$build_sub_target" = "xno"; then
+  AC_MSG_RESULT(no)
+else
+  DISPLAYSUBDIRS="$DISPLAYSUBDIRS sub"
+  build_sub_target="yes"
+  AC_MSG_RESULT(yes)
+fi
+
+AC_MSG_CHECKING(if we should build tile     target)
+if test "x$build_tile_target" = "xno"; then
+  AC_MSG_RESULT(no)
+else
+  DISPLAYSUBDIRS="$DISPLAYSUBDIRS tile"
+  build_tile_target="yes"
+  AC_MSG_RESULT(yes)
+fi
+
+dnl ========================================================================
+dnl Finally add some flags
+
+dnl Reset CPPFLAGS
+CPPFLAGS="$ORIGCPPFLAGS"
+
+dnl _THREAD_SAFE is used instead of _REENTRANT on some systems
+CFLAGS="$CFLAGS -D_REENTRANT -D_THREAD_SAFE"
+
+if test "x$use_debug" = "xyes"; then
+  AC_DEFINE(DEBUG)
+  if test "$ac_cv_prog_gcc" = "yes"; then
+    CFLAGS="$CFLAGS -g -Wall -Wstrict-prototypes"
+  fi
+fi
+
+
+dnl ========================================================================
+dnl Write output
+
+AC_SUBST(wmh_confdir)
+AC_SUBST(DLLEXT)
+AC_SUBST(THREADLIBS)
+AC_SUBST(sublib_libs)
+AC_SUBST(dynload_libs)
+
+AC_SUBST(DISPLAYSUBDIRS)
+
+AC_DEFINE_UNQUOTED(GGIWMHTAGLEN,$TAGLEN)
+AC_DEFINE_UNQUOTED(GGIWMHPATHTAG,"$PATHTAG")
+AC_DEFINE_UNQUOTED(GGIWMHCONFFILE,"$PATHTAG$ggi_confdir/$ggi_conffile")
+
+if test "x$use_debug" = "xyes"; then
+  AC_DEFINE(DEBUG)
+fi
+
+AM_CONFIG_HEADER(config.h)
+
+AC_OUTPUT(
+Makefile
+ggiwmh/Makefile
+display/Makefile
+display/X/Makefile
+demos/Makefile
+libggiwmh.conf
+)
+

@@ -1,0 +1,8 @@
+# Mapping file for suggest-strings to libraries
+.root: @prefix@/lib/ggi
+#
+# suggest_name			library_name			versions
+# ------------			-----------------------------	--------
+# Displays
+display-X-wmh			display/X-wmh.@DLLEXT@
+display-x-wmh			display/X-wmh.@DLLEXT@
