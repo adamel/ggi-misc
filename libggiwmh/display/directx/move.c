@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.2.2.2 2004/12/20 16:11:22 cegger Exp $
+/* $Id: move.c,v 1.2.2.3 2004/12/20 19:48:30 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -31,7 +31,7 @@
 int GGIwmh_directx_move(ggi_visual *vis,int x,int y)
 {
 	directx_priv *priv;                                                   
-	RECT r;
+	RECT r1, r2;
 	int width, height;
 	DWORD ws_flags = WS_OVERLAPPEDWINDOW & ~WS_MAXIMIZEBOX;
 	priv=LIBGGI_PRIVATE(vis);
@@ -40,16 +40,16 @@ int GGIwmh_directx_move(ggi_visual *vis,int x,int y)
 		return GGI_ENOMATCH;
 
 	EnterCriticalSection(&priv->cs);
-	GetWindowRect(priv->hWnd, &r);
-	width    = r.right  - r.left;
-	height   = r.bottom - r.top;
+	GetWindowRect(priv->hWnd, &r1);
+	r2 = r1;
+	AdjustWindowRectEx(&r2, ws_flags, FALSE, 0);
+	width    = r1.right  - r1.left;
+	height   = r1.bottom - r1.top;
 	if(x < 0) x = 0;
 	if(y < 0) y = 0;
-	r.left   = x;
-	r.top    = y;
-	r.right  = x + width;
-	r.bottom = y + height;
-	MoveWindow(priv->hWnd, r.left, r.top, width, height, TRUE);
+	x -= r1.left - r2.left;
+	y -= r1.top  - r2.top;
+	MoveWindow(priv->hWnd, x, y, width, height, TRUE);
 	LeaveCriticalSection(&priv->cs);
 
 	return 0;
@@ -67,8 +67,8 @@ static int _ggiwmh_getgeometry(ggi_visual *vis,int *x,int *y,int *w,int *h) {
 	r2 = r1;
 	AdjustWindowRectEx(&r2, ws_flags, FALSE, 0);
 	LeaveCriticalSection(&priv->cs);
-	if (x) *x=r1.left;
-	if (y) *y=r1.top;
+	if (x) *x= 2 * r1.left   - r2.left;
+	if (y) *y= 2 * r1.top    - r2.top;
 	if (w) *w=(2 * r1.right  - r2.right)  - (2 * r1.left - r2.left);
 	if (h) *h=(2 * r1.bottom - r2.bottom) - (2 * r1.top  - r2.top);
 	return 0;
