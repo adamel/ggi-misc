@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.22 2004/08/17 06:59:44 pekberg Exp $
+dnl $Id: configure.in,v 1.23 2004/09/10 06:20:15 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.13)
@@ -233,6 +233,8 @@ display/X/Makefile
 display/directx/Makefile
 display/pseudo_stubs/Makefile
 demos/Makefile
+doc/Makefile
+doc/man/Makefile
 m4/Makefile
 libggiwmh.conf
 )

@@ -1,0 +1,26 @@
+.TH "ggiWmhZOrder" 3 "2004-10-14" "libggiwmh-current" GGI
+.SH NAME
+\fBggiWmhZOrder\fR : Raising and lowering a window
+.SH SYNOPSIS
+.nb
+.nf
+#include <ggi/wmh.h>
+
+int ggiWmhZOrder(ggi_visual_t vis,enum ordercmd command);
+.fi
+
+.SH DESCRIPTION
+\fBggiWmhZOrder\fR raises windows up or lowers down as specified
+in the command arg:
+
+\fBZO_TOP\fR raises the window to the top. It overlaps all windows,
+including non-GGI ones.
+
+\fBZO_BOTTOM\fR puts the window to the bottom. All other windows,
+including non-GGI ones, overlap it.
+
+\fBZO_ONE_UP\fR, \fBZO_ONE_DOWN\fR raises or lowers the window one
+level up or down.
+.SH RETURN VALUE
+\fBggiWmhZOrder\fR returns \fB0\fR for success and an error code
+on failure.

@@ -1,0 +1,27 @@
+.TH "ggiWmhIconify" 3 "2004-10-14" "libggiwmh-current" GGI
+.SH NAME
+\fBggiWmhIconify\fR, \fBggiWmhMoveIcon\fR, \fBggiWmhSetIconTitle\fR : Modify Icon handling
+.SH SYNOPSIS
+.nb
+.nf
+#include <ggi/wmh.>
+
+int ggiWmhIconify      (ggi_visual_t vis,int icon);
+
+int ggiWmhMoveIcon     (ggi_visual_t vis,int x,int y);
+
+int ggiWmhSetIconTitle (ggi_visual_t vis, const char *title);
+.fi
+
+.SH DESCRIPTION
+\fBggiWmhIconfiy\fR switches the window into one of three different
+states: Normal, iconified and withdrawn (invisible).
+
+\fBggiWmhMoveIcon\fR moves the icon to the position, where
+x,y specifies the top-left icon corner.
+
+\fBggiWmhSetIconTitle\fR sets the name to be displayed in a window's
+icon.
+.SH RETURN VALUE
+All three functions return \fB0\fR for success and an error code
+on failure.

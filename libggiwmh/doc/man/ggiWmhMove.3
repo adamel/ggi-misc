@@ -1,0 +1,47 @@
+.TH "ggiWmhMove" 3 "2004-10-14" "libggiwmh-current" GGI
+.SH NAME
+\fBggiWmhMove\fR, \fBggiWmhGetPos\fR, \fBggiWmhResize\fR, \fBggiWmhGetSize\fR, \fBggiWmhAllowResize\fR : Moving and Resizing Windows
+.SH SYNOPSIS
+.nb
+.nf
+#include <ggi/wmh.>
+
+int ggiWmhMove(ggi_visual_t vis, int x, int y);
+
+int ggiWmhGetPos(ggi_visual_t vis, int *x, int *y);
+
+int ggiWmhResize(ggi_visual_t vis, int x, int y);
+
+int ggiWmhGetSize(ggi_visual_t vis, int *x, int *y);
+
+int ggiWmhAllowResize(ggi_visual_t vis,int xmin,int ymin,
+                      int xmax,int ymax,int xstep,int ystep);
+
+int ggiWmhMaximize(ggi_visual_t vis,int xperc,int yperc);
+.fi
+
+.SH DESCRIPTION
+\fBggiWmhMove\fR moves the window to the specified x,y position, where
+x,y specifies the top-left corner.
+
+\fBggiWmhGetPos\fR returns the window position, whereas
+x,y specifies the top-left corner.
+
+\fBggiWmhResize\fR resizes the window, whereas x,y specifies the
+new width and height.
+
+\fBggiWmhGetSize\fR returns the window size, whereas x,y specifies
+the window width and height.
+
+\fBggiWmhAllowResize\fR enables the window attributes to allow
+resizing. xmin, ymin specifies the minimized window width and height.
+xmax, ymax specifies the maximized window width and height.
+xstep, ystep specifies the resizing steps.
+
+\fBggiWmhMaximize\fR maximizes the window. xperc is the horizontal
+percentage of the screen width and yperc is the vertical
+percentage of the screen height.
+.SH RETURN VALUES
+All six return \fB0\fR for success and an error code on failure.
+.SH SEE ALSO
+\fBggiWmhSetTitle(3)\fR

@@ -1,0 +1,296 @@
+LibGGIWmh Functions
+===================
+
+
+
+Initialize and Uninitialize LibGGIWmh
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. manpage:: 3 ggiWmhInit ggiWmhExit ggiWmhAttach ggiWmhDetach
+
+
+Synopsis
+--------
+
+::
+
+  #include <ggi/wmh.h>
+
+  int ggiWmhInit(void);
+
+  int ggiWmhExit(void);
+
+  int ggiWmhAttach(ggi_visual_t vis);
+
+  int ggiWmhDetach(ggi_visual_t vis);
+
+
+Description
+-----------
+
+These are the standard LibGGI extension management functions for the
+LibGGIWmh extension. They allow initialization and deinitialization
+of the extension as a whole and of individual visuals.
+
+`ggiWmhInit` will initialize an instance of the LibGGIWmh extension and
+prepare it to attach to visuals.
+
+`ggiWmhAttach`, if successful, will allow LibGGIWmh functions to
+operate on the named visual.
+
+`ggiWmhDetach`, if successful, will clean up all resources involved in
+providing the named visual with the LibGGIWmh API.
+
+`ggiWmhExit` will free all resources associated with an instance of
+LibGGIWmh.
+
+
+Return value
+------------
+
+`ggiWmhInit` returns `0` for OK, otherwise an error code.
+
+
+`ggiWmhExit` returns:
+
+`0`
+    after successfully cleaning up,
+
+`>0`
+    the number of 'open' `ggiWmhInit` calls, if there has been more than
+    one call to `ggiWmhInit`. As `ggiWmhInit` and `ggiWmhExit` must be
+    used in properly nested pairs, e.g. the first `ggiWmhExit` after two
+    `ggiWmhInit`s will return `1`.
+
+`<0`
+    error, especially if more `ggiWmhExit` calls have been done than
+    `ggiWmhInit` calls.
+
+
+`ggiWmhAttach` returns:
+
+`>=0`
+    the number LibGGIWmh has been attached to this visual, whereas
+    0 means the first time.
+
+`<0`
+    indicates an error.
+
+
+`ggiWmhDetach` returns:
+
+`0`
+    after successfully cleaning up,
+
+`>0`
+    the number of 'open' `ggiWmhAttach` calls, if there has been more than
+    one call to `ggiWmhAttach`. As `ggiWmhAttach` and `ggiWmhDetach` must be
+    used in properly nested pairs, e.g. the first `ggiWmhDetach` after two
+    `ggiWmhInit`s will return `1`.
+
+`<0`
+    error, especially if more `ggiWmhDetach` calls have been done than
+    `ggiWmhAttach` calls.
+
+
+Examples
+--------
+
+::
+
+  ggi_visual_t vis;
+
+  ggiInit();
+  ggiWmhInit();
+  vis = ggiOpen(NULL);
+  ggiWmhAttach(vis);
+
+  /* ... */
+
+  ggiWmhDetach(vis);
+  ggiWmhExit();
+  ggiExit();
+
+
+
+Moving and Resizing Windows
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. manpage:: 3 ggiWmhMove ggiWmhGetPos ggiWmhResize ggiWmhGetSize ggiWmhAllowResize
+
+
+Synopsis
+--------
+
+::
+
+  #include <ggi/wmh.>
+
+  int ggiWmhMove(ggi_visual_t vis, int x, int y);
+
+  int ggiWmhGetPos(ggi_visual_t vis, int *x, int *y);
+
+  int ggiWmhResize(ggi_visual_t vis, int x, int y);
+
+  int ggiWmhGetSize(ggi_visual_t vis, int *x, int *y);
+
+  int ggiWmhAllowResize(ggi_visual_t vis,int xmin,int ymin,
+                        int xmax,int ymax,int xstep,int ystep);
+
+  int ggiWmhMaximize(ggi_visual_t vis,int xperc,int yperc);
+
+
+Description
+-----------
+
+`ggiWmhMove` moves the window to the specified x,y position, where
+x,y specifies the top-left corner.
+
+`ggiWmhGetPos` returns the window position, whereas
+x,y specifies the top-left corner.
+
+`ggiWmhResize` resizes the window, whereas x,y specifies the
+new width and height.
+
+`ggiWmhGetSize` returns the window size, whereas x,y specifies
+the window width and height.
+
+`ggiWmhAllowResize` enables the window attributes to allow
+resizing. xmin, ymin specifies the minimized window width and height.
+xmax, ymax specifies the maximized window width and height.
+xstep, ystep specifies the resizing steps.
+
+`ggiWmhMaximize` maximizes the window. xperc is the horizontal
+percentage of the screen width and yperc is the vertical
+percentage of the screen height.
+
+
+Return values
+-------------
+
+All six return `0` for success and an error code on failure.
+
+
+See Also
+--------
+
+:man:`ggiWmhSetTitle(3)`
+
+
+
+Set the window title
+~~~~~~~~~~~~~~~~~~~~
+
+.. manpage:: 3 ggiWmhSetTitle
+
+
+Synopsis
+--------
+
+::
+
+  #include <ggi/wmh.>
+
+  int ggiWmhSetTitle(ggi_visual_t vis, const char *title);
+
+
+
+Description
+-----------
+
+`ggiWmhSetTitle` sets a new title to the window.
+
+
+Return value
+------------
+
+`ggiWmhSetTitle` returns `0` for success and an error code
+on failure.
+
+
+See Also
+--------
+
+:man:`ggiWmhMove(3)`
+
+
+
+Raising and lowering a window
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. manpage:: 3 ggiWmhZOrder
+
+
+Synopsis
+--------
+
+::
+
+  #include <ggi/wmh.h>
+
+  int ggiWmhZOrder(ggi_visual_t vis,enum ordercmd command);
+
+
+Description
+-----------
+
+`ggiWmhZOrder` raises windows up or lowers down as specified
+in the command arg:
+
+`ZO_TOP` raises the window to the top. It overlaps all windows,
+including non-GGI ones.
+
+`ZO_BOTTOM` puts the window to the bottom. All other windows,
+including non-GGI ones, overlap it.
+
+`ZO_ONE_UP`, `ZO_ONE_DOWN` raises or lowers the window one
+level up or down.
+
+
+
+Return value
+------------
+
+`ggiWmhZOrder` returns `0` for success and an error code
+on failure.
+
+
+
+Modify Icon handling
+~~~~~~~~~~~~~~~~~~~~
+
+.. manpage:: 3 ggiWmhIconify ggiWmhMoveIcon ggiWmhSetIconTitle
+
+
+Synopsis
+--------
+
+::
+
+  #include <ggi/wmh.>
+
+  int ggiWmhIconify      (ggi_visual_t vis,int icon);
+
+  int ggiWmhMoveIcon     (ggi_visual_t vis,int x,int y);
+
+  int ggiWmhSetIconTitle (ggi_visual_t vis, const char *title);
+
+
+Description
+-----------
+
+`ggiWmhIconfiy` switches the window into one of three different
+states: Normal, iconified and withdrawn (invisible).
+
+`ggiWmhMoveIcon` moves the icon to the position, where
+x,y specifies the top-left icon corner.
+
+`ggiWmhSetIconTitle` sets the name to be displayed in a window's
+icon.
+
+
+Return value
+------------
+
+All three functions return `0` for success and an error code
+on failure.

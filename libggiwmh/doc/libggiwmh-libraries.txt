@@ -1,0 +1,28 @@
+LibGGIWmh libraries and utilities
+=================================
+
+
+GGI extension for windowed targets
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. manpage:: 7 libggiwmh
+
+
+Description
+-----------
+
+`LibGGIWmh` means Lib for Window Manager Hints.
+
+`LibGGIWmh` handles stuff like moving, resizing and
+z-ordering Windows that happen to contain a GGI visual.
+
+
+It is safe to use it even on non-windowed targets.
+The ggiWmh* functions just fail in that case, where
+the failure indicates a NOOP.
+
+
+See Also
+--------
+
+:man:`libggi(7)`, :man:`ggiInit(3)`
