@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.5 2004/11/14 23:49:39 cegger Exp $
+/* $Id: init.c,v 1.6 2004/11/27 22:29:46 soyt Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -31,6 +31,7 @@
 
 #include "config.h"
 #include <ggi/internal/wmh.h>
+#include <ggi/internal/wmh_debug.h>
 
 /* Exported variables
  */
