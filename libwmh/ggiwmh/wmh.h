@@ -1,4 +1,4 @@
-/* $Id: misc.h,v 1.2 1999/05/31 21:16:27 marcus Exp $
+/* $Id: wmh.h,v 1.3 1999/06/08 00:38:20 marcus Exp $
 ******************************************************************************
 
    LibGGI WMH extension API header file
@@ -43,6 +43,7 @@ int ggiWmhDetach(ggi_visual_t vis);
  */
 int ggiWmhMove		(ggi_visual_t vis,int x,int y);
 int ggiWmhResize	(ggi_visual_t vis,int x,int y);
+int ggiWmhAllowResize	(ggi_visual_t vis,int xmin,int ymin,int xmax,int ymax,int xstep,int ystep);
 int ggiWmhMaximize	(ggi_visual_t vis,int xperc,int yperc);
 
 /* Set the window title

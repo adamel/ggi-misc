@@ -1,4 +1,4 @@
-/* $Id: stubs.c,v 1.1 1999/01/12 18:11:55 becka Exp $
+/* $Id: stubs.c,v 1.2 1999/01/12 20:06:30 becka Exp $
 ******************************************************************************
 
    Wmh extension stubs.
@@ -65,3 +65,5 @@ int ggiWmhMoveIcon	(ggi_visual_t vis,int x,int y)
 int ggiWmhSetIconTitle	(ggi_visual_t vis, const char *title)
 {	return LIBGGI_WMHEXT(vis)->seticontitle(vis,title); }
 
+int ggiWmhAllowResize	(ggi_visual_t vis,int xmin,int ymin,int xmax,int ymax,int xstep,int ystep)
+{	return LIBGGI_WMHEXT(vis)->allowresize(vis,xmin,ymin,xmax,ymax,xstep,ystep); }

@@ -1,4 +1,4 @@
-/* $Id:$
+/* $Id: xwmh.h,v 1.1 1999/06/08 00:41:10 marcus Exp $
 ******************************************************************************
 
    WMH extension - X sublib header
@@ -41,5 +41,6 @@ ggiwmhfunc_zorder	GGIwmh_x_zorder;
 ggiwmhfunc_iconify	GGIwmh_x_iconify;
 ggiwmhfunc_moveicon	GGIwmh_x_moveicon;
 ggiwmhfunc_seticontitle GGIwmh_x_seticontitle;
+ggiwmhfunc_allowresize	GGIwmh_x_allowresize;
 
 #endif /* _GGI_DISPLAY_XWMH_H */

@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.4 1999/05/23 23:27:15 marcus Exp $
+/* $Id: wmhtest.c,v 1.5 1999/06/07 23:34:58 marcus Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -95,6 +95,8 @@ int main(void)
 	ggiWmhSetTitle(vis,"This is LibWMH resizing !");
 	ggiWmhSetIconTitle(vis,"WMH Icon Title");
 
+	ggiWmhAllowResize(vis,1,1,2000,2000,10,10);
+
 	for (temp = 1; temp < height; temp+=10) { 
 		ggiWmhResize(vis, temp, temp);
 		ggiFlush(vis);
@@ -158,6 +160,11 @@ int main(void)
 	ggiFlush(vis);
 	if (ggiKbhit(vis)) goto cleanup;
 	sleep(1);
+
+	ggiWmhSetTitle(vis,"You may now manually resize between 300 and 600 pixels !");
+	ggiWmhAllowResize(vis,300,300,600,600,10,10);
+	ggiWmhResize(vis,300,300);
+	while(!ggiKbhit(vis));
 
   cleanup:
 	/* Detach extension from visual */

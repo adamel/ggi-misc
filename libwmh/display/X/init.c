@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.4 1999/06/08 00:41:10 marcus Exp $
+/* $Id: init.c,v 1.5 2000/05/17 21:29:35 becka Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -41,6 +41,7 @@ static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
 	priv->iconify  = GGIwmh_x_iconify;
 	priv->moveicon = GGIwmh_x_moveicon;
 	priv->seticontitle = GGIwmh_x_seticontitle;
+	priv->allowresize  = GGIwmh_x_allowresize;
 	
 	*dlret = GGI_DL_EXTENSION;
 	return 0;

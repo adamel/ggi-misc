@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.5 1999/06/08 00:38:20 marcus Exp $
+/* $Id: init.c,v 1.6 2000/05/17 21:29:35 becka Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -58,6 +58,7 @@ static void clearfuncs(ggiwmhext *ext)
 	ext->seticontitle	= (void *) dummyfunc;
 	ext->zorder		= (void *) dummyfunc;
 	ext->iconify		= (void *) dummyfunc;
+	ext->allowresize	= (void *) dummyfunc;
 }
 
 static int changed(ggi_visual_t vis,int whatchanged)

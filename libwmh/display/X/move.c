@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.2 1999/01/16 01:52:29 becka Exp $
+/* $Id: move.c,v 1.3 1999/06/08 00:41:10 marcus Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -49,6 +49,35 @@ int GGIwmh_x_resize(ggi_visual *vis,int x,int y)
 	ggLock(priv->x.xliblock);                                        
 	XResizeWindow(priv->x.display, priv->window, x, y);
         XSync(priv->x.display,0);
+	ggUnlock(priv->x.xliblock);
+
+	return 0;
+}
+
+int GGIwmh_x_allowresize(ggi_visual *vis, int xmin, int ymin,
+			 int xmax, int ymax, int xstep, int ystep)
+{
+	XSizeHints hints;
+	ggi_xwin_common *priv;                                                   
+	priv=LIBGGI_PRIVATE(vis);
+
+	if (xmin<1  || ymin<1  || xstep<1 || ystep<1 || 
+	    xmin>xmax || ymin>ymax ) return -1;
+
+	ggLock(priv->x.xliblock);
+
+	hints.flags=PMinSize|PMaxSize|PResizeInc;
+
+	hints.min_width =xmin;
+	hints.min_height=ymin;
+	hints.max_width =xmax;
+	hints.max_height=ymax;
+	hints.width_inc =xstep;
+	hints.height_inc=ystep;
+
+	XSetWMNormalHints(priv->x.display, priv->window, &hints);
+        XSync(priv->x.display,0);
+
 	ggUnlock(priv->x.xliblock);
 
 	return 0;
