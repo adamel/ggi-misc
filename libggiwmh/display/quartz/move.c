@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.6 2004/12/21 16:00:50 pekberg Exp $
+/* $Id: move.c,v 1.1 2004/12/30 16:04:52 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -53,7 +53,7 @@ static OSStatus _ggiwmh_getgeometry(ggi_visual *vis, Rect *bounds)
 	priv = QUARTZ_PRIV(vis);
 
 	/* kWindowContentRgn gets bounds w/o and,
-	 * kwindowStructureRgn gets bounds with window decoration
+	 * kWindowStructureRgn gets bounds with window decoration
 	 */
 	return GetWindowBounds(priv->theWindow, kWindowContentRgn, bounds);
 }
@@ -94,7 +94,10 @@ int GGIwmh_quartz_resize(ggi_visual *vis,int x,int y)
 	if (priv->fullscreen)
 		return GGI_ENOMATCH;
 
-	return GGI_ENOFUNC;
+	SizeWindow(priv->theWindow, x, y, 1);
+	GGI_quartz_updateWindowContext(vis);
+
+	return GGI_OK;
 }
 
 int GGIwmh_quartz_allowresize(ggi_visual *vis, int xmin, int ymin,
