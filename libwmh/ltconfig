@@ -377,6 +377,9 @@ if test -n "$cache_file" && test -r "$cache_file"; then
   . $cache_file
 fi
 
+# Check if cross compiling
+cross_compiling=$ac_cv_prog_cc_cross
+
 if (echo "testing\c"; echo 1,2,3) | grep c >/dev/null; then
   # Stardent Vistra SVR4 grep lacks -e, says ghazi@caip.rutgers.edu.
   if (echo -n testing; echo 1,2,3) | sed s/-n/xn/ | grep xn >/dev/null; then
@@ -1999,7 +2002,13 @@ linux-gnu*)
   else
     # Only the GNU ld.so supports shared libraries on MkLinux.
     case "$host_cpu" in
-    powerpc*) dynamic_linker=no ;;
+    powerpc*)
+      if test "$cross_compiling" = yes; then
+	dynamic_linker='Linux ld.so'
+      else
+        dynamic_linker=no
+      fi
+      ;;
     *) dynamic_linker='Linux ld.so' ;;
     esac
   fi
