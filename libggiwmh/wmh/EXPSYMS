@@ -1,9 +1,8 @@
+_WmhID
 ggiWmhInit
 ggiWmhExit
-
 ggiWmhAttach
 ggiWmhDetach
-
 ggiWmhMove
 ggiWmhResize
 ggiWmhGetPos
@@ -14,5 +13,4 @@ ggiWmhZOrder
 ggiWmhIconify
 ggiWmhMoveIcon
 ggiWmhSetIconTitle
-
-_WmhID
+ggiWmhAllowResize
