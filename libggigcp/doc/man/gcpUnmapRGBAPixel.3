@@ -1,4 +1,4 @@
-.TH "gcpUnmapRGBAPixel" 3 "2004-11-17" "libggigcp-current" GGI
+.TH "gcpUnmapRGBAPixel" 3 "2004-10-18" "libggigcp-0.9.x" GGI
 .SH NAME
 \fBgcpUnmapRGBAPixel\fR, \fBgcpUnpackRGBAPixels\fR, \fBgcpUnmapYUVPixel\fR, \fBgcpUnpackYUVPixels\fR, \fBgcpUnmapCMYKPixel\fR, \fBgcpUnpackCMYKPixels\fR, \fBgcpUnmapHSVPixel\fR, \fBgcpUnpackHSVPixels\fR, \fBgcpUnmapYCCPixel\fR, \fBgcpUnpackYCCPixels\fR : Convert from gcp_pixel(s) to gcp_*colors(s)
 .SH SYNOPSIS
@@ -33,18 +33,18 @@ int gcpUnpackYCCPixels(ggi_visual_t vis,
 .fi
 
 .SH DESCRIPTION
-\fBgcpUnmap*Pixel\fR gets the color associated with the given pixelvalue.
+\fBggiUnmap*Pixel\fR gets the color associated with the given pixelvalue.
 
-\fBgcpUnpack*Pixels\fR converts the pixelvalues in \fIbuf\fR to individual
-elements of \fIcols\fR.  This function may be used to convert buffers
+\fBggiUnpackPixels\fR converts the pixelvalues in \fBbuf\fR to individual
+elements of \fBcols\fR.  This function may be used to convert buffers
 output by the \fBggiGet{HLine,VLine,Box}\fR functions from the pixelvalue
 representation to their actual colors as defined by \fBgcp_color(3)\fR.
 
 Try to cache the results of color lookups in your application for
 efficiency purposes.
 .SH RETURN VALUE
-\fBgcpUnmap*Pixel\fR and \fBgcpUnpack*Pixels\fR return \fB0\fR
-for OK, otherwise an \fBggi-error(3)\fR code.
+\fBggiUnmapPixel\fR and \fBggiUnpackPixels\fR returns \fB0\fR
+for OK, otherwise an error code.
 .SH SEE ALSO
 \fBgcp_color(3)\fR, \fBgcp_pixel(3)\fR,
 
@@ -53,4 +53,3 @@ for OK, otherwise an \fBggi-error(3)\fR code.
 \fBgcpMapCMYKColor(3)\fR, \fBgcpPackCMYKColors(3)\fR,
 \fBgcpMapHSVColor(3)\fR, \fBgcpPackHSVColors(3)\fR,
 \fBgcpMapYCCColor(3)\fR, \fBgcpPackYCCColors(3)\fR
-\fBggiGetBox(3)\fR, \fBggiGetHLine(3)\fR, \fBggiGetVLine(3)\fR

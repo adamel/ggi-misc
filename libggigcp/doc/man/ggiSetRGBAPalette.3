@@ -1,0 +1,57 @@
+.TH "ggiSetRGBAPalette" 3 "2004-10-18" "libggigcp-0.9.x" GGI
+.SH NAME
+\fBggiSetRGBAPalette\fR, \fBggiGetRGBAPalette\fR, \fBggiSetYUVPalette\fR, \fBggiGetYUVPalette\fR, \fBggiSetCMYKPalette\fR, \fBggiGetCMYKPalette\fR, \fBggiSetHSVPalette\fR, \fBggiGetHSVPalette\fR, \fBggiSetYCCPalette\fR, \fBggiGetYCCPalette\fR : Manipulate the palette of a visual
+.SH SYNOPSIS
+.nb
+.nf
+#include <ggi/gcp.h>
+
+int gcpGetRGBAPalette(ggi_visual_t vis,
+              int s,int len,gcp_RGBAcolor *cmap);
+int gcpSetRGBAPalette(ggi_visual_t vis,
+              int s,int len,gcp_RGBAcolor *cmap);
+
+int gcpGetYUVPalette(ggi_visual_t vis,
+              int s,int len,gcp_YUVcolor *cmap);
+int gcpSetYUVPalette(ggi_visual_t vis,
+              int s,int len,gcp_YUVcolor *cmap);
+
+int gcpGetCMYKPalette(ggi_visual_t vis,
+              int s,int len,gcp_CMYKcolor *cmap);
+int gcpSetCMYKPalette(ggi_visual_t vis,
+              int s,int len,gcp_CMYKcolor *cmap);
+
+int gcpGetHSVPalette(ggi_visual_t vis,
+              int s,int len,gcp_HSVcolor *cmap);
+int gcpSetHSVPalette(ggi_visual_t vis,
+              int s,int len,gcp_HSVcolor *cmap);
+
+int gcpGetYCCPalette(ggi_visual_t vis,
+              int s,int len,gcp_YCCcolor *cmap);
+int gcpSetYCCPalette(ggi_visual_t vis,
+              int s,int len,gcp_YCCcolor *cmap);
+.fi
+
+.SH DESCRIPTION
+LibGGI visuals in \fBGT_PALETTE\fR mode map all pixelvalues to the
+corresponding \fBgcp_color\fR entry in the visual's palette.
+
+\fBggiSet*Palette\fR sets a range of palette values of length \fBlen\fR,
+starting at index number \fBs\fR.  The index can be
+\fBGCP_PALETTE_DONTCARE\fR to indicate that the palette can be
+installed anywhere in the CLUT.  This allows optimized use in
+windowing environments (to minimize color flashing between windows)
+and should be used if possible.
+
+\fBggiGet*Palette\fR copies the specified colors (starting from \fBs\fR, for
+\fBlen\fR colors) from the visual's palette to the array pointed by
+\fBcmap\fR.
+.SH RETURN VALUE
+\fBggiSet*Palette\fR returns the number of the first entry changed.
+\fB<0\fR indicate error.
+
+\fBggiGet*Palette\fR returns \fB0\fR for OK, otherwise an error code. When
+called with len=0 this function will not automatically succeed, but
+the return code will indicate whether there is a readable CLUT.
+.SH SEE ALSO
+\fBgcpSetColorfulPalette(3)\fR
