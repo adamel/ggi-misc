@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.3 2004/10/27 10:21:22 pekberg Exp $
+/* $Id$
 ******************************************************************************
 
    Wmh extension initialization.
@@ -68,7 +68,7 @@ const char *ggiWmhGetConfDir(void)
    We use this to reset the function pointers */
 static int dummyfunc(void)
 {
-	return -1;
+	return GGI_ENOFUNC;
 }	/* dummyfunc */
 
 /*-* Reset all function pointers to dummyfunc */
@@ -179,7 +179,7 @@ int ggiWmhExit(void)
 {
 	int rc;
     
-	if (!_WmhLibIsUp) return -1;
+	if (!_WmhLibIsUp) return GGI_ENOTALLOC;
 
 	if (_WmhLibIsUp > 1) {
 		/* Exit only at last call */
