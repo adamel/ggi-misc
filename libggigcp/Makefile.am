@@ -7,4 +7,4 @@ ggiconfdata_DATA = libggigcp.conf
 
 DISTCLEANFILES = libggigcp.conf
 
-EXTRA_DIST = autogen.sh checkversion.sh
+EXTRA_DIST = autogen.sh checkversion.sh genlibtool genlibtool.in
