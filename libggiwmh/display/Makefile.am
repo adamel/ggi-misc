@@ -1,3 +1,3 @@
 SUBDIRS = @DISPLAYSUBDIRS@
 
-DIST_SUBDIRS = directx pseudo_stubs X
+DIST_SUBDIRS = directx quartz pseudo_stubs X
