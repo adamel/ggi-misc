@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.5 1999/06/08 00:27:34 marcus Exp $
+dnl $Id: configure.in,v 1.6 1999/06/16 21:53:36 marcus Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.13)
@@ -17,7 +17,6 @@ dnl Set some defaults
 PATHTAG="pAtHTAg"
 TAGLEN="7"
 wmh_conffile="libggiwmh.conf"
-DLLEXT="so"
 
 use_debug="yes"
 
@@ -82,6 +81,8 @@ dnl Checks for typedefs, structures, and compiler characteristics.
 AC_C_CONST
 AC_C_INLINE
 
+GGI_DLLEXT
+
 
 dnl ========================================================================
 dnl Checks for library functions.
@@ -141,8 +142,6 @@ fi
 
 dnl ========================================================================
 dnl Write output
-
-AC_SUBST(DLLEXT)
 
 AC_SUBST(DISPLAYSUBDIRS)
 
