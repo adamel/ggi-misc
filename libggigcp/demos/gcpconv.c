@@ -25,7 +25,7 @@
 #include <ggi/gcp.h>
 
 
-void do_demo(ggi_visual_t vis)
+static void do_demo(ggi_visual_t vis)
 {
 
 	gcp_RGBAcolor rgba;

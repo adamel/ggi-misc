@@ -32,7 +32,7 @@
 #define MID(x,y,z)	MAX((x), MIN((y), (z)))
 
 
-void do_demo(ggi_visual_t vis)
+static void do_demo(ggi_visual_t vis)
 {
 	int x,y;
 	int dx,dy;

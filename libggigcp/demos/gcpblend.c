@@ -26,7 +26,7 @@
 #include <ggi/gcp.h>
 
 
-void do_demo(ggi_visual_t vis)
+static void do_demo(ggi_visual_t vis)
 {
 	int i,j;
 
@@ -138,7 +138,8 @@ void do_demo(ggi_visual_t vis)
 
 	for (i = 0, j = 0; i < 200; i++) {
 		j = (int)((ggi_float)(i / 200.0f) * 65536);
-		blend_pixel = gcpBlendColor(vis, &col1_pixel, &col2_pixel, j);
+		blend_pixel = gcpBlendColor(vis, &col1_pixel,
+					&col2_pixel, (uint16)(j));
 
 #if 0
 		printf("alpha: %i, blend_pixel: %i\n", j, blend_pixel);
@@ -160,7 +161,8 @@ void do_demo(ggi_visual_t vis)
 
 	for (i = 0, j = 0; i < 200; i++) {
 		j = (int)((ggi_float)(i / 200.0f) * 65536);
-		blend_pixel = gcpBlendColor(vis, &col2_pixel, &col3_pixel, j);
+		blend_pixel = gcpBlendColor(vis, &col2_pixel,
+					&col3_pixel, (uint16)(j));
 
 #if 0
 		printf("alpha: %i, blend_pixel: %i\n", j, blend_pixel);
@@ -181,7 +183,8 @@ void do_demo(ggi_visual_t vis)
 
 	for (i = 0, j = 0; i < 200; i++) {
 		j = (int)((ggi_float)(i / 200.0f) * 65536);
-		blend_pixel = gcpBlendColor(vis, &col3_pixel, &col1_pixel, j);
+		blend_pixel = gcpBlendColor(vis, &col3_pixel,
+					&col1_pixel, (uint16)(j));
 
 #if 0
 		printf("alpha: %i, blend_pixel: %i\n", j, blend_pixel);
