@@ -195,12 +195,7 @@ void do_demo(ggi_visual_t vis)
 	}	/* for */
 
 
-	if (ggiGetc(vis)) goto exit;
-
-
-exit:
-
-
+	ggiGetc(vis);
 }	/* do_demo */
 
 
