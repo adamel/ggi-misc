@@ -47,11 +47,8 @@ dnl This isn't a problem during the build because libtool is always used.
 dnl Wish I could use $LIBTOOL, but it is written for Makefile use.
 save_CC="$CC"
 CC="$SHELL ./libtool $CC"
-save_LDFLAGS="$LDFLAGS"
-LDFLAGS="$LDFLAGS -lgg $THREADLIBS"
 AC_CHECK_LIB(ggi,ggiInit,foo=bar,ggi_missing_part=yes)
 CC="$save_CC"
-LDFLAGS="$save_LDFLAGS"
 
 if test "$ac_cv_header_ggi_ggi_h" != "yes" -o \
 	"$ggi_missing_part" = "yes" ; then
