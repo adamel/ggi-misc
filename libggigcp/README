@@ -1,0 +1,22 @@
+		============================	Updated:
+	        LibGCP EXTENSION README FILE	20010815
+		============================
+
+Introduction
+============
+
+LibGCP is a generic color and palette management extension. It supports
+conversion between different color spaces such as RGBA, YUV, HSV and CMYK.
+Furthermore it supports a generic color-blending, which can also be used
+for transluency effects.
+
+GGI resources
+=============
+
+Web site: http://www.ggi-project.org/
+FTP site: ftp://ftp.ggi-project.org/pub/ggi
+
+Maintainers
+===========
+
+	Christoph Egger		Christoph_Egger@t-online.de

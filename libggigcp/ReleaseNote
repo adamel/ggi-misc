@@ -1,0 +1,13 @@
+version: 0.8
+date: 2001-08-15
+http:
+ftp://ggi.sourceforge.net/pub/ggi/extensions/libgcp-0.8.tar.bz2
+
+New in 0.8:
+
+    * couple of bugfixes (YUV and other stuff conversion works now)
+    * added Kodak's PhotoCD colorspace (YCC)
+    * added luminance calculation from any color
+
+It requires libggi 2beta4 or newer to work properly. See the TODO-file for
+known issues to solve.
