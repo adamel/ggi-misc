@@ -1,0 +1,54 @@
+.TH "gcpMapRGBAColor" 3 "2004-10-15" "libggigcp-current" GGI
+.SH NAME
+\fBgcpMapRGBAColor\fR, \fBgcpPackRGBAColors\fR, \fBgcpMapYUVColor\fR, \fBgcpPackYUVColors\fR, \fBgcpMapCMYKColor\fR, \fBgcpPackCMYKColors\fR, \fBgcpMapHSVColor\fR, \fBgcpPackHSVColors\fR, \fBgcpMapYCCColor\fR, \fBgcpPackYCCColors\fR : Convert from gcp_*color(s) to gcp_pixel(s)
+.SH SYNOPSIS
+.nb
+.nf
+#include <ggi/gcp.h>
+
+gcp_pixel gcpMapRGBAColor(ggi_visual_t vis,
+              gcp_RGBAcolor *col);
+int gcpPackRGBAColors(ggi_visual_t vis,
+              void *buf,gcp_RGBAcolor *cols,int len);
+
+gcp_pixel gcpMapYUVColor(ggi_visual_t vis,
+              gcp_YUVcolor *col);
+int gcpPackYUVColors(ggi_visual_t vis,
+              void *buf,gcp_YUVcolor *cols,int len);
+
+gcp_pixel gcpMapCMYKColor(ggi_visual_t vis,
+              gcp_CMYKcolor *col);
+int gcpPackCMYKColors(ggi_visual_t vis,
+              void *buf,gcp_CMYKcolor *cols,int len);
+
+gcp_pixel gcpMapHSVColor(ggi_visual_t vis,
+              gcp_HSVcolor *col);
+int gcpPackHSVColors(ggi_visual_t vis,
+              void *buf,gcp_HSVcolor *cols,int len);
+
+gcp_pixel gcpMapYCCColor(ggi_visual_t vis,
+              gcp_YCCcolor *col);
+int gcpPackYCCColors(ggi_visual_t vis,
+              void *buf,gcp_YCCcolor *cols,int len);
+.fi
+
+.SH DESCRIPTION
+\fBgcpMap*Color\fR gets the pixelvalue for the given color.
+
+\fBggiPack*Colors\fR converts the colors in \fBcols\fR to pixelvalues in
+\fBbuf\fR.  The output from this function is suitable for input to the
+\fBggiPut{HLine,VLine,Box}\fR functions.
+
+Try to cache the results of color lookups in your application for
+efficiency purposes.
+.SH RETURN VALUE
+\fBgcpMap*Color\fR returns a \fBgcp_pixel(3)\fR.
+
+\fBggiPackColors\fR returns \fB0\fR for OK, otherwise an error code.
+.SH SEE ALSO
+\fBgcp_color(3)\fR, \fBgcp_pixel(3)\fR,
+\fBgcpUnmapRGBAPixel(3)\fR, \fBcpUnpackRGBAPixels(3)\fR,
+\fBgcpUnmapYUVPixel(3)\fR, \fBcpUnpackYUVPixels(3)\fR,
+\fBgcpUnmapCMYKPixel(3)\fR, \fBcpUnpackCMYKPixels(3)\fR,
+\fBgcpUnmapHSVPixel(3)\fR, \fBcpUnpackHSVPixels(3)\fR,
+\fBgcpUnmapYCCPixel(3)\fR, \fBcpUnpackYCCPixels(3)\fR

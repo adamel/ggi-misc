@@ -1,0 +1,18 @@
+.TH "gcpBlendColor" 3 "2004-10-15" "libggigcp-current" GGI
+.SH NAME
+\fBgcpBlendColor\fR : Color blending
+.SH SYNOPSIS
+.nb
+.nf
+#include <ggi/gcp.h>
+
+gcp_pixel gcpBlendColor(ggi_visual_t vis,
+              const gcp_pixel *pix1, const gcp_pixel *pix2, uint16 alpha);
+.fi
+
+.SH DESCRIPTION
+\fBgcpBlendColor\fR blends pix2 over pix1 with the translucency alpha, with
+pix1 as the background, pix2 the forground. \fBalpha\fR is a 16bit translucency
+channel.
+.SH RETURN VALUE
+\fBgcpBlendColor\fR returns the resulting \fBgcp_pixel\fR value.

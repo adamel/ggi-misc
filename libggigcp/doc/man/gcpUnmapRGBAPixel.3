@@ -1,0 +1,55 @@
+.TH "gcpUnmapRGBAPixel" 3 "2004-10-15" "libggigcp-current" GGI
+.SH NAME
+\fBgcpUnmapRGBAPixel\fR, \fBgcpUnpackRGBAPixels\fR, \fBgcpUnmapYUVPixel\fR, \fBgcpUnpackYUVPixels\fR, \fBgcpUnmapCMYKPixel\fR, \fBgcpUnpackCMYKPixels\fR, \fBgcpUnmapHSVPixel\fR, \fBgcpUnpackHSVPixels\fR, \fBgcpUnmapYCCPixel\fR, \fBgcpUnpackYCCPixels\fR : Convert from gcp_pixel(s) to gcp_*colors(s)
+.SH SYNOPSIS
+.nb
+.nf
+#include <ggi/gcp.h>
+
+int gcpUnmapRGBAPixel(ggi_visual_t vis,
+              gcp_pixel pixel,gcp_RGBAcolor *col);
+int gcpUnpackRGBAPixels(ggi_visual_t vis,
+              void *buf,gcp_RGBAcolor *cols,int len);
+
+int gcpUnmapYUVPixel(ggi_visual_t vis,
+              gcp_pixel pixel, gcp_YUVcolor *col);
+int gcpUnpackYUVPixels(ggi_visual_t vis,
+              void *buf,gcp_YUVcolor *cols,int len);
+
+int gcpUnmapCMYKPixel(ggi_visual_t vis,
+              gcp_pixel pixel, gcp_CMYKcolor *col);
+int gcpUnpackCMYKPixels(ggi_visual_t vis,
+              void *buf,gcp_CMYKcolor *cols,int len);
+
+int gcpUnmapHSVPixel(ggi_visual_t vis,
+              gcp_pixel pixel, gcp_HSVcolor *col);
+int gcpUnpackHSVPixels(ggi_visual_t vis,
+              void *buf,gcp_HSVcolor *cols,int len);
+
+int gcpUnmapYCCPixel(ggi_visual_t vis,
+              gcp_pixel pixel, gcp_YCCcolor *col);
+int gcpUnpackYCCPixels(ggi_visual_t vis,
+              void *buf,gcp_YCCcolor *cols,int len);
+.fi
+
+.SH DESCRIPTION
+\fBggiUnmap*Pixel\fR gets the color associated with the given pixelvalue.
+
+\fBggiUnpackPixels\fR converts the pixelvalues in \fBbuf\fR to individual
+elements of \fBcols\fR.  This function may be used to convert buffers
+output by the \fBggiGet{HLine,VLine,Box}\fR functions from the pixelvalue
+representation to their actual colors as defined by \fBgcp_color(3)\fR.
+
+Try to cache the results of color lookups in your application for
+efficiency purposes.
+.SH RETURN VALUE
+\fBggiUnmapPixel\fR and \fBggiUnpackPixels\fR returns \fB0\fR
+for OK, otherwise an error code.
+.SH SEE ALSO
+\fBgcp_color(3)\fR, \fBgcp_pixel(3)\fR,
+
+\fBgcpMapRGBAColor(3)\fR, \fBgcpPackRGBAColors(3)\fR,
+\fBgcpMapYUVColor(3)\fR, \fBgcpPackYUVColors(3)\fR,
+\fBgcpMapCMYKColor(3)\fR, \fBgcpPackCMYKColors(3)\fR,
+\fBgcpMapHSVColor(3)\fR, \fBgcpPackHSVColors(3)\fR,
+\fBgcpMapYCCColor(3)\fR, \fBgcpPackYCCColors(3)\fR

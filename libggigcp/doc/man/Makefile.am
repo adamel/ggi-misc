@@ -1,14 +1,69 @@
 man_MANS = \
  gcpAttach.3	\
+ gcpBlendColor.3	\
  gcpDetach.3	\
  gcpExit.3	\
+ gcpGetIntensity.3	\
+ gcpGetLuminance.3	\
  gcpInit.3	\
+ gcpMapCMYKColor.3	\
+ gcpMapHSVColor.3	\
+ gcpMapRGBAColor.3	\
+ gcpMapYCCColor.3	\
+ gcpMapYUVColor.3	\
+ gcpPackCMYKColors.3	\
+ gcpPackHSVColors.3	\
+ gcpPackRGBAColors.3	\
+ gcpPackYCCColors.3	\
+ gcpPackYUVColors.3	\
+ gcpSetColorfulPalette.3	\
+ gcpSetIntensity.3	\
+ gcpUnmapCMYKPixel.3	\
+ gcpUnmapHSVPixel.3	\
+ gcpUnmapRGBAPixel.3	\
+ gcpUnmapYCCPixel.3	\
+ gcpUnmapYUVPixel.3	\
+ gcpUnpackCMYKPixels.3	\
+ gcpUnpackHSVPixels.3	\
+ gcpUnpackRGBAPixels.3	\
+ gcpUnpackYCCPixels.3	\
+ gcpUnpackYUVPixels.3	\
  gcp_CMYKcolor.3	\
  gcp_HSVcolor.3	\
  gcp_RGBA_color.3	\
  gcp_YCCcolor.3	\
  gcp_YUVcolor.3	\
  gcp_pixel.3	\
+ ggiGetCMYKGamma.3	\
+ ggiGetCMYKGammaMap.3	\
+ ggiGetCMYKPalette.3	\
+ ggiGetHSVGamma.3	\
+ ggiGetHSVGammaMap.3	\
+ ggiGetHSVPalette.3	\
+ ggiGetRGBAGamma.3	\
+ ggiGetRGBAGammaMap.3	\
+ ggiGetRGBAPalette.3	\
+ ggiGetYCCGamma.3	\
+ ggiGetYCCGammaMap.3	\
+ ggiGetYCCPalette.3	\
+ ggiGetYUVGamma.3	\
+ ggiGetYUVGammaMap.3	\
+ ggiGetYUVPalette.3	\
+ ggiSetCMYKGamma.3	\
+ ggiSetCMYKGammaMap.3	\
+ ggiSetCMYKPalette.3	\
+ ggiSetHSVGamma.3	\
+ ggiSetHSVGammaMap.3	\
+ ggiSetHSVPalette.3	\
+ ggiSetRGBAGamma.3	\
+ ggiSetRGBAGammaMap.3	\
+ ggiSetRGBAPalette.3	\
+ ggiSetYCCGamma.3	\
+ ggiSetYCCGammaMap.3	\
+ ggiSetYCCPalette.3	\
+ ggiSetYUVGamma.3	\
+ ggiSetYUVGammaMap.3	\
+ ggiSetYUVPalette.3	\
  libggigcp.7	
 
 

@@ -1,0 +1,28 @@
+.TH "gcpSetColorfulPalette" 3 "2004-10-15" "libggigcp-current" GGI
+.SH NAME
+\fBgcpSetColorfulPalette\fR : Set a palette with a full range of all colors
+.SH SYNOPSIS
+.nb
+.nf
+#include <ggi/gcp.h>
+
+int gcpSetColorfulPalette(ggi_visual_t vis);
+.fi
+
+.SH DESCRIPTION
+LibGGIGCP guarantees that there will be a default palette when a
+palettized mode is set.  What this default is, however, dependent
+on the visual.  For example, the X target deliberately avoids setting
+all colors to avoid color-flashing when moving between windows.
+
+Applications that want to ensure that they have a full scale of all
+colors can call \fBgcpSetColorfulPalette\fR after mode set.  This function
+uses a smarter color allocation scheme, causing good colors but still
+minimal flashing in windowed targets.
+.SH RETURN VALUE
+\fBgcpSetColorfulPalette\fR returns the number of the first entry changed.
+\fB<0\fR indicate error.
+.SH SEE ALSO
+\fBggiSetRGBAPalette(3)\fR, \fBggiSetYUVPalette(3)\fR,
+\fBggiSetCMYKPalette(3)\fR, \fBggiSetHSVPalette(3)\fR,
+\fBggiSetYCCPalette(3)\fR

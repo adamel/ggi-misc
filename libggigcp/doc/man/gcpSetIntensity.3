@@ -1,0 +1,25 @@
+.TH "gcpSetIntensity" 3 "2004-10-15" "libggigcp-current" GGI
+.SH NAME
+\fBgcpSetIntensity\fR, \fBgcpGetIntensity\fR : Manipulate Lightning
+.SH SYNOPSIS
+.nb
+.nf
+#include <ggi/gcp.h>
+
+gcp_pixel gcpSetIntensity(ggi_visual_t vis,
+              const gcp_pixel *pix1, const gcp_pixel *light_color);
+gcp_pixel gcpGetIntensity(ggi_visual_t vis,
+              const gcp_pixel *pix1, const gcp_pixel *pix2);
+.fi
+
+.SH DESCRIPTION
+\fBgcpSetIntensity\fR sets the intensity for a \fBgcp_pixel\fR.
+
+\fBgcpGetIntensity\fR extracts the intensity of a \fBgcp_pixel\fR.
+.SH RETURN VALUE
+\fBgcpSetIntensity\fR returns a \fBgcp_pixel\fR with the new light itensity.
+
+\fBgcpGetIntensity\fR returns a \fBgcp_pixel\fR, that corresponds the \fBlight_color\fR
+argument of \fBgcpSetIntensity\fR. The \fBpix1\fR is the same 'basecolor'
+passed to \fBgcpSetIntensity\fR and \fBpix2\fR corresponds the return value of
+\fBgcpSetIntensity\fR.
