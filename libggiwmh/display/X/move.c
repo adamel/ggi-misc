@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.2 2001/06/27 13:09:05 ggibecka Exp $
+/* $Id: move.c,v 1.3 2002/12/08 01:56:52 skids Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -98,7 +98,7 @@ int GGIwmh_x_allowresize(ggi_visual *vis, int xmin, int ymin,
 	ggi_x_priv *priv;                                                   
 	priv=LIBGGI_PRIVATE(vis);
 
-	if (xmin<1  || ymin<1  || xstep<1 || ystep<1 || 
+	if (xmin<0  || ymin<0  || xstep<1 || ystep<1 || 
 	    xmin>xmax || ymin>ymax ) return -1;
 
 	ggLock(priv->xliblock);
