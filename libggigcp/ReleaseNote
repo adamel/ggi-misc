@@ -1,7 +1,12 @@
-version: 0.8.1
-date: 2002-11-17
-http://ggi.sourceforge.net/ftpdata/extensions/libgcp-0.8.1.tar.bz2
-ftp://ftp.ggi-project.org/pub/ggi/extensions/libgcp/libgcp-0.8.1.tar.bz2
+version: 0.8.2
+date: 2002-12-10
+http://ggi.sourceforge.net/ftpdata/extensions/libgcp-0.8.2.tar.bz2
+ftp://ftp.ggi-project.org/pub/ggi/extensions/libgcp/libgcp-0.8.2.tar.bz2
+
+New in 0.8.2:
+
+    * more compiling/linking fixes found on Darwin
+    * buildsystem fixes and cleanups
 
 New in 0.8.1:
 
