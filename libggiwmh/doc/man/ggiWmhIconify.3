@@ -1,4 +1,4 @@
-.TH "ggiWmhIconify" 3 "2004-11-17" "libggiwmh-0.2.x" GGI
+.TH "ggiWmhIconify" 3 "2004-12-06" "libggiwmh-0.2.x" GGI
 .SH NAME
 \fBggiWmhIconify\fR, \fBggiWmhMoveIcon\fR, \fBggiWmhSetIconTitle\fR : Modify Icon handling
 .SH SYNOPSIS
@@ -14,11 +14,17 @@ int ggiWmhSetIconTitle (ggi_visual_t vis, const char *title);
 .fi
 
 .SH DESCRIPTION
-\fBggiWmhIconfiy\fR switches the window into one of three different
-states: Normal, iconified and withdrawn (invisible).
+\fBggiWmhIconify\fR switches the window into one of three different
+states according to the \fIicon\fR argument:
+.RS
+\fBGGI_WMH_MAPSTATE_NORMAL\fR: Normal state.
 
+\fBGGI_WMH_MAPSTATE_ICON\fR: Iconified state.
+
+\fBGGI_WMH_MAPSTATE_WITHDRAWN\fR: Withdrawn state (invisible).
+.RE
 \fBggiWmhMoveIcon\fR moves the icon to the position, where
-\fIx\fR,:p:\fBy\fR specifies the top-left icon corner.
+\fIx\fR, \fIy\fR specifies the top-left icon corner.
 
 \fBggiWmhSetIconTitle\fR sets the name to be displayed in a window's
 icon.

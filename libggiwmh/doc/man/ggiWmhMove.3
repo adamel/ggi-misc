@@ -1,6 +1,6 @@
-.TH "ggiWmhMove" 3 "2004-11-17" "libggiwmh-0.2.x" GGI
+.TH "ggiWmhMove" 3 "2004-12-06" "libggiwmh-0.2.x" GGI
 .SH NAME
-\fBggiWmhMove\fR, \fBggiWmhGetPos\fR, \fBggiWmhResize\fR, \fBggiWmhGetSize\fR, \fBggiWmhAllowResize\fR : Moving and Resizing Windows
+\fBggiWmhMove\fR, \fBggiWmhGetPos\fR, \fBggiWmhResize\fR, \fBggiWmhGetSize\fR, \fBggiWmhAllowResize\fR, \fBggiWmhMaximize\fR : Moving and Resizing Windows
 .SH SYNOPSIS
 .nb
 .nf
@@ -21,16 +21,16 @@ int ggiWmhMaximize(ggi_visual_t vis,int xperc,int yperc);
 .fi
 
 .SH DESCRIPTION
-\fBggiWmhMove\fR moves the window to the specified \fIx\fR,:p:\fBy\fR position, where
+\fBggiWmhMove\fR moves the window to the specified \fIx\fR, \fIy\fR position, where
 \fIx\fR,:p:\fBy\fR specifies the top-left corner.
 
 \fBggiWmhGetPos\fR returns the window position, whereas
-\fIx\fR,:p:\fBy\fR specifies the top-left corner.
+\fIx\fR, \fIy\fR specifies the top-left corner.
 
-\fBggiWmhResize\fR resizes the window, whereas \fIx\fR,:p:\fBy\fR specifies the
+\fBggiWmhResize\fR resizes the window, whereas \fIx\fR, \fIy\fR specifies the
 new width and height.
 
-\fBggiWmhGetSize\fR returns the window size, whereas \fIx\fR,:p:\fBy\fR specifies
+\fBggiWmhGetSize\fR returns the window size, whereas \fIx\fR, \fIy\fR specifies
 the window width and height.
 
 \fBggiWmhAllowResize\fR enables the window attributes to allow

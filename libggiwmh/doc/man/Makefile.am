@@ -8,6 +8,7 @@ man_MANS = \
            ggiWmhResize.3 \
            ggiWmhGetSize.3 \
            ggiWmhAllowResize.3 \
+           ggiWmhMaximize.3 \
            ggiWmhSetTitle.3 \
            ggiWmhZOrder.3 \
            ggiWmhIconify.3 \
