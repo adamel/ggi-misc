@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.8 2000/05/27 22:32:38 marcus Exp $
+/* $Id: init.c,v 1.1.1.1 2001/04/22 19:00:38 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -52,6 +52,8 @@ static void clearfuncs(ggiwmhext *ext)
 {
 	ext->move		= (void *) dummyfunc;
 	ext->resize		= (void *) dummyfunc;
+	ext->getpos		= (void *) dummyfunc;
+	ext->getsize		= (void *) dummyfunc;
 	ext->maximize		= (void *) dummyfunc;
 	ext->moveicon		= (void *) dummyfunc;
 	ext->settitle		= (void *) dummyfunc;

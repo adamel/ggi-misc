@@ -6,6 +6,8 @@ ggiWmhDetach
 
 ggiWmhMove
 ggiWmhResize
+ggiWmhGetPos
+ggiWmhGetSize
 ggiWmhMaximize
 ggiWmhSetTitle
 ggiWmhZOrder

@@ -1,4 +1,4 @@
-/* $Id: wmh_int.h,v 1.5 2000/05/20 19:30:35 becka Exp $
+/* $Id: wmh_int.h,v 1.1.1.1 2001/04/22 19:00:38 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -45,6 +45,8 @@ __END_DECLS
 
 typedef int (ggiwmhfunc_move)(ggi_visual *vis,int x,int y);
 typedef int (ggiwmhfunc_resize)(ggi_visual *vis,int x,int y);
+typedef int (ggiwmhfunc_getpos)(ggi_visual *vis,int *x,int *y);
+typedef int (ggiwmhfunc_getsize)(ggi_visual *vis,int *x,int *y);
 typedef int (ggiwmhfunc_settitle)(ggi_visual *vis,const char *title);
 typedef int (ggiwmhfunc_maximize)(ggi_visual_t vis,int xperc,int yperc);
 typedef int (ggiwmhfunc_zorder)(ggi_visual_t vis,enum ordercmd command);
@@ -56,6 +58,8 @@ typedef int (ggiwmhfunc_allowresize)(ggi_visual_t vis,int xmin,int ymin,int xmax
 typedef struct wmh_ext {
 	ggiwmhfunc_move		*move;
 	ggiwmhfunc_resize	*resize;
+	ggiwmhfunc_getpos	*getpos;
+	ggiwmhfunc_getsize	*getsize;
 	ggiwmhfunc_settitle	*settitle;
 	ggiwmhfunc_maximize	*maximize;
 	ggiwmhfunc_zorder	*zorder;

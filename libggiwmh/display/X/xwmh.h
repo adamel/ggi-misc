@@ -1,4 +1,4 @@
-/* $Id: xwmh.h,v 1.2 2000/05/20 19:30:35 becka Exp $
+/* $Id: xwmh.h,v 1.1.1.1 2001/04/22 19:00:37 cegger Exp $
 ******************************************************************************
 
    WMH extension - X sublib header
@@ -35,6 +35,8 @@
 
 ggiwmhfunc_move		GGIwmh_x_move;
 ggiwmhfunc_resize	GGIwmh_x_resize;
+ggiwmhfunc_getpos	GGIwmh_x_getpos;
+ggiwmhfunc_getsize	GGIwmh_x_getsize;
 ggiwmhfunc_settitle	GGIwmh_x_settitle;
 ggiwmhfunc_maximize	GGIwmh_x_maximize;
 ggiwmhfunc_zorder	GGIwmh_x_zorder;

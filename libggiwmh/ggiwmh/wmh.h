@@ -1,9 +1,9 @@
-/* $Id: wmh.h,v 1.4 2000/05/20 19:30:35 becka Exp $
+/* $Id: wmh.h,v 1.1.1.1 2001/04/22 19:00:38 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension API header file
 
-   Copyright (C) 1999 Andreas Beck	[becka@ggi-project.org]
+   Copyright (C) 2001 Andreas Beck	[becka@ggi-project.org]
    Copyright (C) 1999 Marcus Sundberg	[marcus@ggi-project.org]
   
    Permission is hereby granted, free of charge, to any person obtaining a
@@ -41,8 +41,10 @@ int ggiWmhDetach(ggi_visual_t vis);
 
 /* Moving/Resizing the window
  */
-int ggiWmhMove		(ggi_visual_t vis,int x,int y);
+int ggiWmhMove		(ggi_visual_t vis,int  x,int  y);
+int ggiWmhGetPos	(ggi_visual_t vis,int *x,int *y);
 int ggiWmhResize	(ggi_visual_t vis,int x,int y);
+int ggiWmhGetSize	(ggi_visual_t vis,int *x,int *y);
 int ggiWmhAllowResize	(ggi_visual_t vis,int xmin,int ymin,int xmax,int ymax,int xstep,int ystep);
 int ggiWmhMaximize	(ggi_visual_t vis,int xperc,int yperc);
 

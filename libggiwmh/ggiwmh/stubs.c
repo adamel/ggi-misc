@@ -1,4 +1,4 @@
-/* $Id: stubs.c,v 1.3 2000/05/20 19:30:35 becka Exp $
+/* $Id: stubs.c,v 1.1.1.1 2001/04/22 19:00:38 cegger Exp $
 ******************************************************************************
 
    Wmh extension stubs.
@@ -34,10 +34,20 @@
 int ggiWmhMove		(ggi_visual_t vis,int x,int y)
 {	return LIBGGI_WMHEXT(vis)->move(vis,x,y); }
 
+/* Get the current position of the window on the root window
+ */
+int ggiWmhGetPos	(ggi_visual_t vis,int *x,int *y)
+{	return LIBGGI_WMHEXT(vis)->getpos(vis,x,y); }
+
 /* Resize the window. Note, that this _does_not_ resize the visual.
  */
 int ggiWmhResize	(ggi_visual_t vis,int x,int y)
 {	return LIBGGI_WMHEXT(vis)->resize(vis,x,y); }
+
+/* Get the current window size as given by the window system.
+ */
+int ggiWmhGetSize	(ggi_visual_t vis,int *x,int *y)
+{	return LIBGGI_WMHEXT(vis)->getsize(vis,x,y); }
 
 /* Set the window title.
  */

@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.6 2000/05/20 19:30:35 becka Exp $
+/* $Id: init.c,v 1.1.1.1 2001/04/22 19:00:37 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -35,6 +35,8 @@ static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
 
 	priv->move     = GGIwmh_x_move;
 	priv->resize   = GGIwmh_x_resize;
+	priv->getpos   = GGIwmh_x_getpos;
+	priv->getsize  = GGIwmh_x_getsize;
 	priv->settitle = GGIwmh_x_settitle;
 	priv->maximize = GGIwmh_x_maximize;
 	priv->zorder   = GGIwmh_x_zorder;

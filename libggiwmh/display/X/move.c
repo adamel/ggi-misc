@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.4 2000/05/20 19:30:35 becka Exp $
+/* $Id: move.c,v 1.1.1.1 2001/04/22 19:00:37 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -39,6 +39,39 @@ int GGIwmh_x_move(ggi_visual *vis,int x,int y)
 	ggUnlock(priv->x.xliblock);
 
 	return 0;
+}
+
+static int _ggiwmh_getgeometry(ggi_visual *vis,int *x,int *y,int *w,int *h) {
+
+	ggi_xwin_common *priv;
+	int rc=0;
+	int x1,y1,w1,h1,bw1,d1;
+	Window root_return,child_return;
+	priv=LIBGGI_PRIVATE(vis);
+
+	ggLock(priv->x.xliblock);
+	XGetGeometry(priv->x.display,priv->window,&root_return,
+		     &x1,&y1,&w1,&h1,&bw1,&d1);
+	/* Fixme - is it possible, that the call fails ? */
+	XTranslateCoordinates(priv->x.display,priv->window,root_return,
+			   0,0,&x1,&y1,&child_return);
+	XSync(priv->x.display,0);
+	ggUnlock(priv->x.xliblock);
+	if (x) *x=x1;
+	if (y) *y=y1;
+	if (w) *w=w1;
+	if (h) *h=h1;
+	return rc;
+}
+
+int GGIwmh_x_getpos(ggi_visual *vis,int *x,int *y)
+{
+	return _ggiwmh_getgeometry(vis,x,y,NULL,NULL);
+}
+
+int GGIwmh_x_getsize(ggi_visual *vis,int *x,int *y)
+{
+	return _ggiwmh_getgeometry(vis,NULL,NULL,x,y);
 }
 
 int GGIwmh_x_resize(ggi_visual *vis,int x,int y)
