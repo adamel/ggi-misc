@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.2 2002/12/08 01:56:52 skids Exp $
+/* $Id: texts.c,v 1.3 2003/04/14 00:01:28 ggibecka Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -30,8 +30,7 @@
 
 int GGIwmh_x_settitle(ggi_visual *vis,const char *title)
 {
-	ggi_x_priv *priv;
-	priv=LIBGGI_PRIVATE(vis);
+	ggi_x_priv *priv = GGIX_PRIV(vis);
 
 	ggLock(priv->xliblock);
 	XStoreName(priv->disp, priv->parentwin, title);
@@ -43,8 +42,7 @@ int GGIwmh_x_settitle(ggi_visual *vis,const char *title)
 
 int GGIwmh_x_seticontitle(ggi_visual *vis,const char *title)
 {
-	ggi_x_priv *priv;
-	priv=LIBGGI_PRIVATE(vis);
+	ggi_x_priv *priv = GGIX_PRIV(vis);
 
 	ggLock(priv->xliblock);
 	XSetIconName(priv->disp, priv->parentwin, title);
@@ -56,26 +54,24 @@ int GGIwmh_x_seticontitle(ggi_visual *vis,const char *title)
 
 int GGIwmh_x_iconify(ggi_visual *vis,int newstate)
 {
-	ggi_x_priv *priv;                                                   
-	priv=LIBGGI_PRIVATE(vis);
+	ggi_x_priv *priv = GGIX_PRIV(vis);
 
 	ggLock(priv->xliblock);
 	switch(newstate) {
-		case GGI_WMH_MAPSTATE_NORMAL:
-			XMapWindow(priv->disp, priv->parentwin);
-			break;
-		case GGI_WMH_MAPSTATE_ICON:
-			XIconifyWindow(priv->disp, priv->parentwin, 
-			       priv->vilist[priv->viidx].vi->screen);
-			break;
-		case GGI_WMH_MAPSTATE_WITHDRAWN:
-			XWithdrawWindow(priv->disp, priv->parentwin, 
-			       priv->vilist[priv->viidx].vi->screen);
-			break;
+	case GGI_WMH_MAPSTATE_NORMAL:
+		XMapWindow(priv->disp, priv->parentwin);
+		break;
+	case GGI_WMH_MAPSTATE_ICON:
+		XIconifyWindow(priv->disp, priv->parentwin, 
+			priv->vilist[priv->viidx].vi->screen);
+		break;
+	case GGI_WMH_MAPSTATE_WITHDRAWN:
+		XWithdrawWindow(priv->disp, priv->parentwin, 
+		       priv->vilist[priv->viidx].vi->screen);
+		break;
 	}
-        XSync(priv->disp,0);
+	XSync(priv->disp,0);
 	ggUnlock(priv->xliblock);
 
 	return 0;
 }
-

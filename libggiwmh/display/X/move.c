@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.4 2003/04/04 18:07:52 ggibecka Exp $
+/* $Id: move.c,v 1.5 2003/11/27 20:40:35 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -30,8 +30,7 @@
 
 int GGIwmh_x_move(ggi_visual *vis,int x,int y)
 {
-	ggi_x_priv *priv;                                                   
-	priv=LIBGGI_PRIVATE(vis);
+	ggi_x_priv *priv = GGIX_PRIV(vis);
 
 	ggLock(priv->xliblock);                                        
 	XMoveWindow(priv->disp, priv->parentwin, x, y);
@@ -47,7 +46,8 @@ static int _ggiwmh_getgeometry(ggi_visual *vis,int *x,int *y,int *w,int *h) {
 	int rc=0;
 	int x1,y1,w1,h1,bw1,d1;
 	Window root_return,child_return;
-	priv=LIBGGI_PRIVATE(vis);
+
+	priv = GGIX_PRIV(vis);
 
 	root_return = None;
 	child_return = None;
@@ -80,8 +80,7 @@ int GGIwmh_x_getsize(ggi_visual *vis,int *x,int *y)
 
 int GGIwmh_x_resize(ggi_visual *vis,int x,int y)
 {
-	ggi_x_priv *priv;                                                   
-	priv=LIBGGI_PRIVATE(vis);
+	ggi_x_priv *priv = LIBGGI_PRIVATE(vis);
 
 	ggLock(priv->xliblock);                                        
 	XResizeWindow(priv->disp, priv->parentwin,
@@ -96,8 +95,7 @@ int GGIwmh_x_allowresize(ggi_visual *vis, int xmin, int ymin,
 			 int xmax, int ymax, int xstep, int ystep)
 {
 	XSizeHints hints;
-	ggi_x_priv *priv;                                                   
-	priv=LIBGGI_PRIVATE(vis);
+	ggi_x_priv *priv = GGIX_PRIV(vis);
 
 	if (xmin<0  || ymin<0  || xstep<1 || ystep<1 || 
 	    xmin>xmax || ymin>ymax ) return -1;
@@ -128,7 +126,7 @@ int GGIwmh_x_maximize(ggi_visual *vis,int x,int y)
 	int i_dummy;
 	unsigned int ui_dummy,width,height;
 	
-	priv=LIBGGI_PRIVATE(vis);
+	priv = GGIX_PRIV(vis);
 
 	ggLock(priv->xliblock);                                        
 

@@ -1,4 +1,4 @@
-/* $Id: order.c,v 1.1.1.1 2001/04/22 19:00:37 cegger Exp $
+/* $Id: order.c,v 1.2 2002/12/08 01:56:52 skids Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -28,28 +28,27 @@
 #include "xwmh.h"
 
 
-int GGIwmh_x_zorder  (ggi_visual_t vis,enum ordercmd command)
+int GGIwmh_x_zorder(ggi_visual_t vis,enum ordercmd command)
 {
-	ggi_x_priv *priv;                                                   
-	priv=LIBGGI_PRIVATE(vis);
+	ggi_x_priv *priv = GGIX_PRIV(vis);
 
-	switch(command)
-	{
-		case ZO_TOP:
-			ggLock(priv->xliblock);
-			XRaiseWindow(priv->disp, priv->parentwin);
-		        XSync(priv->disp,0);
-			ggUnlock(priv->xliblock);
-			return 0;
-		case ZO_BOTTOM:
-			ggLock(priv->xliblock);
-			XLowerWindow(priv->disp, priv->parentwin);
-		        XSync(priv->disp,0);
-			ggUnlock(priv->xliblock);
-			return 0;
-		default:
-			return -1;
+	switch (command) {
+	case ZO_TOP:
+		ggLock(priv->xliblock);
+		XRaiseWindow(priv->disp, priv->parentwin);
+	        XSync(priv->disp,0);
+		ggUnlock(priv->xliblock);
+		return 0;
+	case ZO_BOTTOM:
+		ggLock(priv->xliblock);
+		XLowerWindow(priv->disp, priv->parentwin);
+	        XSync(priv->disp,0);
+		ggUnlock(priv->xliblock);
+		return 0;
+	default:
+		return -1;
 	}
+
 	return -1;
 }
 
