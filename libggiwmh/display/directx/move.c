@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.5 2004/12/20 14:33:17 pekberg Exp $
+/* $Id: move.c,v 1.6 2004/12/21 16:00:50 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -39,7 +39,7 @@ int GGIwmh_directx_move(ggi_visual *vis,int x,int y)
 	if (priv->fullscreen)
 		return GGI_ENOMATCH;
 
-	EnterCriticalSection(&priv->cs);
+	GGI_directx_Lock(priv->cs);
 	GetWindowRect(priv->hWnd, &r1);
 	r2 = r1;
 	AdjustWindowRectEx(&r2, ws_flags, FALSE, 0);
@@ -50,7 +50,7 @@ int GGIwmh_directx_move(ggi_visual *vis,int x,int y)
 	x -= r1.left - r2.left;
 	y -= r1.top  - r2.top;
 	MoveWindow(priv->hWnd, x, y, width, height, TRUE);
-	LeaveCriticalSection(&priv->cs);
+	GGI_directx_Unlock(priv->cs);
 
 	return 0;
 }
@@ -62,11 +62,11 @@ static int _ggiwmh_getgeometry(ggi_visual *vis,int *x,int *y,int *w,int *h) {
 	DWORD ws_flags = WS_OVERLAPPEDWINDOW & ~WS_MAXIMIZEBOX;
 	priv=LIBGGI_PRIVATE(vis);
 
-	EnterCriticalSection(&priv->cs);
+	GGI_directx_Lock(priv->cs);
 	GetWindowRect(priv->hWnd, &r1);
 	r2 = r1;
 	AdjustWindowRectEx(&r2, ws_flags, FALSE, 0);
-	LeaveCriticalSection(&priv->cs);
+	GGI_directx_Unlock(priv->cs);
 	if (x) *x= 2 * r1.left   - r2.left;
 	if (y) *y= 2 * r1.top    - r2.top;
 	if (w) *w=(2 * r1.right  - r2.right)  - (2 * r1.left - r2.left);
@@ -94,7 +94,7 @@ int GGIwmh_directx_resize(ggi_visual *vis,int x,int y)
 	if (priv->fullscreen)
 		return GGI_ENOMATCH;
 
-	EnterCriticalSection(&priv->cs);
+	GGI_directx_Lock(priv->cs);
 	GetWindowRect(priv->hWnd, &r1);
 	r2 = r1;
 	AdjustWindowRectEx(&r2, ws_flags, FALSE, 0);
@@ -102,7 +102,7 @@ int GGIwmh_directx_resize(ggi_visual *vis,int x,int y)
 	           x + (r2.right - r2.left) - (r1.right - r1.left),
 	           y + (r2.bottom - r2.top) - (r1.bottom - r1.top),
 	           TRUE);
-	LeaveCriticalSection(&priv->cs);
+	GGI_directx_Unlock(priv->cs);
 
 	return 0;
 }
@@ -119,28 +119,34 @@ int GGIwmh_directx_allowresize(ggi_visual *vis, int xmin, int ymin,
 	if (xmin<0  || ymin<0  || xstep<1 || ystep<1 || 
 	    xmin>xmax || ymin>ymax ) return GGI_ENOSPACE;
 
-	EnterCriticalSection(&priv->cs);
-	EnterCriticalSection(&priv->sizingcs);
+	GGI_directx_Lock(priv->cs);
+	GGI_directx_Lock(priv->sizingcs);
 	priv->xmin = xmin;
 	priv->ymin = ymin;
 	priv->xmax = xmax;
 	priv->ymax = ymax;
 	priv->xstep = xstep;
 	priv->ystep = ystep;
-	LeaveCriticalSection(&priv->sizingcs);
-	LeaveCriticalSection(&priv->cs);
+	GGI_directx_Unlock(priv->sizingcs);
+	GGI_directx_Unlock(priv->cs);
 
 	return 0;
 }
 
 int GGIwmh_directx_maximize(ggi_visual *vis,int x,int y)
 {
+	directx_priv *priv;
 	RECT r;
+	priv=LIBGGI_PRIVATE(vis);
+
+	if (priv->fullscreen)
+		return GGI_ENOMATCH;
+
 	SystemParametersInfo(SPI_GETWORKAREA, 0, &r, 0);
 	GGIwmh_directx_resize(vis,
 		x * (r.right - r.left) / 100,
 		y * (r.bottom - r.top) / 100);
-	return GGI_ENOMATCH;
+	return 0;
 }
 
 int GGIwmh_directx_moveicon(ggi_visual *vis,int x,int y)

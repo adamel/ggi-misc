@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.1 2004/03/25 10:43:25 pekberg Exp $
+/* $Id: texts.c,v 1.2 2004/11/14 23:49:39 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -33,9 +33,9 @@ int GGIwmh_directx_settitle(ggi_visual *vis,const char *title)
 	directx_priv *priv;
 	priv=LIBGGI_PRIVATE(vis);
 
-	EnterCriticalSection(&priv->cs);
+	GGI_directx_Lock(priv->cs);
 	SetWindowText(priv->hWnd, title);
-	LeaveCriticalSection(&priv->cs);
+	GGI_directx_Unlock(priv->cs);
 
 	return 0;
 }
@@ -50,7 +50,7 @@ int GGIwmh_directx_iconify(ggi_visual *vis,int newstate)
 	directx_priv *priv;                                                   
 	priv=LIBGGI_PRIVATE(vis);
 
-	EnterCriticalSection(&priv->cs);
+	GGI_directx_Lock(priv->cs);
 	switch(newstate) {
 		case GGI_WMH_MAPSTATE_NORMAL:
 			ShowWindow(priv->hWnd, SW_RESTORE);
@@ -62,7 +62,7 @@ int GGIwmh_directx_iconify(ggi_visual *vis,int newstate)
 			ShowWindow(priv->hWnd, SW_HIDE);
 			break;
 	}
-	LeaveCriticalSection(&priv->cs);
+	GGI_directx_Unlock(priv->cs);
 
 	return 0;
 }

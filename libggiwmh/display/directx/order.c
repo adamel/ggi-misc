@@ -1,4 +1,4 @@
-/* $Id: order.c,v 1.2 2004/09/24 14:11:26 pekberg Exp $
+/* $Id: order.c,v 1.3 2004/11/14 23:49:39 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -39,16 +39,16 @@ int GGIwmh_directx_zorder  (ggi_visual_t vis,enum ordercmd command)
 	switch(command)
 	{
 		case ZO_TOP:
-			EnterCriticalSection(&priv->cs);
+			GGI_directx_Lock(priv->cs);
 			SetWindowPos(priv->hWnd, HWND_TOP, 0, 0, 0, 0,
 			             SWP_NOSIZE|SWP_NOMOVE|SWP_NOACTIVATE);
-			LeaveCriticalSection(&priv->cs);
+			GGI_directx_Unlock(priv->cs);
 			return 0;
 		case ZO_BOTTOM:
-			EnterCriticalSection(&priv->cs);
+			GGI_directx_Lock(priv->cs);
 			SetWindowPos(priv->hWnd, HWND_BOTTOM, 0, 0, 0, 0,
 			             SWP_NOSIZE|SWP_NOMOVE|SWP_NOACTIVATE);
-			LeaveCriticalSection(&priv->cs);
+			GGI_directx_Unlock(priv->cs);
 			return 0;
 		default:
 			return GGI_ENOMATCH;
