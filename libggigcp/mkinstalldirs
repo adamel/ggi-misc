@@ -4,8 +4,6 @@
 # Created: 1993-05-16
 # Public domain
 
-# $Id: mkinstalldirs,v 1.2 2002/09/29 21:19:51 cegger Exp $
-
 errstatus=0
 dirmode=""
 
