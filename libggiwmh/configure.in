@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.30 2004/10/23 15:10:15 cegger Exp $
+dnl $Id: configure.in,v 1.31 2004/10/23 16:23:38 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
@@ -9,7 +9,7 @@ AC_CONFIG_SRCDIR([include/ggi/wmh.h])
 AM_INIT_AUTOMAKE(libggiwmh,0.3.0,-)
 
 AM_MAINTAINER_MODE
-AM_DISABLE_STATIC
+_LT_SET_OPTION([disable-static])
 
 
 dnl ========================================================================
@@ -39,8 +39,9 @@ AC_PROG_INSTALL
 AC_PROG_LN_S
 AC_PROG_MAKE_SET
 
-AC_LIBTOOL_WIN32_DLL
-AM_PROG_LIBTOOL
+_LT_SET_OPTION([win32-dll])
+
+LT_INIT()
 
 dnl ========================================================================
 dnl Generate libtool
@@ -239,7 +240,7 @@ AC_DEFINE_UNQUOTED([WMHCONFFILE],"$wmh_conffile", [Name of the wmh config file])
 AC_DEFINE_UNQUOTED([WMHCONFDIR],"$PATHTAG$static_sysconfdir/$ggi_subdir",
 		[Tag plus path to config dir])
 
-AM_CONFIG_HEADER(config.h)
+AC_CONFIG_HEADERS([config.h])
 
 AC_CONFIG_FILES([Makefile
 include/Makefile
