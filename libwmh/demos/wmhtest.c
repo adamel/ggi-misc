@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.5 1999/06/07 23:34:58 marcus Exp $
+/* $Id: wmhtest.c,v 1.6 2000/05/20 19:30:35 becka Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -34,6 +34,71 @@
 
 /* Real applications should use #include <ggi/wmh.h> instead! */
 #include "wmh.h"
+
+int ggi_resize(ggi_visual_t vis, ggi_mode *mode) {
+
+	struct timeval tv={0,0};
+	ggi_color col;
+	ggi_event ev;
+	int x,y;
+
+	fprintf(stderr,"Want resize to %dx%d\n",mode->visible.x,mode->visible.y);
+	mode->virt.x=mode->visible.x;
+	mode->virt.y=mode->visible.y;
+	ggiCheckMode(vis,mode);
+	ggiSetMode(vis,mode);
+	col.r = 0xffff;
+	col.g = 0xffff;
+	col.b = 0xffff;
+	ggiSetGCForeground(vis, ggiMapColor(vis, &col));
+	ggiWmhAllowResize(vis,1,1,2000,2000,1,1);
+
+	for(y=0;y<mode->visible.y;y+=10) {
+		ggiDrawLine(vis,0,y,mode->visible.x-1,mode->visible.y-1-y);
+	}
+	for(x=0;x<mode->visible.x;x+=10) {
+		ggiDrawLine(vis,x,mode->visible.y-1,mode->visible.x-1-x,0);
+	}
+	ggiFlush(vis);
+	fprintf(stderr,"Want resize to %dx%d\n",mode->visible.x,mode->visible.y);
+	while( ggiEventPoll(vis, emAll, &tv) ) {
+		ggiEventRead(vis, &ev, emAll);
+		fprintf(stderr,"Got in poll1: %d\n",ev.any.type);
+	}
+#if 0
+	sleep(1);
+	while( ggiEventPoll(vis, emAll, &tv) ) {
+		ggiEventRead(vis, &ev, emAll);
+		fprintf(stderr,"Got in poll2: %d\n",ev.any.type);
+	}
+#endif
+}
+
+int ggi_waitevent(ggi_visual_t vis) {
+
+	struct timeval tv={0,0};
+	ggi_event ev;
+
+	while( ggiEventPoll(vis, emAll, &tv) ) {
+		
+		ggiEventRead(vis, &ev, emAll);
+		switch(ev.any.type) {
+			case evCommand:
+				if (ev.cmd.code==GGICMD_REQUEST_SWITCH) {
+					ggi_cmddata_switchrequest *req;
+					req=&ev.cmd.data;
+					ggi_resize(vis,&(req->mode));
+					while( ggiEventPoll(vis, emAll, &tv) ) {
+						ggiEventRead(vis, &ev, emAll);
+					}
+				}
+				return 0;
+			case evKeyPress:
+				return 1;
+		}
+	}
+	return 0;
+}
 
 int main(void)
 {
@@ -95,12 +160,12 @@ int main(void)
 	ggiWmhSetTitle(vis,"This is LibWMH resizing !");
 	ggiWmhSetIconTitle(vis,"WMH Icon Title");
 
-	ggiWmhAllowResize(vis,1,1,2000,2000,10,10);
+	ggiWmhAllowResize(vis,1,1,2000,2000,1,1);
 
-	for (temp = 1; temp < height; temp+=10) { 
+	for (temp = 10; temp < height; temp+=10) { 
 		ggiWmhResize(vis, temp, temp);
 		ggiFlush(vis);
-		if (ggiKbhit(vis)) goto cleanup;
+		if (ggi_waitevent(vis)) goto cleanup;
 		ggUSleep(100000);
 	}
 
@@ -108,63 +173,63 @@ int main(void)
 	for (temp = 0; temp < height; temp+=10) { 
 		ggiWmhMove(vis, temp, temp);
 		ggiFlush(vis);
-		if (ggiKbhit(vis)) goto cleanup;
+		if (ggi_waitevent(vis)) goto cleanup;
 		ggUSleep(100000);
 	}
 
 	ggiWmhSetTitle(vis,"This is LibWMH at the bottom !");
 	ggiWmhZOrder(vis,ZO_BOTTOM);
 	ggiFlush(vis);
-	if (ggiKbhit(vis)) goto cleanup;
+	if (ggi_waitevent(vis)) goto cleanup;
 	sleep(1);
 
 	ggiWmhSetTitle(vis,"This is LibWMH at the top !");
 	ggiWmhZOrder(vis,ZO_TOP);
 	ggiFlush(vis);
-	if (ggiKbhit(vis)) goto cleanup;
+	if (ggi_waitevent(vis)) goto cleanup;
 	sleep(1);
 
 	ggiWmhSetTitle(vis,"This is LibWMH iconified !");
 	ggiWmhIconify(vis,1);
 	ggiFlush(vis);
-	if (ggiKbhit(vis)) goto cleanup;
+	if (ggi_waitevent(vis)) goto cleanup;
 	sleep(1);
 
 	ggiWmhSetTitle(vis,"This is LibWMH big again !");
 	ggiWmhIconify(vis,0);
 	ggiFlush(vis);
-	if (ggiKbhit(vis)) goto cleanup;
+	if (ggi_waitevent(vis)) goto cleanup;
 	sleep(1);
 
 	ggiWmhSetTitle(vis,"This is LibWMH 100x10 % !");
 	ggiWmhMaximize(vis,100,10);
 	ggiFlush(vis);
-	if (ggiKbhit(vis)) goto cleanup;
+	if (ggi_waitevent(vis)) goto cleanup;
 	sleep(1);
 
 	ggiWmhSetTitle(vis,"This is LibWMH 10x100 % !");
 	ggiWmhMaximize(vis,10,100);
 	ggiFlush(vis);
-	if (ggiKbhit(vis)) goto cleanup;
+	if (ggi_waitevent(vis)) goto cleanup;
 	sleep(1);
 
 	ggiWmhSetTitle(vis,"This is LibWMH 100x100 % !");
 	ggiWmhMaximize(vis,100,100);
 	ggiFlush(vis);
-	if (ggiKbhit(vis)) goto cleanup;
+	if (ggi_waitevent(vis)) goto cleanup;
 	sleep(1);
 
 
 	ggiWmhSetTitle(vis,"This is LibWMH at the top !");
 	ggiWmhZOrder(vis,ZO_TOP);
 	ggiFlush(vis);
-	if (ggiKbhit(vis)) goto cleanup;
+	if (ggi_waitevent(vis)) goto cleanup;
 	sleep(1);
 
 	ggiWmhSetTitle(vis,"You may now manually resize between 300 and 600 pixels !");
 	ggiWmhAllowResize(vis,300,300,600,600,10,10);
 	ggiWmhResize(vis,300,300);
-	while(!ggiKbhit(vis));
+	while(!ggi_waitevent(vis));
 
   cleanup:
 	/* Detach extension from visual */
