@@ -7,4 +7,4 @@ ggiconfdata_DATA = libggiwmh.conf
 
 DISTCLEANFILES = libggiwmh.conf
 
-EXTRA_DIST = autogen.sh checkversion.sh
+EXTRA_DIST = autogen.sh checkversion.sh genlibtool.in genlibtool
