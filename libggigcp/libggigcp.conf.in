@@ -6,10 +6,10 @@
 # Displays
 
 # Stubs library - generic drawing code goes here
-#generic-stubs-gcp		default/stubs.@DLLEXT@
+#generic-stubs-gcp		default/stubs_gcp.@DLLEXT@
 
 # Color library
-generic-color-gcp		default/color.@DLLEXT@
+generic-color-gcp		default/color_gcp.@DLLEXT@
 
 # Linear framebuffers
 # area reserved for future developments
