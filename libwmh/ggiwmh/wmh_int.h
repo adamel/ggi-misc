@@ -1,4 +1,4 @@
-/* $Id: misc_int.h,v 1.3 1999/06/01 19:45:57 marcus Exp $
+/* $Id: wmh_int.h,v 1.3 1999/06/08 00:38:20 marcus Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -61,7 +61,7 @@ typedef struct wmh_ext {
 	ggiwmhfunc_iconify	*iconify;
 	ggiwmhfunc_moveicon	*moveicon;
 	ggiwmhfunc_seticontitle *seticontitle;
-	void *private;
+	void *priv;
 } ggiwmhext;
 
 #define LIBGGI_WMHEXT(vis) ((ggiwmhext *)LIBGGI_EXT(vis,ggiWmhID))
