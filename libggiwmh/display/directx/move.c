@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.3 2004/11/14 23:49:39 cegger Exp $
+/* $Id: move.c,v 1.4 2004/12/17 14:46:24 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -58,18 +58,19 @@ int GGIwmh_directx_move(ggi_visual *vis,int x,int y)
 static int _ggiwmh_getgeometry(ggi_visual *vis,int *x,int *y,int *w,int *h) {
 
 	directx_priv *priv;
-	RECT r;
+	RECT r1, r2;
 	DWORD ws_flags = WS_OVERLAPPEDWINDOW & ~WS_MAXIMIZEBOX;
 	priv=LIBGGI_PRIVATE(vis);
 
 	EnterCriticalSection(&priv->cs);
-	GetWindowRect(priv->hWnd, &r);
-	AdjustWindowRectEx(&r, ws_flags, FALSE, 0);
+	GetWindowRect(priv->hWnd, &r1);
+	r2 = r1;
+	AdjustWindowRectEx(&r2, ws_flags, FALSE, 0);
 	LeaveCriticalSection(&priv->cs);
-	if (x) *x=r.left;
-	if (y) *y=r.top;
-	if (w) *w=r.right  - r.left;
-	if (h) *h=r.bottom - r.top;
+	if (x) *x=r1.left;
+	if (y) *y=r1.top;
+	if (w) *w=(2 * r1.right  - r2.right)  - (2 * r1.left - r2.left);
+	if (h) *h=(2 * r1.bottom - r2.bottom) - (2 * r1.top  - r2.top);
 	return 0;
 }
 
