@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.4 2002/12/08 01:56:52 skids Exp $
+/* $Id: init.c,v 1.5 2002/12/08 02:05:23 skids Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -53,6 +53,9 @@ static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
 	*dlret = GGI_DL_EXTENSION;
 	return 0;
 }
+
+EXPORTFUNC
+int WMHdl_X_wmh(int func, void **funcptr);
 
 int WMHdl_X_wmh(int func, void **funcptr)
 {

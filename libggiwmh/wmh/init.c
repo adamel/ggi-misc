@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.3 2002/09/15 10:55:53 cegger Exp $
+/* $Id: init.c,v 1.1 2002/11/28 18:35:12 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -37,16 +37,31 @@
 
 static int 	 _WmhLibIsUp=0;
 static void	*_WmhConfigHandle;
-static char      _Wmhconfstub[512]=WMHCONFFILE;
-static char     *_Wmhconffile=_Wmhconfstub+WMHTAGLEN;
+static char      _Wmhconfstub[512]=WMHCONFDIR;
+static char     *_Wmhconfdir=_Wmhconfstub+WMHTAGLEN;
 
 /* Extension ID. Defaulting to -1 should make segfault on abuse more likely...
  */
-EXPORTVAR ggi_extid _WmhID = -1;
+ggi_extid _WmhID = -1;
 
 
 #define SUBLIB_PREFIX  "WMHdl_"
 
+
+
+/* 
+ * Returns the directory where global config files are kept
+ */
+
+const char *ggiWmhGetConfDir(void)
+{
+#ifdef __WIN32__
+	/* On Win32 we allow overriding of the compiled in path. */
+	const char *envdir = getenv("GGI_CONFDIR");
+	if (envdir) return envdir;
+#endif
+	return _Wmhconfdir;
+}
 
 
 /* Dummy function which returns -1
@@ -116,17 +131,33 @@ static int changed(ggi_visual_t vis,int whatchanged)
 int ggiWmhInit(void)
 {
 	int err;
+	const char *confdir;
+	char *conffile;
 
 	_WmhLibIsUp++;
 	if (_WmhLibIsUp > 1) return 0; /* Initialize only at first call. */
 
-	err = ggLoadConfig(_Wmhconffile, &_WmhConfigHandle);
-	if (err != GGI_OK) {
-		fprintf(stderr,"LibWMH: couldn't open %s\n",
-			_Wmhconffile);
-		_WmhLibIsUp--;
-		return err;
-	}	/* if */
+	confdir = ggiWmhGetConfDir();
+	conffile = malloc(strlen(confdir) + 1 + strlen(WMHCONFFILE)+1);
+	if (!conffile) {
+		fprintf(stderr, "LibWMH: unable to allocate memory for config filename.\n");
+	} else {
+#ifdef HAVE_SNPRINTF
+		snprintf(conffile, strlen(confdir) + strlen(WMHCONFFILE) + 2,
+			"%s/%s", confdir, WMHCONFFILE);
+#else
+		sprintf(conffile, "%s/%s", confdir, WMHCONFFILE);
+#endif
+		err = ggLoadConfig(conffile, &_WmhConfigHandle);
+		if (err != GGI_OK) {
+			fprintf(stderr,"LibWMH: couldn't open %s\n",
+				conffile);
+			_WmhLibIsUp--;
+			free(conffile);
+			return err;
+		}
+		free(conffile);
+	}
 
 	_WmhID = ggiExtensionRegister("WMH", sizeof(wmhpriv), changed);
 

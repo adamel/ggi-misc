@@ -1,4 +1,4 @@
-/* $Id: wmh_int.h,v 1.2 2001/06/27 13:09:05 ggibecka Exp $
+/* $Id: wmh.h,v 1.1 2002/11/28 18:29:41 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -35,11 +35,7 @@
 __BEGIN_DECLS
 
 /* Exported variables */
-#ifdef BUILDING_LIBWMH
-extern ggi_extid    _WmhID;
-#else
-IMPORTVAR ggi_extid _WmhID;
-#endif
+GGIWMHAPIVAR ggi_extid _WmhID;
 
 __END_DECLS
 

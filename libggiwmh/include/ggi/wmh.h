@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.1 2002/11/28 18:29:41 cegger Exp $
+/* $Id: wmh.h,v 1.2 2003/04/14 00:01:29 ggibecka Exp $
 ******************************************************************************
 
    LibGGI WMH extension API header file
@@ -30,32 +30,40 @@
 #define _GGI_WMH_H
 
 #include <ggi/ggi.h>
+#include <ggi/wmh-defs.h>
 
 __BEGIN_DECLS
 
-int ggiWmhInit(void);
-int ggiWmhExit(void);
+/* Get the master config dir
+ */
+GGIWMHAPIFUNC const char *ggiWmhGetConfDir(void);
 
-int ggiWmhAttach(ggi_visual_t vis);
-int ggiWmhDetach(ggi_visual_t vis);
+/* Enter and leave the library
+ */
+GGIWMHAPIFUNC int ggiWmhInit(void);
+GGIWMHAPIFUNC int ggiWmhExit(void);
+
+GGIWMHAPIFUNC int ggiWmhAttach(ggi_visual_t vis);
+GGIWMHAPIFUNC int ggiWmhDetach(ggi_visual_t vis);
 
 /* Moving/Resizing the window
  */
-int ggiWmhMove		(ggi_visual_t vis,int  x,int  y);
-int ggiWmhGetPos	(ggi_visual_t vis,int *x,int *y);
-int ggiWmhResize	(ggi_visual_t vis,int x,int y);
-int ggiWmhGetSize	(ggi_visual_t vis,int *x,int *y);
-int ggiWmhAllowResize	(ggi_visual_t vis,int xmin,int ymin,int xmax,int ymax,int xstep,int ystep);
-int ggiWmhMaximize	(ggi_visual_t vis,int xperc,int yperc);
+GGIWMHAPIFUNC int ggiWmhMove         (ggi_visual_t vis,int  x,int  y);
+GGIWMHAPIFUNC int ggiWmhGetPos       (ggi_visual_t vis,int *x,int *y);
+GGIWMHAPIFUNC int ggiWmhResize       (ggi_visual_t vis,int x,int y);
+GGIWMHAPIFUNC int ggiWmhGetSize      (ggi_visual_t vis,int *x,int *y);
+GGIWMHAPIFUNC int ggiWmhAllowResize  (ggi_visual_t vis,int xmin,int ymin,
+				      int xmax,int ymax,int xstep,int ystep);
+GGIWMHAPIFUNC int ggiWmhMaximize     (ggi_visual_t vis,int xperc,int yperc);
 
 /* Set the window title
  */
-int ggiWmhSetTitle	(ggi_visual_t vis, const char *title);
+GGIWMHAPIFUNC int ggiWmhSetTitle     (ggi_visual_t vis, const char *title);
 
 /* Move the window in the window stack
  */
 enum ordercmd { ZO_TOP, ZO_ONE_UP, ZO_ONE_DOWN, ZO_BOTTOM };
-int ggiWmhZOrder	(ggi_visual_t vis,enum ordercmd command);
+GGIWMHAPIFUNC int ggiWmhZOrder       (ggi_visual_t vis,enum ordercmd command);
 
 /* Icon stuff.
  */
@@ -63,9 +71,9 @@ int ggiWmhZOrder	(ggi_visual_t vis,enum ordercmd command);
 #define GGI_WMH_MAPSTATE_ICON		1
 #define GGI_WMH_MAPSTATE_WITHDRAWN	2
 
-int ggiWmhIconify	(ggi_visual_t vis,int icon);
-int ggiWmhMoveIcon	(ggi_visual_t vis,int x,int y);
-int ggiWmhSetIconTitle	(ggi_visual_t vis, const char *title);
+GGIWMHAPIFUNC int ggiWmhIconify      (ggi_visual_t vis,int icon);
+GGIWMHAPIFUNC int ggiWmhMoveIcon     (ggi_visual_t vis,int x,int y);
+GGIWMHAPIFUNC int ggiWmhSetIconTitle (ggi_visual_t vis, const char *title);
 /* Icon Pixmaps and flags ? */
 
 __END_DECLS

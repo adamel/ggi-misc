@@ -5,6 +5,7 @@ ggiWmhAttach
 ggiWmhDetach
 ggiWmhMove
 ggiWmhResize
+ggiWmhGetConfDir
 ggiWmhGetPos
 ggiWmhGetSize
 ggiWmhMaximize
