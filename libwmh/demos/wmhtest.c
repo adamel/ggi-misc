@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.2 1999/01/16 01:52:29 becka Exp $
+/* $Id: wmhtest.c,v 1.3 1999/03/21 23:02:36 marcus Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -32,7 +32,7 @@
 #include <ggi/ggi.h>
 #include <ggi/ggi_ext.h>
 
-/* Real applications should use #include <ggi/misc.h> instead! */
+/* Real applications should use #include <ggi/wmh.h> instead! */
 #include "wmh.h"
 
 int main(void)
@@ -48,9 +48,9 @@ int main(void)
 		exit(1);
 	}
 	
-	/* Initialize misc extension */
+	/* Initialize WMH extension */
 	if (ggiWmhInit() != 0) {
-		ggiPanic("Unable to initialize LibGGI misc extension\n");
+		ggiPanic("Unable to initialize LibGGIWMH extension\n");
 	}
 
 	/* Open the default visual */
@@ -66,7 +66,7 @@ int main(void)
 		ggiPanic("Unable to set default mode\n");
 	}
 	
-	/* Attach the misc extension to the visual */
+	/* Attach the WMH extension to the visual */
 	if (ggiWmhAttach(vis) < 0) {
 		ggiPanic("Unable to attach WMH extension to visual\n");
 	}
@@ -155,7 +155,7 @@ int main(void)
 	/* Close visual */
 	ggiClose(vis);
 
-	/* Deinitialize misc extension */
+	/* Deinitialize WMH extension */
 	ggiWmhExit();
 
 	/* Deinitialize LibGGI */
