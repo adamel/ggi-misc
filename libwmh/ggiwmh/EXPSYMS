@@ -1,0 +1,16 @@
+ggiWmhInit
+ggiWmhExit
+
+ggiWmhAttach
+ggiWmhDetach
+
+ggiWmhMove
+ggiWmhResize
+ggiWmhMaximize
+ggiWmhSetTitle
+ggiWmhZOrder
+ggiWmhIconify
+ggiWmhMoveIcon
+ggiWmhSetIconTitle
+
+ggiWmhID

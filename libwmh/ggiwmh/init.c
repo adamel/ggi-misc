@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.1 1999/01/12 18:11:55 becka Exp $
+/* $Id: init.c,v 1.2 1999/01/12 20:06:30 becka Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -35,23 +35,16 @@ ggi_extid ggiWmhID=-1;
 
 static int changed(ggi_visual_t vis,int whatchanged)
 {
-	DPRINT("changed() called for wmh extension - vis=%p, %i \n",
-		vis,whatchanged);
-
 	switch(whatchanged) {
-		case GGI_CHG_APILIST:
-			{	int temp;
-				char api[256],args[256];
-				void *err;
-				DPRINT("changed() APILIST \n");
-				for(temp=0;0==ggiGetAPI(vis,temp,api,args);temp++) {
-					strcat(api,"-wmh");
-                	                DPRINT("Trying #%d: %s(%s)\n",temp,api,args);
-					err=_ggiAddDL(vis, api, args, NULL, GGI_DLTYPE_EXTENSION);
-                	                DPRINT("Loaded #%d: %s(%s) : %p\n",temp,api,args,err);
-				}
-			}
-			break;
+	case GGI_CHG_APILIST: {
+		int i;
+		char api[256],args[256];
+		for(i=0; ggiGetAPI(vis, i, api, args) == 0; i++) {
+			strcat(api,"-wmh");
+			_ggiAddDL(vis, api, args, NULL, GGI_DLTYPE_EXTENSION);
+		}
+	}
+	break;
 	}
                                 
 	return 0;
@@ -61,44 +54,38 @@ static int _ggi_error(void) { return -1; }
 
 int ggiWmhInit(void)
 {
-	ggiWmhID=ggiExtensionRegister("GGIWMH",sizeof(wmhext),changed);
-	DPRINT("Initialized WMH extension. ID: %i\n",ggiWmhID);
+	ggiWmhID = ggiExtensionRegister("GGIWMH", sizeof(wmhext), changed);
 
 	return ggiWmhID >= 0 ? 0 : -1;
 }
 
 int ggiWmhExit(void)
 {
-	int rc;
-	rc=ggiExtensionUnregister(ggiWmhID);
-	DPRINT("DeInitailized WMH extension. rc=%i\n", rc);
-
-	return rc;
+	return ggiExtensionUnregister(ggiWmhID);
 }
 
 int ggiWmhAttach(ggi_visual_t vis)
 {
 	int rc;
-	rc=ggiExtensionAttach(vis,ggiWmhID);
-	DPRINT("Attached Wmh extension to %p. rc=%i\n", vis, rc);
 
-	if (rc==0) {	/* We are actually creating the primary instance. */
+	rc = ggiExtensionAttach(vis,ggiWmhID);
+	if (rc == 0) {	/* We are actually creating the primary instance. */
 		memset(LIBGGI_WMHEXT(vis),0,sizeof(wmhext));
 		LIBGGI_WMHEXT(vis)->move=
 		LIBGGI_WMHEXT(vis)->resize=
 		LIBGGI_WMHEXT(vis)->maximize=
 		LIBGGI_WMHEXT(vis)->moveicon=
-			(int (*)(ggi_visual *vis,int x,int y)) _ggi_error;
+			(void *) _ggi_error;
 		LIBGGI_WMHEXT(vis)->settitle=
 		LIBGGI_WMHEXT(vis)->seticontitle=
-			(int (*)(ggi_visual *vis,const char *title)) _ggi_error;
+			(void *) _ggi_error;
 		LIBGGI_WMHEXT(vis)->zorder=
-			(int (*)(ggi_visual *vis,enum ordercmd command)) _ggi_error;
+			(void *) _ggi_error;
 		LIBGGI_WMHEXT(vis)->iconify=
-			(int (*)(ggi_visual *vis,int onoff)) _ggi_error;
+			(void *) _ggi_error;
                         
 		/* Now fake an "API change" so the right libs get loaded */
-		changed(vis,GGI_CHG_APILIST);
+		changed(vis, GGI_CHG_APILIST);
 	}
 
 	return rc;
@@ -106,10 +93,6 @@ int ggiWmhAttach(ggi_visual_t vis)
 
 int ggiWmhDetach(ggi_visual_t vis)
 {
-	int rc;
-	rc=ggiExtensionDetach(vis,ggiWmhID);
-	DPRINT("Detached Wmh extension from %p. rc=%i\n", vis, rc);
-
-	return rc;
+	return ggiExtensionDetach(vis, ggiWmhID);
 }
 

@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.1 1999/01/12 18:11:55 becka Exp $
+/* $Id: wmhtest.c,v 1.2 1999/01/16 01:52:29 becka Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -26,7 +26,9 @@
 */
 
 #include <stdio.h>
+#include <stdlib.h>
 
+#include <ggi/gg.h>
 #include <ggi/ggi.h>
 #include <ggi/ggi_ext.h>
 
@@ -96,14 +98,14 @@ int main(void)
 	for (temp = 1; temp < height; temp+=10) { 
 		ggiWmhResize(vis, temp, temp);
 		ggiFlush(vis);
-		usleep(100000);
+		ggUSleep(100000);
 	}
 
 	ggiWmhSetTitle(vis,"This is LibWMH moving !");
 	for (temp = 0; temp < height; temp+=10) { 
 		ggiWmhMove(vis, temp, temp);
 		ggiFlush(vis);
-		usleep(100000);
+		ggUSleep(100000);
 	}
 
 	ggiWmhSetTitle(vis,"This is LibWMH at the bottom !");

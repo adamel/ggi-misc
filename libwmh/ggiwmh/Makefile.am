@@ -3,8 +3,9 @@ INCLUDES = -I${top_srcdir}/include ${extra_includes}
 lib_LTLIBRARIES = libggiwmh.la
 
 libggiwmh_la_SOURCES = init.c stubs.c
-libggiwmh_la_LDFLAGS = ${extra_libraries} -version-info 1:0
-libggiwmh_la_ = ${top_builddir}/ggi/libggi.la
+libggiwmh_la_LDFLAGS = ${extra_libraries} -export-symbols ${srcdir}/EXPSYMS \
+	-version-info 0:1
+libggiwmh_la_LIBADD = -lggi
 
 ggiincludedir = ${includedir}/ggi
 ggiinclude_HEADERS = wmh.h

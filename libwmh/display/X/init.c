@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.1 1999/01/12 18:11:55 becka Exp $
+/* $Id: init.c,v 1.2 1999/01/16 01:52:29 becka Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -24,11 +24,6 @@
 
 ******************************************************************************
 */
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
-#include <signal.h>
 
 #include <ggi/internal/ggi-dl.h>
 #include "wmh_int.h"
