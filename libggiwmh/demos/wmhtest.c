@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.8 2005/01/03 12:49:37 pekberg Exp $
+/* $Id: wmhtest.c,v 1.9 2005/01/03 12:54:14 pekberg Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -38,9 +38,7 @@ static int small = 0;
 
 static int ggi_resize(ggi_visual_t vis, ggi_mode *mode)
 {
-	struct timeval tv={0,0};
 	ggi_color col;
-	ggi_event ev;
 	int x,y;
 
 	fprintf(stderr,"Want resize to %dx%d\n",mode->visible.x,mode->visible.y);
