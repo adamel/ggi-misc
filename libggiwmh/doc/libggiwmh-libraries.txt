@@ -14,7 +14,7 @@ Description
 `LibGGIWmh` means Lib for Window Manager Hints.
 
 `LibGGIWmh` handles stuff like moving, resizing and
-z-ordering Windows that happen to contain a GGI visual.
+z-ordering Windows that happen to contain a ggi visual.
 
 
 It is safe to use it even on non-windowed targets.
