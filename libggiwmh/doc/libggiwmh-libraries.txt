@@ -22,6 +22,14 @@ The ggiWmh* functions just fail in that case, where
 the failure indicates a NOOP.
 
 
+Environment Variables
+---------------------
+
+`GGI_CONFDIR`
+    Override compiled-in path to global config files (Win32 only,
+    but not Cygwin).
+
+
 See Also
 --------
 
