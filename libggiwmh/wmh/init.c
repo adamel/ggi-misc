@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.6 2004/11/27 22:29:46 soyt Exp $
+/* $Id: init.c,v 1.3 2004/10/27 10:21:22 pekberg Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -31,12 +31,6 @@
 
 #include "config.h"
 #include <ggi/internal/wmh.h>
-#include <ggi/internal/wmh_debug.h>
-
-/* Exported variables
- */
-
-uint32 _wmhDebug = 0;
 
 /* Static variables 
  */
@@ -74,7 +68,7 @@ const char *ggiWmhGetConfDir(void)
    We use this to reset the function pointers */
 static int dummyfunc(void)
 {
-	return GGI_ENOFUNC;
+	return -1;
 }	/* dummyfunc */
 
 /*-* Reset all function pointers to dummyfunc */
@@ -96,10 +90,8 @@ static void clearfuncs(wmhpriv *priv)
 
 static int changed(ggi_visual_t vis,int whatchanged)
 {
-#if 0
-	DPRINT("changed(%p, %i) called for misc extension\n",
+	GGIDPRINT("changed(%p, %i) called for misc extension\n",
 		  vis, whatchanged);
-#endif
 
 	switch(whatchanged) {
 	case GGI_CHG_APILIST: {
@@ -109,9 +101,7 @@ static int changed(ggi_visual_t vis,int whatchanged)
 		char api[GGI_MAX_APILEN], args[GGI_MAX_APILEN];
 		wmhpriv *priv;
 
-#if 0
-		DPRINT("changed() APILIST \n");
-#endif
+		GGIDPRINT("changed() APILIST \n");
 
 		priv = LIBGGI_WMHEXT(vis);
 
@@ -143,24 +133,10 @@ int ggiWmhInit(void)
 	int err;
 	const char *confdir;
 	char *conffile;
-	char *str;
 
 	_WmhLibIsUp++;
 	if (_WmhLibIsUp > 1) return 0; /* Initialize only at first call. */
-	
-	str = getenv("WMH_DEBUGSYNC");
-        if (str != NULL) {
-                _wmhDebug |= DEBUG_SYNC;
-        }
-	
-        str = getenv("WMH_DEBUG");
-        if (str != NULL) {
-                _wmhDebug |= atoi(str) & DEBUG_ALL;
-                DPRINT_CORE("%s Debugging=%d\n",
-                            DEBUG_ISSYNC ? "sync" : "async",
-                            _wmhDebug);
-        }
-	
+
 	confdir = ggiWmhGetConfDir();
 	conffile = malloc(strlen(confdir) + 1 + strlen(WMHCONFFILE)+1);
 	if (!conffile) {
@@ -203,7 +179,7 @@ int ggiWmhExit(void)
 {
 	int rc;
     
-	if (!_WmhLibIsUp) return GGI_ENOTALLOC;
+	if (!_WmhLibIsUp) return -1;
 
 	if (_WmhLibIsUp > 1) {
 		/* Exit only at last call */
@@ -229,9 +205,7 @@ int ggiWmhAttach(ggi_visual_t vis)
 
 	rc = ggiExtensionAttach(vis, _WmhID);
 	if (rc < 0) {
-#if 0
-		DPRINT_CORE("Failed to attach myself to this visual.\n");
-#endif
+		GGIDPRINT_CORE("Failed to attach myself to this visual.\n");
 		goto err0;
 	}	/* if */
 
