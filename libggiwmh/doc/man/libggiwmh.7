@@ -1,21 +1,14 @@
-.TH "libggiwmh" 7 "2004-11-17" "libggiwmh-current" GGI
+.TH "libggiwmh" 7 "2004-10-18" "libggiwmh-0.2.x" GGI
 .SH NAME
 \fBlibggiwmh\fR : GGI extension for windowed targets
 .SH DESCRIPTION
 \fBLibGGIWmh\fR means Lib for Window Manager Hints.
 
 \fBLibGGIWmh\fR handles stuff like moving, resizing and
-z-ordering Windows that happen to contain a ggi visual.
+z-ordering Windows that happen to contain a GGI visual.
 
 It is safe to use it even on non-windowed targets.
 The ggiWmh* functions just fail in that case, where
 the failure indicates a NOOP.
-.SH ENVIRONMENT VARIABLES
-.TP
-\fBGGI_CONFDIR\fR
-Override compiled-in path to global config files (Win32 only,
-but not Cygwin).
-
-.PP
 .SH SEE ALSO
 \fBlibggi(7)\fR, \fBggiInit(3)\fR
