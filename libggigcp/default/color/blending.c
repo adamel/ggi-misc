@@ -59,10 +59,11 @@ gcp_pixel GGI_color_BlendColor(ggi_visual_t vis,
 	GCPDPRINT_CORE("color_col: (0x%X,0x%X,0x%X,0x%X)\n",
 		color_col.r, color_col.g, color_col.b, color_col.a);
 
+#if 0	/* comparison is always false due to limited range of datatype */
 	if (alpha > 0xFFFF) {
 		alpha = 0xFFFF;
 	}	/* if */
-
+#endif
 
 	if (color_col.r == base_col.r) {
 		r = base_col.r;
