@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.1 1998/12/09 04:27:28 marcus Exp $
+/* $Id: init.c,v 1.1 1999/01/12 18:11:55 becka Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -86,7 +86,16 @@ int ggiWmhAttach(ggi_visual_t vis)
 		memset(LIBGGI_WMHEXT(vis),0,sizeof(wmhext));
 		LIBGGI_WMHEXT(vis)->move=
 		LIBGGI_WMHEXT(vis)->resize=
+		LIBGGI_WMHEXT(vis)->maximize=
+		LIBGGI_WMHEXT(vis)->moveicon=
 			(int (*)(ggi_visual *vis,int x,int y)) _ggi_error;
+		LIBGGI_WMHEXT(vis)->settitle=
+		LIBGGI_WMHEXT(vis)->seticontitle=
+			(int (*)(ggi_visual *vis,const char *title)) _ggi_error;
+		LIBGGI_WMHEXT(vis)->zorder=
+			(int (*)(ggi_visual *vis,enum ordercmd command)) _ggi_error;
+		LIBGGI_WMHEXT(vis)->iconify=
+			(int (*)(ggi_visual *vis,int onoff)) _ggi_error;
                         
 		/* Now fake an "API change" so the right libs get loaded */
 		changed(vis,GGI_CHG_APILIST);

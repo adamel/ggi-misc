@@ -1,4 +1,4 @@
-/* $Id: stubs.c,v 1.1 1998/12/09 04:27:28 marcus Exp $
+/* $Id: stubs.c,v 1.1 1999/01/12 18:11:55 becka Exp $
 ******************************************************************************
 
    Wmh extension stubs.
@@ -29,11 +29,39 @@
 
 #include "wmh_int.h"
 
-int ggiWmhMove(ggi_visual_t vis,int x,int y)
+/* Move the current window to position x,y on the root window.
+ */
+int ggiWmhMove		(ggi_visual_t vis,int x,int y)
 {	return LIBGGI_WMHEXT(vis)->move(vis,x,y); }
 
-int ggiWmhResize(ggi_visual_t vis,int x,int y)
+/* Resize the window. Note, that this _does_not_ resize the visual.
+ */
+int ggiWmhResize	(ggi_visual_t vis,int x,int y)
 {	return LIBGGI_WMHEXT(vis)->resize(vis,x,y); }
 
-int ggiWmhSetTitle(ggi_visual_t vis,const char *title)
+/* Set the window title.
+ */
+int ggiWmhSetTitle	(ggi_visual_t vis,const char *title)
 {	return LIBGGI_WMHEXT(vis)->settitle(vis,title); }
+
+/* Moving/Resizing the window
+ */
+int ggiWmhMaximize	(ggi_visual_t vis,int xperc,int yperc)
+{	return LIBGGI_WMHEXT(vis)->maximize(vis,xperc,yperc); }
+
+/* Move the window in the window stack
+ */
+int ggiWmhZOrder	(ggi_visual_t vis,enum ordercmd command)
+{	return LIBGGI_WMHEXT(vis)->zorder(vis,command); }
+
+/* Icon stuff.
+ */
+int ggiWmhIconify	(ggi_visual_t vis,int icon)
+{	return LIBGGI_WMHEXT(vis)->iconify(vis,icon); }
+
+int ggiWmhMoveIcon	(ggi_visual_t vis,int x,int y)
+{	return LIBGGI_WMHEXT(vis)->moveicon(vis,x,y); }
+
+int ggiWmhSetIconTitle	(ggi_visual_t vis, const char *title)
+{	return LIBGGI_WMHEXT(vis)->seticontitle(vis,title); }
+
