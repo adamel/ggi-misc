@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.1 1999/01/12 18:11:55 becka Exp $
+/* $Id: order.c,v 1.1 1999/01/17 22:46:06 becka Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -25,31 +25,27 @@
 ******************************************************************************
 */
 
-#include <stdio.h>
-#include <stdlib.h>
+#include "xwmh.h"
 
-#include <ggi/internal/ggi-dl.h>
-#include "wmh_int.h"
-#include <ggi/display/x.h>
 
-int GGIwmhzorder  (ggi_visual_t vis,enum ordercmd command)
+int GGIwmh_x_zorder  (ggi_visual_t vis,enum ordercmd command)
 {
-	struct Xhooks *xhook;                                                   
-	xhook=LIBGGI_PRIVATE(vis);
+	ggi_xwin_common *priv;                                                   
+	priv=LIBGGI_PRIVATE(vis);
 
 	switch(command)
 	{
 		case ZO_TOP:
-			ggLock(xhook->XLibLock);
-			XRaiseWindow(xhook->display, xhook->window);
-		        XSync(xhook->display,0);
-			ggUnlock(xhook->XLibLock);
+			ggLock(priv->x.xliblock);
+			XRaiseWindow(priv->x.display, priv->window);
+		        XSync(priv->x.display,0);
+			ggUnlock(priv->x.xliblock);
 			return 0;
 		case ZO_BOTTOM:
-			ggLock(xhook->XLibLock);
-			XLowerWindow(xhook->display, xhook->window);
-		        XSync(xhook->display,0);
-			ggUnlock(xhook->XLibLock);
+			ggLock(priv->x.xliblock);
+			XLowerWindow(priv->x.display, priv->window);
+		        XSync(priv->x.display,0);
+			ggUnlock(priv->x.xliblock);
 			return 0;
 		default:
 			return -1;

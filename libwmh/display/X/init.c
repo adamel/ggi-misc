@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.2 1999/01/16 01:52:29 becka Exp $
+/* $Id: init.c,v 1.3 1999/03/21 23:02:36 marcus Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -25,21 +25,21 @@
 ******************************************************************************
 */
 
-#include <ggi/internal/ggi-dl.h>
-#include "wmh_int.h"
+#include "xwmh.h"
 
-int GGIdlinit(ggi_visual *vis,const char *args,void *argptr)
+
+int GGIdlinit(ggi_visual *vis, const char *args, void *argptr)
 {
-	wmhext *me=LIBGGI_WMHEXT(vis);
+	ggiwmhext *priv = LIBGGI_WMHEXT(vis);
 
-	me->move    =GGIwmhmove;
-	me->resize  =GGIwmhresize;
-	me->settitle=GGIwmhsettitle;
-	me->maximize=GGIwmhmaximize;
-	me->zorder  =GGIwmhzorder;
-	me->iconify =GGIwmhiconify;
-	me->moveicon=GGIwmhmoveicon;
-	me->seticontitle=GGIwmhseticontitle;
+	priv->move     = GGIwmh_x_move;
+	priv->resize   = GGIwmh_x_resize;
+	priv->settitle = GGIwmh_x_settitle;
+	priv->maximize = GGIwmh_x_maximize;
+	priv->zorder   = GGIwmh_x_zorder;
+	priv->iconify  = GGIwmh_x_iconify;
+	priv->moveicon = GGIwmh_x_moveicon;
+	priv->seticontitle = GGIwmh_x_seticontitle;
 	
 	return GGI_DL_EXTENSION;
 }

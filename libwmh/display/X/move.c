@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.1 1999/01/12 18:11:55 becka Exp $
+/* $Id: move.c,v 1.2 1999/01/16 01:52:29 becka Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -25,62 +25,58 @@
 ******************************************************************************
 */
 
-#include <stdio.h>
-#include <stdlib.h>
+#include "xwmh.h"
 
-#include <ggi/internal/ggi-dl.h>
-#include "wmh_int.h"
-#include <ggi/display/x.h>
 
-int GGIwmhmove(ggi_visual *vis,int x,int y)
+int GGIwmh_x_move(ggi_visual *vis,int x,int y)
 {
-	struct Xhooks *xhook;                                                   
-	xhook=LIBGGI_PRIVATE(vis);
+	ggi_xwin_common *priv;                                                   
+	priv=LIBGGI_PRIVATE(vis);
 
-	ggLock(xhook->XLibLock);                                        
-	XMoveWindow(xhook->display, xhook->window, x, y);
-        XSync(xhook->display,0);
-	ggUnlock(xhook->XLibLock);
+	ggLock(priv->x.xliblock);                                        
+	XMoveWindow(priv->x.display, priv->window, x, y);
+        XSync(priv->x.display,0);
+	ggUnlock(priv->x.xliblock);
 
 	return 0;
 }
 
-int GGIwmhresize(ggi_visual *vis,int x,int y)
+int GGIwmh_x_resize(ggi_visual *vis,int x,int y)
 {
-	struct Xhooks *xhook;                                                   
-	xhook=LIBGGI_PRIVATE(vis);
+	ggi_xwin_common *priv;                                                   
+	priv=LIBGGI_PRIVATE(vis);
 
-	ggLock(xhook->XLibLock);                                        
-	XResizeWindow(xhook->display, xhook->window, x, y);
-        XSync(xhook->display,0);
-	ggUnlock(xhook->XLibLock);
+	ggLock(priv->x.xliblock);                                        
+	XResizeWindow(priv->x.display, priv->window, x, y);
+        XSync(priv->x.display,0);
+	ggUnlock(priv->x.xliblock);
 
 	return 0;
 }
 
-int GGIwmhmaximize(ggi_visual *vis,int x,int y)
+int GGIwmh_x_maximize(ggi_visual *vis,int x,int y)
 {
-	struct Xhooks *xhook;
+	ggi_xwin_common *priv;
 	Window w_dummy;
 	int i_dummy;
 	unsigned int ui_dummy,width,height;
 	
-	xhook=LIBGGI_PRIVATE(vis);
+	priv=LIBGGI_PRIVATE(vis);
 
-	ggLock(xhook->XLibLock);                                        
+	ggLock(priv->x.xliblock);                                        
 
-	XGetGeometry(xhook->display, RootWindow(xhook->display, xhook->screen), 
+	XGetGeometry(priv->x.display, RootWindow(priv->x.display, priv->x.screen), 
 		&w_dummy, &i_dummy, &i_dummy,
 		&width,&height,
 		&ui_dummy,&ui_dummy);
-	XResizeWindow(xhook->display, xhook->window, x*width/100, y*height/100);
-        XSync(xhook->display,0);
-	ggUnlock(xhook->XLibLock);
+	XResizeWindow(priv->x.display, priv->window, x*width/100, y*height/100);
+        XSync(priv->x.display,0);
+	ggUnlock(priv->x.xliblock);
 
 	return 0;
 }
 
-int GGIwmhmoveicon(ggi_visual *vis,int x,int y)
+int GGIwmh_x_moveicon(ggi_visual *vis,int x,int y)
 {
 	return -1;
 }

@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.1 1999/01/12 18:11:55 becka Exp $
+/* $Id: texts.c,v 1.2 1999/01/16 01:52:29 becka Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -25,52 +25,48 @@
 ******************************************************************************
 */
 
-#include <stdio.h>
-#include <stdlib.h>
+#include "xwmh.h"
 
-#include <ggi/internal/ggi-dl.h>
-#include "wmh_int.h"
-#include <ggi/display/x.h>
 
-int GGIwmhsettitle(ggi_visual *vis,const char *title)
+int GGIwmh_x_settitle(ggi_visual *vis,const char *title)
 {
-	struct Xhooks *xhook;                                                   
-	xhook=LIBGGI_PRIVATE(vis);
+	ggi_xwin_common *priv;                                                   
+	priv=LIBGGI_PRIVATE(vis);
 
-	ggLock(xhook->XLibLock);
-	XStoreName(xhook->display, xhook->window, title);
-        XSync(xhook->display,0);
-	ggUnlock(xhook->XLibLock);
+	ggLock(priv->x.xliblock);
+	XStoreName(priv->x.display, priv->window, title);
+        XSync(priv->x.display,0);
+	ggUnlock(priv->x.xliblock);
 
 	return 0;
 }
 
-int GGIwmhseticontitle(ggi_visual *vis,const char *title)
+int GGIwmh_x_seticontitle(ggi_visual *vis,const char *title)
 {
-	struct Xhooks *xhook;                                                   
-	xhook=LIBGGI_PRIVATE(vis);
+	ggi_xwin_common *priv;                                                   
+	priv=LIBGGI_PRIVATE(vis);
 
-	ggLock(xhook->XLibLock);
-	XSetIconName(xhook->display, xhook->window, title);
-        XSync(xhook->display,0);
-	ggUnlock(xhook->XLibLock);
+	ggLock(priv->x.xliblock);
+	XSetIconName(priv->x.display, priv->window, title);
+        XSync(priv->x.display,0);
+	ggUnlock(priv->x.xliblock);
 
 	return 0;
 }
 
-int GGIwmhiconify(ggi_visual *vis,int onoff)
+int GGIwmh_x_iconify(ggi_visual *vis,int onoff)
 {
-	struct Xhooks *xhook;                                                   
-	xhook=LIBGGI_PRIVATE(vis);
+	ggi_xwin_common *priv;                                                   
+	priv=LIBGGI_PRIVATE(vis);
 
-	ggLock(xhook->XLibLock);
+	ggLock(priv->x.xliblock);
 	if (onoff) {
-		XIconifyWindow(xhook->display, xhook->window, xhook->screen);
+		XIconifyWindow(priv->x.display, priv->window, priv->x.screen);
 	} else {
-		XMapWindow(xhook->display, xhook->window);
+		XMapWindow(priv->x.display, priv->window);
 	}
-        XSync(xhook->display,0);
-	ggUnlock(xhook->XLibLock);
+        XSync(priv->x.display,0);
+	ggUnlock(priv->x.xliblock);
 
 	return 0;
 }
