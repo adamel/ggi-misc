@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.14 2003/11/27 20:42:17 cegger Exp $
+dnl $Id: configure.in,v 1.15 2004/03/25 09:51:23 pekberg Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.13)
@@ -105,7 +105,7 @@ fi
 dnl ========================================================================
 dnl Checks for target-specific libraries and headers
 
-DISPLAYSUBDIRS=""
+DISPLAYSUBDIRS="pseudo_stubs"
 
 if test "x$build_x_target" != "xno"; then
   AC_PATH_XTRA
@@ -198,6 +198,7 @@ include/ggi/internal/Makefile
 wmh/Makefile
 display/Makefile
 display/X/Makefile
+display/pseudo_stubs/Makefile
 demos/Makefile
 m4/Makefile
 libggiwmh.conf
