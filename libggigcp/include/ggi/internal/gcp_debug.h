@@ -73,23 +73,23 @@ __END_DECLS
 #ifdef __GNUC__
 
 #ifdef DEBUG
-#define GCPDPRINT(form,args...)	   if (_gcpDebugState) { ggDPrintf(_gcpDebugSync, "LibGCP",form, ##args); }
-#define GCPDPRINT_CORE(form,args...)   if (_gcpDebugState & GCPDEBUG_CORE) { ggDPrintf(_gcpDebugSync,"LibGCP",form, ##args); }
-#define GCPDPRINT_MODE(form,args...)   if (_gcpDebugState & GCPDEBUG_MODE) { ggDPrintf(_gcpDebugSync,"LibGCP",form, ##args); }
-#define GCPDPRINT_COLOR(form,args...)  if (_gcpDebugState & GCPDEBUG_COLOR) { ggDPrintf(_gcpDebugSync,"LibGCP",form, ##args); }
-#define GCPDPRINT_DRAW(form,args...)   if (_gcpDebugState & GCPDEBUG_DRAW) { ggDPrintf(_gcpDebugSync,"LibGCP",form, ##args); }
-#define GCPDPRINT_MISC(form,args...)   if (_gcpDebugState & GCPDEBUG_MISC) { ggDPrintf(_gcpDebugSync,"LibGCP",form, ##args); }
-#define GCPDPRINT_LIBS(form,args...)   if (_gcpDebugState & GCPDEBUG_LIBS) { ggDPrintf(_gcpDebugSync,"LibGCP",form, ##args); }
-#define GCPDPRINT_EVENTS(form,args...) if (_gcpDebugState & GCPDEBUG_EVENTS) { ggDPrintf(_gcpDebugSync,"LibGCP",form, ##args); }
+#define GCPDPRINT(args...)	   if (_gcpDebugState) { ggDPrintf(_gcpDebugSync, "LibGCP",args); }
+#define GCPDPRINT_CORE(args...)   if (_gcpDebugState & GCPDEBUG_CORE) { ggDPrintf(_gcpDebugSync,"LibGCP",args); }
+#define GCPDPRINT_MODE(args...)   if (_gcpDebugState & GCPDEBUG_MODE) { ggDPrintf(_gcpDebugSync,"LibGCP",args); }
+#define GCPDPRINT_COLOR(args...)  if (_gcpDebugState & GCPDEBUG_COLOR) { ggDPrintf(_gcpDebugSync,"LibGCP",args); }
+#define GCPDPRINT_DRAW(args...)   if (_gcpDebugState & GCPDEBUG_DRAW) { ggDPrintf(_gcpDebugSync,"LibGCP",args); }
+#define GCPDPRINT_MISC(args...)   if (_gcpDebugState & GCPDEBUG_MISC) { ggDPrintf(_gcpDebugSync,"LibGCP",args); }
+#define GCPDPRINT_LIBS(args...)   if (_gcpDebugState & GCPDEBUG_LIBS) { ggDPrintf(_gcpDebugSync,"LibGCP",args); }
+#define GCPDPRINT_EVENTS(args...) if (_gcpDebugState & GCPDEBUG_EVENTS) { ggDPrintf(_gcpDebugSync,"LibGCP",args); }
 #else /* DEBUG */
-#define GCPDPRINT(form,args...)		do{}while(0)
-#define GCPDPRINT_CORE(form,args...)	do{}while(0)
-#define GCPDPRINT_MODE(form,args...)	do{}while(0)
-#define GCPDPRINT_COLOR(form,args...)	do{}while(0)
-#define GCPDPRINT_DRAW(form,args...)	do{}while(0)
-#define GCPDPRINT_MISC(form,args...)	do{}while(0)
-#define GCPDPRINT_LIBS(form,args...)	do{}while(0)
-#define GCPDPRINT_EVENTS(form,args...)	do{}while(0)
+#define GCPDPRINT(args...)		do{}while(0)
+#define GCPDPRINT_CORE(args...)		do{}while(0)
+#define GCPDPRINT_MODE(args...)		do{}while(0)
+#define GCPDPRINT_COLOR(args...)	do{}while(0)
+#define GCPDPRINT_DRAW(args...)		do{}while(0)
+#define GCPDPRINT_MISC(args...)		do{}while(0)
+#define GCPDPRINT_LIBS(args...)		do{}while(0)
+#define GCPDPRINT_EVENTS(args...)	do{}while(0)
 #endif /* DEBUG */
 
 #else /* __GNUC__ */
