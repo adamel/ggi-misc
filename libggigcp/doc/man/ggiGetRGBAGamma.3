@@ -1,4 +1,4 @@
-.TH "ggiGetRGBAGamma" 3 "2004-10-18" "libggigcp-0.9.x" GGI
+.TH "ggiGetRGBAGamma" 3 "2004-10-16" "libggigcp-0.9.x" GGI
 .SH NAME
 \fBggiGetRGBAGamma\fR, \fBggiSetRGBAGamma\fR, \fBggiGetRGBAGammaMap\fR, \fBggiSetRGBAGammaMap\fR, \fBggiGetYUVGamma\fR, \fBggiSetYUVGamma\fR, \fBggiGetYUVGammaMap\fR, \fBggiSetYUVGammaMap\fR, \fBggiGetCMYKGamma\fR, \fBggiSetCMYKGamma\fR, \fBggiGetCMYKGammaMap\fR, \fBggiSetCMYKGammaMap\fR, \fBggiGetHSVGamma\fR, \fBggiSetHSVGamma\fR, \fBggiGetHSVGammaMap\fR, \fBggiSetHSVGammaMap\fR, \fBggiGetYCCGamma\fR, \fBggiSetYCCGamma\fR, \fBggiGetYCCGammaMap\fR, \fBggiSetYCCGammaMap\fR : Manipulate the gamma maps and the gamma correction of a visual
 .SH SYNOPSIS
@@ -66,7 +66,7 @@ effects in games.  Truecolor modes with gamma maps are sometimes
 referred to as "directcolor".
 
 \fBgcpSet*GammaMap\fR and \fBgcpGet*GammaMap\fR set or get the gamma map, for
-\fBlen\fR colors starting at \fBs\fR.  In the event that there are more
+\fIlen\fR colors starting at \fIs\fR.  In the event that there are more
 map entries for some channels than others, values for the upper
 indices of the map in the shallow channels are ignored on write, and
 undefined on read.

@@ -1,4 +1,4 @@
-.TH "gcp_pixel" 3 "2004-10-18" "libggigcp-0.9.x" GGI
+.TH "gcp_pixel" 3 "2004-10-15" "libggigcp-0.9.x" GGI
 .SH NAME
 \fBgcp_pixel\fR, \fBgcp_RGBA_color\fR, \fBgcp_YUVcolor\fR, \fBgcp_CMYKcolor\fR, \fBgcp_HSVcolor\fR, \fBgcp_YCCcolor\fR : LibGGIGCP color description
 .SH SYNOPSIS
@@ -52,7 +52,7 @@ of pixels, as used in \fBggi[Get|Put]*\fR functions, \fBgcpPack*Colors\fR and
 \fBgcpUnpack*Pixels\fR, are stored in the display specific format, thus
 packed according to the actual pixel size.  This size is given by the
 \fBGT_SIZE\fR macro for \fBgraphtype\fR or the \fBsize\fR field of the
-\fBggi_pixelformat\fR structure.
+\fBggi_pixelformat(3)\fR structure.
 
 The buffers provided to these functions must be big enough to store or
 read enough pixels. Although it is safe to use 32 bits per pixel, the

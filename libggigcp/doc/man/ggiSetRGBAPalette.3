@@ -1,4 +1,4 @@
-.TH "ggiSetRGBAPalette" 3 "2004-10-18" "libggigcp-0.9.x" GGI
+.TH "ggiSetRGBAPalette" 3 "2004-10-16" "libggigcp-0.9.x" GGI
 .SH NAME
 \fBggiSetRGBAPalette\fR, \fBggiGetRGBAPalette\fR, \fBggiSetYUVPalette\fR, \fBggiGetYUVPalette\fR, \fBggiSetCMYKPalette\fR, \fBggiGetCMYKPalette\fR, \fBggiSetHSVPalette\fR, \fBggiGetHSVPalette\fR, \fBggiSetYCCPalette\fR, \fBggiGetYCCPalette\fR : Manipulate the palette of a visual
 .SH SYNOPSIS
@@ -36,16 +36,16 @@ int gcpSetYCCPalette(ggi_visual_t vis,
 LibGGI visuals in \fBGT_PALETTE\fR mode map all pixelvalues to the
 corresponding \fBgcp_color\fR entry in the visual's palette.
 
-\fBggiSet*Palette\fR sets a range of palette values of length \fBlen\fR,
-starting at index number \fBs\fR.  The index can be
+\fBggiSet*Palette\fR sets a range of palette values of length \fIlen\fR,
+starting at index number \fIs\fR.  The index can be
 \fBGCP_PALETTE_DONTCARE\fR to indicate that the palette can be
 installed anywhere in the CLUT.  This allows optimized use in
 windowing environments (to minimize color flashing between windows)
 and should be used if possible.
 
-\fBggiGet*Palette\fR copies the specified colors (starting from \fBs\fR, for
-\fBlen\fR colors) from the visual's palette to the array pointed by
-\fBcmap\fR.
+\fBggiGet*Palette\fR copies the specified colors (starting from \fIs\fR, for
+\fIlen\fR colors) from the visual's palette to the array pointed by
+\fIcmap\fR.
 .SH RETURN VALUE
 \fBggiSet*Palette\fR returns the number of the first entry changed.
 \fB<0\fR indicate error.
