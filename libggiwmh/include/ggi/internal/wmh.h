@@ -1,4 +1,4 @@
-/* $Id: wmh_int.h,v 1.1.1.1 2001/04/22 19:00:38 cegger Exp $
+/* $Id: wmh_int.h,v 1.2 2001/06/27 13:09:05 ggibecka Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -30,15 +30,15 @@
 #define _GGI_WMH_INT_H
 
 #include <ggi/internal/internal.h>
-#include "wmh.h"
+#include <ggi/wmh.h>
 
 __BEGIN_DECLS
 
 /* Exported variables */
-#ifdef BUILDING_LIBGGIWMH
-extern ggi_extid    ggiWmhID;
+#ifdef BUILDING_LIBWMH
+extern ggi_extid    _WmhID;
 #else
-IMPORTVAR ggi_extid ggiWmhID;
+IMPORTVAR ggi_extid _WmhID;
 #endif
 
 __END_DECLS
@@ -55,7 +55,7 @@ typedef int (ggiwmhfunc_moveicon)(ggi_visual_t vis,int x,int y);
 typedef int (ggiwmhfunc_seticontitle)(ggi_visual_t vis, const char *title);
 typedef int (ggiwmhfunc_allowresize)(ggi_visual_t vis,int xmin,int ymin,int xmax,int ymax,int xstep,int ystep);
 
-typedef struct wmh_ext {
+typedef struct wmhpriv {
 	ggiwmhfunc_move		*move;
 	ggiwmhfunc_resize	*resize;
 	ggiwmhfunc_getpos	*getpos;
@@ -68,8 +68,8 @@ typedef struct wmh_ext {
 	ggiwmhfunc_seticontitle *seticontitle;
 	ggiwmhfunc_allowresize	*allowresize;
 	void *priv;
-} ggiwmhext;
+} wmhpriv;
 
-#define LIBGGI_WMHEXT(vis) ((ggiwmhext *)LIBGGI_EXT(vis,ggiWmhID))
+#define LIBGGI_WMHEXT(vis) ((wmhpriv *)LIBGGI_EXT(vis,_WmhID))
 
 #endif /* _GGI_WMH_INT_H */

@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.1.1.1 2001/04/22 19:00:37 cegger Exp $
+/* $Id: init.c,v 1.2 2001/06/27 13:09:05 ggibecka Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -31,7 +31,7 @@
 static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
 		   const char *args, void *argptr, uint32 *dlret)
 {
-	ggiwmhext *priv = LIBGGI_WMHEXT(vis);
+	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 
 	priv->move     = GGIwmh_x_move;
 	priv->resize   = GGIwmh_x_resize;

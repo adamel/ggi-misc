@@ -1,4 +1,4 @@
-/* $Id: xwmh.h,v 1.1.1.1 2001/04/22 19:00:37 cegger Exp $
+/* $Id: xwmh.h,v 1.2 2001/06/27 13:09:05 ggibecka Exp $
 ******************************************************************************
 
    WMH extension - X sublib header
@@ -30,7 +30,7 @@
 
 #include <ggi/internal/ggi-dl.h>
 #include <ggi/display/xcommon.h>
-#include "wmh_int.h"
+#include <ggi/internal/wmh.h>
 
 
 ggiwmhfunc_move		GGIwmh_x_move;

@@ -7,3 +7,4 @@
 
 display-x-wmh			display/X_wmh.@DLLEXT@
 display-xlib-wmh		display/X_wmh.@DLLEXT@
+

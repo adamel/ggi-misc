@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.7 2000/05/28 15:30:42 becka Exp $
+/* $Id: wmhtest.c,v 1.1.1.1 2001/04/22 19:00:37 cegger Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -32,11 +32,10 @@
 #include <ggi/ggi.h>
 #include <ggi/ggi_ext.h>
 
-/* Real applications should use #include <ggi/wmh.h> instead! */
-#include "wmh.h"
+#include <ggi/wmh.h>
 
-int ggi_resize(ggi_visual_t vis, ggi_mode *mode) {
-
+int ggi_resize(ggi_visual_t vis, ggi_mode *mode)
+{
 	struct timeval tv={0,0};
 	ggi_color col;
 	ggi_event ev;
@@ -53,28 +52,32 @@ int ggi_resize(ggi_visual_t vis, ggi_mode *mode) {
 	ggiSetGCForeground(vis, ggiMapColor(vis, &col));
 	ggiWmhAllowResize(vis,1,1,2000,2000,1,1);
 
-	for(y=0;y<mode->visible.y;y+=10) {
+	for(y=0; y < mode->visible.y; y += 10) {
 		ggiDrawLine(vis,0,y,mode->visible.x-1,mode->visible.y-1-y);
-	}
-	for(x=0;x<mode->visible.x;x+=10) {
+	}	/* for */
+	for(x=0; x < mode->visible.x; x += 10) {
 		ggiDrawLine(vis,x,mode->visible.y-1,mode->visible.x-1-x,0);
-	}
+	}	/* for */
+
 	ggiFlush(vis);
 	fprintf(stderr,"Want resize to %dx%d\n",mode->visible.x,mode->visible.y);
 	while( ggiEventPoll(vis, emAll, &tv) ) {
 		ggiEventRead(vis, &ev, emAll);
 		fprintf(stderr,"Got in poll1: %d\n",ev.any.type);
-	}
+	}	/* while */
 #if 0
 	sleep(1);
 	while( ggiEventPoll(vis, emAll, &tv) ) {
 		ggiEventRead(vis, &ev, emAll);
 		fprintf(stderr,"Got in poll2: %d\n",ev.any.type);
-	}
+	}	/* while */
 #endif
-}
+	return 0;
+}	/* ggi_resize */
 
-int ggi_waitevent(ggi_visual_t vis) {
+
+int ggi_waitevent(ggi_visual_t vis)
+{
 
 	struct timeval tv={0,0};
 	ggi_event ev;
@@ -86,19 +89,20 @@ int ggi_waitevent(ggi_visual_t vis) {
 			case evCommand:
 				if (ev.cmd.code==GGICMD_REQUEST_SWITCH) {
 					ggi_cmddata_switchrequest *req;
-					req=&ev.cmd.data;
+					req = (ggi_cmddata_switchrequest *)&ev.cmd.data;
 					ggi_resize(vis,&(req->mode));
+
 					while( ggiEventPoll(vis, emAll, &tv) ) {
 						ggiEventRead(vis, &ev, emAll);
-					}
-				}
+					}	/* while */
+				}	/* if */
 				return 0;
 			case evKeyPress:
 				return 1;
-		}
-	}
+		}	/* switch */
+	}	/* while */
 	return 0;
-}
+}	/* ggi_waitevent */
 
 int main(void)
 {
@@ -111,30 +115,30 @@ int main(void)
 	if (ggiInit() != 0) {
 		fprintf(stderr, "Unable to initialize LibGGI\n");
 		exit(1);
-	}
-	
+	}	/* if */
+
 	/* Initialize WMH extension */
 	if (ggiWmhInit() != 0) {
 		ggiPanic("Unable to initialize LibGGIWMH extension\n");
-	}
+	}	/* if */
 
 	/* Open the default visual */
 	if ((vis = ggiOpen(NULL)) == NULL) {
 		ggiPanic("Unable to open default visual\n");
-	}
-	
+	}	/* if */
+
 	/* Turn on asynchronous mode (which should always be used) */
 	ggiSetFlags(vis, GGIFLAG_ASYNC);
 	
 	/* Set the default mode */
 	if (ggiSetSimpleMode(vis, GGI_AUTO, GGI_AUTO, GGI_AUTO, GT_AUTO) < 0) {
 		ggiPanic("Unable to set default mode\n");
-	}
-	
+	}	/* if */
+
 	/* Attach the WMH extension to the visual */
 	if (ggiWmhAttach(vis) < 0) {
 		ggiPanic("Unable to attach WMH extension to visual\n");
-	}
+	}	/* if */
 
 	/* Set foreground color to white */
 	col.r = 0xffff;
@@ -151,7 +155,7 @@ int main(void)
 	inc = height/66;
 	for (temp = 0; temp <= (height-inc); temp += inc) {
 		ggiDrawLine(vis, 0, temp, width-1, height-temp);
-	}
+	}	/* for */
 
 	/* ...and flush the screen */
 	ggiFlush(vis);
@@ -167,7 +171,7 @@ int main(void)
 		ggiFlush(vis);
 		if (ggi_waitevent(vis)) goto cleanup;
 		ggUSleep(100000);
-	}
+	}	/* for */
 
 	ggiWmhSetTitle(vis,"This is LibWMH moving !");
 	for (temp = 0; temp < height; temp+=10) { 
@@ -175,7 +179,7 @@ int main(void)
 		ggiFlush(vis);
 		if (ggi_waitevent(vis)) goto cleanup;
 		ggUSleep(100000);
-	}
+	}	/* for */
 
 	ggiWmhSetTitle(vis,"This is LibWMH at the bottom !");
 	ggiWmhZOrder(vis,ZO_BOTTOM);
@@ -245,4 +249,4 @@ int main(void)
 	ggiExit();
 
 	return 0;
-}
+}	/* main */

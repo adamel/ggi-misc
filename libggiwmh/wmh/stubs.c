@@ -1,4 +1,4 @@
-/* $Id: stubs.c,v 1.1.1.1 2001/04/22 19:00:38 cegger Exp $
+/* $Id: stubs.c,v 1.2 2001/06/27 13:09:05 ggibecka Exp $
 ******************************************************************************
 
    Wmh extension stubs.
@@ -27,7 +27,7 @@
 
 #include <stdio.h>
 
-#include "wmh_int.h"
+#include <ggi/internal/wmh.h>
 
 /* Move the current window to position x,y on the root window.
  */
@@ -63,6 +63,8 @@ int ggiWmhMaximize	(ggi_visual_t vis,int xperc,int yperc)
  */
 int ggiWmhZOrder	(ggi_visual_t vis,enum ordercmd command)
 {	return LIBGGI_WMHEXT(vis)->zorder(vis,command); }
+
+
 
 /* Icon stuff.
  */

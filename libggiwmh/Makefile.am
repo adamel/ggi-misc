@@ -1,8 +1,10 @@
 AUTOMAKE_OPTIONS = 1.4 foreign
 
-SUBDIRS = ggiwmh display demos m4
+SUBDIRS = include wmh display demos m4
 
 ggiconfdatadir = $(sysconfdir)/$(ggi_subdir)
-ggiconfdata_DATA = libggiwmh.conf
+ggiconfdata_DATA = libwmh.conf
 
-DISTCLEANFILES = libggiwmh.conf
+DISTCLEANFILES = libwmh.conf
+
+EXTRA_DIST = autogen.sh

@@ -1,11 +1,11 @@
-dnl $Id: configure.in,v 1.6 2002/01/12 16:47:08 cegger Exp $
+dnl $Id: configure.in,v 1.7 2002/11/27 22:08:14 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.13)
 
-AC_INIT(ggiwmh/wmh.h)
+AC_INIT(include/ggi/wmh.h)
 
-AM_INIT_AUTOMAKE(libggiwmh,0.1,-)
+AM_INIT_AUTOMAKE(libwmh,0.1,-)
 
 AM_MAINTAINER_MODE
 AM_DISABLE_STATIC
@@ -16,7 +16,7 @@ dnl Set some defaults
 
 PATHTAG="pAtHTAg"
 TAGLEN="7"
-wmh_conffile="libggiwmh.conf"
+wmh_conffile="libwmh.conf"
 ggi_subdir="ggi"
 
 use_debug="yes"
@@ -160,20 +160,23 @@ done
 AC_SUBST(ggi_subdir)
 AC_SUBST(static_libdir)
 AC_SUBST(static_sysconfdir)
-AC_DEFINE_UNQUOTED(GGIWMHTAGLEN,$TAGLEN)
-AC_DEFINE_UNQUOTED(GGIWMHPATHTAG,"$PATHTAG")
-AC_DEFINE_UNQUOTED(GGIWMHCONFFILE,"$PATHTAG$static_sysconfdir/$ggi_subdir/$wmh_conffile")
+AC_DEFINE_UNQUOTED(WMHTAGLEN,$TAGLEN)
+AC_DEFINE_UNQUOTED(WMHPATHTAG,"$PATHTAG")
+AC_DEFINE_UNQUOTED(WMHCONFFILE,"$PATHTAG$static_sysconfdir/$ggi_subdir/$wmh_conffile")
 
 AM_CONFIG_HEADER(config.h)
 
 AC_OUTPUT(
 Makefile
-ggiwmh/Makefile
+include/Makefile
+include/ggi/Makefile
+include/ggi/internal/Makefile
+wmh/Makefile
 display/Makefile
 display/X/Makefile
 demos/Makefile
 m4/Makefile
-libggiwmh.conf
+libwmh.conf
 )
 
 if test "$ggi_missing_part" = "yes"; then 
