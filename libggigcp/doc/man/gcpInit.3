@@ -1,4 +1,4 @@
-.TH "gcpInit" 3 "2004-11-15" "libggigcp-current" GGI
+.TH "gcpInit" 3 "2004-11-17" "libggigcp-current" GGI
 .SH NAME
 \fBgcpInit\fR, \fBgcpExit\fR, \fBgcpAttach\fR, \fBgcpDetach\fR : Initialize and uninitialize LibGGIGCP
 .SH SYNOPSIS
@@ -44,7 +44,7 @@ after successfully cleaning up,
 the number of 'open' \fBgcpInit\fR calls, if there has been more than
 one call to \fBgcpInit\fR. As \fBgcpInit\fR and \fBgcpExit\fR must be
 used in properly nested pairs, e.g. the first \fBgcpExit\fR after two
-\fBgcpInit`s will return `1\fR.
+\fBgcpInit\fR's will return \fB1\fR.
 
 .TP
 \fB<0\fR
@@ -73,7 +73,7 @@ after successfully cleaning up,
 the number of 'open' \fBgcpAttach\fR calls, if there has been more than
 one call to \fBgcpAttach\fR. As \fBgcpAttach\fR and \fBgcpDetach\fR must be
 used in properly nested pairs, e.g. the first \fBgcpDetach\fR after two
-\fBgcpInit`s will return `1\fR.
+\fBgcpInit\fR's will return \fB1\fR.
 
 .TP
 \fB<0\fR

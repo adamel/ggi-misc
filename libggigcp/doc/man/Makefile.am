@@ -60,7 +60,7 @@ man_MANS = \
            gcpGetIntensity.3 \
            libggigcp.7 \
            gcp_pixel.3 \
-           gcp_RGBA_color.3 \
+           gcp_RGBAcolor.3 \
            gcp_YUVcolor.3 \
            gcp_CMYKcolor.3 \
            gcp_HSVcolor.3 \
