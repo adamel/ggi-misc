@@ -3,8 +3,8 @@ AUTOMAKE_OPTIONS = 1.4 foreign
 SUBDIRS = include gcp default demos doc m4
 
 ggiconfdatadir = $(sysconfdir)/$(ggi_subdir)
-ggiconfdata_DATA = libgcp.conf
+ggiconfdata_DATA = libggigcp.conf
 
-DISTCLEANFILES = libgcp.conf
+DISTCLEANFILES = libggigcp.conf
 
 EXTRA_DIST = autogen.sh
