@@ -1,7 +1,7 @@
 version: 0.8.1
 date: 2002-11-17
 http://ggi.sourceforge.net/ftpdata/extensions/libgcp-0.8.1.tar.bz2
-ftp://ftp.ggi-project.net/pub/ggi/extensions/libgcp-0.8.1.tar.bz2
+ftp://ftp.ggi-project.net/pub/ggi/extensions/libgcp/libgcp-0.8.1.tar.bz2
 
 New in 0.8.1:
 
