@@ -60,7 +60,7 @@ Return value
     the number of 'open' `gcpInit` calls, if there has been more than
     one call to `gcpInit`. As `gcpInit` and `gcpExit` must be
     used in properly nested pairs, e.g. the first `gcpExit` after two
-    `gcpInit`s will return `1`.
+    `gcpInit`'s will return `1`.
 
 `<0`
     :man:`ggi-error(3)`, especially if more `gcpExit` calls have been done than
@@ -85,7 +85,7 @@ Return value
     the number of 'open' `gcpAttach` calls, if there has been more than
     one call to `gcpAttach`. As `gcpAttach` and `gcpDetach` must be
     used in properly nested pairs, e.g. the first `gcpDetach` after two
-    `gcpInit`s will return `1`.
+    `gcpInit`'s will return `1`.
 
 `<0`
     :man:`ggi-error(3)`, especially if more `gcpDetach` calls have been done than
@@ -157,7 +157,7 @@ Description
 `gcpMap*Color` gets the pixelvalue for the given color.
 
 
-`ggiPack*Colors` converts the colors in :p:`cols` to pixelvalues in
+`gcpPack*Colors` converts the colors in :p:`cols` to pixelvalues in
 :p:`buf`.  The output from this function is suitable for input to the
 `ggiPut{HLine,VLine,Box}` functions.
 
@@ -172,7 +172,7 @@ Return value
 
 `gcpMap*Color` returns a :man:`gcp_pixel(3)`.
 
-`ggiPackColors` returns `0` for OK, otherwise an :man:`ggi-error(3)` code.
+`gcp*PackColors` returns `0` for OK, otherwise an :man:`ggi-error(3)` code.
 
 
 See Also
@@ -184,7 +184,7 @@ See Also
 :man:`gcpUnmapCMYKPixel(3)`, :man:`cpUnpackCMYKPixels(3)`,
 :man:`gcpUnmapHSVPixel(3)`, :man:`cpUnpackHSVPixels(3)`,
 :man:`gcpUnmapYCCPixel(3)`, :man:`cpUnpackYCCPixels(3)`
-
+:man:`ggiPutBox(3)`, :man:`ggiPutHLine(3)`, :man:`ggiVLine(3)`
 
 
 Convert from gcp_pixel(s) to gcp_*colors(s)
@@ -232,7 +232,7 @@ Description
 `ggiUnmap*Pixel` gets the color associated with the given pixelvalue.
 
 
-`ggiUnpackPixels` converts the pixelvalues in :p:`buf` to individual
+`ggiUnpack*Pixels` converts the pixelvalues in :p:`buf` to individual
 elements of :p:`cols`.  This function may be used to convert buffers
 output by the `ggiGet{HLine,VLine,Box}` functions from the pixelvalue
 representation to their actual colors as defined by :man:`gcp_color(3)`.
@@ -245,7 +245,7 @@ efficiency purposes.
 Return value
 ------------
 
-`ggiUnmapPixel` and `ggiUnpackPixels` returns `0`
+`ggiUnmap*Pixel` and `ggiUnpack*Pixels` return `0`
 for OK, otherwise an :man:`ggi-error(3)` code.
 
 
@@ -259,7 +259,7 @@ See Also
 :man:`gcpMapCMYKColor(3)`, :man:`gcpPackCMYKColors(3)`,
 :man:`gcpMapHSVColor(3)`, :man:`gcpPackHSVColors(3)`,
 :man:`gcpMapYCCColor(3)`, :man:`gcpPackYCCColors(3)`
-
+:man:`ggiGetBox(3)`, :man:`ggiGetHLine(3)`, :man:`ggiGetVLine(3)`
 
 
 Manipulate the palette of a visual
@@ -497,15 +497,15 @@ Synopsis
 Description
 -----------
 
-`gcpBlendColor` blends pix2 over pix1 with the translucency alpha, with
-pix1 as the background, pix2 the forground. `alpha` is a 16bit translucency
-channel.
+`gcpBlendColor` blends :p:`pix2` over :p:`pix1` with the translucency :p:`alpha`,
+with :p:`pix1` as the background, :p:`pix2` the forground. :p:`alpha` is a 16bit
+translucency channel.
 
 
 Return value
 ------------
 
-`gcpBlendColor` returns the resulting `gcp_pixel` value.
+`gcpBlendColor` returns the resulting :man:`gcp_pixel(3)` value.
 
 
 Manipulate Luminance
@@ -559,10 +559,10 @@ Synopsis
 Description
 -----------
 
-`gcpSetIntensity` sets the intensity for a `gcp_pixel`.
+`gcpSetIntensity` sets the intensity for a :man:`gcp_pixel(3)`.
 
 
-`gcpGetIntensity` extracts the intensity of a `gcp_pixel`.
+`gcpGetIntensity` extracts the intensity of a :man:`gcp_pixel(3)`.
 
 
 Return value
@@ -571,7 +571,7 @@ Return value
 `gcpSetIntensity` returns a `gcp_pixel` with the new light itensity.
 
 
-`gcpGetIntensity` returns a `gcp_pixel`, that corresponds the `light_color`
-argument of `gcpSetIntensity`. The `pix1` is the same 'basecolor'
-passed to `gcpSetIntensity` and `pix2` corresponds the return value of
+`gcpGetIntensity` returns a `gcp_pixel`, that corresponds the :p:`light_color`
+argument of `gcpSetIntensity`. The :p:`pix1` is the same 'basecolor'
+passed to `gcpSetIntensity` and :p:`pix2` corresponds the return value of
 `gcpSetIntensity`.

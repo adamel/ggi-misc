@@ -5,7 +5,7 @@ LibGGIGCP types and structures
 LibGGIGCP color description
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. manpage:: 3 gcp_pixel gcp_RGBA_color gcp_YUVcolor gcp_CMYKcolor gcp_HSVcolor gcp_YCCcolor
+.. manpage:: 3 gcp_pixel gcp_RGBAcolor gcp_YUVcolor gcp_CMYKcolor gcp_HSVcolor gcp_YCCcolor
 
 
 Synopsis
