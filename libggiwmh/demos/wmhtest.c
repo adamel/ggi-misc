@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.10 2005/01/03 13:36:39 cegger Exp $
+/* $Id: wmhtest.c,v 1.11 2005/01/18 14:49:46 pekberg Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -163,7 +163,7 @@ int main(void)
 	ggiFlush(vis);
 
 	/* Now test the window stuff */
-	ggiWmhSetTitle(vis,"This is LibWMH resizing !");
+	ggiWmhSetTitle(vis,"This is LibGGIWMH resizing !");
 	ggiWmhSetIconTitle(vis,"WMH Icon Title");
 
 	ggiWmhAllowResize(vis,1,1,2000,2000,1,1);
@@ -175,7 +175,7 @@ int main(void)
 		ggUSleep(100000);
 	}	/* for */
 
-	ggiWmhSetTitle(vis,"This is LibWMH moving !");
+	ggiWmhSetTitle(vis,"This is LibGGIWMH moving !");
 	for (temp = 0; temp < height/3; temp+=(height/3)/30) { 
 		ggiWmhMove(vis, temp, temp);
 		ggiFlush(vis);
@@ -184,62 +184,62 @@ int main(void)
 	}	/* for */
 	ggiWmhMove(vis, 40,40);
 
-	ggiWmhSetTitle(vis,"This is LibWMH at the bottom !");
+	ggiWmhSetTitle(vis,"This is LibGGIWMH at the bottom !");
 	ggiWmhZOrder(vis,ZO_BOTTOM);
 	ggiFlush(vis);
 	if (ggi_waitevent(vis)) goto cleanup;
 	ggUSleep(2000000);
 
-	ggiWmhSetTitle(vis,"This is LibWMH at the top !");
+	ggiWmhSetTitle(vis,"This is LibGGIWMH at the top !");
 	ggiWmhZOrder(vis,ZO_TOP);
 	ggiFlush(vis);
 	if (ggi_waitevent(vis)) goto cleanup;
 	ggUSleep(2000000);
 
-	ggiWmhSetTitle(vis,"This is LibWMH iconified !");
+	ggiWmhSetTitle(vis,"This is LibGGIWMH iconified !");
 	ggiWmhIconify(vis,GGI_WMH_MAPSTATE_ICON);
 	ggiFlush(vis);
 	if (ggi_waitevent(vis)) goto cleanup;
 	ggUSleep(2000000);
 
-	ggiWmhSetTitle(vis,"This is LibWMH big again !");
+	ggiWmhSetTitle(vis,"This is LibGGIWMH big again !");
 	ggiWmhIconify(vis,GGI_WMH_MAPSTATE_NORMAL);
 	ggiFlush(vis);
 	if (ggi_waitevent(vis)) goto cleanup;
 	ggUSleep(2000000);
 
-	ggiWmhSetTitle(vis,"This is LibWMH withdrawn !");
+	ggiWmhSetTitle(vis,"This is LibGGIWMH withdrawn !");
 	ggiWmhIconify(vis,GGI_WMH_MAPSTATE_WITHDRAWN);
 	ggiFlush(vis);
 	if (ggi_waitevent(vis)) goto cleanup;
 	ggUSleep(2000000);
 
-	ggiWmhSetTitle(vis,"This is LibWMH big again !");
+	ggiWmhSetTitle(vis,"This is LibGGIWMH big again !");
 	ggiWmhIconify(vis,GGI_WMH_MAPSTATE_NORMAL);
 	ggiFlush(vis);
 	if (ggi_waitevent(vis)) goto cleanup;
 	ggUSleep(2000000);
 
-	ggiWmhSetTitle(vis,"This is LibWMH 100x10 % !");
+	ggiWmhSetTitle(vis,"This is LibGGIWMH 100x10 % !");
 	ggiWmhMaximize(vis,100,10);
 	ggiFlush(vis);
 	if (ggi_waitevent(vis)) goto cleanup;
 	ggUSleep(1000000);
 
-	ggiWmhSetTitle(vis,"This is LibWMH 10x100 % !");
+	ggiWmhSetTitle(vis,"This is LibGGIWMH 10x100 % !");
 	ggiWmhMaximize(vis,10,100);
 	ggiFlush(vis);
 	if (ggi_waitevent(vis)) goto cleanup;
 	ggUSleep(1000000);
 
-	ggiWmhSetTitle(vis,"This is LibWMH 100x100 % !");
+	ggiWmhSetTitle(vis,"This is LibGGIWMH 100x100 % !");
 	ggiWmhMaximize(vis,100,100);
 	ggiFlush(vis);
 	if (ggi_waitevent(vis)) goto cleanup;
 	ggUSleep(1000000);
 
 
-	ggiWmhSetTitle(vis,"This is LibWMH at the top !");
+	ggiWmhSetTitle(vis,"This is LibGGIWMH at the top !");
 	ggiWmhZOrder(vis,ZO_TOP);
 	ggiFlush(vis);
 	if (ggi_waitevent(vis)) goto cleanup;
