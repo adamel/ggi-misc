@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.2 2002/11/28 18:29:41 cegger Exp $
+/* $Id: wmhtest.c,v 1.3 2003/04/14 00:01:28 ggibecka Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -34,7 +34,7 @@
 
 #include <ggi/wmh.h>
 
-int ggi_resize(ggi_visual_t vis, ggi_mode *mode)
+static int ggi_resize(ggi_visual_t vis, ggi_mode *mode)
 {
 	struct timeval tv={0,0};
 	ggi_color col;
@@ -76,7 +76,7 @@ int ggi_resize(ggi_visual_t vis, ggi_mode *mode)
 }	/* ggi_resize */
 
 
-int ggi_waitevent(ggi_visual_t vis)
+static int ggi_waitevent(ggi_visual_t vis)
 {
 
 	struct timeval tv={0,0};
