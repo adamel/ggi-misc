@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.6 2000/05/20 19:30:35 becka Exp $
+/* $Id: wmhtest.c,v 1.7 2000/05/28 15:30:42 becka Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.

@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.2 1999/01/16 01:52:29 becka Exp $
+/* $Id: texts.c,v 1.3 1999/06/08 00:41:10 marcus Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
