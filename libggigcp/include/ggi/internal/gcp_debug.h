@@ -63,7 +63,7 @@ __END_DECLS
 #define DEBUG_INFO      __FILE__,__PRETTY_FUNCTION__,__LINE__
 
 #ifdef DEBUG
-#define LIB_ASSERT(x)   if (x) {} else { ggDPrintf(_gcpDebugSync, "LIBGCP", "%s %s %s assertion \"%s\" failed.\n", __FILE__, __LINE__, __PRETTY_FUNCTION__ #x); }
+#define LIB_ASSERT(x)   if (x) {} else { ggDPrintf(_gcpDebugSync, "LIBGCP", "%s:%s:%d assertion \"%s\" failed.\n", DEBUG_INFO, #x); }
 #else
 #define LIB_ASSERT(x)   do{}while(0)
 #endif
