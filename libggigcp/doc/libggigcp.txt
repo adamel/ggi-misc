@@ -6,3 +6,4 @@ LibGGIGCP Documentation
 
 .. include:: libggigcp-libraries.txt
 
+.. include:: libggigcp-structures.txt

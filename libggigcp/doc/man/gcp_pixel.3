@@ -1,0 +1,69 @@
+.TH "gcp_pixel" 3 "2004-10-15" "libggigcp-current" GGI
+.SH NAME
+\fBgcp_pixel\fR, \fBgcp_RGBA_color\fR, \fBgcp_YUVcolor\fR, \fBgcp_CMYKcolor\fR, \fBgcp_HSVcolor\fR, \fBgcp_YCCcolor\fR : LibGGIGCP color description
+.SH SYNOPSIS
+.nb
+.nf
+#include <ggi/gcp.h>
+
+typedef ggi_pixel gcp_pixel;
+
+typedef ggi_color gcp_RGBAcolor;
+typedef struct { ggi_float y,u,v; } gcp_YUVcolor;
+typedef struct { uint16 c,m,y,k; } gcp_CMYKcolor;
+typedef struct { ggi_float h,s,v; } gcp_HSVcolor;
+typedef struct { uint16 y,c1,c2; } gcp_YCCcolor;
+.fi
+
+.SH DESCRIPTION
+Colors are described generally through display-independent
+\fBgcp_RGBAcolor\fR, \fBgcp_YUVcolor\fR, \fBgcp_CMYKcolor\fR, \fBgcp_HSVcolor\fR
+and \fBgcp_YCCcolor\fR structures for the RGBA, YUV, CMYK, HSV and
+YCC color spaces.
+
+\fBgcp_pixel\fRs are display-dependent pixel values. They are used by
+all GCP operations for efficiency.  Use \fBgcpMap*Color(3)\fR to
+convert gcp_*colors to gcp_pixels.
+.SH STRUCTURE MEMBERS
+\fBgcp_RGBAcolor\fR represents the rgba colorspace and is
+the same as \fBggi_color(3)\fR.
+
+\fBgcp_YUVcolor\fR represents the YUV colorspace. It consists
+of \fBy\fR, \fBu\fR and \fBv\fR. They correspond to the
+luminance and chrominance components.
+
+\fBgcp_CMYKcolor\fR represents the CMYK colorspace. It consists
+of \fBc\fR, \fBm\fR, \fBy\fR and \fBk\fR. They correspond to the
+cyan, magenta, yellow and black channels.
+
+\fBgcp_HSVcolor\fR represents the HSV colorspace. It consists
+of \fBh\fR, \fBs\fR and \fBv\fR. They correspond to the
+hue, saturation and velocity.
+
+\fBgcp_YCCcolor\fR, better known as Kodak PhotoCD. It consists
+of \fBy\fR, \fBc1\fR and \fBc2\fR.
+
+\fBgcp_pixel\fRs format depends on the actual display and mode. For those
+who want to operate directly on pixel values, this format is described
+in the \fBggi_pixelformat(3)\fR structure.
+.SH PIXEL ARRAYS
+Although individual pixels are kept into 32 bits \fBgcp_pixel\fR, arrays
+of pixels, as used in \fBggi[Get|Put]*\fR functions, \fBgcpPack*Colors\fR and
+\fBgcpUnpack*Pixels\fR, are stored in the display specific format, thus
+packed according to the actual pixel size.  This size is given by the
+\fBGT_SIZE\fR macro for \fBgraphtype\fR or the \fBsize\fR field of the
+\fBggi_pixelformat\fR structure.
+
+The buffers provided to these functions must be big enough to store or
+read enough pixels. Although it is safe to use 32 bits per pixel, the
+optimum size (in bits) can be calculated by multiplying the number of
+pixel by their size. Don't forget to round up to a multiple of 8 to
+get the number of bytes.
+
+If you want to access such buffers directly, do \fInot\fR use pointer
+arithmetics with \fBgcp_pixel\fRs.
+.SH SEE ALSO
+\fBgcpMapRGBAColor(3)\fR, \fBgcpMapYUVColor(3)\fR,
+\fBgcpMapHSVColor(3)\fR, \fBgcpMapCMYKColor(3)\fR,
+\fBgcpMapYCCColor(3)\fR,
+\fBggi_pixelformat(3)\fR
