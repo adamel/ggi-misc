@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.29 2004/10/18 11:54:59 cegger Exp $
+dnl $Id: configure.in,v 1.30 2004/10/18 21:19:46 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ([2.59])
@@ -183,10 +183,11 @@ AC_SUBST(ggi_sysconfdir_to_libdir)
 AC_SUBST(ggi_sysconfdir)
 AC_SUBST(static_libdir)
 AC_SUBST(static_sysconfdir)
-AC_DEFINE_UNQUOTED(GCPTAGLEN,$TAGLEN)
-AC_DEFINE_UNQUOTED(GCPPATHTAG,"$PATHTAG")
-AC_DEFINE_UNQUOTED(GCPCONFDIR,"$PATHTAG$static_sysconfdir/$ggi_subdir")
-AC_DEFINE_UNQUOTED(GCPCONFFILE,"$gcp_conffile")
+AC_DEFINE_UNQUOTED([GCPTAGLEN],$TAGLEN, [The length of the tag])
+AC_DEFINE_UNQUOTED([GCPPATHTAG],"$PATHTAG", [Tag to identify path to $gcp_conffile])
+AC_DEFINE_UNQUOTED([GCPCONFFILE],"$gcp_conffile", [Name of the gcp config file])
+AC_DEFINE_UNQUOTED([GCPCONFDIR],"$PATHTAG$static_sysconfdir/$ggi_subdir",
+			[Tag plus path to config dir])
 
 AM_CONFIG_HEADER(config.h)
 
