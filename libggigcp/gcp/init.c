@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.9 2004/10/27 10:21:22 pekberg Exp $
+/* $Id$
    ******************************************************************************
 
    LIBGCP: extension initialization.
@@ -77,7 +77,7 @@ static int dummyfunc(void)
 {
 	GCPDPRINT_CORE("dummyfunc() of LibGCP called\n");
 
-	return -1;
+	return GGI_ENOFUNC;
 }	/* dummyfunc */
 
 
@@ -316,7 +316,7 @@ int gcpExit(void)
 {
 	int rc;
     
-	if (!_gcpLibIsUp) return -1;
+	if (!_gcpLibIsUp) return GGI_ENOTALLOC;
 
 	if (_gcpLibIsUp > 1) {
 		/* Exit only at last call */
