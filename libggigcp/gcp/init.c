@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.19 2004/09/15 18:32:42 cegger Exp $
+/* $Id: init.c,v 1.7 2004/09/18 12:00:31 cegger Exp $
    ******************************************************************************
 
    LIBGCP: extension initialization.
@@ -254,19 +254,23 @@ int gcpInit(void)
 	char *conffile;
 	char *str;
 
-	str = getenv("GCP_DEBUG");
-	if (str != NULL) {
-		_gcpDebugState = atoi(str);
-		GCPDPRINT_CORE("Debugging=%d\n", _gcpDebugState);
-	}	/* if */
+	_gcpLibIsUp++;
+	if (_gcpLibIsUp > 1) return 0; /* Initialize only at first call. */
+
 
 	str = getenv("GCP_DEBUGSYNC");
 	if (str != NULL) {
 		_gcpDebugSync = 1;
 	}	/* if */
 
-	_gcpLibIsUp++;
-	if (_gcpLibIsUp > 1) return 0; /* Initialize only at first call. */
+	str = getenv("GCP_DEBUG");
+	if (str != NULL) {
+		_gcpDebugState = atoi(str);
+		GCPDPRINT_CORE("%s Debugging=%d\n",
+				_gcpDebugSync ? "sync" : "async",
+				_gcpDebugState);
+	}	/* if */
+
 
 	confdir = gcpGetConfDir();
 	conffile = malloc(strlen(confdir) + 1 + strlen(GCPCONFFILE)+1);
