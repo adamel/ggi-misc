@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.9 2002/11/17 14:47:41 cegger Exp $
+dnl $Id: configure.in,v 1.10 2002/11/27 22:05:34 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.13)
@@ -29,15 +29,15 @@ dnl This extension will _never_ have display-targets
 dnl ========================================================================
 dnl Checks for programs.
 
-dnl Check for C compiler
+AC_PROG_AWK  
 AC_PROG_CC
-dnl Tell the build system that this is a well-written extension from which
-dnl it is possible to build Win32 DLLs
-AC_LIBTOOL_WIN32_DLL
-dnl Configure libtool
-AM_PROG_LIBTOOL
-dnl Check for the 'install' program
+AC_PROG_CPP
 AC_PROG_INSTALL
+AC_PROG_LN_S
+AC_PROG_MAKE_SET
+
+AC_LIBTOOL_WIN32_DLL
+AM_PROG_LIBTOOL
 
 
 dnl ========================================================================
@@ -102,8 +102,11 @@ ggi_missing_part=no
 
 AC_CHECK_LIB(ggi,ggiInit,foo=bar,ggi_missing_part=yes)
 
-if test "$ac_cv_header_ggi_ggi_h" != "yes"; then
-  ggi_missing_part=yes
+if test "$ac_cv_header_ggi_ggi_h" != "yes" -o \
+        "$ggi_missing_part" = "yes" ; then
+  AC_MSG_ERROR([Either wrong include path is used or LibGGI is
+		not properly installed on the system. You need LibGGI for
+		building LibGCP. Please compile LibGGI first.])
 fi
 
 
@@ -115,7 +118,6 @@ DEFAULTSUBDIRS="color"
 
 dnl ========================================================================
 dnl Check for targets
-
 
 dnl ========================================================================
 dnl Finally add some flags
@@ -180,11 +182,3 @@ doc/Makefile
 m4/Makefile
 libgcp.conf
 )
-
-
-if test "$ggi_missing_part" = "yes"; then 
-  AC_MSG_WARN([
-LibGGI is not properly installed on the system. You need LibGGI for
-building the GCP extension. Please compile LibGGI first.
-])
-fi
