@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.1.1.1 2001/04/22 19:00:37 cegger Exp $
+/* $Id: move.c,v 1.2 2001/06/27 13:09:05 ggibecka Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -30,33 +30,37 @@
 
 int GGIwmh_x_move(ggi_visual *vis,int x,int y)
 {
-	ggi_xwin_common *priv;                                                   
+	ggi_x_priv *priv;                                                   
 	priv=LIBGGI_PRIVATE(vis);
 
-	ggLock(priv->x.xliblock);                                        
-	XMoveWindow(priv->x.display, priv->window, x, y);
-        XSync(priv->x.display,0);
-	ggUnlock(priv->x.xliblock);
+	ggLock(priv->xliblock);                                        
+	XMoveWindow(priv->disp, priv->parentwin, x, y);
+        XSync(priv->disp,0);
+	ggUnlock(priv->xliblock);
 
 	return 0;
 }
 
 static int _ggiwmh_getgeometry(ggi_visual *vis,int *x,int *y,int *w,int *h) {
 
-	ggi_xwin_common *priv;
+	ggi_x_priv *priv;
 	int rc=0;
 	int x1,y1,w1,h1,bw1,d1;
 	Window root_return,child_return;
 	priv=LIBGGI_PRIVATE(vis);
 
-	ggLock(priv->x.xliblock);
-	XGetGeometry(priv->x.display,priv->window,&root_return,
+	root_return = None;
+	child_return = None;
+
+	ggLock(priv->xliblock);
+	XGetGeometry(priv->disp,priv->parentwin,&root_return,
 		     &x1,&y1,&w1,&h1,&bw1,&d1);
-	/* Fixme - is it possible, that the call fails ? */
-	XTranslateCoordinates(priv->x.display,priv->window,root_return,
+	XSync(priv->disp,0);
+#warning error handling needed here.
+	XTranslateCoordinates(priv->disp,priv->parentwin,root_return,
 			   0,0,&x1,&y1,&child_return);
-	XSync(priv->x.display,0);
-	ggUnlock(priv->x.xliblock);
+	XSync(priv->disp,0);
+	ggUnlock(priv->xliblock);
 	if (x) *x=x1;
 	if (y) *y=y1;
 	if (w) *w=w1;
@@ -76,13 +80,13 @@ int GGIwmh_x_getsize(ggi_visual *vis,int *x,int *y)
 
 int GGIwmh_x_resize(ggi_visual *vis,int x,int y)
 {
-	ggi_xwin_common *priv;                                                   
+	ggi_x_priv *priv;                                                   
 	priv=LIBGGI_PRIVATE(vis);
 
-	ggLock(priv->x.xliblock);                                        
-	XResizeWindow(priv->x.display, priv->window, x, y);
-        XSync(priv->x.display,0);
-	ggUnlock(priv->x.xliblock);
+	ggLock(priv->xliblock);                                        
+	XResizeWindow(priv->disp, priv->parentwin, x, y);
+        XSync(priv->disp,0);
+	ggUnlock(priv->xliblock);
 
 	return 0;
 }
@@ -91,13 +95,13 @@ int GGIwmh_x_allowresize(ggi_visual *vis, int xmin, int ymin,
 			 int xmax, int ymax, int xstep, int ystep)
 {
 	XSizeHints hints;
-	ggi_xwin_common *priv;                                                   
+	ggi_x_priv *priv;                                                   
 	priv=LIBGGI_PRIVATE(vis);
 
 	if (xmin<1  || ymin<1  || xstep<1 || ystep<1 || 
 	    xmin>xmax || ymin>ymax ) return -1;
 
-	ggLock(priv->x.xliblock);
+	ggLock(priv->xliblock);
 
 	hints.flags=PMinSize|PMaxSize|PResizeInc;
 
@@ -108,32 +112,34 @@ int GGIwmh_x_allowresize(ggi_visual *vis, int xmin, int ymin,
 	hints.width_inc =xstep;
 	hints.height_inc=ystep;
 
-	XSetWMNormalHints(priv->x.display, priv->window, &hints);
-        XSync(priv->x.display,0);
+	XSetWMNormalHints(priv->disp, priv->parentwin, &hints);
+        XSync(priv->disp,0);
 
-	ggUnlock(priv->x.xliblock);
+	ggUnlock(priv->xliblock);
 
 	return 0;
 }
 
 int GGIwmh_x_maximize(ggi_visual *vis,int x,int y)
 {
-	ggi_xwin_common *priv;
+	ggi_x_priv *priv;
 	Window w_dummy;
 	int i_dummy;
 	unsigned int ui_dummy,width,height;
 	
 	priv=LIBGGI_PRIVATE(vis);
 
-	ggLock(priv->x.xliblock);                                        
+	ggLock(priv->xliblock);                                        
 
-	XGetGeometry(priv->x.display, RootWindow(priv->x.display, priv->x.screen), 
-		&w_dummy, &i_dummy, &i_dummy,
-		&width,&height,
-		&ui_dummy,&ui_dummy);
-	XResizeWindow(priv->x.display, priv->window, x*width/100, y*height/100);
-        XSync(priv->x.display,0);
-	ggUnlock(priv->x.xliblock);
+	XGetGeometry(priv->disp, 
+		     RootWindow(priv->disp, 
+				priv->vilist[priv->viidx].vi->screen),
+		     &w_dummy, &i_dummy, &i_dummy,
+		     &width,&height,
+		     &ui_dummy,&ui_dummy);
+	XResizeWindow(priv->disp, priv->parentwin, x*width/100, y*height/100);
+        XSync(priv->disp,0);
+	ggUnlock(priv->xliblock);
 
 	return 0;
 }

@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.3 1999/06/08 00:41:10 marcus Exp $
+/* $Id: texts.c,v 1.1.1.1 2001/04/22 19:00:37 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -30,43 +30,44 @@
 
 int GGIwmh_x_settitle(ggi_visual *vis,const char *title)
 {
-	ggi_xwin_common *priv;                                                   
+	ggi_x_priv *priv;
 	priv=LIBGGI_PRIVATE(vis);
 
-	ggLock(priv->x.xliblock);
-	XStoreName(priv->x.display, priv->window, title);
-        XSync(priv->x.display,0);
-	ggUnlock(priv->x.xliblock);
+	ggLock(priv->xliblock);
+	XStoreName(priv->disp, priv->parentwin, title);
+        XSync(priv->disp,0);
+	ggUnlock(priv->xliblock);
 
 	return 0;
 }
 
 int GGIwmh_x_seticontitle(ggi_visual *vis,const char *title)
 {
-	ggi_xwin_common *priv;                                                   
+	ggi_x_priv *priv;
 	priv=LIBGGI_PRIVATE(vis);
 
-	ggLock(priv->x.xliblock);
-	XSetIconName(priv->x.display, priv->window, title);
-        XSync(priv->x.display,0);
-	ggUnlock(priv->x.xliblock);
+	ggLock(priv->xliblock);
+	XSetIconName(priv->disp, priv->parentwin, title);
+        XSync(priv->disp,0);
+	ggUnlock(priv->xliblock);
 
 	return 0;
 }
 
 int GGIwmh_x_iconify(ggi_visual *vis,int onoff)
 {
-	ggi_xwin_common *priv;                                                   
+	ggi_x_priv *priv;                                                   
 	priv=LIBGGI_PRIVATE(vis);
 
-	ggLock(priv->x.xliblock);
+	ggLock(priv->xliblock);
 	if (onoff) {
-		XIconifyWindow(priv->x.display, priv->window, priv->x.screen);
+		XIconifyWindow(priv->disp, priv->parentwin, 
+			       priv->vilist[priv->viidx].vi->screen);
 	} else {
-		XMapWindow(priv->x.display, priv->window);
+		XMapWindow(priv->disp, priv->parentwin);
 	}
-        XSync(priv->x.display,0);
-	ggUnlock(priv->x.xliblock);
+        XSync(priv->disp,0);
+	ggUnlock(priv->xliblock);
 
 	return 0;
 }

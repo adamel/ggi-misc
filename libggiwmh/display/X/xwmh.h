@@ -1,4 +1,4 @@
-/* $Id: xwmh.h,v 1.2 2001/06/27 13:09:05 ggibecka Exp $
+/* $Id: xwmh.h,v 1.3 2002/11/28 18:29:41 cegger Exp $
 ******************************************************************************
 
    WMH extension - X sublib header
@@ -29,7 +29,7 @@
 #define _GGI_DISPLAY_XWMH_H
 
 #include <ggi/internal/ggi-dl.h>
-#include <ggi/display/xcommon.h>
+#include <ggi/display/x.h>
 #include <ggi/internal/wmh.h>
 
 
