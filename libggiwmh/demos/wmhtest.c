@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.6 2004/03/11 06:44:00 pekberg Exp $
+/* $Id: wmhtest.c,v 1.7 2004/03/24 11:53:13 pekberg Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -34,6 +34,8 @@
 
 #include <ggi/wmh.h>
 
+static int small = 0;
+
 static int ggi_resize(ggi_visual_t vis, ggi_mode *mode)
 {
 	struct timeval tv={0,0};
@@ -50,7 +52,10 @@ static int ggi_resize(ggi_visual_t vis, ggi_mode *mode)
 	col.g = 0xffff;
 	col.b = 0xffff;
 	ggiSetGCForeground(vis, ggiMapColor(vis, &col));
-	ggiWmhAllowResize(vis,1,1,2000,2000,1,1);
+	if(small)
+		ggiWmhAllowResize(vis,300,300,600,600,10,10);
+	else
+		ggiWmhAllowResize(vis,1,1,2000,2000,1,1);
 
 	for(y=0; y < mode->visible.y; y += 10) {
 		ggiDrawLine(vis,0,y,mode->visible.x-1,mode->visible.y-1-y);
@@ -244,6 +249,7 @@ int main(void)
 	ggUSleep(1000000);
 
 	ggiWmhSetTitle(vis,"You may now manually resize between 300 and 600 pixels !");
+	small = 1;
 	ggiWmhAllowResize(vis,300,300,600,600,10,10);
 	ggiWmhResize(vis,300,300);
 	while(!ggi_waitevent(vis)) ggUSleep(50000);
