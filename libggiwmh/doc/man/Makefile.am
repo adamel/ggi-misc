@@ -1,3 +1,5 @@
+MAINTAINERCLEANFILES = Makefile.in
+
 man_MANS = \
            ggiWmhInit.3 \
            ggiWmhExit.3 \
