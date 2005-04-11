@@ -34,7 +34,7 @@ int gcpSetYCCPalette(ggi_visual_t vis,
 
 .SH DESCRIPTION
 LibGGIGCP visuals in \fBGT_PALETTE\fR mode map all pixelvalues to the
-corresponding \fBgcp_color(3)\fR entry in the visual's palette.
+corresponding \f(CWgcp_color(3)\fR entry in the visual's palette.
 
 \fBgcpSet*Palette\fR sets a range of palette values of length \fIlen\fR,
 starting at index number \fIs\fR.  The index can be
@@ -48,11 +48,11 @@ and should be used if possible.
 \fIcmap\fR.
 .SH RETURN VALUE
 \fBgcpSet*Palette\fR returns the number of the first entry changed.
-\fB<0\fR indicate \fBggi-error(3)\fR.
+\fB<0\fR indicate \f(CWggi-error(3)\fR.
 
-\fBgcpGet*Palette\fR returns \fB0\fR for OK, otherwise an \fBggi-error(3)\fR
+\fBgcpGet*Palette\fR returns \fB0\fR for OK, otherwise an \f(CWggi-error(3)\fR
 code. When called with len=0 this function will not automatically
 succeed, but the return code will indicate whether there is a
 readable CLUT.
 .SH SEE ALSO
-\fBgcpSetColorfulPalette(3)\fR
+\f(CWgcpSetColorfulPalette(3)\fR
