@@ -26,7 +26,7 @@ all GCP operations for efficiency.  Use \fBgcpMap*Color(3)\fR to
 convert gcp_*colors to gcp_pixels.
 .SH STRUCTURE MEMBERS
 \fBgcp_RGBAcolor\fR represents the rgba colorspace and is
-the same as \fBggi_color(3)\fR.
+the same as \f(CWggi_color(3)\fR.
 
 \fBgcp_YUVcolor\fR represents the YUV colorspace. It consists
 of \fBy\fR, \fBu\fR and \fBv\fR. They correspond to the
@@ -45,7 +45,7 @@ of \fBy\fR, \fBc1\fR and \fBc2\fR.
 
 \fBgcp_pixel\fRs format depends on the actual display and mode. For those
 who want to operate directly on pixel values, this format is described
-in the \fBggi_pixelformat(3)\fR structure.
+in the \f(CWggi_pixelformat(3)\fR structure.
 .SH PIXEL ARRAYS
 Although individual pixels are kept into 32 bits \fBgcp_pixel\fR, arrays
 of pixels, as used in \fBggi[Get|Put]*\fR functions, \fBgcpPack*Colors\fR and
@@ -63,7 +63,7 @@ get the number of bytes.
 If you want to access such buffers directly, do \fInot\fR use pointer
 arithmetics with \fBgcp_pixel\fRs.
 .SH SEE ALSO
-\fBgcpMapRGBAColor(3)\fR, \fBgcpMapYUVColor(3)\fR,
-\fBgcpMapHSVColor(3)\fR, \fBgcpMapCMYKColor(3)\fR,
-\fBgcpMapYCCColor(3)\fR,
-\fBggi_pixelformat(3)\fR
+\f(CWgcpMapRGBAColor(3)\fR, \f(CWgcpMapYUVColor(3)\fR,
+\f(CWgcpMapHSVColor(3)\fR, \f(CWgcpMapCMYKColor(3)\fR,
+\f(CWgcpMapYCCColor(3)\fR,
+\f(CWggi_pixelformat(3)\fR
