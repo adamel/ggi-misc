@@ -1,15 +1,15 @@
-dnl $Id: configure.in,v 1.36 2004/11/11 14:21:11 cegger Exp $
+dnl $Id: configure.in,v 1.28 2004/10/16 13:29:25 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
-AC_PREREQ(2.59)
+AC_PREREQ(2.13)
 
-AC_INIT
-AC_CONFIG_SRCDIR([include/ggi/gcp.h])
+AC_INIT(include/ggi/gcp.h)
 
 dnl Put the name and version of the package here
-AM_INIT_AUTOMAKE(libggigcp,1.0.0,-)
+AM_INIT_AUTOMAKE(libggigcp,0.9.1,-)
 
 AM_MAINTAINER_MODE
+AM_DISABLE_STATIC
 
 
 dnl ========================================================================
@@ -36,24 +36,8 @@ AC_PROG_INSTALL
 AC_PROG_LN_S
 AC_PROG_MAKE_SET
 
-LT_INIT([disable-static win32-dll])
-
-dnl ========================================================================
-dnl Generate libtool
-
-AC_MSG_NOTICE([======= Running genlibtool now =======])
-
-dnl Safe confdefs.h
-cp ./confdefs.h ./conf.bak
-
-$SHELL ${srcdir}/genlibtool --quiet
-
-dnl Restore confdefs.h
-if test ! -f ./confdefs.h; then
-        mv ./conf.bak ./confdefs.h
-fi
-
-AC_MSG_NOTICE([======= genlibtool finished ==========])
+AC_LIBTOOL_WIN32_DLL
+AM_PROG_LIBTOOL
 
 
 dnl ========================================================================
@@ -80,14 +64,6 @@ dnl TARGETS:
 dnl Support the --with-extra-libs and --with-extra-includes command line
 dnl options to 'configure'.
 GGI_EXTRA_PATHS
-
-dnl
-dnl ========================================================================
-dnl Checks for platform specificas
-
-GGI_CHECK_STRING_FUNCS
-GGI_CC_CHECK4_OPTION([pedantic])
-GGI_CHECK_IMPLICIT_DECLARATIONS
 
 
 dnl ========================================================================
@@ -141,11 +117,7 @@ if test "x$use_debug" = "xyes"; then
   if test "x$ac_cv_prog_cc_g" = "xyes"; then
     CFLAGS="$CFLAGS -g"
   fi
-fi
-
-if test "$ac_cv_c_compiler_gnu" = "yes"; then
-    GGI_CC_CHECK4_OPTION([std=gnu99])
-
+  if test "$ac_cv_prog_gcc" = "yes"; then
     # Common warning flags
     CFLAGS="$CFLAGS -Wall -Wpointer-arith -Wsign-compare"
     CFLAGS="$CFLAGS -Wstrict-prototypes -Wswitch"
@@ -153,15 +125,14 @@ if test "$ac_cv_c_compiler_gnu" = "yes"; then
 
     # Advanced warning flags
     CFLAGS="$CFLAGS -Wnested-externs -Wredundant-decls"
-    if test "x$cc_has_werror_implicit_function_declaration" = "xyes"; then
-      CFLAGS="$CFLAGS -Werror-implicit-function-declaration"
-    fi
+    CFLAGS="$CFLAGS -Werror-implicit-function-declaration"
 
     # Buggy warning flag
     # CFLAGS="$CFLAGS -Wconversion"
 
     # Super advanced (only used for building releases)
     # CFLAGS="$CFLAGS -Werror"
+  fi
 fi
 
 
@@ -212,15 +183,15 @@ AC_SUBST(ggi_sysconfdir_to_libdir)
 AC_SUBST(ggi_sysconfdir)
 AC_SUBST(static_libdir)
 AC_SUBST(static_sysconfdir)
-AC_DEFINE_UNQUOTED([GCPTAGLEN],$TAGLEN, [The length of the tag])
-AC_DEFINE_UNQUOTED([GCPPATHTAG],"$PATHTAG", [Tag to identify path to $gcp_conffile])
-AC_DEFINE_UNQUOTED([GCPCONFFILE],"$gcp_conffile", [Name of the gcp config file])
-AC_DEFINE_UNQUOTED([GCPCONFDIR],"$PATHTAG$static_sysconfdir/$ggi_subdir",
-			[Tag plus path to config dir])
+AC_DEFINE_UNQUOTED(GCPTAGLEN,$TAGLEN)
+AC_DEFINE_UNQUOTED(GCPPATHTAG,"$PATHTAG")
+AC_DEFINE_UNQUOTED(GCPCONFDIR,"$PATHTAG$static_sysconfdir/$ggi_subdir")
+AC_DEFINE_UNQUOTED(GCPCONFFILE,"$gcp_conffile")
 
 AM_CONFIG_HEADER(config.h)
 
-AC_CONFIG_FILES([Makefile
+AC_OUTPUT(
+Makefile
 include/Makefile
 include/ggi/Makefile
 include/ggi/internal/Makefile
@@ -232,5 +203,4 @@ doc/Makefile
 doc/man/Makefile
 m4/Makefile
 libggigcp.conf
-])
-AC_OUTPUT
+)
