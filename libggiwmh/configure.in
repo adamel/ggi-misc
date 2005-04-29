@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.36 2004/11/14 21:31:25 cegger Exp $
+dnl $Id: configure.in,v 1.37 2004/12/30 16:04:42 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
@@ -46,20 +46,7 @@ LT_INIT([disable-static win32-dll])
 dnl ========================================================================
 dnl Generate libtool
 
-AC_MSG_NOTICE([======= Running genlibtool now =======])
-
-dnl Safe confdefs.h
-cp ./confdefs.h ./conf.bak
-
-$SHELL ${srcdir}/genlibtool --quiet
-
-dnl Restore confdefs.h
-if test ! -f ./confdefs.h; then
-        mv ./conf.bak ./confdefs.h
-fi
-
-AC_MSG_NOTICE([======= genlibtool finished ==========])
-
+GGI_GENLIBTOOL
 
 dnl ========================================================================
 dnl User selectable options
