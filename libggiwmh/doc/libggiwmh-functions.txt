@@ -228,7 +228,7 @@ Synopsis
 
   #include <ggi/wmh.h>
 
-  int ggiWmhZOrder(ggi_visual_t vis,enum ordercmd command);
+  int ggiWmhZOrder(ggi_visual_t vis,enum ggi_wmh_ordercmd command);
 
 
 Description
@@ -237,15 +237,18 @@ Description
 `ggiWmhZOrder` raises windows up or lowers down as specified
 in the :p:`command` arg:
 
-`ZO_TOP` raises the window to the top. It overlaps all windows,
+`GGI_WMH_ZO_TOP` raises the window to the top. It overlaps all windows,
 including non-GGI ones.
 
-`ZO_BOTTOM` puts the window to the bottom. All other windows,
+`GG_WMH_ZO_BOTTOM` puts the window to the bottom. All other windows,
 including non-GGI ones, overlap it.
 
-`ZO_ONE_UP`, `ZO_ONE_DOWN` raises or lowers the window one
+`GGI_WMH_ZO_ONE_UP`, `GGI_WMH_ZO_ONE_DOWN` raises or lowers the window one
 level up or down.
 
+.. important::
+   The ZO_* are depricated and are going to be removed. They are just
+   aliases for the new one to allow users a smooth migration.
 
 
 Return value
