@@ -247,8 +247,8 @@ including non-GGI ones, overlap it.
 level up or down.
 
 .. important::
-   The ZO_* are depricated and are going to be removed. They are just
-   aliases for the new one to allow users a smooth migration.
+   The ZO_* are deprecated and are going to be removed. They are just
+   aliases for the new ones to allow users a smooth migration.
 
 
 Return value
