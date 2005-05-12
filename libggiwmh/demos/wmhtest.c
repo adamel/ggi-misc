@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.11 2005/01/18 14:49:46 pekberg Exp $
+/* $Id: wmhtest.c,v 1.12 2005/01/21 13:05:28 cegger Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -185,13 +185,13 @@ int main(void)
 	ggiWmhMove(vis, 40,40);
 
 	ggiWmhSetTitle(vis,"This is LibGGIWMH at the bottom !");
-	ggiWmhZOrder(vis,ZO_BOTTOM);
+	ggiWmhZOrder(vis,GGI_WMH_ZO_BOTTOM);
 	ggiFlush(vis);
 	if (ggi_waitevent(vis)) goto cleanup;
 	ggUSleep(2000000);
 
 	ggiWmhSetTitle(vis,"This is LibGGIWMH at the top !");
-	ggiWmhZOrder(vis,ZO_TOP);
+	ggiWmhZOrder(vis,GGI_WMH_ZO_TOP);
 	ggiFlush(vis);
 	if (ggi_waitevent(vis)) goto cleanup;
 	ggUSleep(2000000);
@@ -240,7 +240,7 @@ int main(void)
 
 
 	ggiWmhSetTitle(vis,"This is LibGGIWMH at the top !");
-	ggiWmhZOrder(vis,ZO_TOP);
+	ggiWmhZOrder(vis,GGI_WMH_ZO_TOP);
 	ggiFlush(vis);
 	if (ggi_waitevent(vis)) goto cleanup;
 	ggUSleep(1000000);

@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.3 2004/03/25 09:51:23 pekberg Exp $
+/* $Id: wmh.h,v 1.4 2005/05/12 05:15:19 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension API header file
@@ -67,7 +67,7 @@ enum ggi_wmh_ordercmd {
 	GGI_WMH_ZO_ONE_UP,
 	GGI_WMH_ZO_ONE_DOWN,
 	GGI_WMH_ZO_BOTTOM,
-	/* deprecated stuff for retartded programs */
+	/* deprecated stuff for retarded programs */
 	ZO_TOP      = GGI_WMH_ZO_TOP,
 	ZO_ONE_UP   = GGI_WMH_ZO_ONE_UP,
 	ZO_ONE_DOWN = GGI_WMH_ZO_ONE_DOWN,
@@ -75,7 +75,8 @@ enum ggi_wmh_ordercmd {
 };
 #define ordercmd ggi_wmh_ordercmd
 
-GGIWMHAPIFUNC int ggiWmhZOrder       (ggi_visual_t vis,enum ordercmd command);
+GGIWMHAPIFUNC int ggiWmhZOrder       (ggi_visual_t vis,
+				      enum ggi_wmh_ordercmd command);
 
 /* Icon stuff.
  */

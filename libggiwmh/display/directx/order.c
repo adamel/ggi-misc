@@ -1,4 +1,4 @@
-/* $Id: order.c,v 1.3 2004/11/14 23:49:39 cegger Exp $
+/* $Id: order.c,v 1.4 2005/01/27 08:17:17 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -28,7 +28,7 @@
 
 #include "directxwmh.h"
 
-int GGIwmh_directx_zorder  (ggi_visual_t vis,enum ordercmd command)
+int GGIwmh_directx_zorder  (ggi_visual_t vis,enum ggi_wmh_ordercmd command)
 {
 	directx_priv *priv;                                                   
 	priv=LIBGGI_PRIVATE(vis);
@@ -38,13 +38,13 @@ int GGIwmh_directx_zorder  (ggi_visual_t vis,enum ordercmd command)
 
 	switch(command)
 	{
-		case ZO_TOP:
+		case GGI_WMH_ZO_TOP:
 			GGI_directx_Lock(priv->cs);
 			SetWindowPos(priv->hWnd, HWND_TOP, 0, 0, 0, 0,
 			             SWP_NOSIZE|SWP_NOMOVE|SWP_NOACTIVATE);
 			GGI_directx_Unlock(priv->cs);
 			return 0;
-		case ZO_BOTTOM:
+		case GGI_WMH_ZO_BOTTOM:
 			GGI_directx_Lock(priv->cs);
 			SetWindowPos(priv->hWnd, HWND_BOTTOM, 0, 0, 0, 0,
 			             SWP_NOSIZE|SWP_NOMOVE|SWP_NOACTIVATE);

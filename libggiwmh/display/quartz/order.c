@@ -1,4 +1,4 @@
-/* $Id: order.c,v 1.3 2004/11/14 23:49:39 cegger Exp $
+/* $Id: order.c,v 1.1 2004/12/30 16:04:52 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -27,7 +27,7 @@
 
 #include "quartzwmh.h"
 
-int GGIwmh_quartz_zorder(ggi_visual_t vis,enum ordercmd command)
+int GGIwmh_quartz_zorder(ggi_visual_t vis,enum ggi_wmh_ordercmd command)
 {
 	ggi_quartz_priv *priv;                                                   
 	priv = QUARTZ_PRIV(vis);
@@ -36,15 +36,15 @@ int GGIwmh_quartz_zorder(ggi_visual_t vis,enum ordercmd command)
 		return GGI_ENOMATCH;
 
 	switch(command) {
-	case ZO_TOP:
+	case GGI_WMH_ZO_TOP:
 		BringToFront(priv->theWindow);
 		return GGI_OK;
-	case ZO_BOTTOM:
+	case GGI_WMH_ZO_BOTTOM:
 		SendBehind(priv->theWindow, NULL);
 		return GGI_OK;
 
-	case ZO_ONE_UP:
-	case ZO_ONE_DOWN:
+	case GGI_WMH_ZO_ONE_UP:
+	case GGI_WMH_ZO_ONE_DOWN:
 		return GGI_ENOFUNC;
 	}
 
