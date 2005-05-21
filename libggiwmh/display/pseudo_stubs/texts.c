@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.3 2003/04/14 00:01:28 ggibecka Exp $
+/* $Id: texts.c,v 1.1 2004/03/25 10:00:11 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -25,6 +25,7 @@
 ******************************************************************************
 */
 
+#include "config.h"
 #include "pseudostubswmh.h"
 
 int GGIwmh_pseudo_stubs_settitle(ggi_visual *vis,const char *title)

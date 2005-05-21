@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.5 2003/11/27 20:40:35 cegger Exp $
+/* $Id: move.c,v 1.1 2004/03/25 10:00:11 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -25,6 +25,7 @@
 ******************************************************************************
 */
 
+#include "config.h"
 #include "pseudostubswmh.h"
 
 int GGIwmh_pseudo_stubs_move(ggi_visual *vis,int x,int y)

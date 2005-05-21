@@ -1,4 +1,4 @@
-/* $Id: order.c,v 1.1 2004/03/25 10:00:11 pekberg Exp $
+/* $Id: order.c,v 1.2 2005/05/12 07:57:13 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -25,6 +25,7 @@
 ******************************************************************************
 */
 
+#include "config.h"
 #include "pseudostubswmh.h"
 
 int GGIwmh_pseudo_stubs_zorder  (ggi_visual_t vis,enum ggi_wmh_ordercmd command)

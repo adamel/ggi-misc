@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.1 2004/03/25 10:00:11 pekberg Exp $
+/* $Id: init.c,v 1.2 2004/11/14 23:49:39 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -26,8 +26,10 @@
 ******************************************************************************
 */
 
-#include "pseudostubswmh.h"
 #include <stdio.h>
+
+#include "config.h"
+#include "pseudostubswmh.h"
 
 static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
 		   const char *args, void *argptr, uint32 *dlret)
