@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.6 2004/03/25 09:51:23 pekberg Exp $
+/* $Id: init.c,v 1.7 2004/09/19 12:57:22 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -25,6 +25,7 @@
 ******************************************************************************
 */
 
+#include "config.h"
 #include "xwmh.h"
 
 static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,

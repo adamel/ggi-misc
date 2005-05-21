@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.3 2003/04/14 00:01:28 ggibecka Exp $
+/* $Id: texts.c,v 1.4 2004/09/19 13:04:34 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -25,6 +25,7 @@
 ******************************************************************************
 */
 
+#include "config.h"
 #include "xwmh.h"
 
 
