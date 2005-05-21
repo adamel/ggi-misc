@@ -1,4 +1,4 @@
-/* $Id: stubs.c,v 1.1 2002/11/28 18:35:12 cegger Exp $
+/* $Id: stubs.c,v 1.2 2005/05/12 07:57:13 pekberg Exp $
 ******************************************************************************
 
    Wmh extension stubs.
@@ -27,6 +27,7 @@
 
 #include <stdio.h>
 
+#include "config.h"
 #include <ggi/internal/wmh.h>
 
 /* Move the current window to position x,y on the root window.
