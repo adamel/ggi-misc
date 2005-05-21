@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.2 2005/01/19 07:56:49 cegger Exp $
+/* $Id: size.c,v 1.1 2005/01/29 13:57:07 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGIWmh. Position and Size.
@@ -26,6 +26,7 @@
 ******************************************************************************
 */
 
+#include "config.h"
 #include "quartzwmh.h"
 #include <ggi/input/quartz.h>
 #include <ggi/internal/wmh_debug.h>

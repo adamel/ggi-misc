@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.1 2004/12/30 16:04:52 cegger Exp $
+/* $Id: texts.c,v 1.2 2005/01/28 12:16:41 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -25,6 +25,7 @@
 ******************************************************************************
 */
 
+#include "config.h"
 #include "quartzwmh.h"
 #include <ggi/internal/wmh_debug.h>
 

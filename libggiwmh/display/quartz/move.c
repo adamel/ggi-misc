@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.2 2005/01/19 07:56:49 cegger Exp $
+/* $Id: move.c,v 1.3 2005/01/29 13:57:06 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -26,6 +26,7 @@
 ******************************************************************************
 */
 
+#include "config.h"
 #include "quartzwmh.h"
 #include <ggi/internal/wmh_debug.h>
 
