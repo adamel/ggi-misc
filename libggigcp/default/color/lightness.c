@@ -1,4 +1,4 @@
-/* $Id: lightness.c,v 1.2 2004/09/18 12:00:30 cegger Exp $
+/* $Id: lightness.c,v 1.3 2004/12/13 15:18:01 cegger Exp $
 ******************************************************************************
 
    Generic color default library implementation
@@ -28,6 +28,7 @@
 
 #include <stdlib.h>
 
+#include "config.h"
 #include "color.h"
 
 

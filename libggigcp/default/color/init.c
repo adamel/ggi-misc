@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.6 2004/09/18 12:00:30 cegger Exp $
+/* $Id: init.c,v 1.7 2004/11/27 22:29:43 soyt Exp $
    ******************************************************************************
 
    LIBGCP: default color
@@ -26,6 +26,7 @@
  */
 
 
+#include "config.h"
 #include <ggi/internal/gcp.h>
 #include "color.h"
 

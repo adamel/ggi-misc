@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.19 2004/09/15 18:32:42 cegger Exp $
+/* $Id: stubs.c,v 1.4 2004/09/18 12:00:31 cegger Exp $
    ******************************************************************************
 
    LIBGCP: extension stubs
@@ -25,6 +25,7 @@
    ******************************************************************************
  */
 
+#include "config.h"
 #include <ggi/internal/gcp.h>
 #include <ggi/internal/gcp_debug.h>
 

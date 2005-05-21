@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.19 2004/09/15 18:32:42 cegger Exp $
+/* $Id: luminance.c,v 1.2 2004/09/18 12:00:30 cegger Exp $
 ******************************************************************************
 
    Generic color default library implementation
@@ -28,6 +28,7 @@
 
 #include <stdlib.h>
 
+#include "config.h"
 #include "color.h"
 
 

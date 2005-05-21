@@ -1,4 +1,4 @@
-/* $Id: blending.c,v 1.5 2004/11/27 22:29:43 soyt Exp $
+/* $Id: blending.c,v 1.6 2004/12/13 15:18:01 cegger Exp $
 ******************************************************************************
 
    Generic color default library implementation
@@ -28,6 +28,7 @@
 
 #include <stdlib.h>
 
+#include "config.h"
 #include "color.h"
 
 
