@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.7 2004/11/14 23:49:38 cegger Exp $
+/* $Id: move.c,v 1.8 2005/05/21 19:55:45 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -45,7 +45,8 @@ static int _ggiwmh_getgeometry(ggi_visual *vis,int *x,int *y,int *w,int *h) {
 
 	ggi_x_priv *priv;
 	int rc=0;
-	int x1,y1,w1,h1,bw1,d1;
+	int x1, y1;
+	unsigned int w1,h1,bw1,d1;
 	Window root_return,child_return;
 
 	priv = GGIX_PRIV(vis);
