@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.10 2004/11/14 23:36:47 cegger Exp $
+/* $Id: init.c,v 1.11 2004/11/27 22:29:44 soyt Exp $
    ******************************************************************************
 
    LIBGCP: extension initialization.
@@ -33,6 +33,7 @@
 #include <ggi/internal/gcp_debug.h>
 
 #include <ggi/gg.h> /* We use LibGG to manage config files */
+#include <ggi/internal/gg_replace.h>	/* for snprintf() */
 
 
 /* Static variables 
@@ -271,12 +272,9 @@ int gcpInit(void)
 	if (!conffile) {
 		fprintf(stderr, "LibGCP: unable to allocate memory for config filename.\n");
 	} else {
-#ifdef HAVE_SNPRINTF
 		snprintf(conffile, strlen(confdir) + strlen(GCPCONFFILE) + 2,
 			"%s/%s", confdir, GCPCONFFILE);
-#else
-		sprintf(conffile, "%s/%s", confdir, GCPCONFFILE);
-#endif
+
 		err = ggLoadConfig(conffile, &_gcpConfigHandle);
 		if (err != GGI_OK) {
 			fprintf(stderr,"LibGCP: couldn't open %s\n",
