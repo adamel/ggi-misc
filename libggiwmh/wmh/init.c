@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.9 2005/01/28 21:51:32 cegger Exp $
+/* $Id: init.c,v 1.10 2005/01/28 22:01:22 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -32,6 +32,9 @@
 #include "config.h"
 #include <ggi/internal/wmh.h>
 #include <ggi/internal/wmh_debug.h>
+
+#include <ggi/internal/gg_replace.h>	/* for snprintf() */
+
 
 /* Exported variables
  */
@@ -162,12 +165,9 @@ int ggiWmhInit(void)
 	if (!conffile) {
 		fprintf(stderr, "LibWMH: unable to allocate memory for config filename.\n");
 	} else {
-#ifdef HAVE_SNPRINTF
 		snprintf(conffile, strlen(confdir) + strlen(WMHCONFFILE) + 2,
 			"%s/%s", confdir, WMHCONFFILE);
-#else
-		sprintf(conffile, "%s/%s", confdir, WMHCONFFILE);
-#endif
+
 		err = ggLoadConfig(conffile, &_WmhConfigHandle);
 		if (err != GGI_OK) {
 			fprintf(stderr,"LibWMH: couldn't open %s\n",
