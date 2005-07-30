@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.10 2005/01/28 22:01:22 cegger Exp $
+/* $Id: init.c,v 1.11 2005/06/20 08:04:41 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -39,7 +39,7 @@
 /* Exported variables
  */
 
-uint32 _wmhDebug = 0;
+uint32_t _wmhDebug = 0;
 
 /* Static variables 
  */

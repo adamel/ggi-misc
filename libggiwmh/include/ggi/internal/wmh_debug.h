@@ -1,4 +1,4 @@
-/* $Id: wmh_debug.h,v 1.1 2004/11/27 22:29:46 soyt Exp $
+/* $Id: wmh_debug.h,v 1.2 2005/01/05 13:44:44 soyt Exp $
 ******************************************************************************
 
    LibGGIWMH debugging macros
@@ -44,7 +44,7 @@
 
 __BEGIN_DECLS
 
-GGIWMHAPIVAR uint32   _wmhDebug;
+GGIWMHAPIVAR uint32_t   _wmhDebug;
 
 static inline void DPRINT(const char *form,...)        { DPRINTIF(_wmhDebug,DEBUG_ALL);    }
 static inline void DPRINT_CORE(const char *form,...)   { DPRINTIF(_wmhDebug,DEBUG_CORE);   }

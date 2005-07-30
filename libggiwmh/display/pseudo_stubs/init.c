@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.2 2004/11/14 23:49:39 cegger Exp $
+/* $Id: init.c,v 1.3 2005/05/21 19:44:21 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -32,7 +32,7 @@
 #include "pseudostubswmh.h"
 
 static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
-		   const char *args, void *argptr, uint32 *dlret)
+		   const char *args, void *argptr, uint32_t *dlret)
 {
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 
