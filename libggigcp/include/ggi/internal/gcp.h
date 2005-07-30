@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.19 2004/09/15 18:32:42 cegger Exp $
+/* $Id: gcp.h,v 1.5 2004/09/18 12:00:32 cegger Exp $
 *****************************************************************************
    LIBGCP: extension internals
 
@@ -159,7 +159,7 @@ typedef int (gcpfunc_SetYCCGammaMap)(ggi_visual_t vis,int s,int len,gcp_YCCcolor
  */
 
 /* Color blending */
-typedef gcp_pixel (gcpfunc_BlendColor)(ggi_visual_t vis, const gcp_pixel *pix1, const gcp_pixel *pix2, uint16 alpha);
+typedef gcp_pixel (gcpfunc_BlendColor)(ggi_visual_t vis, const gcp_pixel *pix1, const gcp_pixel *pix2, uint16_t alpha);
 
 
 /* Luminance manipulation

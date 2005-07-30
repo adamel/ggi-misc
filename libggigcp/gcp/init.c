@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.11 2004/11/27 22:29:44 soyt Exp $
+/* $Id: init.c,v 1.12 2005/06/20 07:58:56 cegger Exp $
    ******************************************************************************
 
    LIBGCP: extension initialization.
@@ -43,7 +43,7 @@ static void	*_gcpConfigHandle  = NULL;
 static char      _gcpconfstub[512] = GCPCONFDIR;
 static char     *_gcpconfdir       = _gcpconfstub+GCPTAGLEN;
 
-uint32 _gcpDebug = 0;
+uint32_t _gcpDebug = 0;
 
 /* Extension ID. Defaulting to -1 should make segfault on abuse more likely...
    This is exported so that sublibs can use it.

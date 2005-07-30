@@ -1,4 +1,4 @@
-/* $Id: gcp_debug.h,v 1.8 2004/11/27 22:29:44 soyt Exp $
+/* $Id: gcp_debug.h,v 1.9 2005/01/05 13:44:43 soyt Exp $
 ******************************************************************************
 
    LibGGIGCP debugging macros
@@ -44,7 +44,7 @@
 
 __BEGIN_DECLS
 
-GGIGCPAPIVAR uint32   _gcpDebug;
+GGIGCPAPIVAR uint32_t   _gcpDebug;
 
 static inline void DPRINT(const char *form,...)        { DPRINTIF(_gcpDebug,DEBUG_ALL);    }
 static inline void DPRINT_CORE(const char *form,...)   { DPRINTIF(_gcpDebug,DEBUG_CORE);   }

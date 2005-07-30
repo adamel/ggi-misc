@@ -1,4 +1,4 @@
-/* $Id: stubs.c,v 1.4 2004/09/18 12:00:31 cegger Exp $
+/* $Id: stubs.c,v 1.5 2005/05/21 22:38:52 cegger Exp $
    ******************************************************************************
 
    LIBGCP: extension stubs
@@ -395,7 +395,7 @@ int gcpSetYCCGammaMap(ggi_visual_t vis,int s,int len,gcp_YCCcolor *gammamap)
 /* Color blending */
 gcp_pixel gcpBlendColor(ggi_visual_t vis,
 			const gcp_pixel *pix1,
-			const gcp_pixel *pix2, uint16 alpha)
+			const gcp_pixel *pix2, uint16_t alpha)
 {
 	return LIBGGI_GCPEXT(vis)->BlendColor(vis, pix1, pix2, alpha);
 }	/* gcpBlendColor */

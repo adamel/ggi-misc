@@ -492,7 +492,7 @@ Synopsis
 
   gcp_pixel gcpBlendColor(ggi_visual_t vis,
                           const gcp_pixel *pix1, const gcp_pixel *pix2, 
-                          uint16 alpha);
+                          uint16_t alpha);
 
 
 Description

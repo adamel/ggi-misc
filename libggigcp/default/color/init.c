@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.7 2004/11/27 22:29:43 soyt Exp $
+/* $Id: init.c,v 1.8 2005/05/21 22:42:22 cegger Exp $
    ******************************************************************************
 
    LIBGCP: default color
@@ -32,7 +32,7 @@
 
 
 static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
-		   const char *args, void *argptr, uint32 *dlret)
+		   const char *args, void *argptr, uint32_t *dlret)
 {
 	gcppriv *priv = LIBGGI_GCPEXT(vis);
 

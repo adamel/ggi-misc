@@ -1,4 +1,4 @@
-/* $Id: blending.c,v 1.6 2004/12/13 15:18:01 cegger Exp $
+/* $Id: blending.c,v 1.7 2005/05/21 22:42:21 cegger Exp $
 ******************************************************************************
 
    Generic color default library implementation
@@ -38,7 +38,7 @@
 /* Color blending */
 gcp_pixel GGI_color_BlendColor(ggi_visual_t vis,
 			const gcp_pixel *pix1,
-			const gcp_pixel *pix2, uint16 alpha)
+			const gcp_pixel *pix2, uint16_t alpha)
 {
 	int rc;
 	int r,g,b,a;

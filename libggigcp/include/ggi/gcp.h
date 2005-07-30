@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.19 2004/09/15 18:32:42 cegger Exp $
+/* $Id: gcp.h,v 1.4 2004/09/18 12:00:32 cegger Exp $
 *****************************************************************************
    LIBGCP: extension API header file
 
@@ -57,9 +57,9 @@ typedef ggi_pixel gcp_pixel;
 
 typedef ggi_color gcp_RGBAcolor;
 typedef struct { ggi_float y,u,v; } gcp_YUVcolor;
-typedef struct { uint16 c,m,y,k; } gcp_CMYKcolor;
+typedef struct { uint16_t c,m,y,k; } gcp_CMYKcolor;
 typedef struct { ggi_float h,s,v; } gcp_HSVcolor;
-typedef struct { uint16 y,c1,c2; } gcp_YCCcolor;
+typedef struct { uint16_t y,c1,c2; } gcp_YCCcolor;
 
 
 #define GCP_COLOR_PRECISION	GGI_COLOR_PRECISION
@@ -229,7 +229,7 @@ GGIGCPAPIFUNC int gcpSetYCCGammaMap(ggi_visual_t vis,
 
 /* Color blending */
 GGIGCPAPIFUNC gcp_pixel gcpBlendColor(ggi_visual_t vis,
-		const gcp_pixel *pix1, const gcp_pixel *pix2, uint16 alpha);
+		const gcp_pixel *pix1, const gcp_pixel *pix2, uint16_t alpha);
 
 
 

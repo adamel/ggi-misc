@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.19 2004/09/15 18:32:42 cegger Exp $
+/* $Id: gcpblend.c,v 1.4 2004/09/18 12:00:30 cegger Exp $
 ******************************************************************************
 
    Demo of the GCP extension.
@@ -139,7 +139,7 @@ static void do_demo(ggi_visual_t vis)
 	for (i = 0, j = 0; i < 200; i++) {
 		j = (int)((ggi_float)(i / 200.0f) * 65536);
 		blend_pixel = gcpBlendColor(vis, &col1_pixel,
-					&col2_pixel, (uint16)(j));
+					&col2_pixel, (uint16_t)(j));
 
 #if 0
 		printf("alpha: %i, blend_pixel: %i\n", j, blend_pixel);
@@ -162,7 +162,7 @@ static void do_demo(ggi_visual_t vis)
 	for (i = 0, j = 0; i < 200; i++) {
 		j = (int)((ggi_float)(i / 200.0f) * 65536);
 		blend_pixel = gcpBlendColor(vis, &col2_pixel,
-					&col3_pixel, (uint16)(j));
+					&col3_pixel, (uint16_t)(j));
 
 #if 0
 		printf("alpha: %i, blend_pixel: %i\n", j, blend_pixel);
@@ -184,7 +184,7 @@ static void do_demo(ggi_visual_t vis)
 	for (i = 0, j = 0; i < 200; i++) {
 		j = (int)((ggi_float)(i / 200.0f) * 65536);
 		blend_pixel = gcpBlendColor(vis, &col3_pixel,
-					&col1_pixel, (uint16)(j));
+					&col1_pixel, (uint16_t)(j));
 
 #if 0
 		printf("alpha: %i, blend_pixel: %i\n", j, blend_pixel);

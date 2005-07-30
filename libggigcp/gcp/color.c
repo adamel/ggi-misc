@@ -1,4 +1,4 @@
-/* $Id: color.c,v 1.4 2004/09/18 12:00:30 cegger Exp $
+/* $Id: color.c,v 1.5 2005/05/21 22:38:52 cegger Exp $
    ******************************************************************************
 
    LIBGCP: color conversion
@@ -314,9 +314,9 @@ int gcpYCC2RGBA(ggi_visual_t vis,
 	g = y - 0.194 * c1 - 0.509 * c2;
 	b = y + c1;
 
-	rgba->r = (uint16)r;
-	rgba->g = (uint16)g;
-	rgba->b = (uint16)b;
+	rgba->r = (uint16_t)r;
+	rgba->g = (uint16_t)g;
+	rgba->b = (uint16_t)b;
 	rgba->a = 0xFFFF;
 
 	printf("rgba (%X,%X,%X,%X)\n",
@@ -397,9 +397,9 @@ int gcpRGBA2YCC(ggi_visual_t vis,
 	c1 = 111.40 * c1 + 156;
 	c2 = 135.64 * c2 + 137;
 
-	ycc->y  = (uint16)y;
-	ycc->c1 = (uint16)c1;
-	ycc->c2 = (uint16)c2;
+	ycc->y  = (uint16_t)y;
+	ycc->c1 = (uint16_t)c1;
+	ycc->c2 = (uint16_t)c2;
 
 	ycc->y  = (ycc->y  << 8) | ycc->y;
 	ycc->c1 = (ycc->c1 << 8) | ycc->c1;
