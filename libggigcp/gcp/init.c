@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.12 2005/06/20 07:58:56 cegger Exp $
+/* $Id: init.c,v 1.13 2005/07/30 16:31:59 cegger Exp $
    ******************************************************************************
 
    LIBGCP: extension initialization.
@@ -209,8 +209,8 @@ static void clearfuncs(gcppriv *priv)
 static int changed(ggi_visual_t vis, int whatchanged)
 {
 	int i;
-	const char *fname;
 	ggi_dlhandle *lib;
+	struct gg_location_iter match;
 	char api[GGI_MAX_APILEN], args[GGI_MAX_APILEN];
 
 
@@ -222,17 +222,18 @@ static int changed(ggi_visual_t vis, int whatchanged)
 
 		clearfuncs(LIBGGI_GCPEXT(vis));
 
+		match.config = _gcpConfigHandle;
 		for (i = 0; ggiGetAPI(vis, i, api, args) == 0; i++) {
-			strcat(api,"-gcp");
+			ggstrlcat(api,"-gcp", sizeof(api));
 			DPRINT_LIBS("Trying #%d: %s(%s)\n", i, api, args);
+			match.name = api;
 
-			fname = ggMatchConfig(_gcpConfigHandle, api, NULL);
-			if (fname == NULL) {
-				/* No special implementation for this sublib */
-				continue;
-			}	/* if */
-			lib = ggiExtensionLoadDL(vis, fname, args,
-						 NULL, SUBLIB_PREFIX);
+			ggConfigIterLocation(&match);
+			GG_ITER_FOREACH(&match) {
+				lib = ggiExtensionLoadDL(vis, match.location,
+						args, NULL, SUBLIB_PREFIX);
+				if (lib != NULL) break;
+			}
 		}	/* for */
 		break;
 	}	/* switch */
