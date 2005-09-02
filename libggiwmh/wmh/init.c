@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.13 2005/09/02 18:21:43 cegger Exp $
+/* $Id: init.c,v 1.14 2005/09/02 18:29:57 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -125,7 +125,7 @@ static int changed(ggi_visual_t vis,int whatchanged)
 						args, NULL, SUBLIB_PREFIX);
 				if (lib != NULL) break;
 			}
-
+			GG_ITER_DONE(&match);
 		}	/* for */
 	}
 	break;
