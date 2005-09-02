@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.13 2005/07/30 16:31:59 cegger Exp $
+/* $Id: init.c,v 1.14 2005/09/02 18:32:31 cegger Exp $
    ******************************************************************************
 
    LIBGCP: extension initialization.
@@ -234,6 +234,7 @@ static int changed(ggi_visual_t vis, int whatchanged)
 						args, NULL, SUBLIB_PREFIX);
 				if (lib != NULL) break;
 			}
+			GG_ITER_DONE(&match);
 		}	/* for */
 		break;
 	}	/* switch */
