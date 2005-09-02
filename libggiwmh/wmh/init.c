@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.11 2005/06/20 08:04:41 cegger Exp $
+/* $Id: init.c,v 1.12 2005/07/30 16:29:01 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -105,8 +105,8 @@ static int changed(ggi_visual_t vis,int whatchanged)
 	switch(whatchanged) {
 	case GGI_CHG_APILIST: {
 		int i;
-		const char *fname;
 		ggi_dlhandle *lib;
+		struct gg_location_iter match;
 		char api[GGI_MAX_APILEN], args[GGI_MAX_APILEN];
 		wmhpriv *priv;
 
@@ -116,15 +116,18 @@ static int changed(ggi_visual_t vis,int whatchanged)
 
 		clearfuncs(LIBGGI_WMHEXT(vis));
 
+		match.config = _WmhConfigHandle;
 		for(i=0; ggiGetAPI(vis, i, api, args) == 0; i++) {
-			strcat(api,"-wmh");
-			fname = ggMatchConfig(_WmhConfigHandle, api, NULL);
-			if (fname == NULL) {
-				/* No special implementation for this sublib */
-				continue;
-			}	/* if */
-			lib = ggiExtensionLoadDL(vis, fname, args, NULL,
-						 SUBLIB_PREFIX);
+			ggstrlcat(api,"-wmh", sizeof(api));
+			match.name = api;
+
+			ggConfigIterLocation(&match);
+			GG_ITER_FOREACH(&match) {
+				lib = ggiExtensionLoadDL(vis, match.location,
+						args, NULL, SUBLIB_PREFIX);
+				if (lib != NULL) break;
+			}
+
 		}	/* for */
 	}
 	break;
