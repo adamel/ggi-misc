@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.14 2005/09/02 18:29:57 cegger Exp $
+/* $Id: init.c,v 1.15 2005/09/02 18:46:27 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -136,6 +136,10 @@ static int changed(ggi_visual_t vis,int whatchanged)
 
 
 
+void _ggiwmhInitBuiltins(void);
+void _ggiwmhExitBuiltins(void);
+
+
 /* Initialize the extension
  */
 int ggiWmhInit(void)
@@ -190,6 +194,8 @@ int ggiWmhInit(void)
 		return _WmhID;
 	}	/* if */
 
+	_ggiwmhInitBuiltins();
+
 	return 0;
 }	/* ggiWmhInit */
 
@@ -207,6 +213,8 @@ int ggiWmhExit(void)
 		_WmhLibIsUp--;
 		return 0;
 	}	/* if */
+
+	_ggiwmhExitBuiltins();
 	
 	rc = ggiExtensionUnregister(_WmhID);
 	ggFreeConfig(_WmhConfigHandle);

@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.40 2005/08/19 08:51:34 cegger Exp $
+dnl $Id: configure.in,v 1.41 2005/09/03 10:38:36 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
@@ -41,7 +41,7 @@ AC_PROG_INSTALL
 AC_PROG_LN_S
 AC_PROG_MAKE_SET
 
-LT_INIT([disable-static win32-dll])
+LT_INIT([win32-dll])
 
 dnl ========================================================================
 dnl Generate libtool
@@ -133,6 +133,17 @@ dnl ========================================================================
 dnl Checks for target-specific libraries and headers
 
 DISPLAYSUBDIRS="pseudo_stubs"
+DISPLAYMODULES=""
+
+if test "$enable_shared" = "yes"; then
+  DISPLAYMODULES="$DISPLAYMODULES pseudo_stubs_wmh.la"
+fi
+if test "$enable_static" = "yes"; then
+  AC_DEFINE(BUILTIN_DISPLAY, 1, [Support for builtin display targets])
+fi
+AM_CONDITIONAL(BUILTIN_DISPLAY,
+		test "$enable_static" = "yes")
+
 
 if test "x$build_x_target" != "xno"; then
   AC_PATH_XTRA
@@ -149,35 +160,65 @@ if test "x$build_quartz_target" != "xno"; then
   fi
 fi
 
+
 dnl ========================================================================
 dnl Check for targets
 
 AC_MSG_CHECKING([if we should build x        target])
-if test "x$build_x_target" = "xno"; then
-  AC_MSG_RESULT(no)
-else
+if test "x$build_x_target" != "xno"; then
   DISPLAYSUBDIRS="$DISPLAYSUBDIRS X"
+  if test "$enable_shared" = "yes"; then
+    DISPLAYMODULES="$DISPLAYMODULES X_wmh.la"
+  fi
+  if test "$enable_static" = "yes"; then
+    AC_DEFINE(BUILTIN_DISPLAY_X, 1, [Support for builtin display-x])
+  fi
   build_x_target="yes"
   AC_MSG_RESULT(yes)
+else
+  AC_MSG_RESULT(no)
 fi
+AM_CONDITIONAL(BUILTIN_DISPLAY_X,
+		test "$enable_static" = "yes" -a \
+			"x$build_x_target" != "xno")
+
 
 AC_MSG_CHECKING([if we should build directx  target])
 if test "x$build_directx_target" != "xno"; then
   DISPLAYSUBDIRS="$DISPLAYSUBDIRS directx"
+  if test "$enable_shared" = "yes"; then
+    DISPLAYMODULES="$DISPLAYMODULES directx_wmh.la"
+  fi
+  if test "$enable_static" = "yes"; then
+    AC_DEFINE(BUILTIN_DISPLAY_DIRECTX, 1, [Support for builtin display-directx])
+  fi
   build_directx_target="yes"
   AC_MSG_RESULT(yes)
 else
   AC_MSG_RESULT(no)
 fi
+AM_CONDITIONAL(BUILTIN_DISPLAY_DIRECTX,
+		test "$enable_static" = "yes" -a \
+			"x$build_directx_target" != "xno")
+
 
 AC_MSG_CHECKING([if we should build quartz   target])
 if test "x$build_quartz_target" != "xno"; then
   DISPLAYSUBDIRS="$DISPLAYSUBDIRS quartz"
+  if test "$enable_shared" = "yes"; then
+    DISPLAYMODULES="$DISPLAYMODULES quartz_wmh.la"
+  fi
+  if test "$enable_static" = "yes"; then
+    AC_DEFINE(BUILTIN_DISPLAY_QUARTZ, 1, [Support for builtin display quartz])
+  fi
   build_quartz_target="yes"
   AC_MSG_RESULT(yes)
 else
   AC_MSG_RESULT(no)
 fi
+AM_CONDITIONAL(BUILTIN_DISPLAY_QUARTZ,
+		test "$enable_static" = "yes" -a \
+			"x$build_quartz_target" != "xno")
 
 
 dnl ========================================================================
@@ -220,6 +261,7 @@ dnl ========================================================================
 dnl Write output
 
 AC_SUBST(DISPLAYSUBDIRS)
+AC_SUBST(DISPLAYMODULES)
 
 dnl Use static_* to substitute into files where values shouldn't
 dnl dynamicly change.  Makefiles need to be able to dynamicly change
@@ -280,6 +322,7 @@ display/X/Makefile
 display/directx/Makefile
 display/pseudo_stubs/Makefile
 display/quartz/Makefile
+display-shared/Makefile
 demos/Makefile
 doc/Makefile
 doc/man/Makefile

@@ -1,0 +1,12 @@
+if BUILTIN_DISPLAY
+  builtins_libs += $(top_builddir)/display/pseudo_stubs/libpseudo_stubs_wmh.la
+endif
+if BUILTIN_DISPLAY_X
+  builtins_libs += $(top_builddir)/display/X/libX_wmh.la
+endif
+if BUILTIN_DISPLAY_DIRECTX
+  builtins_libs += $(top_builddir)/display/directx/libdirectx_wmh.la
+endif
+if BUILTIN_DISPLAY_QUARTZ
+  builtins_libs += $(top_builddir)/display/quartz/libquartz_wmh.la
+endif
