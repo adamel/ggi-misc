@@ -1,4 +1,4 @@
-/* $Id$
+/* $Id: builtins.c,v 1.1 2005/09/03 17:12:29 cegger Exp $
 ******************************************************************************
 
    Libggi builtin targets bindings.
@@ -54,27 +54,33 @@ struct target {
 static struct target _targets[] = {
 
 #ifdef BUILTIN_DISPLAY
-	{ "generic-pseudo-stubs-wmh", &WMHdl_pseudo_stubs_wmh },
+	{ "WMHdl_pseudo_stubs_wmh", &WMHdl_pseudo_stubs_wmh },
 #endif
 #ifdef BUILTIN_DISPLAY_X
-	{ "display-x-wmh", &WMHdl_X_wmh },
+	{ "WMHdl_X_wmh", &WMHdl_X_wmh },
 #endif
 #ifdef BUILTIN_DISPLAY_QUARTZ
-	{ "display-quartz-wmh", &WMHdl_quartz_wmh },
+	{ "WMHdl_quartz_wmh", &WMHdl_quartz_wmh },
 #endif
 #ifdef BUILTIN_DISPLAY_DIRECTX
-	{ "display-directx-wmh", &WMHdl_directx_wmh },
+	{ "WMHdl_directx_wmh", &WMHdl_directx_wmh },
 #endif
 	{ NULL, NULL }
 };
 
+
+
+
 static void * _builtins_get(void * _, const char *symbol) {
 	struct target * t;
+
 	for(t = _targets; t->target != NULL; t++) {
 		if(!strcmp(t->target, symbol)) {
+			DPRINT_LIBS("builtin symbol found: '%s'\n", symbol);
 			return t->func;
 		}
 	}
+	DPRINT_LIBS("builtin symbol '%s' not found\n", symbol);
 	return NULL;
 }
 
@@ -85,7 +91,7 @@ void _ggiwmhExitBuiltins(void);
 
 void _ggiwmhInitBuiltins(void)
 {
-	_builtins = ggNewScope("/@libggiwmh", NULL, &_builtins_get,  NULL);
+	_builtins = ggNewScope("@libggiwmh", NULL, &_builtins_get,  NULL);
 }
 
 void _ggiwmhExitBuiltins(void)
