@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.4 2005/07/30 16:29:01 cegger Exp $
+/* $Id: init.c,v 1.5 2005/09/05 12:38:31 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -62,7 +62,7 @@ static int GGIexit(ggi_visual *vis, struct ggi_dlhandle *dlh)
 {
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 
-	if(priv->priv != NULL) {
+	if(priv != NULL && priv->priv != NULL) {
 		ggiWmhDetach(priv->priv);
 		priv->priv = NULL;
 	}
