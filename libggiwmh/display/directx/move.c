@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.6 2004/12/21 16:00:50 pekberg Exp $
+/* $Id: move.c,v 1.7 2005/01/27 08:17:17 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -26,6 +26,7 @@
 ******************************************************************************
 */
 
+#include "config.h"
 #include "directxwmh.h"
 
 int GGIwmh_directx_move(ggi_visual *vis,int x,int y)

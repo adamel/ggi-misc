@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.2 2004/11/14 23:49:39 cegger Exp $
+/* $Id: texts.c,v 1.3 2005/01/27 08:17:17 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -26,6 +26,7 @@
 ******************************************************************************
 */
 
+#include "config.h"
 #include "directxwmh.h"
 
 int GGIwmh_directx_settitle(ggi_visual *vis,const char *title)
