@@ -3,7 +3,7 @@
 
    Debug macros definition
    
-   Copyright (C) 2004      Eric Faurot	        [eric.faurot@info.unicaen.fr]
+   Copyright (C) 2004      Eric Faurot	        [eric.faurot@gmail.com]
    Copyright (C) 1998-1999 Marcus Sundberg	[marcus@ggi-project.org]
    
    Permission is hereby granted, free of charge, to any person obtaining a
