@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.43 2005/09/05 10:39:49 pekberg Exp $
+dnl $Id: configure.in,v 1.44 2005/09/07 09:00:40 pekberg Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
@@ -102,10 +102,7 @@ dnl Checks for header files.
 
 AC_HEADER_STDC
 
-if test "$ac_cv_header_inttypes_h" != "yes"; then
-  AC_DEFINE(GG_NEED_INTTYPES, 1,
-	    [Tell libgg to define integer types when building])
-fi
+GGI_NEED_INTTYPES
 
 AC_CHECK_HEADERS(windows.h \
 ApplicationServices/ApplicationServices.h)
