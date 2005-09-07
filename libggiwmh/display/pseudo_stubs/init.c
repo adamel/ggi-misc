@@ -60,8 +60,9 @@ static int GGIexit(ggi_visual *vis, struct ggi_dlhandle *dlh)
 {
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 
-	if(priv->priv != NULL)
+	if(priv != NULL && priv->priv != NULL) {
 		ggiWmhDetach(priv->priv);
+	}
 	return 0;
 }
 
