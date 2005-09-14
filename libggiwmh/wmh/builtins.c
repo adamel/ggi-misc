@@ -1,7 +1,7 @@
-/* $Id: builtins.c,v 1.1 2005/09/03 17:12:29 cegger Exp $
+/* $Id: builtins.c,v 1.2 2005/09/04 17:19:19 cegger Exp $
 ******************************************************************************
 
-   Libggi builtin targets bindings.
+   Libggiwmh builtin targets bindings.
 
    Copyright (C) 2005 Eric Faurot	[eric.faurot@gmail.com]
 
