@@ -5,7 +5,7 @@ SUBDIRS = include display wmh display-shared demos doc m4
 ggiconfdatadir = $(sysconfdir)/$(ggi_subdir)
 ggiconfdata_DATA = libggiwmh.conf
 
-DISTCLEANFILES = libggiwmh.conf
+DISTCLEANFILES = libggiwmh.conf config.lt
 
 MAINTAINERCLEANFILES = configure aclocal.m4 acinclude.m4 autom4te.cache \
 	Makefile.in config.h.in
