@@ -1,4 +1,4 @@
-/* $Id: gcp_debug.h,v 1.9 2005/01/05 13:44:43 soyt Exp $
+/* $Id: gcp_debug.h,v 1.10 2005/07/30 16:32:00 cegger Exp $
 ******************************************************************************
 
    LibGGIGCP debugging macros
@@ -29,7 +29,7 @@
 #ifndef _GGI_INTERNAL_GCP_DEBUG_H
 #define _GGI_INTERNAL_GCP_DEBUG_H
 
-#include <ggi/ggi-defs.h>
+#include <ggi/gcp-defs.h>
 #include <ggi/internal/debug_macros.h>
 
 #define DEBUG_ISSYNC   (_gcpDebug&DEBUG_SYNC)
