@@ -1,0 +1,3 @@
+if BUILTIN_DEFAULT
+  builtins_libs += $(top_builddir)/default/color/libcolor_gcp.la
+endif

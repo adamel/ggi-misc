@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.41 2005/09/07 09:00:40 pekberg Exp $
+dnl $Id: configure.in,v 1.42 2005/09/07 12:02:08 pekberg Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
@@ -39,7 +39,7 @@ AC_PROG_INSTALL
 AC_PROG_LN_S
 AC_PROG_MAKE_SET
 
-LT_INIT([disable-static win32-dll])
+LT_INIT([win32-dll])
 
 dnl ========================================================================
 dnl Generate libtool
@@ -118,6 +118,18 @@ dnl Checks for target-specific libraries and headers
 
 DISPLAYSUBDIRS=""
 DEFAULTSUBDIRS="color"
+DISPLAYMODULES=""
+DEFAULTMODULES=""
+
+if test "$enable_shared" = "yes"; then
+  DEFAULTMODULES="$DEFAULTMODULES color.la"
+fi
+if test "$enable_static" = "yes"; then
+  AC_DEFINE(BUILTIN_DEFAULT, 1, [Support for builtin defaults])
+fi
+AM_CONDITIONAL(BUILTIN_DEFAULT,
+		test "$enable_static" = "yes")
+
 
 dnl ========================================================================
 dnl Check for targets
@@ -163,6 +175,8 @@ dnl Write output
 
 AC_SUBST(DISPLAYSUBDIRS)
 AC_SUBST(DEFAULTSUBDIRS)
+AC_SUBST(DISPLAYMODULES)
+AC_SUBST(DEFAULTMODULES)
 
 dnl Use static_* to substitute into files where values shouldn't
 dnl dynamicly change.  Makefiles need to be able to dynamicly change
@@ -211,7 +225,7 @@ AC_DEFINE_UNQUOTED([GCPCONFFILE],"$gcp_conffile", [Name of the gcp config file])
 AC_DEFINE_UNQUOTED([GCPCONFDIR],"$PATHTAG$static_sysconfdir/$ggi_subdir",
 			[Tag plus path to config dir])
 
-AM_CONFIG_HEADER(config.h)
+AM_CONFIG_HEADER([config.h])
 
 AC_CONFIG_FILES([Makefile
 include/Makefile
@@ -220,6 +234,7 @@ include/ggi/internal/Makefile
 gcp/Makefile
 default/Makefile
 default/color/Makefile
+default-shared/Makefile
 demos/Makefile
 doc/Makefile
 doc/man/Makefile

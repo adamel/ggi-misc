@@ -1,6 +1,6 @@
 AUTOMAKE_OPTIONS = 1.4 foreign
 
-SUBDIRS = include gcp default demos doc m4
+SUBDIRS = include default gcp default-shared demos doc m4
 
 ggiconfdatadir = $(sysconfdir)/$(ggi_subdir)
 ggiconfdata_DATA = libggigcp.conf

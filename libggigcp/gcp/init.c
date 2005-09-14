@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.14 2005/09/02 18:32:31 cegger Exp $
+/* $Id: init.c,v 1.15 2005/09/02 18:49:02 cegger Exp $
    ******************************************************************************
 
    LIBGCP: extension initialization.
@@ -244,6 +244,10 @@ static int changed(ggi_visual_t vis, int whatchanged)
 
 
 
+void _ggigcpInitBuiltins(void);
+void _ggigcpExitBuiltins(void);
+
+
 /* Initialize the extension
  */
 int gcpInit(void)
@@ -299,6 +303,8 @@ int gcpInit(void)
 		return _gcpID;
 	}	/* if */
 
+	_ggigcpInitBuiltins();
+
 	return 0;
 }	/* gcpInit */
 
@@ -318,6 +324,8 @@ int gcpExit(void)
 		return 0;
 	}	/* if */
 	
+	_ggigcpExitBuiltins();
+
 	rc = ggiExtensionUnregister(_gcpID);
 	ggFreeConfig(_gcpConfigHandle);
 
