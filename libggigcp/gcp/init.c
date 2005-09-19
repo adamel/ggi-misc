@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.15 2005/09/02 18:49:02 cegger Exp $
+/* $Id: init.c,v 1.16 2005/09/14 09:29:51 cegger Exp $
    ******************************************************************************
 
    LIBGCP: extension initialization.
@@ -208,34 +208,26 @@ static void clearfuncs(gcppriv *priv)
 /* This function is called by LibGGI when the API-list changes */
 static int changed(ggi_visual_t vis, int whatchanged)
 {
-	int i;
-	ggi_dlhandle *lib;
-	struct gg_location_iter match;
-	char api[GGI_MAX_APILEN], args[GGI_MAX_APILEN];
-
-
-	DPRINT_LIBS("changed(%p, 0x%x) of LibGCP called\n",
+	DPRINT("changed(%p, 0x%x) of LibGCP called\n",
 		vis, whatchanged);
 
 	switch (whatchanged) {
-	case GGI_CHG_APILIST:
+	case GGI_CHG_APILIST: {
+		int i;
+		ggi_dlhandle *lib;
+		char api[GGI_MAX_APILEN], args[GGI_MAX_APILEN];
 
 		clearfuncs(LIBGGI_GCPEXT(vis));
 
-		match.config = _gcpConfigHandle;
 		for (i = 0; ggiGetAPI(vis, i, api, args) == 0; i++) {
 			ggstrlcat(api,"-gcp", sizeof(api));
 			DPRINT_LIBS("Trying #%d: %s(%s)\n", i, api, args);
-			match.name = api;
 
-			ggConfigIterLocation(&match);
-			GG_ITER_FOREACH(&match) {
-				lib = ggiExtensionLoadDL(vis, match.location,
-						args, NULL, SUBLIB_PREFIX);
-				if (lib != NULL) break;
-			}
-			GG_ITER_DONE(&match);
+			lib = ggiExtensionLoadDL(vis, _gcpConfigHandle,
+					api, args, NULL, SUBLIB_PREFIX);
+			if (lib != NULL) break;
 		}	/* for */
+		}
 		break;
 	}	/* switch */
 
