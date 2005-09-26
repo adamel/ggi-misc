@@ -1,4 +1,4 @@
-/* $Id: xwmh.h,v 1.4 2002/12/08 01:56:52 skids Exp $
+/* $Id: pseudostubswmh.h,v 1.1 2004/03/25 10:00:11 pekberg Exp $
 ******************************************************************************
 
    WMH extension - pseudo_stubs sublib header
@@ -43,5 +43,6 @@ ggiwmhfunc_iconify	GGIwmh_pseudo_stubs_iconify;
 ggiwmhfunc_moveicon	GGIwmh_pseudo_stubs_moveicon;
 ggiwmhfunc_seticontitle GGIwmh_pseudo_stubs_seticontitle;
 ggiwmhfunc_allowresize	GGIwmh_pseudo_stubs_allowresize;
+ggiwmhfunc_setflags	GGIwmh_pseudo_stubs_setflags;
 
 #endif /* _GGI_DISPLAY_PSEUDO_STUBS_WMH_H */

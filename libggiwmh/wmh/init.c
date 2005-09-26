@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.16 2005/09/03 17:12:29 cegger Exp $
+/* $Id: init.c,v 1.17 2005/09/19 07:49:37 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -94,6 +94,7 @@ static void clearfuncs(wmhpriv *priv)
 	priv->zorder		= (ggiwmhfunc_zorder *) dummyfunc;
 	priv->iconify		= (ggiwmhfunc_iconify *) dummyfunc;
 	priv->allowresize	= (ggiwmhfunc_allowresize *) dummyfunc;
+	priv->setflags		= (ggiwmhfunc_setflags *) dummyfunc;
 }	/* clearfuncs */
 
 

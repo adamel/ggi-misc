@@ -16,6 +16,10 @@ man_MANS = \
            ggiWmhIconify.3 \
            ggiWmhMoveIcon.3 \
            ggiWmhSetIconTitle.3 \
+           ggiWmhSetFlags.3 \
+           ggiWmhGetFlags.3 \
+           ggiWmhAddFlags.3 \
+           ggiWmhRemoveFlags.3 \
            libggiwmh.7
 
 EXTRA_DIST = $(man_MANS)

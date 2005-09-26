@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.4 2005/05/12 05:15:19 cegger Exp $
+/* $Id: wmh.h,v 1.5 2005/05/12 07:57:13 pekberg Exp $
 ******************************************************************************
 
    LibGGI WMH extension API header file
@@ -87,7 +87,20 @@ GGIWMHAPIFUNC int ggiWmhZOrder       (ggi_visual_t vis,
 GGIWMHAPIFUNC int ggiWmhIconify      (ggi_visual_t vis,int icon);
 GGIWMHAPIFUNC int ggiWmhMoveIcon     (ggi_visual_t vis,int x,int y);
 GGIWMHAPIFUNC int ggiWmhSetIconTitle (ggi_visual_t vis, const char *title);
-/* Icon Pixmaps and flags ? */
+/* Icon Pixmaps ? */
+
+
+/* flags */
+#define GGIWMHFLAG_WITHDECORATION	0x1
+
+GGIWMHAPIFUNC int ggiWmhSetFlags(ggi_visual_t vis, ggi_flags flags);
+GGIWMHAPIFUNC ggi_flags ggiWmhGetFlags(ggi_visual_t vis);
+
+#define ggiWmhAddFlags(vis,flags) \
+		ggiWmhSetFlags((vis), ggiWmhGetFlags((vis)) | (flags))
+#define ggiWmhRemoveFlags(vis,flags) \
+		ggiWmhSetFlags((vis), ggiWmhGetFlags((vis)) & ~(flags))
+
 
 __END_DECLS
 

@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.3 2005/01/29 13:57:06 cegger Exp $
+/* $Id: move.c,v 1.4 2005/05/21 20:40:36 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -42,7 +42,11 @@ int GGIwmh_quartz_move(ggi_visual *vis,int x,int y)
 	/* Use MoveWindowStructure later here to
 	 * move the window with x,y include
 	 * the window decoration */
-	MoveWindow(priv->theWindow, x, y, FALSE);
+	if (LIBGGIWMH_FLAGS(vis) & GGIWMHFLAG_WITHDECORATION) {
+		MoveWindowStructure(priv->theWindow, x, y);
+	} else {
+		MoveWindow(priv->theWindow, x, y, FALSE);
+	}
 
 	return GGI_OK;
 }

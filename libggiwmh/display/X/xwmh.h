@@ -1,4 +1,4 @@
-/* $Id: xwmh.h,v 1.3 2002/11/28 18:29:41 cegger Exp $
+/* $Id: xwmh.h,v 1.4 2002/12/08 01:56:52 skids Exp $
 ******************************************************************************
 
    WMH extension - X sublib header
@@ -44,5 +44,7 @@ ggiwmhfunc_iconify	GGIwmh_x_iconify;
 ggiwmhfunc_moveicon	GGIwmh_x_moveicon;
 ggiwmhfunc_seticontitle GGIwmh_x_seticontitle;
 ggiwmhfunc_allowresize	GGIwmh_x_allowresize;
+ggiwmhfunc_setflags	GGIwmh_x_setflags;
+
 
 #endif /* _GGI_DISPLAY_XWMH_H */

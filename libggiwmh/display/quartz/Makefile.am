@@ -3,7 +3,7 @@ INCLUDES = -I$(top_srcdir)/include $(extra_includes)
 
 noinst_LTLIBRARIES = libquartz_wmh.la
 
-libquartz_wmh_la_SOURCES = init.c move.c order.c size.c texts.c
+libquartz_wmh_la_SOURCES = flags.c init.c move.c order.c size.c texts.c
 libquartz_wmh_la_LDFLAGS = -framework ApplicationServices -framework Carbon
 
 

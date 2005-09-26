@@ -1,4 +1,4 @@
-/* $Id: stubs.c,v 1.3 2005/05/21 19:25:52 cegger Exp $
+/* $Id: stubs.c,v 1.4 2005/09/25 16:14:51 cegger Exp $
 ******************************************************************************
 
    Wmh extension stubs.
@@ -103,4 +103,18 @@ int ggiWmhAllowResize(ggi_visual_t vis,
 			int xstep, int ystep)
 {
 	return LIBGGI_WMHEXT(vis)->allowresize(vis,xmin,ymin,xmax,ymax,xstep,ystep);
+}
+
+
+
+/* flags */
+
+int ggiWmhSetFlags(ggi_visual_t vis, ggi_flags flags)
+{
+	return LIBGGI_WMHEXT(vis)->setflags(vis, flags);
+}
+
+ggi_flags ggiWmhGetFlags(ggi_visual_t vis)
+{
+	return LIBGGIWMH_FLAGS(vis);
 }

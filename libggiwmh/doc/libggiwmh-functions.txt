@@ -303,3 +303,84 @@ Return value
 
 All three functions return `0` for success, otherwise an :man:`ggi-error(3)`
 code on failure.
+
+
+
+Set or get flags affectiong operation on a visual
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. manpage:: 3 ggiWmhSetFlags ggiWmhGetFlags ggiWmhAddFlags ggiWmhRemoveFlags
+
+Synopsis
+--------
+
+::
+
+   #include <ggi/wmh.h>
+
+   int ggiWmhSetFlags(ggi_visual_t vis, ggi_flags flags);
+
+   ggi_flags ggiWmhGetFlags(ggi_visual_t vis);
+
+   #define ggiWmhAddFlags(vis,flags) \
+		ggiWmhSetFlags((vis), ggiWmhGetFlags((vis) | (flags))
+   #define ggiWmhRemoveFlags(vis,flags) \
+		ggiWmhSetFlags((vis), ggiWmhGetFlags((vis) & ~(flags))
+
+
+Description
+-----------
+
+`ggiWmhSetFlags` sets the specified flags (bitwise OR'd together) on a visual.
+
+`ggiWmhGetFlags` obtains the flags currently in effect.
+
+`ggiWmhAddFlags` and `ggiWmhRemoveFlags` are macros that set or unset the
+specified flags.
+
+
+Flags are used to alter a visual's underlying behaviour. All flags
+default to an unset value. Flags which are not supported by a given
+visual will remain unset even when an attempt is made to raise them.
+Thus, it is possible to tell by reading back the flags whether or not
+each of the flags is supported by the given visual.
+
+
+Return Value
+------------
+
+`ggiWmhSetFlags`, `ggiAddFlags` and `ggiRemoveFlags` return `0` on
+success, a :man:`ggi-error(3)` code on failure. This will only
+happen if the failure of a target to support the addition or
+removal of a flag will cause the target to behave in a way that
+the application is not expecting. As of this writing there are no
+such cases. On visuals where certain flags are unsupported but are
+inconsequential, these functions will return a successful return
+code, but will not actually set or clear the flag.
+
+`ggiGetFlags` returns the current flags. This can be used by the
+curious to check whether a flag is being silently ignored as per
+above.
+
+
+Flags
+-----
+
+
+`GGIWMHFLAG_WITHDECORATION`
+  When turned on, all coordinates used to alter window position
+  and size include the window decoration.
+  Visuals that only support altering the window position and size
+  including window decoration, turn on this flag during initialization
+  and don't allow to turn it off.
+  Visuals that don't support window decoration at all, turn off
+  this flag during initialization and don't allow to turn it on.
+  Visuals that support both turn this flag off during initialization
+  but allow the user to turn it on and off.
+
+
+
+See Also
+--------
+
+:man:`ggiSetFlags(3)`, :man:`ggiGetFlags(3)`

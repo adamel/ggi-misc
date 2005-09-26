@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.4 2005/07/30 16:29:01 cegger Exp $
+/* $Id: init.c,v 1.5 2005/09/06 15:10:26 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -46,6 +46,11 @@ static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
 	priv->moveicon = GGIwmh_quartz_moveicon;
 	priv->seticontitle = GGIwmh_quartz_seticontitle;
 	priv->allowresize  = GGIwmh_quartz_allowresize;
+	priv->setflags = GGIwmh_quartz_setflags;
+
+
+	/* window coords don't include window deco by default */
+	LIBGGIWMH_FLAGS(vis) = 0x0;
 
 #if 0
 	enableResize(vis);

@@ -1,4 +1,4 @@
-/* $Id: xwmh.h,v 1.4 2002/12/08 01:56:52 skids Exp $
+/* $Id: directxwmh.h,v 1.1 2004/03/25 10:43:25 pekberg Exp $
 ******************************************************************************
 
    WMH extension - directx sublib header
@@ -45,5 +45,6 @@ ggiwmhfunc_iconify	GGIwmh_directx_iconify;
 ggiwmhfunc_moveicon	GGIwmh_directx_moveicon;
 ggiwmhfunc_seticontitle GGIwmh_directx_seticontitle;
 ggiwmhfunc_allowresize	GGIwmh_directx_allowresize;
+ggiwmhfunc_setflags	GGIwmh_directx_setflags;
 
 #endif /* _GGI_DISPLAY_DIRECTXWMH_H */

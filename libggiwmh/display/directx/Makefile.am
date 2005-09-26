@@ -4,6 +4,6 @@ libdirectx_wmh_la_LIBADD = -luser32
 
 noinst_LTLIBRARIES = libdirectx_wmh.la
 
-libdirectx_wmh_la_SOURCES = init.c move.c texts.c order.c
+libdirectx_wmh_la_SOURCES = flags.c init.c move.c order.c texts.c
 
 EXTRA_DIST = EXPSYMS directxwmh.h

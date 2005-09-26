@@ -1,4 +1,4 @@
-/* $Id: quartzwmh.h,v 1.1 2004/12/30 16:04:52 cegger Exp $
+/* $Id: quartzwmh.h,v 1.2 2005/01/29 13:57:06 cegger Exp $
 ******************************************************************************
 
    WMH extension - quartz sublib header
@@ -44,6 +44,7 @@ ggiwmhfunc_iconify	GGIwmh_quartz_iconify;
 ggiwmhfunc_moveicon	GGIwmh_quartz_moveicon;
 ggiwmhfunc_seticontitle GGIwmh_quartz_seticontitle;
 ggiwmhfunc_allowresize	GGIwmh_quartz_allowresize;
+ggiwmhfunc_setflags	GGIwmh_quartz_setflags;
 
 
 int enableResize(ggi_visual *vis);

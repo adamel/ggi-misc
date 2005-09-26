@@ -4,6 +4,6 @@ libX_wmh_la_LIBADD = $(X_LIBS) -lX11 -lXext $(X_EXTRA_LIBS)
 
 noinst_LTLIBRARIES = libX_wmh.la
 
-libX_wmh_la_SOURCES = init.c move.c texts.c order.c
+libX_wmh_la_SOURCES = flags.c init.c move.c order.c texts.c
 
 EXTRA_DIST = EXPSYMS xwmh.h
