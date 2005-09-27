@@ -1,4 +1,4 @@
-/* $Id: size.c,v 1.2 2005/05/21 20:40:36 cegger Exp $
+/* $Id: size.c,v 1.3 2005/09/26 13:53:28 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGIWmh. Position and Size.
@@ -130,6 +130,8 @@ int GGIwmh_quartz_allowresize(ggi_visual *vis, int xmin, int ymin,
 {
 	WindowAttributes winAttrs;
 	ggi_quartz_priv *priv;
+	HISize min, max;
+
 	priv = QUARTZ_PRIV(vis);
 
 	LIB_ASSERT(priv != NULL, "priv == NULL\n");
@@ -144,12 +146,21 @@ int GGIwmh_quartz_allowresize(ggi_visual *vis, int xmin, int ymin,
 		return GGI_ENOSPACE;
 	}
 
+
 	winAttrs = kWindowLiveResizeAttribute | kWindowResizableAttribute;
 
 	priv->windowAttrs |= winAttrs;
 
 	ChangeWindowAttributes(priv->theWindow, winAttrs,
 				kWindowNoAttributes);
+
+	min.width = xmin;
+	min.height = ymin;
+	max.width = xmax;
+	max.height = ymax;
+
+	SetWindowResizeLimits(priv->theWindow, &min, &max);
+
 #if 0
 	priv->enableUserResize = 1;
 #endif
