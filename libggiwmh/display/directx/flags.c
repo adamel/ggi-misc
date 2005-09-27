@@ -1,4 +1,4 @@
-/* $Id: order.c,v 1.6 2005/09/05 10:45:48 pekberg Exp $
+/* $Id: flags.c,v 1.1 2005/09/26 13:53:28 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -35,10 +35,7 @@ int GGIwmh_directx_setflags(ggi_visual_t vis, ggi_flags flags)
 	LIBGGIWMH_FLAGS(vis) = flags;
 
 	/* don't take unknown & unsupported flags */
-	LIBGGIWMH_FLAGS(vis) &= 0x0;
-
-#if 0
 	LIBGGIWMH_FLAGS(vis) &= GGIWMHFLAG_WITHDECORATION;
-#endif
+
 	return 0;
 }

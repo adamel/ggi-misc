@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.7 2005/01/27 08:17:17 pekberg Exp $
+/* $Id: move.c,v 1.8 2005/09/05 10:45:48 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -43,7 +43,8 @@ int GGIwmh_directx_move(ggi_visual *vis,int x,int y)
 	GGI_directx_Lock(priv->cs);
 	GetWindowRect(priv->hWnd, &r1);
 	r2 = r1;
-	AdjustWindowRectEx(&r2, ws_flags, FALSE, 0);
+	if (!(LIBGGIWMH_FLAGS(vis) & GGIWMHFLAG_WITHDECORATION))
+		AdjustWindowRectEx(&r2, ws_flags, FALSE, 0);
 	width    = r1.right  - r1.left;
 	height   = r1.bottom - r1.top;
 	if(x < 0) x = 0;
@@ -66,7 +67,8 @@ static int _ggiwmh_getgeometry(ggi_visual *vis,int *x,int *y,int *w,int *h) {
 	GGI_directx_Lock(priv->cs);
 	GetWindowRect(priv->hWnd, &r1);
 	r2 = r1;
-	AdjustWindowRectEx(&r2, ws_flags, FALSE, 0);
+	if (!(LIBGGIWMH_FLAGS(vis) & GGIWMHFLAG_WITHDECORATION))
+		AdjustWindowRectEx(&r2, ws_flags, FALSE, 0);
 	GGI_directx_Unlock(priv->cs);
 	if (x) *x= 2 * r1.left   - r2.left;
 	if (y) *y= 2 * r1.top    - r2.top;
@@ -98,7 +100,8 @@ int GGIwmh_directx_resize(ggi_visual *vis,int x,int y)
 	GGI_directx_Lock(priv->cs);
 	GetWindowRect(priv->hWnd, &r1);
 	r2 = r1;
-	AdjustWindowRectEx(&r2, ws_flags, FALSE, 0);
+	if (!(LIBGGIWMH_FLAGS(vis) & GGIWMHFLAG_WITHDECORATION))
+		AdjustWindowRectEx(&r2, ws_flags, FALSE, 0);
 	MoveWindow(priv->hWnd, r1.left, r1.top,
 	           x + (r2.right - r2.left) - (r1.right - r1.left),
 	           y + (r2.bottom - r2.top) - (r1.bottom - r1.top),
