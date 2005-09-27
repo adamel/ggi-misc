@@ -1,4 +1,4 @@
-/* $Id: size.c,v 1.3 2005/09/26 13:53:28 cegger Exp $
+/* $Id: size.c,v 1.4 2005/09/27 20:31:51 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGIWmh. Position and Size.
@@ -144,6 +144,23 @@ int GGIwmh_quartz_allowresize(ggi_visual *vis, int xmin, int ymin,
 	   || (xmin > xmax) || (ymin > ymax) )
 	{
 		return GGI_ENOSPACE;
+	}
+
+	if (LIBGGIWMH_FLAGS(vis) & GGIWMHFLAG_WITHDECORATION) {
+		Rect structureWidth;
+
+		GetWindowStructureWidths(priv->theWindow, &structureWidth);
+
+		/* structureWidth now contains the width of the structure
+		 * region on each edge of priv->theWindow
+		 */
+		xmin -= (structureWidth.left + structureWidth.right);
+		ymin -= (structureWidth.bottom + structureWidth.top);
+		xmax -= (structureWidth.left + structureWidth.right);
+		ymax -= (structureWidth.bottom + structureWidth.top);
+		if (xmin < 0 || ymin < 0) {
+			return GGI_ENOSPACE;
+		}
 	}
 
 
