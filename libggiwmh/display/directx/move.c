@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.8 2005/09/05 10:45:48 pekberg Exp $
+/* $Id: move.c,v 1.9 2005/09/27 18:32:04 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -124,6 +124,21 @@ int GGIwmh_directx_allowresize(ggi_visual *vis, int xmin, int ymin,
 	    xmin>xmax || ymin>ymax ) return GGI_ENOSPACE;
 
 	GGI_directx_Lock(priv->cs);
+	if (LIBGGIWMH_FLAGS(vis) & GGIWMHFLAG_WITHDECORATION) {
+		RECT r1, r2;
+		DWORD ws_flags = WS_OVERLAPPEDWINDOW & ~WS_MAXIMIZEBOX;
+		GetWindowRect(priv->hWnd, &r1);
+		r2 = r1;
+		AdjustWindowRectEx(&r2, ws_flags, FALSE, 0);
+		xmax -= (r2.right  - r2.left) - (r1.right  - r1.left);
+		xmin -= (r2.right  - r2.left) - (r1.right  - r1.left);
+		ymax -= (r2.bottom - r2.top)  - (r1.bottom - r1.top);
+		ymin -= (r2.bottom - r2.top)  - (r1.bottom - r1.top);
+		if (xmin < 0 || ymin < 0) {
+			GGI_directx_Unlock(priv->cs);
+			return GGI_ENOSPACE;
+		}
+	}
 	GGI_directx_Lock(priv->sizingcs);
 	priv->xmin = xmin;
 	priv->ymin = ymin;
