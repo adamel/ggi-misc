@@ -7,7 +7,7 @@
 # unlimited permission to copy and/or distribute it, with or without
 # modifications, as long as this notice is preserved.
 
-# serial 2
+# serial 3 ltoptions.m4
 
 # This is to help aclocal find these macros, as it can't see m4_define.
 AC_DEFUN([LTOPTIONS_VERSION], [m4_if([1])])
@@ -27,7 +27,7 @@ m4_define([_LT_SET_OPTION],
 [m4_define(_LT_MANGLE_OPTION([$1]))dnl
 m4_ifdef(_LT_MANGLE_DEFUN([$1]),
         _LT_MANGLE_DEFUN([$1]),
-    [m4_warn([Unknown Libtool option `$1'])])[]dnl
+    [m4_warning([Unknown Libtool option `$1'])])[]dnl
 ])
 
 
