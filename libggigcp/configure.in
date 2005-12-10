@@ -1,16 +1,16 @@
-dnl $Id: configure.in,v 1.44.2.1 2005/09/21 12:45:48 cegger Exp $
+dnl $Id: configure.in,v 1.44.2.2 2005/11/28 18:49:09 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
 
 dnl Should perhaps add the ggi-develop ML as the 3rd argument
 dnl to AC_INIT but someone has to take care of the spam...
-AC_INIT([libggigcp],[1.0.0-rc2],[http://www.ggi-project.org/contact.html])
+AC_INIT([libggigcp],[1.0.0],[http://www.ggi-project.org/contact.html])
 AC_CONFIG_SRCDIR([include/ggi/gcp.h])
 AC_CONFIG_MACRO_DIR(m4)
 
 dnl Put the name and version of the package here
-AM_INIT_AUTOMAKE([libggigcp],[1.0.0-rc2],[-])
+AM_INIT_AUTOMAKE([libggigcp],[1.0.0],[-])
 
 AM_MAINTAINER_MODE
 
