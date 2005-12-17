@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.45 2005/09/07 12:02:08 pekberg Exp $
+dnl $Id: configure.in,v 1.46 2005/09/21 09:10:51 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
@@ -10,7 +10,7 @@ AC_CONFIG_SRCDIR([include/ggi/wmh.h])
 AC_CONFIG_MACRO_DIR(m4)
 
 dnl Put the name and version of the package here
-AM_INIT_AUTOMAKE([libggiwmh],[0.4.0],[-])
+AM_INIT_AUTOMAKE([1.9 foreign])
 
 AM_MAINTAINER_MODE
 
