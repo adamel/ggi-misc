@@ -1,5 +1,3 @@
-AUTOMAKE_OPTIONS = 1.4 foreign
-
 SUBDIRS = include default gcp default-shared demos doc m4
 
 ggiconfdatadir = $(sysconfdir)/$(ggi_subdir)
