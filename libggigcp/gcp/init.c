@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.16 2005/09/14 09:29:51 cegger Exp $
+/* $Id$
    ******************************************************************************
 
    LIBGCP: extension initialization.
@@ -269,20 +269,22 @@ int gcpInit(void)
 	conffile = malloc(strlen(confdir) + 1 + strlen(GCPCONFFILE)+1);
 	if (!conffile) {
 		fprintf(stderr, "LibGCP: unable to allocate memory for config filename.\n");
-	} else {
-		snprintf(conffile, strlen(confdir) + strlen(GCPCONFFILE) + 2,
-			"%s/%s", confdir, GCPCONFFILE);
-
-		err = ggLoadConfig(conffile, &_gcpConfigHandle);
-		if (err != GGI_OK) {
-			fprintf(stderr,"LibGCP: couldn't open %s\n",
-				conffile);
-			_gcpLibIsUp--;
-			free(conffile);
-			return err;
-		}
-		free(conffile);
+		_gcpLibIsUp--;
+		return GGI_ENOMEM;
 	}
+
+	snprintf(conffile, strlen(confdir) + strlen(GCPCONFFILE) + 2,
+		"%s/%s", confdir, GCPCONFFILE);
+
+	err = ggLoadConfig(conffile, &_gcpConfigHandle);
+	if (err != GGI_OK) {
+		fprintf(stderr,"LibGCP: couldn't open %s\n",
+			conffile);
+		_gcpLibIsUp--;
+		free(conffile);
+		return err;
+	}
+	free(conffile);
 
 
 	_gcpID = ggiExtensionRegister("GCP", sizeof(gcppriv), changed);
@@ -292,6 +294,7 @@ int gcpInit(void)
 			"LibGCP: failed to register as extension.\n");
 		_gcpLibIsUp--;
 		ggFreeConfig(_gcpConfigHandle);
+		_gcpConfigHandle = NULL;
 		return _gcpID;
 	}	/* if */
 
