@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.16 2005/09/03 17:12:29 cegger Exp $
+/* $Id$
 ******************************************************************************
 
    Wmh extension initialization.
@@ -164,20 +164,21 @@ int ggiWmhInit(void)
 	conffile = malloc(strlen(confdir) + 1 + strlen(WMHCONFFILE)+1);
 	if (!conffile) {
 		fprintf(stderr, "LibWMH: unable to allocate memory for config filename.\n");
-	} else {
-		snprintf(conffile, strlen(confdir) + strlen(WMHCONFFILE) + 2,
-			"%s/%s", confdir, WMHCONFFILE);
-
-		err = ggLoadConfig(conffile, &_WmhConfigHandle);
-		if (err != GGI_OK) {
-			fprintf(stderr,"LibWMH: couldn't open %s\n",
-				conffile);
-			_WmhLibIsUp--;
-			free(conffile);
-			return err;
-		}
-		free(conffile);
+		_WmhLibIsUp--;
+		return GGI_ENOMEM;
 	}
+	snprintf(conffile, strlen(confdir) + strlen(WMHCONFFILE) + 2,
+		"%s/%s", confdir, WMHCONFFILE);
+
+	err = ggLoadConfig(conffile, &_WmhConfigHandle);
+	if (err != GGI_OK) {
+		fprintf(stderr,"LibWMH: couldn't open %s\n",
+			conffile);
+		_WmhLibIsUp--;
+		free(conffile);
+		return err;
+	}
+	free(conffile);
 
 	_WmhID = ggiExtensionRegister("WMH", sizeof(wmhpriv), changed);
 
