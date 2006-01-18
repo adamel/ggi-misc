@@ -323,6 +323,7 @@ int gcpExit(void)
 
 	rc = ggiExtensionUnregister(_gcpID);
 	ggFreeConfig(_gcpConfigHandle);
+	_gcpConfigHandle = NULL;
 
 	_gcpLibIsUp = 0;
 
