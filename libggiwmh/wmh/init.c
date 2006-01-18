@@ -1,4 +1,4 @@
-/* $Id$
+/* $Id: init.c,v 1.17.2.1 2006/01/18 18:11:34 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -214,6 +214,7 @@ int ggiWmhExit(void)
 	
 	rc = ggiExtensionUnregister(_WmhID);
 	ggFreeConfig(_WmhConfigHandle);
+	_WmhConfigHandle = NULL;
 
 	_WmhLibIsUp = 0;
 
