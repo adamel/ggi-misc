@@ -1,5 +1,5 @@
-/* $Id: init.c,v 1.19 2006/01/18 07:56:14 pekberg Exp $
-/* $Id: init.c,v 1.18 2005/09/26 13:53:29 cegger Exp $
+/* $Id: init.c,v 1.20 2006/01/18 08:10:26 pekberg Exp $
+/* $Id: init.c,v 1.20 2006/01/18 08:10:26 pekberg Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -234,6 +234,7 @@ int ggiWmhExit(void)
 	
 	rc = ggiExtensionUnregister(_WmhID);
 	ggFreeConfig(_WmhConfigHandle);
+	_WmhConfigHandle = NULL;
 
 	_WmhLibIsUp = 0;
 
