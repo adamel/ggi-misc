@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.17 2005/09/19 07:54:29 cegger Exp $
+/* $Id: init.c,v 1.18 2006/01/18 09:07:23 pekberg Exp $
    ******************************************************************************
 
    LIBGCP: extension initialization.
@@ -323,6 +323,7 @@ int gcpExit(void)
 
 	rc = ggiExtensionUnregister(_gcpID);
 	ggFreeConfig(_gcpConfigHandle);
+	_gcpConfigHandle = NULL;
 
 	_gcpLibIsUp = 0;
 
