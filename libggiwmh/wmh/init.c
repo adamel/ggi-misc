@@ -1,3 +1,4 @@
+/* $Id: init.c,v 1.19 2006/01/18 07:56:14 pekberg Exp $
 /* $Id: init.c,v 1.18 2005/09/26 13:53:29 cegger Exp $
 ******************************************************************************
 
@@ -55,6 +56,21 @@ ggi_extid _WmhID = -1;
 
 
 #define SUBLIB_PREFIX  "WMHdl_"
+
+
+#ifdef PIC
+/* Dynamic version */
+#define CONF_OFFSET (0)
+#define CONF_SIZE (strlen(confdir) + 1 + strlen(WMHCONFFILE) + 1)
+#define CONF_FORMAT "%s/%s"
+#else /* PIC */
+/* Static version, with a config stub to disable dynamic modules */
+#define CONF_STUB ".set ignore-dynamic-modules\n.require "
+#define CONF_OFFSET (40)
+#define CONF_SIZE (CONF_OFFSET + strlen(CONF_STUB) + \
+		   strlen(confdir) + 1 + strlen(WMHCONFFILE) + 2)
+#define CONF_FORMAT CONF_STUB "%s/%s\n"
+#endif /* PIC */
 
 
 
@@ -162,14 +178,17 @@ int ggiWmhInit(void)
         }
 	
 	confdir = ggiWmhGetConfDir();
-	conffile = malloc(strlen(confdir) + 1 + strlen(WMHCONFFILE)+1);
+	conffile = malloc(CONF_SIZE);
 	if (!conffile) {
 		fprintf(stderr, "LibWMH: unable to allocate memory for config filename.\n");
 		_WmhLibIsUp--;
 		return GGI_ENOMEM;
 	}
-	snprintf(conffile, strlen(confdir) + strlen(WMHCONFFILE) + 2,
-		"%s/%s", confdir, WMHCONFFILE);
+#ifndef PIC
+	snprintf(conffile, CONF_OFFSET, "string@%p", conffile + CONF_OFFSET);
+#endif
+	snprintf(conffile + CONF_OFFSET, CONF_SIZE - CONF_OFFSET,
+		CONF_FORMAT, confdir, WMHCONFFILE);
 
 	err = ggLoadConfig(conffile, &_WmhConfigHandle);
 	if (err != GGI_OK) {
@@ -193,7 +212,7 @@ int ggiWmhInit(void)
 
 	_ggiwmhInitBuiltins();
 
-	return 0;
+	return GGI_OK;
 }	/* ggiWmhInit */
 
 
