@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.5 2005/09/06 15:10:26 cegger Exp $
+/* $Id: init.c,v 1.6 2005/09/26 13:53:28 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -65,9 +65,12 @@ int WMHdl_quartz_wmh(int func, void **funcptr);
 
 int WMHdl_quartz_wmh(int func, void **funcptr)
 {
+	ggifunc_open **openptr;
+
 	switch (func) {
 	case GGIFUNC_open:
-		*funcptr = (void *)GGIopen;
+		openptr = (ggifunc_open **)funcptr;
+		*openptr = GGIopen;
 		return 0;
 	case GGIFUNC_exit:
 	case GGIFUNC_close:

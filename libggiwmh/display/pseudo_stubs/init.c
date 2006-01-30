@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.6 2005/09/05 12:46:15 cegger Exp $
+/* $Id: init.c,v 1.7 2005/09/26 13:53:28 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -77,12 +77,17 @@ int WMHdl_pseudo_stubs_wmh(int func, void **funcptr);
 
 int WMHdl_pseudo_stubs_wmh(int func, void **funcptr)
 {
+	ggifunc_open **openptr;
+	ggifunc_exit **exitptr;
+
 	switch (func) {
 	case GGIFUNC_open:
-		*funcptr = GGIopen;
+		openptr = (ggifunc_open **)funcptr;
+		*openptr = GGIopen;
 		return 0;
 	case GGIFUNC_exit:
-		*funcptr = GGIexit;
+		exitptr = (ggifunc_exit **)funcptr;
+		*exitptr = GGIexit;
 		return 0;
 	case GGIFUNC_close:
 		*funcptr = NULL;
