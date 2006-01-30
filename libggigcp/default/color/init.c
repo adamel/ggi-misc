@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.8 2005/05/21 22:42:22 cegger Exp $
+/* $Id: init.c,v 1.9 2005/07/30 16:31:58 cegger Exp $
    ******************************************************************************
 
    LIBGCP: default color
@@ -199,17 +199,22 @@ int GCPdl_color_gcp(int func, void **funcptr);
 
 int GCPdl_color_gcp(int func, void **funcptr)
 {
+	ggifunc_open **openptr;
+	ggifunc_close **closeptr;
+
 	DPRINT_CORE("GGIdl_color called\n");
 
 	switch (func) {
 	case GGIFUNC_open:
-		*funcptr = GGIopen;
+		openptr = (ggifunc_open **)funcptr;
+		*openptr = GGIopen;
 		return 0;
 	case GGIFUNC_exit:
 		*funcptr = NULL;
 		return 0;
 	case GGIFUNC_close:
-		*funcptr = GGIclose;
+		closeptr = (ggifunc_close **)funcptr;
+		*closeptr = GGIclose;
 		return 0;
 	default:
 		*funcptr = NULL;
