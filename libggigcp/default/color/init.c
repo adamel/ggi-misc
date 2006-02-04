@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.9 2005/07/30 16:31:58 cegger Exp $
+/* $Id$
    ******************************************************************************
 
    LIBGCP: default color
@@ -222,6 +222,3 @@ int GCPdl_color_gcp(int func, void **funcptr)
 
 	return GGI_ENOTFOUND;
 }	/* GCPdl_color */
-
-/* This should be included by exactly _one_ file in each sublib. */
-#include <ggi/internal/ggidlinit.h>

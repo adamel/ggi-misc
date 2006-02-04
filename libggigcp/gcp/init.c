@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.18 2006/01/18 09:07:23 pekberg Exp $
+/* $Id$
    ******************************************************************************
 
    LIBGCP: extension initialization.
@@ -363,7 +363,3 @@ int gcpDetach(ggi_visual_t vis)
 
 	return ggiExtensionDetach(vis, _gcpID);
 }	/* gcpDetach */
-
-
-/* This should be included by exactly _one_ file in each extension library. */
-#include <ggi/internal/ggilibinit.h>
