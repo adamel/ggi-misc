@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.7 2005/09/26 13:53:28 cegger Exp $
+/* $Id$
 ******************************************************************************
 
    Graphics library for GGI.
@@ -98,5 +98,3 @@ int WMHdl_pseudo_stubs_wmh(int func, void **funcptr)
 
 	return GGI_ENOTFOUND;
 }
-
-#include <ggi/internal/ggidlinit.h>
