@@ -1,4 +1,4 @@
-AM_CPPFLAGS = -DDEBUG_NAMESPACE='"libggiwmh.display.pseudo_stubs"'
+AM_CPPFLAGS += -DDEBUG_NAMESPACE='"libggiwmh.display.pseudo_stubs"'
 INCLUDES = -I$(top_srcdir)/include $(extra_includes)
 libpseudo_stubs_wmh_la_LIBADD =
 
