@@ -7,10 +7,12 @@ AC_DEFUN([GGI_INST_PATH],
 AC_ARG_WITH([ggi],
 [  --with-ggi=DIR          use the LibGGI installed with prefix DIR
                            (can be used to specify location of LibGII too)],
-CFLAGS="$CFLAGS -I$withval/include"
+AM_CPPFLAGS="$AM_CPPFLAGS -I$withval/include"
+  AM_LDFLAGS="$AM_LDFLAGS -L$withval/lib"
   CPPFLAGS="$CPPFLAGS -I$withval/include"
   LDFLAGS="$LDFLAGS -L$withval/lib",
-CFLAGS="$CFLAGS -I$prefix/include"
+AM_CPPFLAGS="$AM_CPPFLAGS -I$prefix/include"
+  AM_LDFLAGS="$AM_LDFLAGS -L$prefix/lib"
   CPPFLAGS="$CPPFLAGS -I$prefix/include"
   LDFLAGS="$LDFLAGS -L$prefix/lib")
 
@@ -23,10 +25,12 @@ AC_DEFUN([GGI_UNINST_PATH],
 AC_ARG_WITH([uninst-ggi],
 [  --with-uninst-ggi=DIR   use uninstalled copy of LibGGI found in DIR],
 absval=`(cd "$withval"; pwd)`
-CFLAGS="$CFLAGS -I$absval/include"
+AM_CPPFLAGS="$AM_CPPFLAGS -I$absval/include"
+  AM_LDFLAGS="$AM_LDFLAGS -L$absval/ggi"
   CPPFLAGS="$CPPFLAGS -I$absval/include"
   LDFLAGS="$LDFLAGS -L$absval/ggi",
-CFLAGS="$CFLAGS -I$prefix/include"
+AM_CPPFLAGS="$AM_CPPFLAGS -I$prefix/include"
+  AM_LDFLAGS="$AM_LDFLAGS -L$prefix/ggi"
   CPPFLAGS="$CPPFLAGS -I$prefix/include"
   LDFLAGS="$LDFLAGS -L$prefix/ggi")
 
