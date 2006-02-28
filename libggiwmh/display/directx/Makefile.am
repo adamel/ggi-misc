@@ -1,5 +1,5 @@
 AM_CPPFLAGS += -DDEBUG_NAMESPACE='"libggiwmh.display.directx"'
-INCLUDES = -I$(top_srcdir)/include $(extra_includes)
+INCLUDES = -I$(top_srcdir)/include
 libdirectx_wmh_la_LIBADD = -luser32
 
 noinst_LTLIBRARIES = libdirectx_wmh.la
