@@ -1,5 +1,5 @@
-LibGGIWmh libraries and utilities
-=================================
+LibGGIWmh library
+=================
 
 
 GGI extension for windowed targets

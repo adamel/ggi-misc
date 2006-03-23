@@ -2,6 +2,6 @@
 LibGGIWmh Documentation
 =======================
 
-.. include:: libggiwmh-functions.txt
-
 .. include:: libggiwmh-libraries.txt
+
+.. include:: libggiwmh-functions.txt
