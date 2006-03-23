@@ -1,5 +1,5 @@
-LibGGIGCP libraries and utilities
-=================================
+LibGGIGCP library
+=================
 
 
 GGI extension for color and palette

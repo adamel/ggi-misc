@@ -2,8 +2,8 @@
 LibGGIGCP Documentation
 =======================
 
-.. include:: libggigcp-functions.txt
-
 .. include:: libggigcp-libraries.txt
+
+.. include:: libggigcp-functions.txt
 
 .. include:: libggigcp-structures.txt
