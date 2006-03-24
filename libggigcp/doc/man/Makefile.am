@@ -1,6 +1,7 @@
 MAINTAINERCLEANFILES = Makefile.in
 
 man_MANS = \
+           libggigcp.7 \
            gcpInit.3 \
            gcpExit.3 \
            gcpAttach.3 \
@@ -60,7 +61,6 @@ man_MANS = \
            gcpGetLuminance.3 \
            gcpSetIntensity.3 \
            gcpGetIntensity.3 \
-           libggigcp.7 \
            gcp_pixel.3 \
            gcp_RGBAcolor.3 \
            gcp_YUVcolor.3 \
