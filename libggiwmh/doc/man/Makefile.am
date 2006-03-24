@@ -1,6 +1,7 @@
 MAINTAINERCLEANFILES = Makefile.in
 
 man_MANS = \
+           libggiwmh.7 \
            ggiWmhInit.3 \
            ggiWmhExit.3 \
            ggiWmhAttach.3 \
@@ -19,7 +20,6 @@ man_MANS = \
            ggiWmhSetFlags.3 \
            ggiWmhGetFlags.3 \
            ggiWmhAddFlags.3 \
-           ggiWmhRemoveFlags.3 \
-           libggiwmh.7
+           ggiWmhRemoveFlags.3
 
 EXTRA_DIST = $(man_MANS)

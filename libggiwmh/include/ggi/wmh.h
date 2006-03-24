@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.5 2005/05/12 07:57:13 pekberg Exp $
+/* $Id: wmh.h,v 1.6 2005/09/26 13:53:29 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension API header file
@@ -101,6 +101,10 @@ GGIWMHAPIFUNC ggi_flags ggiWmhGetFlags(ggi_visual_t vis);
 #define ggiWmhRemoveFlags(vis,flags) \
 		ggiWmhSetFlags((vis), ggiWmhGetFlags((vis)) & ~(flags))
 
+#if 0
+/* desktop */
+GGIWMHAPIFUNC int ggiWmhGetDesktopSize(ggi_visual_t vis, int *x, int *y);
+#endif
 
 __END_DECLS
 
