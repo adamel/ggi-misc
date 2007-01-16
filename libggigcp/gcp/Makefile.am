@@ -9,7 +9,7 @@ libggigcp_la_LIBADD = $(builtins_libs) -lggi -lgg -lm
 lib_LTLIBRARIES = libggigcp.la
 
 libggigcp_la_SOURCES = builtins.c color.c init.c stubs.c
-libggigcp_la_LDFLAGS = $(extra_libraries) -version-info 1:1:0 -no-undefined \
+libggigcp_la_LDFLAGS = $(extra_libraries) -version-info 2:0:0 -no-undefined \
 	-export-symbols $(srcdir)/EXPSYMS
 
 EXTRA_DIST = EXPSYMS
