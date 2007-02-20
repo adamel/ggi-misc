@@ -18,21 +18,34 @@ AM_CPPFLAGS="$AM_CPPFLAGS -I$prefix/include"
 
 ])
 
-
+# This is for building against an uninstalled libggi for
+# both $(top_builddir) == $(top_srcdir)
+# and $(top_builddir) != $(top_srcdir)
+# I'd like the sed expression to be more robust, but
+# character set matching '[]' is stripped by m4
 AC_DEFUN([GGI_UNINST_PATH],
 [
 
 AC_ARG_WITH([uninst-ggi],
 [  --with-uninst-ggi=DIR   use uninstalled copy of LibGGI found in DIR],
-absval=`(cd "$withval"; pwd)`
-AM_CPPFLAGS="$AM_CPPFLAGS -I$absval/include"
-  AM_LDFLAGS="$AM_LDFLAGS -L$absval/ggi"
-  CPPFLAGS="$CPPFLAGS -I$absval/include"
-  LDFLAGS="$LDFLAGS -L$absval/ggi",
-AM_CPPFLAGS="$AM_CPPFLAGS -I$prefix/include"
-  AM_LDFLAGS="$AM_LDFLAGS -L$prefix/ggi"
-  CPPFLAGS="$CPPFLAGS -I$prefix/include"
-  LDFLAGS="$LDFLAGS -L$prefix/ggi")
+[[if test -d "$withval" ; then
+     ggi_top_builddir="`cd "$withval" ; pwd`"
+     ggi_top_srcdir="$gii_top_builddir/`cd "$withval" ; sed -n -e 's/^top_srcdir[       ]*=[    ]*//p' Makefile`"
+     ggi_top_srcdir="`cd $gii_top_srcdir ; pwd`"
+     DISTCHECK_CONFIGURE_FLAGS="$DISTCHECK_CONFIGURE_FLAGS --with-uninst-ggi=$ggi_top_builddir"
+  fi
+  if test -d "$ggi_top_builddir" -a -d "$ggi_top_srcdir" ; then
+    if test "$ggi_top_builddir" = "$ggi_top_srcdir" ; then
+      AM_CPPFLAGS="-I$ggi_top_builddir/include $AM_CPPFLAGS"
+      CPPFLAGS="-I$ggi_top_builddir/include $CPPFLAGS"
+    else
+      AM_CPPFLAGS="-I$ggi_top_srcdir/include -I$ggi_top_builddir/include $AM_CPPFLAGS"
+      CPPFLAGS="-I$ggi_top_srcdir/include -I$ggi_top_builddir/include $CPPFLAGS"
+    fi
+    AM_LDFLAGS="-L$ggi_top_builddir/ggi $AM_LDFLAGS"
+    LDFLAGS="-L$ggi_top_builddir/ggi $LDFLAGS"
+  fi
+]])
 
 ])
 
