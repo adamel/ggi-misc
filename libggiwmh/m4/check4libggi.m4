@@ -23,8 +23,6 @@ AM_CPPFLAGS="$AM_CPPFLAGS -I$prefix/include"
 # This is for building against an uninstalled libggi for
 # both $(top_builddir) == $(top_srcdir)
 # and $(top_builddir) != $(top_srcdir)
-# I'd like the sed expression to be more robust, but
-# character set matching '[]' is stripped by m4
 AC_DEFUN([GGI_UNINST_PATH],
 [
 
