@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.49 2007/01/16 21:57:32 cegger Exp $
+dnl $Id: configure.in,v 1.50 2007/02/02 21:21:05 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
@@ -105,7 +105,7 @@ AC_HEADER_STDC
 GGI_NEED_INTTYPES
 
 AC_CHECK_HEADERS(windows.h \
-ApplicationServices/ApplicationServices.h)
+ApplicationServices/ApplicationServices.h, [], [], [AC_INCLUDES_DEFAULT])
 
 AC_CHECK_HEADERS(ddraw.h, [], [],
 	[#ifdef HAVE_WINDOWS_H
