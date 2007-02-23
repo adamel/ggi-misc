@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.21 2006/01/18 10:03:34 pekberg Exp $
+/* $Id: init.c,v 1.22 2007/02/23 19:07:47 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -38,21 +38,30 @@
 
 /* Exported variables
  */
-
 uint32_t _wmhDebug = 0;
 
-/* Static variables 
- */
+/* The libggiwmh API */
+static int _ggiwmhInit(struct gg_api *);
+static struct gg_api _libggiwmh = GG_API("ggiwmh", GG_VERSION(1,0,0,0),
+					_ggiwmhInit);
+struct gg_api *libggiwmh = &_libggiwmh;
+
+/* Global variables */
+void		*_WmhConfigHandle = NULL;
+
+/* Static variables */
 
 static int 	 _WmhLibIsUp=0;
-static void	*_WmhConfigHandle;
+#ifdef HAVE_CONFFILE
 static char      _Wmhconfstub[512]=WMHCONFDIR;
 static char     *_Wmhconfdir=_Wmhconfstub+WMHTAGLEN;
+#else
+extern const char const *_ggibuiltinconf[];
+#endif
 
 /* Extension ID. Defaulting to -1 should make segfault on abuse more likely...
  */
 ggi_extid _WmhID = -1;
-
 
 #define SUBLIB_PREFIX  "WMHdl_"
 
@@ -72,19 +81,35 @@ ggi_extid _WmhID = -1;
 #endif /* PIC */
 
 
-
 /* 
  * Returns the directory where global config files are kept
  */
 
 const char *ggiWmhGetConfDir(void)
 {
+#ifdef HAVE_CONFFILE
 #if defined(__WIN32__) && !defined(__CYGWIN__)
 	/* On Win32 we allow overriding of the compiled in path. */
 	const char *envdir = getenv("GGI_CONFDIR");
 	if (envdir) return envdir;
 #endif
 	return _Wmhconfdir;
+#else /* HAVE_CONFFILE */
+	return NULL;
+#endif /* HAVE_CONFFILE */
+}
+
+
+static int
+_ggiwmhAttach(struct gg_api *api, struct gg_stem *stem)
+{
+	return GGI_OK;
+}
+
+static void
+_ggiwmhDetach(struct gg_api *api, struct gg_stem *stem)
+{
+	return;
 }
 
 
@@ -155,10 +180,31 @@ void _ggiwmhExitBuiltins(void);
  */
 int ggiWmhInit(void)
 {
+	return ggInitAPI(libggiwmh);
+}
+
+static void _ggiwmhExit(struct gg_api *api);
+
+static int
+_ggiwmhInit(struct gg_api *api)
+{
 	int err;
+	const char *str;
+#ifdef HAVE_CONFFILE
 	const char *confdir;
 	char *conffile;
-	char *str;
+#endif
+
+	api->ops.exit = _ggiwmhExit;
+	api->ops.attach = _ggiwmhAttach;
+	api->ops.detach = _ggiwmhDetach;
+/*
+	api->ops.open = _ggiwmhOpenModule;
+	api->ops.close = _ggiwmhCloseModule;
+	api->ops.env = _ggiwmhGetEnv;
+	api->ops.publisher = _ggiwmhGetPublisher;
+	api->ops.dump = _ggiwmhDump;
+*/
 
 	_WmhLibIsUp++;
 	if (_WmhLibIsUp > 1) return 0; /* Initialize only at first call. */
@@ -176,12 +222,16 @@ int ggiWmhInit(void)
                             _wmhDebug);
         }
 	
+#ifdef HAVE_CONFFILE
 	confdir = ggiWmhGetConfDir();
+	/* two extra bytes needed. One for the slash and one for the
+	 * terminator (\0)
+	 */
 	conffile = malloc(CONF_SIZE);
 	if (!conffile) {
-		fprintf(stderr, "LibWMH: unable to allocate memory for config filename.\n");
-		_WmhLibIsUp--;
-		return GGI_ENOMEM;
+		fprintf(stderr, "LibGGIWMH: unable to allocate memory for config filename.\n");
+		err = GGI_ENOMEM;
+		goto err0;
 	}
 #ifndef PIC
 	snprintf(conffile, CONF_OFFSET, "string@%p", conffile + CONF_OFFSET);
@@ -190,43 +240,65 @@ int ggiWmhInit(void)
 		CONF_FORMAT, confdir, WMHCONFFILE);
 
 	err = ggLoadConfig(conffile, &_WmhConfigHandle);
-	if (err != GGI_OK) {
-		fprintf(stderr,"LibWMH: couldn't open %s\n",
+	if (err != GGI_OK)
+		fprintf(stderr,"LibGGIWMH: couldn't open %s.\n",
 			conffile);
-		_WmhLibIsUp--;
-		free(conffile);
-		return err;
-	}
 	free(conffile);
+#else /* HAVE_CONFFILE */
+	do {
+		char arrayconf[40];
+		snprintf(arrayconf, sizeof(arrayconf),
+			"array@%p", (const void *)_ggibuiltinconf);
+		err = ggLoadConfig(arrayconf, &_WmhConfigHandle);
+		if (err != GGI_OK) {
+			fprintf(stderr, "LibGGIWMH: fatal error - "
+					"could not load builtin config\n");
+			goto err1;
+		}
+	} while (0);
+#endif /* HAVE_CONFFILE */
 
 	_WmhID = ggiExtensionRegister("WMH", sizeof(wmhpriv), changed);
-
 	if (_WmhID < 0) {
 		fprintf(stderr,
 			"LibWMH: failed to register as extension.\n");
-		_WmhLibIsUp--;
-		ggFreeConfig(_WmhConfigHandle);
-		return _WmhID;
-	}	/* if */
+		err = GGI_ENODEVICE;
+		goto err1;
+	}
 
 	_ggiwmhInitBuiltins();
 
 	return GGI_OK;
-}	/* ggiWmhInit */
 
+
+err1:
+	_WmhLibIsUp--;
+	ggFreeConfig(_WmhConfigHandle);	
+	_WmhConfigHandle = NULL;
+#ifdef HAVE_CONFFILE
+err0:
+#endif
+	return err;
+}
+
+int ggiWmhExit(void)
+{
+	return ggExitAPI(libggiwmh);
+}
 
 /* Deinitialize the extension
  */
-int ggiWmhExit(void)
+static void
+_ggiwmhExit(struct gg_api *api)
 {
 	int rc;
     
-	if (!_WmhLibIsUp) return GGI_ENOTALLOC;
+	if (!_WmhLibIsUp) return;
 
 	if (_WmhLibIsUp > 1) {
 		/* Exit only at last call */
 		_WmhLibIsUp--;
-		return 0;
+		return;
 	}	/* if */
 
 	_ggiwmhExitBuiltins();
@@ -237,7 +309,7 @@ int ggiWmhExit(void)
 
 	_WmhLibIsUp = 0;
 
-	return rc;
+	return;
 }	/* ggiWmhExit */
 
 
@@ -248,6 +320,9 @@ int ggiWmhAttach(struct gg_stem *stem)
 {
 	struct ggi_visual *vis = GGI_VISUAL(stem);
 	int rc;
+
+	rc = ggAttach(libggiwmh, stem);
+	if (rc < 0) goto err0;
 
 	rc = ggiExtensionAttach(stem, _WmhID);
 	if (rc < 0) {
@@ -276,5 +351,6 @@ err0:
  */
 int ggiWmhDetach(struct gg_stem *stem)
 {
+	ggDetach(libggiwmh, stem);
 	return ggiExtensionDetach(stem, _WmhID);
 }	/* ggiWmhDetach */

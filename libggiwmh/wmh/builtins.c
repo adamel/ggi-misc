@@ -1,4 +1,4 @@
-/* $Id: builtins.c,v 1.2 2005/09/04 17:19:19 cegger Exp $
+/* $Id: builtins.c,v 1.3 2005/09/14 08:47:39 cegger Exp $
 ******************************************************************************
 
    Libggiwmh builtin targets bindings.
@@ -98,3 +98,10 @@ void _ggiwmhExitBuiltins(void)
 {
 	ggDelScope(_builtins);
 }
+
+#ifndef HAVE_CONFFILE
+const char const *_ggibuiltinconf[] = {
+#include "builtins.inc"
+	NULL
+};
+#endif /* HAVE_CONFFILE */

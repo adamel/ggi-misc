@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.7 2006/03/24 19:21:33 cegger Exp $
+/* $Id: wmh.h,v 1.8 2007/02/23 19:07:47 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension API header file
@@ -33,6 +33,8 @@
 #include <ggi/wmh-defs.h>
 
 __BEGIN_DECLS
+
+GGIWMHAPIVAR struct gg_api *libggiwmh;
 
 /* Get the master config dir
  */
@@ -75,8 +77,8 @@ enum ggi_wmh_ordercmd {
 };
 #define ordercmd ggi_wmh_ordercmd
 
-GGIWMHAPIFUNC int ggiWmhZOrder       (ggi_visual_t vis,
-				      enum ggi_wmh_ordercmd command);
+GGIWMHAPIFUNC int ggiWmhZOrder(ggi_visual_t vis,
+				enum ggi_wmh_ordercmd command);
 
 /* Icon stuff.
  */
