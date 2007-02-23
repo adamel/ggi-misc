@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.23 2007/02/23 20:43:18 cegger Exp $
+/* $Id: init.c,v 1.24 2007/02/23 20:58:40 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -319,6 +319,7 @@ int ggiWmhAttach(struct gg_stem *stem)
 	struct ggi_visual *vis = GGI_VISUAL(stem);
 	int rc;
 
+	LIB_ASSERT(vis != NULL, "invalid visual");
 	rc = ggAttach(libggiwmh, stem);
 	if (rc < 0) goto err0;
 
