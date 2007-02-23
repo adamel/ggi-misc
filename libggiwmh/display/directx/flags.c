@@ -1,4 +1,4 @@
-/* $Id: flags.c,v 1.1 2005/09/26 13:53:28 cegger Exp $
+/* $Id: flags.c,v 1.2 2005/09/27 18:32:04 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -30,7 +30,8 @@
 #include "directxwmh.h"
 
 
-int GGIwmh_directx_setflags(ggi_visual_t vis, ggi_flags flags)
+int
+GGIwmh_directx_setflags(struct ggi_visual *vis, ggi_flags flags)
 {
 	LIBGGIWMH_FLAGS(vis) = flags;
 

@@ -1,4 +1,4 @@
-/* $Id$
+/* $Id: init.c,v 1.8 2006/02/04 22:29:47 soyt Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -30,8 +30,9 @@
 #include "directxwmh.h"
 #include <windows.h>
 
-static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
-		   const char *args, void *argptr, uint32_t *dlret)
+static int
+GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
+	const char *args, void *argptr, uint32_t *dlret)
 {
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 	directx_priv *dxpriv = LIBGGI_PRIVATE(vis);

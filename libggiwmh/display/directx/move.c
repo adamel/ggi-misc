@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.9 2005/09/27 18:32:04 pekberg Exp $
+/* $Id: move.c,v 1.10 2005/09/27 19:37:09 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -29,7 +29,8 @@
 #include "config.h"
 #include "directxwmh.h"
 
-int GGIwmh_directx_move(ggi_visual *vis,int x,int y)
+int
+GGIwmh_directx_move(struct ggi_visual *vis, int x, int y)
 {
 	directx_priv *priv;                                                   
 	RECT r1, r2;
@@ -57,7 +58,10 @@ int GGIwmh_directx_move(ggi_visual *vis,int x,int y)
 	return 0;
 }
 
-static int _ggiwmh_getgeometry(ggi_visual *vis,int *x,int *y,int *w,int *h) {
+static int
+_ggiwmh_getgeometry(struct ggi_visual *vis,
+	int *x, int *y, int *w, int *h)
+{
 
 	directx_priv *priv;
 	RECT r1, r2;
@@ -77,17 +81,20 @@ static int _ggiwmh_getgeometry(ggi_visual *vis,int *x,int *y,int *w,int *h) {
 	return 0;
 }
 
-int GGIwmh_directx_getpos(ggi_visual *vis,int *x,int *y)
+int
+GGIwmh_directx_getpos(struct ggi_visual *vis, int *x, int *y)
 {
 	return _ggiwmh_getgeometry(vis,x,y,NULL,NULL);
 }
 
-int GGIwmh_directx_getsize(ggi_visual *vis,int *x,int *y)
+int
+GGIwmh_directx_getsize(struct ggi_visual *vis, int *x, int *y)
 {
 	return _ggiwmh_getgeometry(vis,NULL,NULL,x,y);
 }
 
-int GGIwmh_directx_resize(ggi_visual *vis,int x,int y)
+int
+GGIwmh_directx_resize(struct ggi_visual *vis, int x, int y)
 {
 	directx_priv *priv;
 	RECT r1, r2;
@@ -111,8 +118,9 @@ int GGIwmh_directx_resize(ggi_visual *vis,int x,int y)
 	return 0;
 }
 
-int GGIwmh_directx_allowresize(ggi_visual *vis, int xmin, int ymin,
-			 int xmax, int ymax, int xstep, int ystep)
+int
+GGIwmh_directx_allowresize(struct ggi_visual *vis,
+	int xmin, int ymin, int xmax, int ymax, int xstep, int ystep)
 {
 	directx_priv *priv;
 	priv=LIBGGI_PRIVATE(vis);
@@ -152,7 +160,8 @@ int GGIwmh_directx_allowresize(ggi_visual *vis, int xmin, int ymin,
 	return 0;
 }
 
-int GGIwmh_directx_maximize(ggi_visual *vis,int x,int y)
+int
+GGIwmh_directx_maximize(struct ggi_visual *vis, int x, int y)
 {
 	directx_priv *priv;
 	RECT r;
@@ -168,7 +177,8 @@ int GGIwmh_directx_maximize(ggi_visual *vis,int x,int y)
 	return 0;
 }
 
-int GGIwmh_directx_moveicon(ggi_visual *vis,int x,int y)
+int
+GGIwmh_directx_moveicon(struct ggi_visual *vis, int x, int y)
 {
 	return GGI_ENOFUNC;
 }
