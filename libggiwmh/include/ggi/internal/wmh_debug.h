@@ -1,4 +1,4 @@
-/* $Id: wmh_debug.h,v 1.2 2005/01/05 13:44:44 soyt Exp $
+/* $Id: wmh_debug.h,v 1.3 2005/07/30 16:29:01 cegger Exp $
 ******************************************************************************
 
    LibGGIWMH debugging macros
@@ -32,6 +32,8 @@
 #include <ggi/wmh-defs.h>
 #include <ggi/internal/debug_macros.h>
 
+#define _wmhDebug      (libggiwmh->debug)
+
 #define DEBUG_ISSYNC   (_wmhDebug&DEBUG_SYNC)
 
 #define DEBUG_CORE     (1<<1)	/*   2 */
@@ -43,8 +45,6 @@
 #define DEBUG_EVENTS   (1<<7)	/* 128 */
 
 __BEGIN_DECLS
-
-GGIWMHAPIVAR uint32_t   _wmhDebug;
 
 static inline void DPRINT(const char *form,...)        { DPRINTIF(_wmhDebug,DEBUG_ALL);    }
 static inline void DPRINT_CORE(const char *form,...)   { DPRINTIF(_wmhDebug,DEBUG_CORE);   }

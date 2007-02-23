@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.22 2007/02/23 19:07:47 cegger Exp $
+/* $Id: init.c,v 1.23 2007/02/23 20:43:18 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -36,14 +36,12 @@
 #include <ggi/internal/gg_replace.h>	/* for snprintf() */
 
 
-/* Exported variables
- */
-uint32_t _wmhDebug = 0;
 
 /* The libggiwmh API */
 static int _ggiwmhInit(struct gg_api *);
 static struct gg_api _libggiwmh = GG_API("ggiwmh", GG_VERSION(1,0,0,0),
 					_ggiwmhInit);
+/* Exported variables */
 struct gg_api *libggiwmh = &_libggiwmh;
 
 /* Global variables */

@@ -1,4 +1,4 @@
-/* $Id: builtins.c,v 1.3 2005/09/14 08:47:39 cegger Exp $
+/* $Id: builtins.c,v 1.4 2007/02/23 20:43:18 cegger Exp $
 ******************************************************************************
 
    Libggiwmh builtin targets bindings.
@@ -27,6 +27,7 @@
 
 #include "config.h"
 #include <ggi/gg.h>
+#include <ggi/internal/wmh.h>
 #include <ggi/internal/wmh_debug.h>
 #include <string.h>
 
