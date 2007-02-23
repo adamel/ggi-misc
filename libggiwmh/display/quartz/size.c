@@ -1,4 +1,4 @@
-/* $Id: size.c,v 1.6 2005/09/27 21:30:21 cegger Exp $
+/* $Id: size.c,v 1.7 2007/02/23 19:07:47 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGIWmh. Position and Size.
@@ -31,39 +31,6 @@
 #include <ggi/input/quartz.h>
 #include <ggi/internal/wmh_debug.h>
 
-
-static int resizefunc(void *vis, Rect orig, Rect prev, Rect cur)
-{
-	LIB_ASSERT(vis != NULL, "vis == NULL\n");
-
-	return GGI_quartz_updateWindowContext((struct ggi_visual *)vis, 1);
-}
-
-
-#if 0
-int enableResize(struct ggi_visual *vis)
-{
-	gii_event ev;
-	struct gii_quartz_cmddata_setparam data;
-	ggi_quartz_priv *priv = QUARTZ_PRIV(vis);
-
-	LIB_ASSERT(priv != NULL, "priv == NULL\n");
-	LIB_ASSERT(priv->inp != NULL, "priv->inp == NULL\n");
-
-	data.resizefunc = resizefunc;
-	data.flags = GII_QZFLAG_UPDATE_RESIZEFUNC;
-
-	ev.cmd.size = sizeof(gii_cmd_event);
-	ev.cmd.type = evCommand;
-	ev.cmd.target = priv->inp->origin;
-	ev.cmd.code = GII_CMDCODE_QZSETPARAM;
-
-	/* Ensure aligned memory access */
-	memcpy(ev.cmd.data, &data, sizeof(struct gii_quartz_cmddata_setparam));
-
-	return giiEventSend(priv->inp, &ev);
-}
-#endif
 
 static OSStatus _ggiwmh_getgeometry(struct ggi_visual *vis, Rect *bounds)
 {
@@ -136,8 +103,18 @@ int GGIwmh_quartz_resize(struct ggi_visual *vis,int x,int y)
 
 
 	SizeWindow(priv->theWindow, x, y, 1);
-	if (!priv->enableUserResize) {
-		return GGI_quartz_updateWindowContext(vis, 0);
+//	if (!priv->enableUserResize && priv->inp) {
+	if (priv->inp) {
+		struct gii_cmddata_resize resize;
+
+		resize.window = priv->theWindow;
+		resize.curRect.left = 0;
+		resize.curRect.top = 0;
+		resize.curRect.right = x;
+		resize.curRect.bottom = y;
+
+		ggBroadcast(priv->inp->channel,
+			GII_CMDCODE_RESIZE, &resize);
 	}
 	return GGI_OK;
 }

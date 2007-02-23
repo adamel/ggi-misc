@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.9 2007/02/23 19:07:47 cegger Exp $
+/* $Id: init.c,v 1.10 2007/02/23 21:31:32 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -34,7 +34,6 @@ static int GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 	ggi_quartz_priv *qzpriv = QUARTZ_PRIV(vis);
 
-
 	priv->move     = GGIwmh_quartz_move;
 	priv->resize   = GGIwmh_quartz_resize;
 	priv->getpos   = GGIwmh_quartz_getpos;
@@ -52,9 +51,10 @@ static int GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
 	/* window coords don't include window deco by default */
 	LIBGGIWMH_FLAGS(vis) = 0x0;
 
-#if 0
-	enableResize(vis);
-#endif
+	if (qzpriv->inp != NULL) {
+		ggObserve(qzpriv->inp->channel, GGIWMH_quartz_listener, vis);
+	}
+
 
 	*dlret = GGI_DL_EXTENSION | GGI_DL_OPDISPLAY;
 	return 0;
