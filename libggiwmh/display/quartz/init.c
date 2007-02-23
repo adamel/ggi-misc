@@ -1,9 +1,9 @@
-/* $Id: init.c,v 1.8 2006/02/04 22:29:47 soyt Exp $
+/* $Id: init.c,v 1.9 2007/02/23 19:07:47 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
 
-   Copyright (C) 2004 Chriatoph Egger
+   Copyright (C) 2004-2007 Christoph Egger
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
