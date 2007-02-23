@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.6 2005/09/26 13:53:29 cegger Exp $
+/* $Id: wmh.h,v 1.7 2006/03/24 19:21:33 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension API header file
@@ -43,8 +43,8 @@ GGIWMHAPIFUNC const char *ggiWmhGetConfDir(void);
 GGIWMHAPIFUNC int ggiWmhInit(void);
 GGIWMHAPIFUNC int ggiWmhExit(void);
 
-GGIWMHAPIFUNC int ggiWmhAttach(ggi_visual_t vis);
-GGIWMHAPIFUNC int ggiWmhDetach(ggi_visual_t vis);
+GGIWMHAPIFUNC int ggiWmhAttach(struct gg_stem *);
+GGIWMHAPIFUNC int ggiWmhDetach(struct gg_stem *);
 
 /* Moving/Resizing the window
  */

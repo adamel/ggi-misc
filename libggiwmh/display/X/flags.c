@@ -1,4 +1,4 @@
-/* $Id: order.c,v 1.6 2005/05/21 19:55:45 cegger Exp $
+/* $Id: flags.c,v 1.1 2005/09/26 13:53:28 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -29,7 +29,7 @@
 #include "xwmh.h"
 
 
-int GGIwmh_x_setflags(ggi_visual_t vis, ggi_flags flags)
+int GGIwmh_x_setflags(struct ggi_visual *vis, ggi_flags flags)
 {
 	LIBGGIWMH_FLAGS(vis) = flags;
 

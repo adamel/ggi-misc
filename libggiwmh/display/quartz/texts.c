@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.2 2005/01/28 12:16:41 cegger Exp $
+/* $Id: texts.c,v 1.3 2005/05/21 20:40:36 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -29,7 +29,7 @@
 #include "quartzwmh.h"
 #include <ggi/internal/wmh_debug.h>
 
-int GGIwmh_quartz_settitle(ggi_visual *vis,const char *title)
+int GGIwmh_quartz_settitle(struct ggi_visual *vis,const char *title)
 {
 	ggi_quartz_priv *priv;
 	CFStringRef titleKey;
@@ -49,12 +49,12 @@ int GGIwmh_quartz_settitle(ggi_visual *vis,const char *title)
 	return GGI_OK;
 }
 
-int GGIwmh_quartz_seticontitle(ggi_visual *vis,const char *title)
+int GGIwmh_quartz_seticontitle(struct ggi_visual *vis,const char *title)
 {
 	return GGI_ENOFUNC;
 }
 
-int GGIwmh_quartz_iconify(ggi_visual *vis,int newstate)
+int GGIwmh_quartz_iconify(struct ggi_visual *vis,int newstate)
 {
 	ggi_quartz_priv *priv;                                                   
 	priv = QUARTZ_PRIV(vis);

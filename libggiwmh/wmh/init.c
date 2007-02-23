@@ -1,5 +1,4 @@
-/* $Id: init.c,v 1.20 2006/01/18 08:10:26 pekberg Exp $
-/* $Id: init.c,v 1.20 2006/01/18 08:10:26 pekberg Exp $
+/* $Id: init.c,v 1.21 2006/01/18 10:03:34 pekberg Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -114,7 +113,7 @@ static void clearfuncs(wmhpriv *priv)
 }	/* clearfuncs */
 
 
-static int changed(ggi_visual_t vis,int whatchanged)
+static int changed(struct ggi_visual *vis,int whatchanged)
 {
 	DPRINT("changed(%p, %i) called for wmh extension\n",
 		  vis, whatchanged);
@@ -129,11 +128,11 @@ static int changed(ggi_visual_t vis,int whatchanged)
 
 		clearfuncs(LIBGGI_WMHEXT(vis));
 
-		for(i=0; ggiGetAPI(vis, i, api, args) == 0; i++) {
+		for(i=0; ggiGetAPI(vis->stem, i, api, args) == 0; i++) {
 			ggstrlcat(api,"-wmh", sizeof(api));
 			DPRINT_LIBS("Trying #%d: %s(%s)\n", i, api, args);
 
-			lib = ggiExtensionLoadDL(vis, _WmhConfigHandle,
+			lib = ggiExtensionLoadDL(vis->stem, _WmhConfigHandle,
 						api, args, NULL, SUBLIB_PREFIX);
 			if (lib != NULL) break;
 		}
@@ -245,11 +244,12 @@ int ggiWmhExit(void)
 
 /* Attach the extension to a visual
  */
-int ggiWmhAttach(ggi_visual_t vis)
+int ggiWmhAttach(struct gg_stem *stem)
 {
+	struct ggi_visual *vis = GGI_VISUAL(stem);
 	int rc;
 
-	rc = ggiExtensionAttach(vis, _WmhID);
+	rc = ggiExtensionAttach(stem, _WmhID);
 	if (rc < 0) {
 		DPRINT_CORE("Failed to attach myself to this visual.\n");
 		goto err0;
@@ -274,7 +274,7 @@ err0:
 
 /* Detach the extension from a visual
  */
-int ggiWmhDetach(ggi_visual_t vis)
+int ggiWmhDetach(struct gg_stem *stem)
 {
-	return ggiExtensionDetach(vis, _WmhID);
+	return ggiExtensionDetach(stem, _WmhID);
 }	/* ggiWmhDetach */

@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.13 2005/05/12 07:57:11 pekberg Exp $
+/* $Id: wmhtest.c,v 1.14 2005/09/05 10:45:48 pekberg Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -32,6 +32,7 @@
 #include <ggi/gg.h>
 #include <ggi/ggi.h>
 #include <ggi/ggi_ext.h>
+#include <ggi/gii.h>
 
 #include <ggi/wmh.h>
 
@@ -74,16 +75,16 @@ static int ggi_waitevent(ggi_visual_t vis)
 {
 
 	struct timeval tv={0,0};
-	ggi_event ev, reqev;
+	gii_event ev, reqev;
 	int reqswitch = 0;
 	int n;
 
 again:
 	reqswitch = 0;
-	ggiEventPoll(vis, emAll, &tv);
-	n = ggiEventsQueued(vis, emAll);
+	giiEventPoll(vis, emAll, &tv);
+	n = giiEventsQueued(vis, emAll);
 	while( n-- ) {
-		ggiEventRead(vis, &ev, emAll);
+		giiEventRead(vis, &ev, emAll);
 		fprintf(stderr,"Got in poll: %d\n",ev.any.type);
 		switch(ev.any.type) {
 		case evCommand:
@@ -107,8 +108,9 @@ again:
 	return 0;
 }	/* ggi_waitevent */
 
-int main(void)
+int main(int argc, const char *argv[])
 {
+	int rc;
 	ggi_visual_t vis;
 	ggi_color col;
 	ggi_mode mode;
@@ -125,8 +127,16 @@ int main(void)
 		ggiPanic("Unable to initialize LibGGIWMH extension\n");
 	}	/* if */
 
+	vis = ggNewStem(libgii, libggi, NULL);
+	if (vis == NULL) {
+		fprintf(stderr, "%s: unable to create new stem, stem.\n",
+			argv[0]);
+		exit(1);
+	}
+
 	/* Open the default visual */
-	if ((vis = ggiOpen(NULL)) == NULL) {
+	rc = ggiOpen(vis, NULL);
+	if (rc < 0) {
 		ggiPanic("Unable to open default visual\n");
 	}	/* if */
 
@@ -258,6 +268,8 @@ int main(void)
 
 	/* Close visual */
 	ggiClose(vis);
+
+	ggDelStem(vis);
 
 	/* Deinitialize WMH extension */
 	ggiWmhExit();

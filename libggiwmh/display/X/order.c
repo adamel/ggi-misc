@@ -1,4 +1,4 @@
-/* $Id: order.c,v 1.5 2005/05/12 07:57:12 pekberg Exp $
+/* $Id: order.c,v 1.6 2005/05/21 19:55:45 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -29,7 +29,7 @@
 #include "xwmh.h"
 
 
-int GGIwmh_x_zorder(ggi_visual_t vis,enum ggi_wmh_ordercmd command)
+int GGIwmh_x_zorder(struct ggi_visual *vis,enum ggi_wmh_ordercmd command)
 {
 	ggi_x_priv *priv = GGIX_PRIV(vis);
 

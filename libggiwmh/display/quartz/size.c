@@ -1,4 +1,4 @@
-/* $Id: size.c,v 1.5 2005/09/27 20:49:40 cegger Exp $
+/* $Id: size.c,v 1.6 2005/09/27 21:30:21 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGIWmh. Position and Size.
@@ -36,14 +36,15 @@ static int resizefunc(void *vis, Rect orig, Rect prev, Rect cur)
 {
 	LIB_ASSERT(vis != NULL, "vis == NULL\n");
 
-	return GGI_quartz_updateWindowContext((ggi_visual *)vis, 1);
+	return GGI_quartz_updateWindowContext((struct ggi_visual *)vis, 1);
 }
 
 
-int enableResize(ggi_visual *vis)
+#if 0
+int enableResize(struct ggi_visual *vis)
 {
 	gii_event ev;
-	gii_quartz_cmddata_setparam data;
+	struct gii_quartz_cmddata_setparam data;
 	ggi_quartz_priv *priv = QUARTZ_PRIV(vis);
 
 	LIB_ASSERT(priv != NULL, "priv == NULL\n");
@@ -58,13 +59,13 @@ int enableResize(ggi_visual *vis)
 	ev.cmd.code = GII_CMDCODE_QZSETPARAM;
 
 	/* Ensure aligned memory access */
-	memcpy(ev.cmd.data, &data, sizeof(gii_quartz_cmddata_setparam));
+	memcpy(ev.cmd.data, &data, sizeof(struct gii_quartz_cmddata_setparam));
 
 	return giiEventSend(priv->inp, &ev);
 }
+#endif
 
-
-static OSStatus _ggiwmh_getgeometry(ggi_visual *vis, Rect *bounds)
+static OSStatus _ggiwmh_getgeometry(struct ggi_visual *vis, Rect *bounds)
 {
 	ggi_quartz_priv *priv;
 
@@ -80,7 +81,7 @@ static OSStatus _ggiwmh_getgeometry(ggi_visual *vis, Rect *bounds)
 	}
 }
 
-int GGIwmh_quartz_getpos(ggi_visual *vis,int *x,int *y)
+int GGIwmh_quartz_getpos(struct ggi_visual *vis,int *x,int *y)
 {
 	int err;
 	Rect bounds;
@@ -94,7 +95,7 @@ int GGIwmh_quartz_getpos(ggi_visual *vis,int *x,int *y)
 	return GGI_OK;
 }
 
-int GGIwmh_quartz_getsize(ggi_visual *vis,int *x,int *y)
+int GGIwmh_quartz_getsize(struct ggi_visual *vis,int *x,int *y)
 {
 	int err;
 	Rect bounds;
@@ -108,7 +109,7 @@ int GGIwmh_quartz_getsize(ggi_visual *vis,int *x,int *y)
 	return GGI_OK;
 }
 
-int GGIwmh_quartz_resize(ggi_visual *vis,int x,int y)
+int GGIwmh_quartz_resize(struct ggi_visual *vis,int x,int y)
 {
 	ggi_quartz_priv *priv;
 	priv = QUARTZ_PRIV(vis);
@@ -141,7 +142,7 @@ int GGIwmh_quartz_resize(ggi_visual *vis,int x,int y)
 	return GGI_OK;
 }
 
-int GGIwmh_quartz_allowresize(ggi_visual *vis, int xmin, int ymin,
+int GGIwmh_quartz_allowresize(struct ggi_visual *vis, int xmin, int ymin,
 			int xmax, int ymax, int xstep, int ystep)
 {
 	WindowAttributes winAttrs;
@@ -200,7 +201,7 @@ int GGIwmh_quartz_allowresize(ggi_visual *vis, int xmin, int ymin,
 	return GGI_OK;
 }
 
-int GGIwmh_quartz_maximize(ggi_visual *vis,int x,int y)
+int GGIwmh_quartz_maximize(struct ggi_visual *vis,int x,int y)
 {
 	return GGI_ENOFUNC;
 }

@@ -1,4 +1,4 @@
-/* $Id$
+/* $Id: init.c,v 1.9 2006/02/04 22:29:47 soyt Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -31,7 +31,7 @@
 #include "config.h"
 #include "pseudostubswmh.h"
 
-static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
+static int GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
 		   const char *args, void *argptr, uint32_t *dlret)
 {
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
@@ -61,7 +61,7 @@ static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
 	return 0;
 }
 
-static int GGIexit(ggi_visual *vis, struct ggi_dlhandle *dlh)
+static int GGIexit(struct ggi_visual *vis, struct ggi_dlhandle *dlh)
 {
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 

@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.4 2004/09/19 13:04:34 cegger Exp $
+/* $Id: texts.c,v 1.5 2005/05/21 19:55:45 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -29,7 +29,7 @@
 #include "xwmh.h"
 
 
-int GGIwmh_x_settitle(ggi_visual *vis,const char *title)
+int GGIwmh_x_settitle(struct ggi_visual *vis,const char *title)
 {
 	ggi_x_priv *priv = GGIX_PRIV(vis);
 
@@ -41,7 +41,7 @@ int GGIwmh_x_settitle(ggi_visual *vis,const char *title)
 	return 0;
 }
 
-int GGIwmh_x_seticontitle(ggi_visual *vis,const char *title)
+int GGIwmh_x_seticontitle(struct ggi_visual *vis,const char *title)
 {
 	ggi_x_priv *priv = GGIX_PRIV(vis);
 
@@ -53,7 +53,7 @@ int GGIwmh_x_seticontitle(ggi_visual *vis,const char *title)
 	return 0;
 }
 
-int GGIwmh_x_iconify(ggi_visual *vis,int newstate)
+int GGIwmh_x_iconify(struct ggi_visual *vis,int newstate)
 {
 	ggi_x_priv *priv = GGIX_PRIV(vis);
 

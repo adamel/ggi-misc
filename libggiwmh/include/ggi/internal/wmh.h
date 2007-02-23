@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.3 2005/05/12 07:57:13 pekberg Exp $
+/* $Id: wmh.h,v 1.4 2005/09/26 13:53:29 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -39,19 +39,19 @@ GGIWMHAPIVAR ggi_extid _WmhID;
 
 __END_DECLS
 
-typedef int (ggiwmhfunc_move)(ggi_visual *vis,int x,int y);
-typedef int (ggiwmhfunc_resize)(ggi_visual *vis,int x,int y);
-typedef int (ggiwmhfunc_getpos)(ggi_visual *vis,int *x,int *y);
-typedef int (ggiwmhfunc_getsize)(ggi_visual *vis,int *x,int *y);
-typedef int (ggiwmhfunc_settitle)(ggi_visual *vis,const char *title);
-typedef int (ggiwmhfunc_maximize)(ggi_visual_t vis,int xperc,int yperc);
-typedef int (ggiwmhfunc_zorder)(ggi_visual_t vis,enum ggi_wmh_ordercmd command);
-typedef int (ggiwmhfunc_iconify)(ggi_visual_t vis,int icon);
-typedef int (ggiwmhfunc_moveicon)(ggi_visual_t vis,int x,int y);
-typedef int (ggiwmhfunc_seticontitle)(ggi_visual_t vis, const char *title);
-typedef int (ggiwmhfunc_allowresize)(ggi_visual_t vis,int xmin,int ymin,
+typedef int (ggiwmhfunc_move)(struct ggi_visual *vis,int x,int y);
+typedef int (ggiwmhfunc_resize)(struct ggi_visual *vis,int x,int y);
+typedef int (ggiwmhfunc_getpos)(struct ggi_visual *vis,int *x,int *y);
+typedef int (ggiwmhfunc_getsize)(struct ggi_visual *vis,int *x,int *y);
+typedef int (ggiwmhfunc_settitle)(struct ggi_visual *vis,const char *title);
+typedef int (ggiwmhfunc_maximize)(struct ggi_visual *vis,int xperc,int yperc);
+typedef int (ggiwmhfunc_zorder)(struct ggi_visual *vis,enum ggi_wmh_ordercmd command);
+typedef int (ggiwmhfunc_iconify)(struct ggi_visual *vis,int icon);
+typedef int (ggiwmhfunc_moveicon)(struct ggi_visual *vis,int x,int y);
+typedef int (ggiwmhfunc_seticontitle)(struct ggi_visual *vis, const char *title);
+typedef int (ggiwmhfunc_allowresize)(struct ggi_visual *vis,int xmin,int ymin,
 					int xmax,int ymax,int xstep,int ystep);
-typedef int (ggiwmhfunc_setflags)(ggi_visual_t vis, ggi_flags flags);
+typedef int (ggiwmhfunc_setflags)(struct ggi_visual *vis, ggi_flags flags);
 
 
 

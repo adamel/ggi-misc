@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.8 2005/05/21 19:55:45 cegger Exp $
+/* $Id: move.c,v 1.9 2005/06/10 08:51:43 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -29,7 +29,7 @@
 #include "xwmh.h"
 
 
-int GGIwmh_x_move(ggi_visual *vis,int x,int y)
+int GGIwmh_x_move(struct ggi_visual *vis,int x,int y)
 {
 	ggi_x_priv *priv = GGIX_PRIV(vis);
 
@@ -41,8 +41,8 @@ int GGIwmh_x_move(ggi_visual *vis,int x,int y)
 	return 0;
 }
 
-static int _ggiwmh_getgeometry(ggi_visual *vis,int *x,int *y,int *w,int *h) {
-
+static int _ggiwmh_getgeometry(struct ggi_visual *vis,int *x,int *y,int *w,int *h)
+{
 	ggi_x_priv *priv;
 	int rc=0;
 	int x1, y1;
@@ -70,17 +70,17 @@ static int _ggiwmh_getgeometry(ggi_visual *vis,int *x,int *y,int *w,int *h) {
 	return rc;
 }
 
-int GGIwmh_x_getpos(ggi_visual *vis,int *x,int *y)
+int GGIwmh_x_getpos(struct ggi_visual *vis,int *x,int *y)
 {
 	return _ggiwmh_getgeometry(vis,x,y,NULL,NULL);
 }
 
-int GGIwmh_x_getsize(ggi_visual *vis,int *x,int *y)
+int GGIwmh_x_getsize(struct ggi_visual *vis,int *x,int *y)
 {
 	return _ggiwmh_getgeometry(vis,NULL,NULL,x,y);
 }
 
-int GGIwmh_x_resize(ggi_visual *vis,int x,int y)
+int GGIwmh_x_resize(struct ggi_visual *vis,int x,int y)
 {
 	ggi_x_priv *priv = LIBGGI_PRIVATE(vis);
 
@@ -93,7 +93,7 @@ int GGIwmh_x_resize(ggi_visual *vis,int x,int y)
 	return 0;
 }
 
-int GGIwmh_x_allowresize(ggi_visual *vis, int xmin, int ymin,
+int GGIwmh_x_allowresize(struct ggi_visual *vis, int xmin, int ymin,
 			 int xmax, int ymax, int xstep, int ystep)
 {
 	XSizeHints hints;
@@ -121,7 +121,7 @@ int GGIwmh_x_allowresize(ggi_visual *vis, int xmin, int ymin,
 	return 0;
 }
 
-int GGIwmh_x_maximize(ggi_visual *vis,int x,int y)
+int GGIwmh_x_maximize(struct ggi_visual *vis,int x,int y)
 {
 	ggi_x_priv *priv;
 	Window w_dummy;
@@ -145,7 +145,7 @@ int GGIwmh_x_maximize(ggi_visual *vis,int x,int y)
 	return 0;
 }
 
-int GGIwmh_x_moveicon(ggi_visual *vis,int x,int y)
+int GGIwmh_x_moveicon(struct ggi_visual *vis,int x,int y)
 {
 	return GGI_ENOFUNC;
 }

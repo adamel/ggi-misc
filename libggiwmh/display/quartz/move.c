@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.4 2005/05/21 20:40:36 cegger Exp $
+/* $Id: move.c,v 1.5 2005/09/26 13:53:28 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -31,7 +31,7 @@
 #include <ggi/internal/wmh_debug.h>
 
 
-int GGIwmh_quartz_move(ggi_visual *vis,int x,int y)
+int GGIwmh_quartz_move(struct ggi_visual *vis,int x,int y)
 {
 	ggi_quartz_priv *priv;                                                   
 	priv = QUARTZ_PRIV(vis);
@@ -51,7 +51,7 @@ int GGIwmh_quartz_move(ggi_visual *vis,int x,int y)
 	return GGI_OK;
 }
 
-int GGIwmh_quartz_moveicon(ggi_visual *vis,int x,int y)
+int GGIwmh_quartz_moveicon(struct ggi_visual *vis,int x,int y)
 {
 	return GGI_ENOFUNC;
 }
