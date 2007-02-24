@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.10 2007/02/23 21:31:32 cegger Exp $
+/* $Id: init.c,v 1.11 2007/02/23 23:04:33 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -32,7 +32,8 @@ static int GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
 		   const char *args, void *argptr, uint32_t *dlret)
 {
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
-	ggi_quartz_priv *qzpriv = QUARTZ_PRIV(vis);
+	ggi_quartz_priv *ggi_qzpriv = QUARTZ_PRIV(vis);
+	struct ggiwmh_quartz_priv *ggiwmh_qzpriv = NULL;
 
 	priv->move     = GGIwmh_quartz_move;
 	priv->resize   = GGIwmh_quartz_resize;
@@ -47,17 +48,38 @@ static int GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
 	priv->allowresize  = GGIwmh_quartz_allowresize;
 	priv->setflags = GGIwmh_quartz_setflags;
 
+	ggiwmh_qzpriv = calloc(1, sizeof(struct ggiwmh_quartz_priv));
+	if (ggiwmh_qzpriv == NULL) {
+		return GGI_ENOMEM;
+	}
+	priv->priv = ggiwmh_qzpriv;
 
 	/* window coords don't include window deco by default */
 	LIBGGIWMH_FLAGS(vis) = 0x0;
 
-	if (qzpriv->inp != NULL) {
-		ggObserve(qzpriv->inp->channel, GGIWMH_quartz_listener, vis);
+	if (ggi_qzpriv->inp != NULL) {
+		ggiwmh_qzpriv->observ = ggObserve(ggi_qzpriv->inp->channel,
+			GGIWMH_quartz_listener, vis);
 	}
 
 
 	*dlret = GGI_DL_EXTENSION | GGI_DL_OPDISPLAY;
 	return 0;
+}
+
+static int GGIclose(struct ggi_visual *vis, struct ggi_dlhandle *dlh)
+{
+	wmhpriv *priv = LIBGGI_WMHEXT(vis);
+	struct ggiwmh_quartz_priv *ggiwmh_qzpriv = priv->priv;
+
+	/* This function is called twice */
+	if (priv->priv != NULL) {
+		ggDelObserver(ggiwmh_qzpriv->observ);
+		free(priv->priv);
+		priv->priv = NULL;
+	}
+
+	return GGI_OK;
 }
 
 EXPORTFUNC
@@ -66,6 +88,7 @@ int WMHdl_quartz_wmh(int func, void **funcptr);
 int WMHdl_quartz_wmh(int func, void **funcptr)
 {
 	ggifunc_open **openptr;
+	ggifunc_close **closeptr;
 
 	switch (func) {
 	case GGIFUNC_open:
@@ -73,8 +96,10 @@ int WMHdl_quartz_wmh(int func, void **funcptr)
 		*openptr = GGIopen;
 		return 0;
 	case GGIFUNC_exit:
-	case GGIFUNC_close:
 		*funcptr = NULL;
+	case GGIFUNC_close:
+		closeptr = (ggifunc_close **)funcptr;
+		*closeptr = GGIclose;
 		return 0;
 	default:
 		*funcptr = NULL;
