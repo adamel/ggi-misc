@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.11 2007/02/23 23:04:33 cegger Exp $
+/* $Id: init.c,v 1.12 2007/02/24 08:41:13 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -70,10 +70,11 @@ static int GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
 static int GGIclose(struct ggi_visual *vis, struct ggi_dlhandle *dlh)
 {
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
-	struct ggiwmh_quartz_priv *ggiwmh_qzpriv = priv->priv;
+	struct ggiwmh_quartz_priv *ggiwmh_qzpriv;
 
 	/* This function is called twice */
-	if (priv->priv != NULL) {
+	if (priv != NULL && priv->priv != NULL) {
+		ggiwmh_qzpriv = priv->priv;
 		ggDelObserver(ggiwmh_qzpriv->observ);
 		free(priv->priv);
 		priv->priv = NULL;
