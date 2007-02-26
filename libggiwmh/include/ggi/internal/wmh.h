@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.5 2007/02/23 19:07:47 cegger Exp $
+/* $Id: wmh.h,v 1.6 2007/02/23 20:43:18 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -31,13 +31,6 @@
 
 #include <ggi/internal/internal.h>
 #include <ggi/wmh.h>
-
-__BEGIN_DECLS
-
-/* Exported variables */
-GGIWMHAPIVAR ggi_extid _WmhID;
-
-__END_DECLS
 
 typedef int (ggiwmhfunc_move)(struct ggi_visual *vis,int x,int y);
 typedef int (ggiwmhfunc_resize)(struct ggi_visual *vis,int x,int y);
@@ -75,7 +68,8 @@ typedef struct wmhpriv {
 
 
 #define GGIWMH_PRIV(stem)	STEM_API_PRIV(stem,(libggiwmh))
-#define LIBGGI_WMHEXT(vis) ((wmhpriv *)LIBGGI_EXT(vis,_WmhID))
+/*#define LIBGGI_WMHEXT(vis) ((wmhpriv *)LIBGGI_EXT(vis,_WmhID))*/
+#define LIBGGI_WMHEXT(vis)      ((wmhpriv *)(GGIWMH_PRIV(vis->stem)))
 
 #define LIBGGIWMH_FLAGS(vis)	(LIBGGI_WMHEXT(vis)->flags)
 

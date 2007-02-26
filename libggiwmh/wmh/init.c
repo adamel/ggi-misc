@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.28 2007/02/26 15:03:23 pekberg Exp $
+/* $Id: init.c,v 1.29 2007/02/26 17:23:26 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -49,7 +49,6 @@ void		*_WmhConfigHandle = NULL;
 
 /* Static variables */
 
-static int 	 _WmhLibIsUp=0;
 #ifdef HAVE_CONFFILE
 static char      _Wmhconfstub[512]=WMHCONFDIR;
 static char     *_Wmhconfdir=_Wmhconfstub+WMHTAGLEN;
@@ -58,10 +57,6 @@ extern const char const *_ggiwmhbuiltinconf[];
 #endif
 
 static struct gg_observer *observer;
-
-/* Extension ID. Defaulting to -1 should make segfault on abuse more likely...
- */
-ggi_extid _WmhID = -1;
 
 #define SUBLIB_PREFIX  "WMHdl_"
 
@@ -157,33 +152,18 @@ static int changed(struct ggi_visual *vis,int whatchanged)
 	return 0;
 }	/* changed */
 
-static int
+static void
 _wmh_attach_finalize(struct gg_stem *stem)
 {
 	struct ggi_visual *vis = GGI_VISUAL(stem);
-	int rc = ggiExtensionAttach(stem, _WmhID);
-	if (rc < 0) {
-		DPRINT_CORE("Failed to attach myself to this visual.\n");
-		return rc;
-	}	/* if */
 
 	DPRINT_CORE("attach_finalize %p\n", stem);
-	if (rc != 0) return rc;
 
 	/* We are actually creating the primary instance. */
 	memset(LIBGGI_WMHEXT(vis), 0, sizeof(wmhpriv));
 
 	/* Now fake an "API change" so the right libs get loaded */
 	changed(vis, GGI_CHG_APILIST);
-
-	return rc;
-}
-
-static int
-_wmh_detach_prepare(struct gg_stem *stem)
-{
-	DPRINT_CORE("detach_prepare %p\n", stem);
-	return ggiExtensionDetach(stem, _WmhID);
 }
 
 static int
@@ -192,9 +172,16 @@ _ggiwmhAttach(struct gg_api *api, struct gg_stem *stem)
 	struct ggi_visual *vis;
 	int rc;
 
+	GGIWMH_PRIV(stem) = malloc(sizeof(wmhpriv));
+	if (!GGIWMH_PRIV(stem))
+		return GGI_ENOMEM;
+
 	rc = ggiAttach(stem);
-	if (rc < 0)
+	if (rc < 0) {
+		free(GGIWMH_PRIV(stem));
+		GGIWMH_PRIV(stem) = NULL;
 		return rc;
+	}
 
 	vis = GGI_VISUAL(stem);
 
@@ -202,12 +189,7 @@ _ggiwmhAttach(struct gg_api *api, struct gg_stem *stem)
 		/* defer until visual is opened */
 		return 0;
 
-	rc = _wmh_attach_finalize(stem);
-
-	if (rc < 0) {
-		ggiDetach(stem);
-		return rc;
-	}
+	_wmh_attach_finalize(stem);
 
 	return 0;
 }
@@ -215,11 +197,8 @@ _ggiwmhAttach(struct gg_api *api, struct gg_stem *stem)
 static void
 _ggiwmhDetach(struct gg_api *api, struct gg_stem *stem)
 {
-	struct ggi_visual *vis = GGI_VISUAL(stem);
-
-	if (vis)
-		_wmh_detach_prepare(stem);
-
+	free(GGIWMH_PRIV(stem));
+	GGIWMH_PRIV(stem) = NULL;
 	ggiDetach(stem);
 }
 
@@ -229,7 +208,6 @@ observe_visuals(void *arg, uint32_t flag, void *data)
 {
 	struct ggi_visual *vis = data;
 
-	DPRINT_CORE("visual %p %s\n", vis, flag ? "closed" : "opened");
 	if (!STEM_HAS_API(vis->stem, libggiwmh))
 		return 0;
 
@@ -238,8 +216,8 @@ observe_visuals(void *arg, uint32_t flag, void *data)
 		_wmh_attach_finalize(vis->stem);
 		break;
 
-	case GGI_OBSERVE_VISUAL_CLOSED:
-		_wmh_detach_prepare(vis->stem);
+	case GGI_OBSERVE_VISUAL_APILIST:
+		changed(vis, flag);
 		break;
 	}
 
@@ -281,9 +259,6 @@ _ggiwmhInit(struct gg_api *api)
 	api->ops.dump = _ggiwmhDump;
 */
 
-	_WmhLibIsUp++;
-	if (_WmhLibIsUp > 1) return 0; /* Initialize only at first call. */
-	
 	str = getenv("WMH_DEBUGSYNC");
         if (str != NULL) {
                 _wmhDebug |= DEBUG_SYNC;
@@ -336,21 +311,12 @@ _ggiwmhInit(struct gg_api *api)
 	ggiInit();
 	observer = ggObserve(libggi->channel, observe_visuals, NULL);
 
-	_WmhID = ggiExtensionRegister("WMH", sizeof(wmhpriv), changed);
-	if (_WmhID < 0) {
-		fprintf(stderr,
-			"LibGGIWMH: failed to register as extension.\n");
-		err = GGI_ENODEVICE;
-		goto err1;
-	}
-
 	_ggiwmhInitBuiltins();
 
 	return GGI_OK;
 
 
 err1:
-	_WmhLibIsUp--;
 	ggFreeConfig(_WmhConfigHandle);	
 	_WmhConfigHandle = NULL;
 #ifdef HAVE_CONFFILE
@@ -369,25 +335,12 @@ int ggiWmhExit(void)
 static void
 _ggiwmhExit(struct gg_api *api)
 {
-	int rc;
-    
-	if (!_WmhLibIsUp) return;
-
-	if (_WmhLibIsUp > 1) {
-		/* Exit only at last call */
-		_WmhLibIsUp--;
-		return;
-	}	/* if */
-
 	_ggiwmhExitBuiltins();
 	
-	rc = ggiExtensionUnregister(_WmhID);
 	ggDelObserver(observer);
 	ggiExit();
 	ggFreeConfig(_WmhConfigHandle);
 	_WmhConfigHandle = NULL;
-
-	_WmhLibIsUp = 0;
 
 	return;
 }	/* ggiWmhExit */
