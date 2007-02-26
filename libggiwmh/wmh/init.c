@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.26 2007/02/26 01:10:15 pekberg Exp $
+/* $Id: init.c,v 1.27 2007/02/26 09:03:48 pekberg Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -54,7 +54,7 @@ static int 	 _WmhLibIsUp=0;
 static char      _Wmhconfstub[512]=WMHCONFDIR;
 static char     *_Wmhconfdir=_Wmhconfstub+WMHTAGLEN;
 #else
-extern const char const *_ggibuiltinconf[];
+extern const char const *_ggiwmhbuiltinconf[];
 #endif
 
 static struct gg_observer *observer;
@@ -323,7 +323,7 @@ _ggiwmhInit(struct gg_api *api)
 	do {
 		char arrayconf[40];
 		snprintf(arrayconf, sizeof(arrayconf),
-			"array@%p", (const void *)_ggibuiltinconf);
+			"array@%p", (const void *)_ggiwmhbuiltinconf);
 		err = ggLoadConfig(arrayconf, &_WmhConfigHandle);
 		if (err != GGI_OK) {
 			fprintf(stderr, "LibGGIWMH: fatal error - "
