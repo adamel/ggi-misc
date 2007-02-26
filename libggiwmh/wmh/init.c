@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.27 2007/02/26 09:03:48 pekberg Exp $
+/* $Id: init.c,v 1.28 2007/02/26 15:03:23 pekberg Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -339,7 +339,7 @@ _ggiwmhInit(struct gg_api *api)
 	_WmhID = ggiExtensionRegister("WMH", sizeof(wmhpriv), changed);
 	if (_WmhID < 0) {
 		fprintf(stderr,
-			"LibWMH: failed to register as extension.\n");
+			"LibGGIWMH: failed to register as extension.\n");
 		err = GGI_ENODEVICE;
 		goto err1;
 	}
