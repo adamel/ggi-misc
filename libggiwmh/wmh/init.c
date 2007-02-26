@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.25 2007/02/23 23:38:23 cegger Exp $
+/* $Id: init.c,v 1.26 2007/02/26 01:10:15 pekberg Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -235,12 +235,11 @@ observe_visuals(void *arg, uint32_t flag, void *data)
 
 	switch (flag) {
 	case GGI_OBSERVE_VISUAL_OPENED:
-		/* Should finalize once for each deferred attach... */
 		_wmh_attach_finalize(vis->stem);
 		break;
 
 	case GGI_OBSERVE_VISUAL_CLOSED:
-		while (_wmh_detach_prepare(vis->stem) > 0);
+		_wmh_detach_prepare(vis->stem);
 		break;
 	}
 
