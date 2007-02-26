@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.14 2005/09/05 10:45:48 pekberg Exp $
+/* $Id: wmhtest.c,v 1.15 2007/02/23 19:07:46 cegger Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -116,18 +116,13 @@ int main(int argc, const char *argv[])
 	ggi_mode mode;
 	int temp, inc, width, height;
 
-	/* Initialize LibGGI */
-	if (ggiInit() != 0) {
-		fprintf(stderr, "Unable to initialize LibGGI\n");
+	/* Initialize LibGG */
+	if (ggInit() != 0) {
+		fprintf(stderr, "Unable to initialize LibGG\n");
 		exit(1);
 	}	/* if */
 
-	/* Initialize WMH extension */
-	if (ggiWmhInit() != 0) {
-		ggiPanic("Unable to initialize LibGGIWMH extension\n");
-	}	/* if */
-
-	vis = ggNewStem(libgii, libggi, NULL);
+	vis = ggNewStem(libgii, libggi, libggiwmh, NULL);
 	if (vis == NULL) {
 		fprintf(stderr, "%s: unable to create new stem, stem.\n",
 			argv[0]);
@@ -146,11 +141,6 @@ int main(int argc, const char *argv[])
 	/* Set the default mode */
 	if (ggiSetSimpleMode(vis, GGI_AUTO, GGI_AUTO, GGI_AUTO, GT_AUTO) < 0) {
 		ggiPanic("Unable to set default mode\n");
-	}	/* if */
-
-	/* Attach the WMH extension to the visual */
-	if (ggiWmhAttach(vis) < 0) {
-		ggiPanic("Unable to attach WMH extension to visual\n");
 	}	/* if */
 
 	/* Set foreground color to white */
@@ -263,19 +253,13 @@ int main(int argc, const char *argv[])
 	while(!ggi_waitevent(vis)) ggUSleep(50000);
 
   cleanup:
-	/* Detach extension from visual */
-	ggiWmhDetach(vis);
-
 	/* Close visual */
 	ggiClose(vis);
 
 	ggDelStem(vis);
 
-	/* Deinitialize WMH extension */
-	ggiWmhExit();
-
-	/* Deinitialize LibGGI */
-	ggiExit();
+	/* Deinitialize LibGG */
+	ggExit();
 
 	return 0;
 }	/* main */
