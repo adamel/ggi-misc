@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.24 2007/02/23 20:58:40 cegger Exp $
+/* $Id: init.c,v 1.25 2007/02/23 23:38:23 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -57,6 +57,8 @@ static char     *_Wmhconfdir=_Wmhconfstub+WMHTAGLEN;
 extern const char const *_ggibuiltinconf[];
 #endif
 
+static struct gg_observer *observer;
+
 /* Extension ID. Defaulting to -1 should make segfault on abuse more likely...
  */
 ggi_extid _WmhID = -1;
@@ -95,19 +97,6 @@ const char *ggiWmhGetConfDir(void)
 #else /* HAVE_CONFFILE */
 	return NULL;
 #endif /* HAVE_CONFFILE */
-}
-
-
-static int
-_ggiwmhAttach(struct gg_api *api, struct gg_stem *stem)
-{
-	return GGI_OK;
-}
-
-static void
-_ggiwmhDetach(struct gg_api *api, struct gg_stem *stem)
-{
-	return;
 }
 
 
@@ -168,6 +157,95 @@ static int changed(struct ggi_visual *vis,int whatchanged)
 	return 0;
 }	/* changed */
 
+static int
+_wmh_attach_finalize(struct gg_stem *stem)
+{
+	struct ggi_visual *vis = GGI_VISUAL(stem);
+	int rc = ggiExtensionAttach(stem, _WmhID);
+	if (rc < 0) {
+		DPRINT_CORE("Failed to attach myself to this visual.\n");
+		return rc;
+	}	/* if */
+
+	DPRINT_CORE("attach_finalize %p\n", stem);
+	if (rc != 0) return rc;
+
+	/* We are actually creating the primary instance. */
+	memset(LIBGGI_WMHEXT(vis), 0, sizeof(wmhpriv));
+
+	/* Now fake an "API change" so the right libs get loaded */
+	changed(vis, GGI_CHG_APILIST);
+
+	return rc;
+}
+
+static int
+_wmh_detach_prepare(struct gg_stem *stem)
+{
+	DPRINT_CORE("detach_prepare %p\n", stem);
+	return ggiExtensionDetach(stem, _WmhID);
+}
+
+static int
+_ggiwmhAttach(struct gg_api *api, struct gg_stem *stem)
+{
+	struct ggi_visual *vis;
+	int rc;
+
+	rc = ggiAttach(stem);
+	if (rc < 0)
+		return rc;
+
+	vis = GGI_VISUAL(stem);
+
+	if (!vis)
+		/* defer until visual is opened */
+		return 0;
+
+	rc = _wmh_attach_finalize(stem);
+
+	if (rc < 0) {
+		ggiDetach(stem);
+		return rc;
+	}
+
+	return 0;
+}
+
+static void
+_ggiwmhDetach(struct gg_api *api, struct gg_stem *stem)
+{
+	struct ggi_visual *vis = GGI_VISUAL(stem);
+
+	if (vis)
+		_wmh_detach_prepare(stem);
+
+	ggiDetach(stem);
+}
+
+
+static int
+observe_visuals(void *arg, uint32_t flag, void *data)
+{
+	struct ggi_visual *vis = data;
+
+	DPRINT_CORE("visual %p %s\n", vis, flag ? "closed" : "opened");
+	if (!STEM_HAS_API(vis->stem, libggiwmh))
+		return 0;
+
+	switch (flag) {
+	case GGI_OBSERVE_VISUAL_OPENED:
+		/* Should finalize once for each deferred attach... */
+		_wmh_attach_finalize(vis->stem);
+		break;
+
+	case GGI_OBSERVE_VISUAL_CLOSED:
+		while (_wmh_detach_prepare(vis->stem) > 0);
+		break;
+	}
+
+	return 0;
+}
 
 
 void _ggiwmhInitBuiltins(void);
@@ -256,6 +334,9 @@ _ggiwmhInit(struct gg_api *api)
 	} while (0);
 #endif /* HAVE_CONFFILE */
 
+	ggiInit();
+	observer = ggObserve(libggi->channel, observe_visuals, NULL);
+
 	_WmhID = ggiExtensionRegister("WMH", sizeof(wmhpriv), changed);
 	if (_WmhID < 0) {
 		fprintf(stderr,
@@ -302,6 +383,8 @@ _ggiwmhExit(struct gg_api *api)
 	_ggiwmhExitBuiltins();
 	
 	rc = ggiExtensionUnregister(_WmhID);
+	ggDelObserver(observer);
+	ggiExit();
 	ggFreeConfig(_WmhConfigHandle);
 	_WmhConfigHandle = NULL;
 
@@ -316,33 +399,7 @@ _ggiwmhExit(struct gg_api *api)
  */
 int ggiWmhAttach(struct gg_stem *stem)
 {
-	struct ggi_visual *vis = GGI_VISUAL(stem);
-	int rc;
-
-	LIB_ASSERT(vis != NULL, "invalid visual");
-	rc = ggAttach(libggiwmh, stem);
-	if (rc < 0) goto err0;
-
-	rc = ggiExtensionAttach(stem, _WmhID);
-	if (rc < 0) {
-		DPRINT_CORE("Failed to attach myself to this visual.\n");
-		goto err0;
-	}	/* if */
-
-	if (rc != 0) return rc;
-
-	rc = 0;
-
-	/* We are actually creating the primary instance. */
-	memset(LIBGGI_WMHEXT(vis), 0, sizeof(wmhpriv));
-                        
-	/* Now fake an "API change" so the right libs get loaded */
-	changed(vis, GGI_CHG_APILIST);
-
-	return rc;
-
-err0:
-	return rc;
+	return ggAttach(libggiwmh, stem);
 }	/* ggiWmhAttach */
 
 
@@ -350,6 +407,5 @@ err0:
  */
 int ggiWmhDetach(struct gg_stem *stem)
 {
-	ggDetach(libggiwmh, stem);
-	return ggiExtensionDetach(stem, _WmhID);
+	return ggDetach(libggiwmh, stem);
 }	/* ggiWmhDetach */
