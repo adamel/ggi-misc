@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.29 2007/02/26 17:23:26 cegger Exp $
+/* $Id: init.c,v 1.30 2007/02/26 23:05:38 pekberg Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -316,10 +316,11 @@ _ggiwmhInit(struct gg_api *api)
 	return GGI_OK;
 
 
+#ifndef HAVE_CONFFILE
 err1:
 	ggFreeConfig(_WmhConfigHandle);	
 	_WmhConfigHandle = NULL;
-#ifdef HAVE_CONFFILE
+#else
 err0:
 #endif
 	return err;
