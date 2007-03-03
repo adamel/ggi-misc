@@ -1,9 +1,9 @@
-/* $Id: texts.c,v 1.3 2005/05/21 20:40:36 cegger Exp $
+/* $Id: texts.c,v 1.4 2007/02/23 19:07:47 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
 
-   Copyright (C) 2004 Christoph Egger
+   Copyright (C) 2004-2007 Christoph Egger
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
@@ -37,6 +37,17 @@ int GGIwmh_quartz_settitle(struct ggi_visual *vis,const char *title)
 	OSStatus result;
 
 	priv = QUARTZ_PRIV(vis);
+
+	if (priv->theWindow == NULL) {
+		/* Cache early title setup */
+		if (priv->windowtitle) {
+			free((void *)priv->windowtitle);
+			priv->windowtitle = NULL;
+		}
+		priv->windowtitle = strdup(title);
+		return GGI_OK;
+	}
+
 
 	titleKey = CFStringCreateWithCString(NULL, title, kCFStringEncodingASCII);
 	windowTitle = CFCopyLocalizedString(titleKey, NULL);
