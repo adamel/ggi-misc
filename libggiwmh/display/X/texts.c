@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.6 2007/02/23 19:07:46 cegger Exp $
+/* $Id: texts.c,v 1.7 2007/03/03 02:15:05 ggibecka Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -28,13 +28,21 @@
 #include "config.h"
 #include "xwmh.h"
 
+#include <string.h>
 
 int GGIwmh_x_settitle(struct ggi_visual *vis,const char *title)
 {
 	ggi_x_priv *priv = GGIX_PRIV(vis);
 
-	if (!priv->parentwin)
-		return GGI_ENODEVICE;
+	if (!priv->parentwin) {
+		/* Cache early title setup */
+		if (priv->windowtitle) {
+			free((void *)priv->windowtitle);
+			priv->windowtitle=NULL;
+		}
+		priv->windowtitle=strdup(title);
+		return 0;
+	}
 
 	ggLock(priv->xliblock);
 	XStoreName(priv->disp, priv->parentwin, title);
@@ -48,8 +56,15 @@ int GGIwmh_x_seticontitle(struct ggi_visual *vis,const char *title)
 {
 	ggi_x_priv *priv = GGIX_PRIV(vis);
 
-	if (!priv->parentwin)
-		return GGI_ENODEVICE;
+	if (!priv->parentwin) {
+		/* Cache early title setup */
+		if (priv->icontitle) {
+			free((void *)priv->icontitle);
+			priv->icontitle=NULL;
+		}
+		priv->icontitle=strdup(title);
+		return 0;
+	}
 
 	ggLock(priv->xliblock);
 	XSetIconName(priv->disp, priv->parentwin, title);
