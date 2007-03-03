@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.14 2007/02/23 19:07:46 cegger Exp $
+/* $Id: init.c,v 1.15 2007/03/03 02:15:05 ggibecka Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -54,8 +54,10 @@ static int GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
 	priv->allowresize  = GGIwmh_x_allowresize;
 	priv->setflags = GGIwmh_x_setflags;
 
-//	Atom wm_delete = XInternAtom( xpriv->disp, "WM_DELETE_WINDOW", 1 );
-//	XSetWMProtocols( xpriv->disp, xpriv->parentwin, &wm_delete, 1 );
+#if 0
+	Atom wm_delete = XInternAtom( xpriv->disp, "WM_DELETE_WINDOW", 1 );
+	XSetWMProtocols( xpriv->disp, xpriv->parentwin, &wm_delete, 1 );
+#endif
 
 	/* window coords don't include window deco */
 	LIBGGIWMH_FLAGS(vis) = 0x0;
