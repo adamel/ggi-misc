@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.9 2005/06/10 08:51:43 cegger Exp $
+/* $Id: move.c,v 1.10 2007/02/23 19:07:46 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -33,9 +33,12 @@ int GGIwmh_x_move(struct ggi_visual *vis,int x,int y)
 {
 	ggi_x_priv *priv = GGIX_PRIV(vis);
 
-	ggLock(priv->xliblock);                                        
+	if (!priv->parentwin) 
+		return GGI_ENODEVICE;
+
+	ggLock(priv->xliblock);
 	XMoveWindow(priv->disp, priv->parentwin, x, y);
-        XSync(priv->disp,0);
+	XSync(priv->disp,0);
 	ggUnlock(priv->xliblock);
 
 	return 0;
@@ -48,6 +51,9 @@ static int _ggiwmh_getgeometry(struct ggi_visual *vis,int *x,int *y,int *w,int *
 	int x1, y1;
 	unsigned int w1,h1,bw1,d1;
 	Window root_return,child_return;
+
+	if (!priv->parentwin) 
+		return GGI_ENODEVICE;
 
 	priv = GGIX_PRIV(vis);
 
@@ -84,10 +90,13 @@ int GGIwmh_x_resize(struct ggi_visual *vis,int x,int y)
 {
 	ggi_x_priv *priv = LIBGGI_PRIVATE(vis);
 
-	ggLock(priv->xliblock);                                        
+	if (!priv->parentwin)
+		return GGI_ENODEVICE;
+
+	ggLock(priv->xliblock);
 	XResizeWindow(priv->disp, priv->parentwin,
 			(unsigned int)(x), (unsigned int)(y));
-        XSync(priv->disp,0);
+	XSync(priv->disp,0);
 	ggUnlock(priv->xliblock);
 
 	return 0;
@@ -102,6 +111,9 @@ int GGIwmh_x_allowresize(struct ggi_visual *vis, int xmin, int ymin,
 	if (xmin<0  || ymin<0  || xstep<1 || ystep<1 || 
 	    xmin>xmax || ymin>ymax ) return GGI_ENOSPACE;
 
+	if (!priv->parentwin)
+		return GGI_ENODEVICE;
+
 	ggLock(priv->xliblock);
 
 	hints.flags=PMinSize|PMaxSize|PResizeInc;
@@ -114,7 +126,7 @@ int GGIwmh_x_allowresize(struct ggi_visual *vis, int xmin, int ymin,
 	hints.height_inc=ystep;
 
 	XSetWMNormalHints(priv->disp, priv->parentwin, &hints);
-        XSync(priv->disp,0);
+	XSync(priv->disp,0);
 
 	ggUnlock(priv->xliblock);
 
@@ -130,7 +142,10 @@ int GGIwmh_x_maximize(struct ggi_visual *vis,int x,int y)
 	
 	priv = GGIX_PRIV(vis);
 
-	ggLock(priv->xliblock);                                        
+	if (!priv->parentwin)
+		return GGI_ENODEVICE;
+
+	ggLock(priv->xliblock);
 
 	XGetGeometry(priv->disp, 
 		     RootWindow(priv->disp, 
@@ -139,7 +154,7 @@ int GGIwmh_x_maximize(struct ggi_visual *vis,int x,int y)
 		     &width,&height,
 		     &ui_dummy,&ui_dummy);
 	XResizeWindow(priv->disp, priv->parentwin, x*width/100, y*height/100);
-        XSync(priv->disp,0);
+	XSync(priv->disp,0);
 	ggUnlock(priv->xliblock);
 
 	return 0;
