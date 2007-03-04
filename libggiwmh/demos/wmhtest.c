@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.16 2007/02/26 01:17:12 pekberg Exp $
+/* $Id: wmhtest.c,v 1.17 2007/03/04 01:55:25 pekberg Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -134,6 +134,9 @@ int main(int argc, const char *argv[])
 	if (rc < 0) {
 		ggiPanic("Unable to open default visual\n");
 	}	/* if */
+
+	/* set an title that appears the window appears */
+	ggiWmhSetTitle(vis, "wmhtest");
 
 	/* Turn on asynchronous mode (which should always be used) */
 	ggiSetFlags(vis, GGIFLAG_ASYNC);
