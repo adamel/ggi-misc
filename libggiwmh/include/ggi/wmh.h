@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.8 2007/02/23 19:07:47 cegger Exp $
+/* $Id: wmh.h,v 1.9 2007/02/23 20:43:18 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension API header file
@@ -95,8 +95,8 @@ GGIWMHAPIFUNC int ggiWmhSetIconTitle (ggi_visual_t vis, const char *title);
 /* flags */
 #define GGIWMHFLAG_WITHDECORATION	0x1
 
-GGIWMHAPIFUNC int ggiWmhSetFlags(ggi_visual_t vis, ggi_flags flags);
-GGIWMHAPIFUNC ggi_flags ggiWmhGetFlags(ggi_visual_t vis);
+GGIWMHAPIFUNC int ggiWmhSetFlags(ggi_visual_t vis, uint32_t flags);
+GGIWMHAPIFUNC uint32_t ggiWmhGetFlags(ggi_visual_t vis);
 
 #define ggiWmhAddFlags(vis,flags) \
 		ggiWmhSetFlags((vis), ggiWmhGetFlags((vis)) | (flags))

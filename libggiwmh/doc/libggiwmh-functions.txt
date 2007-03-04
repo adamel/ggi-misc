@@ -318,9 +318,9 @@ Synopsis
 
    #include <ggi/wmh.h>
 
-   int ggiWmhSetFlags(ggi_visual_t vis, ggi_flags flags);
+   int ggiWmhSetFlags(ggi_visual_t vis, uint32_t flags);
 
-   ggi_flags ggiWmhGetFlags(ggi_visual_t vis);
+   uint32_t ggiWmhGetFlags(ggi_visual_t vis);
 
    #define ggiWmhAddFlags(vis,flags) \
 		ggiWmhSetFlags((vis), ggiWmhGetFlags((vis) | (flags))

@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.8 2007/03/01 10:25:40 cegger Exp $
+/* $Id: wmh.h,v 1.9 2007/03/04 01:54:23 pekberg Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -44,7 +44,7 @@ typedef int (ggiwmhfunc_moveicon)(struct ggi_visual *vis,int x,int y);
 typedef int (ggiwmhfunc_seticontitle)(struct ggi_visual *vis, const char *title);
 typedef int (ggiwmhfunc_allowresize)(struct ggi_visual *vis,int xmin,int ymin,
 					int xmax,int ymax,int xstep,int ystep);
-typedef int (ggiwmhfunc_setflags)(struct ggi_visual *vis, ggi_flags flags);
+typedef int (ggiwmhfunc_setflags)(struct ggi_visual *vis, uint32_t flags);
 
 
 
@@ -62,7 +62,7 @@ typedef struct wmhpriv {
 	ggiwmhfunc_allowresize	*allowresize;
 	ggiwmhfunc_setflags	*setflags;
 
-	ggi_flags flags;
+	uint32_t flags;
 	GG_SLIST_HEAD(libs, ggi_dlhandle_l) libs;
 	void *priv;
 } wmhpriv;
