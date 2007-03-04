@@ -1,4 +1,4 @@
-.TH "ggiWmhInit" 3 "2005-09-26" "libggiwmh-current" GGI
+.TH "ggiWmhInit" 3 "2007-03-04" "libggiwmh-current" GGI
 .SH NAME
 \fBggiWmhInit\fR, \fBggiWmhExit\fR, \fBggiWmhAttach\fR, \fBggiWmhDetach\fR : Initialize and Uninitialize LibGGIWmh
 .SH SYNOPSIS
@@ -10,9 +10,9 @@ int ggiWmhInit(void);
 
 int ggiWmhExit(void);
 
-int ggiWmhAttach(ggi_visual_t vis);
+int ggiWmhAttach(struct gg_stem *);
 
-int ggiWmhDetach(ggi_visual_t vis);
+int ggiWmhDetach(struct gg_stem *);
 .fi
 
 .SH DESCRIPTION

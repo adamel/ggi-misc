@@ -1,4 +1,4 @@
-.TH "ggiWmhSetFlags" 3 "2005-09-26" "libggiwmh-current" GGI
+.TH "ggiWmhSetFlags" 3 "2007-03-04" "libggiwmh-current" GGI
 .SH NAME
 \fBggiWmhSetFlags\fR, \fBggiWmhGetFlags\fR, \fBggiWmhAddFlags\fR, \fBggiWmhRemoveFlags\fR : Set or get flags affectiong operation on a visual
 .SH SYNOPSIS
@@ -6,9 +6,9 @@
 .nf
 #include <ggi/wmh.h>
 
-int ggiWmhSetFlags(ggi_visual_t vis, ggi_flags flags);
+int ggiWmhSetFlags(ggi_visual_t vis, uint32_t flags);
 
-ggi_flags ggiWmhGetFlags(ggi_visual_t vis);
+uint32_t ggiWmhGetFlags(ggi_visual_t vis);
 
 #define ggiWmhAddFlags(vis,flags) \e
              ggiWmhSetFlags((vis), ggiWmhGetFlags((vis) | (flags))
