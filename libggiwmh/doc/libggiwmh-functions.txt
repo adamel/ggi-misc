@@ -20,9 +20,9 @@ Synopsis
 
   int ggiWmhExit(void);
 
-  int ggiWmhAttach(ggi_visual_t vis);
+  int ggiWmhAttach(struct gg_stem *);
 
-  int ggiWmhDetach(ggi_visual_t vis);
+  int ggiWmhDetach(struct gg_stem *);
 
 
 Description
