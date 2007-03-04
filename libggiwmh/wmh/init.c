@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.32 2007/03/01 12:58:56 cegger Exp $
+/* $Id: init.c,v 1.33 2007/03/04 01:54:22 pekberg Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -212,9 +212,14 @@ static void
 _wmh_detach_prepare(struct gg_stem *stem)
 {
 	struct ggi_visual *vis = GGI_VISUAL(stem);
-	wmhpriv *priv = LIBGGI_WMHEXT(vis);
+	wmhpriv *priv;
 
-	DPRINT_CORE("detach_prepare %p\n", stem);
+	DPRINT_CORE("_wmh_detach_prepare %p\n", stem);
+
+	if (!vis)
+		return;
+
+	priv = LIBGGI_WMHEXT(vis);
 
 	if (!priv)
 		return;
@@ -228,6 +233,7 @@ _wmh_detach_prepare(struct gg_stem *stem)
 static void
 _ggiwmhDetach(struct gg_api *api, struct gg_stem *stem)
 {
+	DPRINT_CORE("_ggiwmhDetach(%p, %p)\n", api, stem);
 	_wmh_detach_prepare(stem);
 	free(GGIWMH_PRIV(stem));
 	GGIWMH_PRIV(stem) = NULL;
