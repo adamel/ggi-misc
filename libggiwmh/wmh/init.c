@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.31 2007/02/27 10:12:16 cegger Exp $
+/* $Id: init.c,v 1.32 2007/03/01 12:58:56 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -129,10 +129,17 @@ static int changed(struct ggi_visual *vis,int whatchanged)
 	switch(whatchanged) {
 	case GGI_CHG_APILIST: {
 		int i;
-		ggi_dlhandle *lib;
+		ggi_dlhandle_l *tmp;
+		ggi_dlhandle *dlh = NULL;
 		char api[GGI_MAX_APILEN], args[GGI_MAX_APILEN];
+		wmhpriv *priv = LIBGGI_WMHEXT(vis);
 
 		DPRINT("changed() APILIST \n");
+
+		if (!GG_SLIST_EMPTY(&priv->libs)) {
+			_ggiExitDL(vis, GG_SLIST_FIRST(&priv->libs));
+			_ggiZapDL(vis, &GG_SLIST_FIRST(&priv->libs));
+		}
 
 		clearfuncs(LIBGGI_WMHEXT(vis));
 
@@ -140,11 +147,17 @@ static int changed(struct ggi_visual *vis,int whatchanged)
 			ggstrlcat(api,"-wmh", sizeof(api));
 			DPRINT_LIBS("Trying #%d: %s(%s)\n", i, api, args);
 
-			lib = ggiExtensionLoadDL(vis->stem, _WmhConfigHandle,
+			dlh = ggiExtensionLoadDL(vis->stem, _WmhConfigHandle,
 						api, args, NULL, SUBLIB_PREFIX);
-			if (lib != NULL) break;
+			if (dlh)
+				break;
 		}
 
+		if (dlh) {
+			tmp = (ggi_dlhandle_l *)_ggi_malloc(sizeof(ggi_dlhandle_l));
+			tmp->handle = dlh;
+			GG_SLIST_INSERT_HEAD(&priv->libs, tmp, dllist);
+		}
 	}
 	break;
 	}	/* switch */
@@ -196,8 +209,26 @@ _ggiwmhAttach(struct gg_api *api, struct gg_stem *stem)
 }
 
 static void
+_wmh_detach_prepare(struct gg_stem *stem)
+{
+	struct ggi_visual *vis = GGI_VISUAL(stem);
+	wmhpriv *priv = LIBGGI_WMHEXT(vis);
+
+	DPRINT_CORE("detach_prepare %p\n", stem);
+
+	if (!priv)
+		return;
+
+	if (!GG_SLIST_EMPTY(&priv->libs)) {
+		_ggiExitDL(vis, GG_SLIST_FIRST(&priv->libs));
+		_ggiZapDL(vis, &GG_SLIST_FIRST(&priv->libs));
+	}
+}
+
+static void
 _ggiwmhDetach(struct gg_api *api, struct gg_stem *stem)
 {
+	_wmh_detach_prepare(stem);
 	free(GGIWMH_PRIV(stem));
 	GGIWMH_PRIV(stem) = NULL;
 	ggiDetach(stem);
@@ -215,6 +246,10 @@ observe_visuals(void *arg, uint32_t flag, void *data)
 	switch (flag) {
 	case GGI_OBSERVE_VISUAL_OPENED:
 		_wmh_attach_finalize(vis->stem);
+		break;
+
+	case GGI_OBSERVE_VISUAL_CLOSED:
+		_wmh_detach_prepare(vis->stem);
 		break;
 
 	case GGI_OBSERVE_VISUAL_APILIST:

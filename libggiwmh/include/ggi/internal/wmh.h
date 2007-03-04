@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.7 2007/02/26 23:05:38 pekberg Exp $
+/* $Id: wmh.h,v 1.8 2007/03/01 10:25:40 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -63,6 +63,7 @@ typedef struct wmhpriv {
 	ggiwmhfunc_setflags	*setflags;
 
 	ggi_flags flags;
+	GG_SLIST_HEAD(libs, ggi_dlhandle_l) libs;
 	void *priv;
 } wmhpriv;
 
