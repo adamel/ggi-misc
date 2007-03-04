@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.15 2007/02/23 19:07:46 cegger Exp $
+/* $Id: wmhtest.c,v 1.16 2007/02/26 01:17:12 pekberg Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -138,8 +138,13 @@ int main(int argc, const char *argv[])
 	/* Turn on asynchronous mode (which should always be used) */
 	ggiSetFlags(vis, GGIFLAG_ASYNC);
 	
+	/* Check the default mode */
+	if (ggiCheckSimpleMode(vis, GGI_AUTO, GGI_AUTO, GGI_AUTO, GT_AUTO, &mode) < 0) {
+		ggiPanic("Unable to check default mode\n");
+	}	/* if */
+
 	/* Set the default mode */
-	if (ggiSetSimpleMode(vis, GGI_AUTO, GGI_AUTO, GGI_AUTO, GT_AUTO) < 0) {
+	if (ggiSetMode(vis, &mode) < 0) {
 		ggiPanic("Unable to set default mode\n");
 	}	/* if */
 
