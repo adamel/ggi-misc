@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.9 2007/02/23 20:43:18 cegger Exp $
+/* $Id: wmh.h,v 1.10 2007/03/04 18:43:54 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension API header file
@@ -64,21 +64,12 @@ GGIWMHAPIFUNC int ggiWmhSetTitle     (ggi_visual_t vis, const char *title);
 
 /* Move the window in the window stack
  */
-enum ggi_wmh_ordercmd {
-	GGI_WMH_ZO_TOP,
-	GGI_WMH_ZO_ONE_UP,
-	GGI_WMH_ZO_ONE_DOWN,
-	GGI_WMH_ZO_BOTTOM,
-	/* deprecated stuff for retarded programs */
-	ZO_TOP      = GGI_WMH_ZO_TOP,
-	ZO_ONE_UP   = GGI_WMH_ZO_ONE_UP,
-	ZO_ONE_DOWN = GGI_WMH_ZO_ONE_DOWN,
-	ZO_BOTTOM   = GGI_WMH_ZO_BOTTOM
-};
-#define ordercmd ggi_wmh_ordercmd
+#define GGI_WMH_ZO_TOP		0
+#define GGI_WMH_ZO_ONE_UP	1
+#define GGI_WMH_ZO_ONE_DOWN	2
+#define GGI_WMH_ZO_BOTTOM	3
 
-GGIWMHAPIFUNC int ggiWmhZOrder(ggi_visual_t vis,
-				enum ggi_wmh_ordercmd command);
+GGIWMHAPIFUNC int ggiWmhZOrder(ggi_visual_t vis, uint32_t command);
 
 /* Icon stuff.
  */

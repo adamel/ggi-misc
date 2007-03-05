@@ -1,4 +1,4 @@
-/* $Id: order.c,v 1.3 2005/05/21 20:40:36 cegger Exp $
+/* $Id: order.c,v 1.4 2007/02/23 19:07:47 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -28,7 +28,7 @@
 #include "config.h"
 #include "quartzwmh.h"
 
-int GGIwmh_quartz_zorder(struct ggi_visual *vis,enum ggi_wmh_ordercmd command)
+int GGIwmh_quartz_zorder(struct ggi_visual *vis, uint32_t command)
 {
 	ggi_quartz_priv *priv;                                                   
 	priv = QUARTZ_PRIV(vis);

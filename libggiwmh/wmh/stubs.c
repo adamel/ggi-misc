@@ -1,4 +1,4 @@
-/* $Id: stubs.c,v 1.6 2007/02/23 19:07:47 cegger Exp $
+/* $Id: stubs.c,v 1.7 2007/03/04 18:43:54 cegger Exp $
 ******************************************************************************
 
    Wmh extension stubs.
@@ -80,7 +80,7 @@ int ggiWmhMaximize(ggi_visual_t vis,int xperc,int yperc)
 
 /* Move the window in the window stack
  */
-int ggiWmhZOrder(ggi_visual_t vis,enum ggi_wmh_ordercmd command)
+int ggiWmhZOrder(ggi_visual_t vis, uint32_t command)
 {
 	struct ggi_visual *v = GGI_VISUAL(vis);
 	return LIBGGI_WMHEXT(v)->zorder(v,command);

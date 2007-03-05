@@ -1,4 +1,4 @@
-/* $Id: order.c,v 1.6 2005/09/05 10:45:48 pekberg Exp $
+/* $Id: order.c,v 1.7 2007/02/23 19:38:25 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -30,7 +30,7 @@
 #include "directxwmh.h"
 
 int
-GGIwmh_directx_zorder(struct ggi_visual *vis, enum ggi_wmh_ordercmd command)
+GGIwmh_directx_zorder(struct ggi_visual *vis, uint32_t command)
 {
 	directx_priv *priv;                                                   
 	priv=LIBGGI_PRIVATE(vis);
