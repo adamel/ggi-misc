@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.13 2007/02/24 09:01:53 cegger Exp $
+/* $Id: init.c,v 1.14 2007/02/24 09:50:22 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -27,6 +27,8 @@
 
 #include "config.h"
 #include "quartzwmh.h"
+#include <ggi/internal/wmh_debug.h>
+
 
 static int GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
 		   const char *args, void *argptr, uint32_t *dlret)
@@ -34,6 +36,9 @@ static int GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 	ggi_quartz_priv *ggi_qzpriv = QUARTZ_PRIV(vis);
 	struct ggiwmh_quartz_priv *ggiwmh_qzpriv = NULL;
+
+	DPRINT_LIBS("GGIopen(%p, %p, \"%s\", %p) called\n",
+		vis, dlh, args, argptr);
 
 	priv->move     = GGIwmh_quartz_move;
 	priv->resize   = GGIwmh_quartz_resize;
@@ -47,6 +52,8 @@ static int GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
 	priv->seticontitle = GGIwmh_quartz_seticontitle;
 	priv->allowresize  = GGIwmh_quartz_allowresize;
 	priv->setflags = GGIwmh_quartz_setflags;
+
+	LIB_ASSERT(priv->priv == NULL, "GGIopen() called the second time?\n");
 
 	ggiwmh_qzpriv = calloc(1, sizeof(struct ggiwmh_quartz_priv));
 	if (ggiwmh_qzpriv == NULL) {
@@ -72,9 +79,12 @@ static int GGIclose(struct ggi_visual *vis, struct ggi_dlhandle *dlh)
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 	struct ggiwmh_quartz_priv *ggiwmh_qzpriv;
 
+	DPRINT_LIBS("GGIclose(%p, %p) called\n", vis, dlh);
+
 	/* This function is called twice */
 	if (priv != NULL && priv->priv != NULL) {
 		ggiwmh_qzpriv = priv->priv;
+		DPRINT("unregister listener %p\n", ggiwmh_qzpriv->observ);
 		ggDelObserver(ggiwmh_qzpriv->observ);
 		free(priv->priv);
 		priv->priv = NULL;
