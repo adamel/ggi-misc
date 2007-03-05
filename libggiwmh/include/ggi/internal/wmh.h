@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.10 2007/03/04 18:43:54 cegger Exp $
+/* $Id: wmh.h,v 1.11 2007/03/05 19:37:41 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -29,7 +29,7 @@
 #ifndef _GGI_WMH_INT_H
 #define _GGI_WMH_INT_H
 
-#include <ggi/internal/internal.h>
+#include <ggi/internal/ggi.h>
 #include <ggi/wmh.h>
 
 typedef int (ggiwmhfunc_move)(struct ggi_visual *vis,int x,int y);
