@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.15 2007/03/03 02:15:05 ggibecka Exp $
+/* $Id: init.c,v 1.16 2007/03/03 08:13:33 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -28,9 +28,16 @@
 #include "config.h"
 #include "xwmh.h"
 
-static int GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
-		   const char *args, void *argptr, uint32_t *dlret)
+EXPORTFUNC int
+WMHdl_X_wmh(struct wmh_module *wmh_mod,
+	const char *tgt, const char *args, void *argptr);
+
+int
+WMHdl_X_wmh(struct wmh_module *wmh_mod,
+	const char *tgt, const char *args, void *argptr)
 {
+	struct gg_stem *stem = wmh_mod->module.stem;
+	struct ggi_visual *vis = GGI_VISUAL(stem);
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 	ggi_x_priv *xpriv = GGIX_PRIV(vis);
 
@@ -61,30 +68,4 @@ static int GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
 
 	/* window coords don't include window deco */
 	LIBGGIWMH_FLAGS(vis) = 0x0;
-
-	*dlret = GGI_DL_EXTENSION | GGI_DL_OPDISPLAY;
-	return 0;
-}
-
-EXPORTFUNC
-int WMHdl_X_wmh(int func, void **funcptr);
-
-int WMHdl_X_wmh(int func, void **funcptr)
-{
-	ggifunc_open **openptr;
-
-	switch (func) {
-	case GGIFUNC_open:
-		openptr = (ggifunc_open **)funcptr;
-		*openptr = GGIopen;
-		return 0;
-	case GGIFUNC_exit:
-	case GGIFUNC_close:
-		*funcptr = NULL;
-		return 0;
-	default:
-		*funcptr = NULL;
-	}
-
-	return GGI_ENOTFOUND;
 }

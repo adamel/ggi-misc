@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.33 2007/03/04 01:54:22 pekberg Exp $
+/* $Id: init.c,v 1.34 2007/03/04 06:43:24 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -44,9 +44,6 @@ static struct gg_api _libggiwmh = GG_API("ggiwmh", GG_VERSION(1,0,0,0),
 					_ggiwmhInit);
 /* Exported variables */
 struct gg_api *libggiwmh = &_libggiwmh;
-
-/* Global variables */
-void		*_WmhConfigHandle = NULL;
 
 /* Static variables */
 
@@ -129,16 +126,14 @@ static int changed(struct ggi_visual *vis,int whatchanged)
 	switch(whatchanged) {
 	case GGI_CHG_APILIST: {
 		int i;
-		ggi_dlhandle_l *tmp;
-		ggi_dlhandle *dlh = NULL;
 		char api[GGI_MAX_APILEN], args[GGI_MAX_APILEN];
 		wmhpriv *priv = LIBGGI_WMHEXT(vis);
 
 		DPRINT("changed() APILIST \n");
 
-		if (!GG_SLIST_EMPTY(&priv->libs)) {
-			_ggiExitDL(vis, GG_SLIST_FIRST(&priv->libs));
-			_ggiZapDL(vis, &GG_SLIST_FIRST(&priv->libs));
+		if (priv->mod) {
+			ggCloseModule(priv->mod);
+			priv->mod = NULL;
 		}
 
 		clearfuncs(LIBGGI_WMHEXT(vis));
@@ -147,16 +142,11 @@ static int changed(struct ggi_visual *vis,int whatchanged)
 			ggstrlcat(api,"-wmh", sizeof(api));
 			DPRINT_LIBS("Trying #%d: %s(%s)\n", i, api, args);
 
-			dlh = ggiExtensionLoadDL(vis->stem, _WmhConfigHandle,
-						api, args, NULL, SUBLIB_PREFIX);
-			if (dlh)
-				break;
-		}
+			priv->mod = ggOpenModule(libggiwmh,
+				vis->stem, api, args, NULL);
 
-		if (dlh) {
-			tmp = (ggi_dlhandle_l *)_ggi_malloc(sizeof(ggi_dlhandle_l));
-			tmp->handle = dlh;
-			GG_SLIST_INSERT_HEAD(&priv->libs, tmp, dllist);
+			if (priv->mod)
+				break;
 		}
 	}
 	break;
@@ -224,9 +214,9 @@ _wmh_detach_prepare(struct gg_stem *stem)
 	if (!priv)
 		return;
 
-	if (!GG_SLIST_EMPTY(&priv->libs)) {
-		_ggiExitDL(vis, GG_SLIST_FIRST(&priv->libs));
-		_ggiZapDL(vis, &GG_SLIST_FIRST(&priv->libs));
+	if (priv->mod) {
+		ggCloseModule(priv->mod);
+		priv->mod = NULL;
 	}
 }
 
@@ -267,6 +257,93 @@ observe_visuals(void *arg, uint32_t flag, void *data)
 }
 
 
+static int
+_ggiwmhCloseModule(struct gg_api *api, struct gg_module *module)
+{
+	struct wmh_module *wmh_mod = (struct wmh_module *)module;
+
+	DPRINT_CORE("_giiCloseModule(%p)\n", wmh_mod);
+
+	if(wmh_mod->flags & WMH_MODFLAG_CLOSING) {
+		DPRINT_CORE("! module is already being closed.\n");
+		return GGI_EBUSY;
+	}
+
+	/* forbid further registration on this module */
+	wmh_mod->flags |= WMH_MODFLAG_CLOSING;
+
+	/* notify the observers */
+#if 0
+	ggBroadcast(api->channel, WMH_OBSERVE_MODULE_CLOSED, wmh_mod);
+	ggBroadcast(wmh_mod->module.channel, WMH_OBSERVE_MODULE_CLOSED, wmh_mod);
+#endif
+
+	if(wmh_mod->ops.close)
+		wmh_mod->ops.close(wmh_mod);
+
+	ggDelChannel(wmh_mod->module.channel);
+	wmh_mod->module.channel = NULL;
+
+	/* free the module */
+	free(wmh_mod);
+
+	return GGI_OK;
+}
+
+static int
+_ggiwmhOpenModule(struct gg_api *api, struct gg_module_spec *spec)
+{
+	struct wmh_module *wmh_mod;
+	wmhfunc_mod_init *mod_init;
+
+	if((wmh_mod = calloc(1, sizeof(*wmh_mod))) == NULL) {
+		DPRINT_CORE("! calloc failed\n");
+		return GGI_ENOMEM;
+	}
+
+	wmh_mod->flags = WMH_MODFLAG_OPENING;
+	wmh_mod->module.api = api;
+	wmh_mod->module.stem = spec->stem;
+	if(!(wmh_mod->module.channel = ggNewChannel(wmh_mod, NULL))) {
+		DPRINT_CORE("! could not alloc channel\n");
+		free(wmh_mod);
+		return GGI_ENOMEM;
+	}
+
+	mod_init = (wmhfunc_mod_init *)((uintptr_t)spec->init);
+	if(mod_init(wmh_mod, spec->name, spec->argstr, spec->argptr) < 0) {
+		DPRINT_CORE("! init failed\n");
+		/*
+		  if init failed, close must not be called,
+		  so we set it to NULL.further more, we need to
+		  bypass ggCloseModule because the scope will be
+		  deleted by ggOpenModule. Technically, the module
+		  is not opened until ggOpenModule returns, so
+		  it cannot be closed by ggCloseModule.
+		*/
+		wmh_mod->ops.close = NULL;
+		_ggiwmhCloseModule(libggiwmh, (struct gg_module *)wmh_mod);
+		return GGI_EUNKNOWN;
+	}
+
+	DPRINT_CORE("- module attached: \"%s:%s\",%p\n",
+		    spec->name, spec->argstr, spec->argptr);
+
+	wmh_mod->flags &= ~WMH_MODFLAG_OPENING;
+
+	/* notify the observers */
+#if 0
+	ggBroadcast(api->channel, WMH_OBSERVE_MODULE_OPENED, wmh_mod);
+	ggBroadcast(GG_STEM_API_CHANNEL(spec->stem, api),
+	    WMH_OBSERVE_MODULE_OPENED, wmh_mod);
+#endif
+
+	spec->result = (struct gg_module*)wmh_mod;
+
+	return GGI_OK;
+}
+
+
 void _ggiwmhInitBuiltins(void);
 void _ggiwmhExitBuiltins(void);
 
@@ -293,9 +370,9 @@ _ggiwmhInit(struct gg_api *api)
 	api->ops.exit = _ggiwmhExit;
 	api->ops.attach = _ggiwmhAttach;
 	api->ops.detach = _ggiwmhDetach;
-/*
 	api->ops.open = _ggiwmhOpenModule;
 	api->ops.close = _ggiwmhCloseModule;
+/*
 	api->ops.env = _ggiwmhGetEnv;
 	api->ops.publisher = _ggiwmhGetPublisher;
 	api->ops.dump = _ggiwmhDump;
@@ -331,7 +408,7 @@ _ggiwmhInit(struct gg_api *api)
 	snprintf(conffile + CONF_OFFSET, CONF_SIZE - CONF_OFFSET,
 		CONF_FORMAT, confdir, WMHCONFFILE);
 
-	err = ggLoadConfig(conffile, &_WmhConfigHandle);
+	err = ggLoadConfig(conffile, &api->config);
 	if (err != GGI_OK)
 		fprintf(stderr,"LibGGIWMH: couldn't open %s.\n",
 			conffile);
@@ -341,7 +418,7 @@ _ggiwmhInit(struct gg_api *api)
 		char arrayconf[40];
 		snprintf(arrayconf, sizeof(arrayconf),
 			"array@%p", (const void *)_ggiwmhbuiltinconf);
-		err = ggLoadConfig(arrayconf, &_WmhConfigHandle);
+		err = ggLoadConfig(arrayconf, &api->config);
 		if (err != GGI_OK) {
 			fprintf(stderr, "LibGGIWMH: fatal error - "
 					"could not load builtin config\n");
@@ -360,8 +437,8 @@ _ggiwmhInit(struct gg_api *api)
 
 #ifndef HAVE_CONFFILE
 err1:
-	ggFreeConfig(_WmhConfigHandle);	
-	_WmhConfigHandle = NULL;
+	ggFreeConfig(api->config);	
+	api->config = NULL;
 #else
 err0:
 #endif
@@ -382,8 +459,8 @@ _ggiwmhExit(struct gg_api *api)
 	
 	ggDelObserver(observer);
 	ggiExit();
-	ggFreeConfig(_WmhConfigHandle);
-	_WmhConfigHandle = NULL;
+	ggFreeConfig(api->config);
+	api->config = NULL;
 
 	return;
 }	/* ggiWmhExit */

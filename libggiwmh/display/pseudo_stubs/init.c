@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.9 2006/02/04 22:29:47 soyt Exp $
+/* $Id: init.c,v 1.10 2007/02/23 19:07:46 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -31,9 +31,30 @@
 #include "config.h"
 #include "pseudostubswmh.h"
 
-static int GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
-		   const char *args, void *argptr, uint32_t *dlret)
+static int
+GGIclose(struct wmh_module *wmh_mod)
 {
+	struct gg_stem *stem = wmh_mod->module.stem;
+	struct ggi_visual *vis = GGI_VISUAL(stem);
+	wmhpriv *priv = LIBGGI_WMHEXT(vis);
+
+	if(priv != NULL && priv->priv != NULL) {
+		ggiWmhDetach(priv->priv);
+		priv->priv = NULL;
+	}
+	return 0;
+}
+
+EXPORTFUNC int
+WMHdl_pseudo_stubs_wmh(struct wmh_module *wmh_mod,
+	const char *tgt, const char *args, void *argptr);
+
+int
+WMHdl_pseudo_stubs_wmh(struct wmh_module *wmh_mod,
+	const char *tgt, const char *args, void *argptr)
+{
+	struct gg_stem *stem = wmh_mod->module.stem;
+	struct ggi_visual *vis = GGI_VISUAL(stem);
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 
 	sscanf(args, "%p", &priv->priv);
@@ -57,44 +78,6 @@ static int GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
 
 	LIBGGIWMH_FLAGS(vis) = ggiWmhGetFlags(priv->priv);
 
-	*dlret = GGI_DL_EXTENSION;
+	wmh_mod->ops.close = GGIclose;
 	return 0;
-}
-
-static int GGIexit(struct ggi_visual *vis, struct ggi_dlhandle *dlh)
-{
-	wmhpriv *priv = LIBGGI_WMHEXT(vis);
-
-	if(priv != NULL && priv->priv != NULL) {
-		ggiWmhDetach(priv->priv);
-		priv->priv = NULL;
-	}
-	return 0;
-}
-
-EXPORTFUNC
-int WMHdl_pseudo_stubs_wmh(int func, void **funcptr);
-
-int WMHdl_pseudo_stubs_wmh(int func, void **funcptr)
-{
-	ggifunc_open **openptr;
-	ggifunc_exit **exitptr;
-
-	switch (func) {
-	case GGIFUNC_open:
-		openptr = (ggifunc_open **)funcptr;
-		*openptr = GGIopen;
-		return 0;
-	case GGIFUNC_exit:
-		exitptr = (ggifunc_exit **)funcptr;
-		*exitptr = GGIexit;
-		return 0;
-	case GGIFUNC_close:
-		*funcptr = NULL;
-		return 0;
-	default:
-		*funcptr = NULL;
-	}
-
-	return GGI_ENOTFOUND;
 }

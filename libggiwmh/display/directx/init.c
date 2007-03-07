@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.8 2006/02/04 22:29:47 soyt Exp $
+/* $Id: init.c,v 1.9 2007/02/23 19:38:25 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -30,10 +30,16 @@
 #include "directxwmh.h"
 #include <windows.h>
 
-static int
-GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
-	const char *args, void *argptr, uint32_t *dlret)
+EXPORTFUNC int
+WMHdl_directx_wmh(struct wmh_module *wmh_mod,
+	const char *tgt, const char *args, void *argptr);
+
+int
+WMHdl_directx_wmh(struct wmh_module *wmh_mod,
+	const char *tgt, const char *args, void *argptr)
 {
+	struct gg_stem *stem = wmh_mod->module.stem;
+	struct ggi_visual *vis = GGI_VISUAL(stem);
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 	directx_priv *dxpriv = LIBGGI_PRIVATE(vis);
 
@@ -56,30 +62,5 @@ GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
 
 	/* window coords don't include window deco */
 	LIBGGIWMH_FLAGS(vis) = 0x0;
-	
-	*dlret = GGI_DL_EXTENSION | GGI_DL_OPDISPLAY;
 	return 0;
-}
-
-EXPORTFUNC
-int WMHdl_directx_wmh(int func, void **funcptr);
-
-int WMHdl_directx_wmh(int func, void **funcptr)
-{
-	ggifunc_open **openptr;
-
-	switch (func) {
-	case GGIFUNC_open:
-		openptr = (ggifunc_open **)funcptr;
-		*openptr = GGIopen;
-		return 0;
-	case GGIFUNC_exit:
-	case GGIFUNC_close:
-		*funcptr = NULL;
-		return 0;
-	default:
-		*funcptr = NULL;
-	}
-
-	return GGI_ENOTFOUND;
 }

@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.14 2007/02/24 09:50:22 cegger Exp $
+/* $Id: init.c,v 1.15 2007/03/05 19:35:39 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -30,9 +30,38 @@
 #include <ggi/internal/wmh_debug.h>
 
 
-static int GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
-		   const char *args, void *argptr, uint32_t *dlret)
+static int
+GGIclose(struct wmh_module *wmh_mod)
 {
+	struct gg_stem *stem = wmh_mod->module.stem;
+	struct ggi_visual *vis = GGI_VISUAL(stem);
+	wmhpriv *priv = LIBGGI_WMHEXT(vis);
+	struct ggiwmh_quartz_priv *ggiwmh_qzpriv;
+
+	DPRINT_LIBS("GGIclose(%p, %p) called\n", vis, dlh);
+
+	/* This function is called twice */
+	if (priv != NULL && priv->priv != NULL) {
+		ggiwmh_qzpriv = priv->priv;
+		DPRINT("unregister listener %p\n", ggiwmh_qzpriv->observ);
+		ggDelObserver(ggiwmh_qzpriv->observ);
+		free(priv->priv);
+		priv->priv = NULL;
+	}
+
+	return GGI_OK;
+}
+
+EXPORTFUNC int
+WMHdl_quartz_wmh(struct wmh_module *wmh_mod,
+	const char *tgt, const char *args, void *argptr);
+
+int
+WMHdl_quartz_wmh(struct wmh_module *wmh_mod,
+	const char *tgt, const char *args, void *argptr)
+{
+	struct gg_stem *stem = wmh_mod->module.stem;
+	struct ggi_visual *vis = GGI_VISUAL(stem);
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 	ggi_quartz_priv *ggi_qzpriv = QUARTZ_PRIV(vis);
 	struct ggiwmh_quartz_priv *ggiwmh_qzpriv = NULL;
@@ -69,53 +98,6 @@ static int GGIopen(struct ggi_visual *vis, struct ggi_dlhandle *dlh,
 			GGIWMH_quartz_listener, vis);
 	}
 
-
-	*dlret = GGI_DL_EXTENSION | GGI_DL_OPDISPLAY;
+	wmh_mod->ops.close = GGIclose;
 	return 0;
-}
-
-static int GGIclose(struct ggi_visual *vis, struct ggi_dlhandle *dlh)
-{
-	wmhpriv *priv = LIBGGI_WMHEXT(vis);
-	struct ggiwmh_quartz_priv *ggiwmh_qzpriv;
-
-	DPRINT_LIBS("GGIclose(%p, %p) called\n", vis, dlh);
-
-	/* This function is called twice */
-	if (priv != NULL && priv->priv != NULL) {
-		ggiwmh_qzpriv = priv->priv;
-		DPRINT("unregister listener %p\n", ggiwmh_qzpriv->observ);
-		ggDelObserver(ggiwmh_qzpriv->observ);
-		free(priv->priv);
-		priv->priv = NULL;
-	}
-
-	return GGI_OK;
-}
-
-EXPORTFUNC
-int WMHdl_quartz_wmh(int func, void **funcptr);
-
-int WMHdl_quartz_wmh(int func, void **funcptr)
-{
-	ggifunc_open **openptr;
-	ggifunc_close **closeptr;
-
-	switch (func) {
-	case GGIFUNC_open:
-		openptr = (ggifunc_open **)funcptr;
-		*openptr = GGIopen;
-		return 0;
-	case GGIFUNC_exit:
-		*funcptr = NULL;
-		return 0;
-	case GGIFUNC_close:
-		closeptr = (ggifunc_close **)funcptr;
-		*closeptr = GGIclose;
-		return 0;
-	default:
-		*funcptr = NULL;
-	}
-
-	return GGI_ENOTFOUND;
 }

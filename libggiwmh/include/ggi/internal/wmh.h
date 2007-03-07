@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.11 2007/03/05 19:37:41 cegger Exp $
+/* $Id: wmh.h,v 1.12 2007/03/05 19:40:17 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -46,6 +46,34 @@ typedef int (ggiwmhfunc_allowresize)(struct ggi_visual *vis,int xmin,int ymin,
 					int xmax,int ymax,int xstep,int ystep);
 typedef int (ggiwmhfunc_setflags)(struct ggi_visual *vis, uint32_t flags);
 
+struct wmh_module;
+
+/*  Module hook.
+ */
+typedef int (wmhfunc_mod_init)(struct wmh_module *, const char *, const char *, void *);
+
+typedef int (wmhfunc_mod_close)(struct wmh_module *wmh_mod);
+
+struct wmh_module_ops {
+	wmhfunc_mod_close   *close;
+};
+
+#define WMH_MODFLAG_PUBLIC   0x0000ffff
+#define WMH_MODFLAG_PRIVATE  0xffff0000
+
+#define WMH_MODFLAG_OPENING  0x00010000
+#define WMH_MODFLAG_CLOSING  0x00020000
+
+struct wmh_module {
+	/**  A source is a module  **/
+	struct gg_module      module;
+
+	uint32_t              flags;
+
+	/** This can safely change anytime. **/
+	struct wmh_module_ops ops;
+	void *priv;
+};
 
 
 typedef struct wmhpriv {
@@ -63,7 +91,9 @@ typedef struct wmhpriv {
 	ggiwmhfunc_setflags	*setflags;
 
 	uint32_t flags;
-	GG_SLIST_HEAD(libs, ggi_dlhandle_l) libs;
+
+	struct gg_module *mod;
+
 	void *priv;
 } wmhpriv;
 
