@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.10 2007/02/23 19:07:46 cegger Exp $
+/* $Id: move.c,v 1.11 2007/03/03 02:15:05 ggibecka Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -52,10 +52,10 @@ static int _ggiwmh_getgeometry(struct ggi_visual *vis,int *x,int *y,int *w,int *
 	unsigned int w1,h1,bw1,d1;
 	Window root_return,child_return;
 
+	priv = GGIX_PRIV(vis);
+
 	if (!priv->parentwin) 
 		return GGI_ENODEVICE;
-
-	priv = GGIX_PRIV(vis);
 
 	root_return = None;
 	child_return = None;
