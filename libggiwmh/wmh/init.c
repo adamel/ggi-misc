@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.34 2007/03/04 06:43:24 cegger Exp $
+/* $Id: init.c,v 1.35 2007/03/07 23:23:21 pekberg Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -262,7 +262,7 @@ _ggiwmhCloseModule(struct gg_api *api, struct gg_module *module)
 {
 	struct wmh_module *wmh_mod = (struct wmh_module *)module;
 
-	DPRINT_CORE("_giiCloseModule(%p)\n", wmh_mod);
+	DPRINT_CORE("_ggiwmhCloseModule(%p)\n", wmh_mod);
 
 	if(wmh_mod->flags & WMH_MODFLAG_CLOSING) {
 		DPRINT_CORE("! module is already being closed.\n");
