@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.7 2007/03/03 02:15:05 ggibecka Exp $
+/* $Id: texts.c,v 1.8 2007/03/03 15:56:37 ggibecka Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -30,6 +30,8 @@
 
 #include <string.h>
 
+#define __UNCONST(x)	(void *)(unsigned long)(x)
+
 int GGIwmh_x_settitle(struct ggi_visual *vis,const char *title)
 {
 	ggi_x_priv *priv = GGIX_PRIV(vis);
@@ -37,7 +39,7 @@ int GGIwmh_x_settitle(struct ggi_visual *vis,const char *title)
 	if (!priv->parentwin) {
 		/* Cache early title setup */
 		if (priv->windowtitle) {
-			free((void *)priv->windowtitle);
+			free(__UNCONST(priv->windowtitle));
 			priv->windowtitle=NULL;
 		}
 		priv->windowtitle=strdup(title);
@@ -59,7 +61,7 @@ int GGIwmh_x_seticontitle(struct ggi_visual *vis,const char *title)
 	if (!priv->parentwin) {
 		/* Cache early title setup */
 		if (priv->icontitle) {
-			free((void *)priv->icontitle);
+			free(__UNCONST(priv->icontitle));
 			priv->icontitle=NULL;
 		}
 		priv->icontitle=strdup(title);
