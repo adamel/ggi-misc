@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.16 2007/03/03 08:13:33 cegger Exp $
+/* $Id: init.c,v 1.17 2007/03/07 23:23:20 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -68,4 +68,5 @@ WMHdl_X_wmh(struct wmh_module *wmh_mod,
 
 	/* window coords don't include window deco */
 	LIBGGIWMH_FLAGS(vis) = 0x0;
+	return 0;
 }
