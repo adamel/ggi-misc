@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.35 2007/03/07 23:23:21 pekberg Exp $
+/* $Id: init.c,v 1.36 2007/03/08 09:17:20 pekberg Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -138,12 +138,12 @@ static int changed(struct ggi_visual *vis,int whatchanged)
 
 		clearfuncs(LIBGGI_WMHEXT(vis));
 
-		for(i=0; ggiGetAPI(vis->stem, i, api, args) == 0; i++) {
+		for(i=0; ggiGetAPI(vis->module.stem, i, api, args) == 0; i++) {
 			ggstrlcat(api,"-wmh", sizeof(api));
 			DPRINT_LIBS("Trying #%d: %s(%s)\n", i, api, args);
 
 			priv->mod = ggOpenModule(libggiwmh,
-				vis->stem, api, args, NULL);
+				vis->module.stem, api, args, NULL);
 
 			if (priv->mod)
 				break;
@@ -236,16 +236,16 @@ observe_visuals(void *arg, uint32_t flag, void *data)
 {
 	struct ggi_visual *vis = data;
 
-	if (!STEM_HAS_API(vis->stem, libggiwmh))
+	if (!STEM_HAS_API(vis->module.stem, libggiwmh))
 		return 0;
 
 	switch (flag) {
 	case GGI_OBSERVE_VISUAL_OPENED:
-		_wmh_attach_finalize(vis->stem);
+		_wmh_attach_finalize(vis->module.stem);
 		break;
 
 	case GGI_OBSERVE_VISUAL_CLOSED:
-		_wmh_detach_prepare(vis->stem);
+		_wmh_detach_prepare(vis->module.stem);
 		break;
 
 	case GGI_OBSERVE_VISUAL_APILIST:

@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.12 2007/03/05 19:40:17 cegger Exp $
+/* $Id: wmh.h,v 1.13 2007/03/07 23:23:21 pekberg Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -99,7 +99,7 @@ typedef struct wmhpriv {
 
 
 #define GGIWMH_PRIV(stem)	STEM_API_PRIV(stem,(libggiwmh))
-#define LIBGGI_WMHEXT(vis)      ((wmhpriv *)(GGIWMH_PRIV(vis->stem)))
+#define LIBGGI_WMHEXT(vis)      ((wmhpriv *)(GGIWMH_PRIV(vis->module.stem)))
 
 #define LIBGGIWMH_FLAGS(vis)	(LIBGGI_WMHEXT(vis)->flags)
 
