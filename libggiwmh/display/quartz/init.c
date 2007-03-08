@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.15 2007/03/05 19:35:39 cegger Exp $
+/* $Id: init.c,v 1.16 2007/03/07 23:23:21 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -38,7 +38,7 @@ GGIclose(struct wmh_module *wmh_mod)
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 	struct ggiwmh_quartz_priv *ggiwmh_qzpriv;
 
-	DPRINT_LIBS("GGIclose(%p, %p) called\n", vis, dlh);
+	DPRINT_LIBS("GGIclose(%p) called\n", vis);
 
 	/* This function is called twice */
 	if (priv != NULL && priv->priv != NULL) {
@@ -66,8 +66,8 @@ WMHdl_quartz_wmh(struct wmh_module *wmh_mod,
 	ggi_quartz_priv *ggi_qzpriv = QUARTZ_PRIV(vis);
 	struct ggiwmh_quartz_priv *ggiwmh_qzpriv = NULL;
 
-	DPRINT_LIBS("GGIopen(%p, %p, \"%s\", %p) called\n",
-		vis, dlh, args, argptr);
+	DPRINT_LIBS("GGIopen(%p, \"%s\", %p) called\n",
+		vis, args, argptr);
 
 	priv->move     = GGIwmh_quartz_move;
 	priv->resize   = GGIwmh_quartz_resize;
