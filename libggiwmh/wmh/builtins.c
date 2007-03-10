@@ -1,4 +1,4 @@
-/* $Id: builtins.c,v 1.5 2007/02/23 20:58:40 cegger Exp $
+/* $Id: builtins.c,v 1.6 2007/02/26 15:03:23 pekberg Exp $
 ******************************************************************************
 
    Libggiwmh builtin targets bindings.
@@ -85,7 +85,7 @@ static void * _builtins_get(void * _, const char *symbol) {
 	return NULL;
 }
 
-static gg_scope _builtins;
+static struct gg_scope *_builtins;
 
 void _ggiwmhInitBuiltins(void);
 void _ggiwmhExitBuiltins(void);
