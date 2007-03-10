@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.15 2005/09/02 18:49:02 cegger Exp $
+/* $Id: builtins.c,v 1.1 2005/09/14 09:29:51 cegger Exp $
    ******************************************************************************
 
    libggigcp builtin target bindings.
@@ -69,7 +69,7 @@ static void * _builtins_get(void * _, const char *symbol)
 	return NULL;
 }
 
-static gg_scope _builtins;
+static struct gg_scope *_builtins;
 
 void _ggigcpInitBuiltins(void);
 void _ggigcpExitBuiltins(void);
