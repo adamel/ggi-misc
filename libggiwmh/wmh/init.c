@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.36 2007/03/08 09:17:20 pekberg Exp $
+/* $Id: init.c,v 1.37 2007/03/08 21:00:57 soyt Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -176,7 +176,7 @@ _ggiwmhAttach(struct gg_api *api, struct gg_stem *stem)
 	struct ggi_visual *vis;
 	int rc;
 
-	GGIWMH_PRIV(stem) = malloc(sizeof(wmhpriv));
+	GGIWMH_PRIV(stem) = calloc(1, sizeof(wmhpriv));
 	if (!GGIWMH_PRIV(stem))
 		return GGI_ENOMEM;
 
