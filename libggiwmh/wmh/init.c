@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.37 2007/03/08 21:00:57 soyt Exp $
+/* $Id: init.c,v 1.38 2007/03/10 00:12:44 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -138,12 +138,12 @@ static int changed(struct ggi_visual *vis,int whatchanged)
 
 		clearfuncs(LIBGGI_WMHEXT(vis));
 
-		for(i=0; ggiGetAPI(vis->module.stem, i, api, args) == 0; i++) {
+		for(i=0; ggiGetAPI(vis->instance.stem, i, api, args) == 0; i++) {
 			ggstrlcat(api,"-wmh", sizeof(api));
 			DPRINT_LIBS("Trying #%d: %s(%s)\n", i, api, args);
 
-			priv->mod = ggOpenModule(libggiwmh,
-				vis->module.stem, api, args, NULL);
+			priv->mod = ggCreateModuleInstance(libggiwmh,
+				vis->instance.stem, api, args, NULL);
 
 			if (priv->mod)
 				break;
@@ -236,16 +236,16 @@ observe_visuals(void *arg, uint32_t flag, void *data)
 {
 	struct ggi_visual *vis = data;
 
-	if (!STEM_HAS_API(vis->module.stem, libggiwmh))
+	if (!STEM_HAS_API(vis->instance.stem, libggiwmh))
 		return 0;
 
 	switch (flag) {
 	case GGI_OBSERVE_VISUAL_OPENED:
-		_wmh_attach_finalize(vis->module.stem);
+		_wmh_attach_finalize(vis->instance.stem);
 		break;
 
 	case GGI_OBSERVE_VISUAL_CLOSED:
-		_wmh_detach_prepare(vis->module.stem);
+		_wmh_detach_prepare(vis->instance.stem);
 		break;
 
 	case GGI_OBSERVE_VISUAL_APILIST:
@@ -281,8 +281,8 @@ _ggiwmhCloseModule(struct gg_api *api, struct gg_module *module)
 	if(wmh_mod->ops.close)
 		wmh_mod->ops.close(wmh_mod);
 
-	ggDelChannel(wmh_mod->module.channel);
-	wmh_mod->module.channel = NULL;
+	ggDelChannel(wmh_mod->instance.channel);
+	wmh_mod->instance.channel = NULL;
 
 	/* free the module */
 	free(wmh_mod);
@@ -302,9 +302,9 @@ _ggiwmhOpenModule(struct gg_api *api, struct gg_module_spec *spec)
 	}
 
 	wmh_mod->flags = WMH_MODFLAG_OPENING;
-	wmh_mod->module.api = api;
-	wmh_mod->module.stem = spec->stem;
-	if(!(wmh_mod->module.channel = ggNewChannel(wmh_mod, NULL))) {
+	wmh_mod->instance.api = api;
+	wmh_mod->instance.stem = spec->stem;
+	if(!(wmh_mod->instance.channel = ggNewChannel(wmh_mod, NULL))) {
 		DPRINT_CORE("! could not alloc channel\n");
 		free(wmh_mod);
 		return GGI_ENOMEM;

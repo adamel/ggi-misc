@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.17 2007/03/07 23:23:20 pekberg Exp $
+/* $Id: init.c,v 1.18 2007/03/08 08:05:11 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -36,7 +36,7 @@ int
 WMHdl_X_wmh(struct wmh_module *wmh_mod,
 	const char *tgt, const char *args, void *argptr)
 {
-	struct gg_stem *stem = wmh_mod->module.stem;
+	struct gg_stem *stem = wmh_mod->instance.stem;
 	struct ggi_visual *vis = GGI_VISUAL(stem);
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 	ggi_x_priv *xpriv = GGIX_PRIV(vis);

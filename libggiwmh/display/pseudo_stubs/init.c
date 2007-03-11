@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.10 2007/02/23 19:07:46 cegger Exp $
+/* $Id: init.c,v 1.11 2007/03/07 23:23:21 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -34,7 +34,7 @@
 static int
 GGIclose(struct wmh_module *wmh_mod)
 {
-	struct gg_stem *stem = wmh_mod->module.stem;
+	struct gg_stem *stem = wmh_mod->instance.stem;
 	struct ggi_visual *vis = GGI_VISUAL(stem);
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 
@@ -53,7 +53,7 @@ int
 WMHdl_pseudo_stubs_wmh(struct wmh_module *wmh_mod,
 	const char *tgt, const char *args, void *argptr)
 {
-	struct gg_stem *stem = wmh_mod->module.stem;
+	struct gg_stem *stem = wmh_mod->instance.stem;
 	struct ggi_visual *vis = GGI_VISUAL(stem);
 	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 

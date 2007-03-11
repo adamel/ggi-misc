@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.13 2007/03/07 23:23:21 pekberg Exp $
+/* $Id: wmh.h,v 1.14 2007/03/08 21:00:57 soyt Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -65,8 +65,8 @@ struct wmh_module_ops {
 #define WMH_MODFLAG_CLOSING  0x00020000
 
 struct wmh_module {
-	/**  A source is a module  **/
-	struct gg_module      module;
+	/**  A source is a instance **/
+	struct gg_instance instance;
 
 	uint32_t              flags;
 
@@ -99,7 +99,7 @@ typedef struct wmhpriv {
 
 
 #define GGIWMH_PRIV(stem)	STEM_API_PRIV(stem,(libggiwmh))
-#define LIBGGI_WMHEXT(vis)      ((wmhpriv *)(GGIWMH_PRIV(vis->module.stem)))
+#define LIBGGI_WMHEXT(vis)      ((wmhpriv *)(GGIWMH_PRIV(vis->instance.stem)))
 
 #define LIBGGIWMH_FLAGS(vis)	(LIBGGI_WMHEXT(vis)->flags)
 
