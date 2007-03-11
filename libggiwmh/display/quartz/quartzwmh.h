@@ -1,4 +1,4 @@
-/* $Id: quartzwmh.h,v 1.5 2007/02/23 23:04:33 cegger Exp $
+/* $Id: quartzwmh.h,v 1.6 2007/02/24 08:41:13 cegger Exp $
 ******************************************************************************
 
    WMH extension - quartz sublib header
@@ -33,18 +33,18 @@
 #include <ggi/internal/wmh.h>
 
 
-ggiwmhfunc_move		GGIwmh_quartz_move;
-ggiwmhfunc_resize	GGIwmh_quartz_resize;
-ggiwmhfunc_getpos	GGIwmh_quartz_getpos;
-ggiwmhfunc_getsize	GGIwmh_quartz_getsize;
-ggiwmhfunc_settitle	GGIwmh_quartz_settitle;
-ggiwmhfunc_maximize	GGIwmh_quartz_maximize;
-ggiwmhfunc_zorder	GGIwmh_quartz_zorder;
-ggiwmhfunc_iconify	GGIwmh_quartz_iconify;
-ggiwmhfunc_moveicon	GGIwmh_quartz_moveicon;
-ggiwmhfunc_seticontitle GGIwmh_quartz_seticontitle;
-ggiwmhfunc_allowresize	GGIwmh_quartz_allowresize;
-ggiwmhfunc_setflags	GGIwmh_quartz_setflags;
+wmhfunc_move		GGIwmh_quartz_move;
+wmhfunc_resize		GGIwmh_quartz_resize;
+wmhfunc_getpos		GGIwmh_quartz_getpos;
+wmhfunc_getsize		GGIwmh_quartz_getsize;
+wmhfunc_settitle	GGIwmh_quartz_settitle;
+wmhfunc_maximize	GGIwmh_quartz_maximize;
+wmhfunc_zorder		GGIwmh_quartz_zorder;
+wmhfunc_iconify		GGIwmh_quartz_iconify;
+wmhfunc_moveicon	GGIwmh_quartz_moveicon;
+wmhfunc_seticontitle	GGIwmh_quartz_seticontitle;
+wmhfunc_allowresize	GGIwmh_quartz_allowresize;
+wmhfunc_setflags	GGIwmh_quartz_setflags;
 
 struct ggiwmh_quartz_priv {
 	struct gg_observer *observ;

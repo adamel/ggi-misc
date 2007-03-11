@@ -1,4 +1,4 @@
-/* $Id: directxwmh.h,v 1.1 2004/03/25 10:43:25 pekberg Exp $
+/* $Id: directxwmh.h,v 1.2 2005/09/26 13:53:28 cegger Exp $
 ******************************************************************************
 
    WMH extension - directx sublib header
@@ -34,17 +34,17 @@
 #include <ggi/internal/wmh.h>
 
 
-ggiwmhfunc_move		GGIwmh_directx_move;
-ggiwmhfunc_resize	GGIwmh_directx_resize;
-ggiwmhfunc_getpos	GGIwmh_directx_getpos;
-ggiwmhfunc_getsize	GGIwmh_directx_getsize;
-ggiwmhfunc_settitle	GGIwmh_directx_settitle;
-ggiwmhfunc_maximize	GGIwmh_directx_maximize;
-ggiwmhfunc_zorder	GGIwmh_directx_zorder;
-ggiwmhfunc_iconify	GGIwmh_directx_iconify;
-ggiwmhfunc_moveicon	GGIwmh_directx_moveicon;
-ggiwmhfunc_seticontitle GGIwmh_directx_seticontitle;
-ggiwmhfunc_allowresize	GGIwmh_directx_allowresize;
-ggiwmhfunc_setflags	GGIwmh_directx_setflags;
+wmhfunc_move		GGIwmh_directx_move;
+wmhfunc_resize		GGIwmh_directx_resize;
+wmhfunc_getpos		GGIwmh_directx_getpos;
+wmhfunc_getsize		GGIwmh_directx_getsize;
+wmhfunc_settitle	GGIwmh_directx_settitle;
+wmhfunc_maximize	GGIwmh_directx_maximize;
+wmhfunc_zorder		GGIwmh_directx_zorder;
+wmhfunc_iconify		GGIwmh_directx_iconify;
+wmhfunc_moveicon	GGIwmh_directx_moveicon;
+wmhfunc_seticontitle	GGIwmh_directx_seticontitle;
+wmhfunc_allowresize	GGIwmh_directx_allowresize;
+wmhfunc_setflags	GGIwmh_directx_setflags;
 
 #endif /* _GGI_DISPLAY_DIRECTXWMH_H */
