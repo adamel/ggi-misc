@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.38 2007/03/10 00:12:44 cegger Exp $
+/* $Id: init.c,v 1.39 2007/03/11 07:55:57 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -132,7 +132,7 @@ static int changed(struct ggi_visual *vis,int whatchanged)
 		DPRINT("changed() APILIST \n");
 
 		if (priv->mod) {
-			ggCloseModule(priv->mod);
+			ggDelInstance(priv->mod);
 			priv->mod = NULL;
 		}
 
@@ -215,7 +215,7 @@ _wmh_detach_prepare(struct gg_stem *stem)
 		return;
 
 	if (priv->mod) {
-		ggCloseModule(priv->mod);
+		ggDelInstance(priv->mod);
 		priv->mod = NULL;
 	}
 }
@@ -258,9 +258,9 @@ observe_visuals(void *arg, uint32_t flag, void *data)
 
 
 static int
-_ggiwmhCloseModule(struct gg_api *api, struct gg_module *module)
+_ggiwmhCloseModule(struct gg_api *api, struct gg_instance *instance)
 {
-	struct wmh_module *wmh_mod = (struct wmh_module *)module;
+	struct wmh_module *wmh_mod = (struct wmh_module *)instance->module;
 
 	DPRINT_CORE("_ggiwmhCloseModule(%p)\n", wmh_mod);
 
@@ -291,7 +291,10 @@ _ggiwmhCloseModule(struct gg_api *api, struct gg_module *module)
 }
 
 static int
-_ggiwmhOpenModule(struct gg_api *api, struct gg_module_spec *spec)
+_ggiwmhOpenModule(struct gg_api *api, struct gg_module *_module,
+		struct gg_stem *stem, 
+		const char *argstr, void *argptr,
+		struct gg_instance **res)
 {
 	struct wmh_module *wmh_mod;
 	wmhfunc_mod_init *mod_init;
@@ -303,7 +306,7 @@ _ggiwmhOpenModule(struct gg_api *api, struct gg_module_spec *spec)
 
 	wmh_mod->flags = WMH_MODFLAG_OPENING;
 	wmh_mod->instance.api = api;
-	wmh_mod->instance.stem = spec->stem;
+	wmh_mod->instance.stem = stem;
 	if(!(wmh_mod->instance.channel = ggNewChannel(wmh_mod, NULL))) {
 		DPRINT_CORE("! could not alloc channel\n");
 		free(wmh_mod);
@@ -322,7 +325,7 @@ _ggiwmhOpenModule(struct gg_api *api, struct gg_module_spec *spec)
 		  it cannot be closed by ggCloseModule.
 		*/
 		wmh_mod->ops.close = NULL;
-		_ggiwmhCloseModule(libggiwmh, (struct gg_module *)wmh_mod);
+		_ggiwmhCloseModule(libggiwmh, (struct gg_instance *)wmh_mod);
 		return GGI_EUNKNOWN;
 	}
 
