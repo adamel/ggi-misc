@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.14 2007/03/08 21:00:57 soyt Exp $
+/* $Id: wmh.h,v 1.15 2007/03/11 07:55:57 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -92,7 +92,7 @@ typedef struct wmhpriv {
 
 	uint32_t flags;
 
-	struct gg_module *mod;
+	struct gg_instance *mod;
 
 	void *priv;
 } wmhpriv;
