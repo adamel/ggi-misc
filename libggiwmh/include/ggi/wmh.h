@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.10 2007/03/04 18:43:54 cegger Exp $
+/* $Id: wmh.h,v 1.11 2007/03/05 19:37:41 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension API header file
@@ -50,13 +50,13 @@ GGIWMHAPIFUNC int ggiWmhDetach(struct gg_stem *);
 
 /* Moving/Resizing the window
  */
-GGIWMHAPIFUNC int ggiWmhMove         (ggi_visual_t vis,int  x,int  y);
-GGIWMHAPIFUNC int ggiWmhGetPos       (ggi_visual_t vis,int *x,int *y);
-GGIWMHAPIFUNC int ggiWmhResize       (ggi_visual_t vis,int x,int y);
-GGIWMHAPIFUNC int ggiWmhGetSize      (ggi_visual_t vis,int *x,int *y);
-GGIWMHAPIFUNC int ggiWmhAllowResize  (ggi_visual_t vis,int xmin,int ymin,
-				      int xmax,int ymax,int xstep,int ystep);
-GGIWMHAPIFUNC int ggiWmhMaximize     (ggi_visual_t vis,int xperc,int yperc);
+GGIWMHAPIFUNC int ggiWmhMove         (ggi_visual_t vis, int x, int y);
+GGIWMHAPIFUNC int ggiWmhGetPos       (ggi_visual_t vis, int *x, int *y);
+GGIWMHAPIFUNC int ggiWmhResize       (ggi_visual_t vis, int x, int y);
+GGIWMHAPIFUNC int ggiWmhGetSize      (ggi_visual_t vis, int *x, int *y);
+GGIWMHAPIFUNC int ggiWmhAllowResize  (ggi_visual_t vis, int xmin, int ymin,
+				      int xmax,int ymax, int xstep, int ystep);
+GGIWMHAPIFUNC int ggiWmhMaximize     (ggi_visual_t vis, int xperc, int yperc);
 
 /* Set the window title
  */

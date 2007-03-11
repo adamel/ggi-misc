@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.39 2007/03/11 07:55:57 cegger Exp $
+/* $Id: init.c,v 1.40 2007/03/11 16:11:11 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -39,11 +39,29 @@
 
 
 /* The libggiwmh API */
-static int _ggiwmhInit(struct gg_api *);
-static struct gg_api _libggiwmh = GG_API("ggiwmh", GG_VERSION(1,0,0,0),
-					_ggiwmhInit);
-/* Exported variables */
-struct gg_api *libggiwmh = &_libggiwmh;
+
+
+static ggfunc_api_op_init ggiwmh_init;
+static ggfunc_api_op_exit ggiwmh_exit;
+static ggfunc_api_op_attach ggiwmh_attach;
+static ggfunc_api_op_detach ggiwmh_detach;
+/* static ggfunc_api_op_getenv ggiwmh_getenv; */
+static ggfunc_api_op_plug ggiwmh_plug;
+static ggfunc_api_op_unplug ggiwmh_unplug;
+
+static struct gg_api_ops ggiwmh_ops = {
+	ggiwmh_init,
+	ggiwmh_exit,
+	ggiwmh_attach,
+	ggiwmh_detach,
+	NULL, /* ggiwmh_getenv, */
+	ggiwmh_plug,
+	ggiwmh_unplug
+};
+
+static struct gg_api ggiwmh = GG_API_INIT("ggiwmh", 1, 0, &ggiwmh_ops);
+
+struct gg_api * libggiwmh = &ggiwmh;
 
 /* Static variables */
 
@@ -103,18 +121,18 @@ static int dummyfunc(void)
 /*-* Reset all function pointers to dummyfunc */
 static void clearfuncs(wmhpriv *priv)
 {
-	priv->move		= (ggiwmhfunc_move *) dummyfunc;
-	priv->resize		= (ggiwmhfunc_resize *) dummyfunc;
-	priv->getpos		= (ggiwmhfunc_getpos *) dummyfunc;
-	priv->getsize		= (ggiwmhfunc_getsize *) dummyfunc;
-	priv->maximize		= (ggiwmhfunc_maximize *) dummyfunc;
-	priv->moveicon		= (ggiwmhfunc_moveicon *) dummyfunc;
-	priv->settitle		= (ggiwmhfunc_settitle *) dummyfunc;
-	priv->seticontitle	= (ggiwmhfunc_seticontitle *) dummyfunc;
-	priv->zorder		= (ggiwmhfunc_zorder *) dummyfunc;
-	priv->iconify		= (ggiwmhfunc_iconify *) dummyfunc;
-	priv->allowresize	= (ggiwmhfunc_allowresize *) dummyfunc;
-	priv->setflags		= (ggiwmhfunc_setflags *) dummyfunc;
+	priv->move		= (wmhfunc_move *) dummyfunc;
+	priv->resize		= (wmhfunc_resize *) dummyfunc;
+	priv->getpos		= (wmhfunc_getpos *) dummyfunc;
+	priv->getsize		= (wmhfunc_getsize *) dummyfunc;
+	priv->maximize		= (wmhfunc_maximize *) dummyfunc;
+	priv->moveicon		= (wmhfunc_moveicon *) dummyfunc;
+	priv->settitle		= (wmhfunc_settitle *) dummyfunc;
+	priv->seticontitle	= (wmhfunc_seticontitle *) dummyfunc;
+	priv->zorder		= (wmhfunc_zorder *) dummyfunc;
+	priv->iconify		= (wmhfunc_iconify *) dummyfunc;
+	priv->allowresize	= (wmhfunc_allowresize *) dummyfunc;
+	priv->setflags		= (wmhfunc_setflags *) dummyfunc;
 }	/* clearfuncs */
 
 
@@ -132,7 +150,7 @@ static int changed(struct ggi_visual *vis,int whatchanged)
 		DPRINT("changed() APILIST \n");
 
 		if (priv->mod) {
-			ggDelInstance(priv->mod);
+			ggClosePlugin(priv->mod);
 			priv->mod = NULL;
 		}
 
@@ -142,8 +160,11 @@ static int changed(struct ggi_visual *vis,int whatchanged)
 			ggstrlcat(api,"-wmh", sizeof(api));
 			DPRINT_LIBS("Trying #%d: %s(%s)\n", i, api, args);
 
-			priv->mod = ggCreateModuleInstance(libggiwmh,
-				vis->instance.stem, api, args, NULL);
+			priv->mod = ggPlugModule(libggiwmh,
+						 vis->instance.stem,
+						 api,
+						 args,
+						 NULL);
 
 			if (priv->mod)
 				break;
@@ -171,7 +192,7 @@ _wmh_attach_finalize(struct gg_stem *stem)
 }
 
 static int
-_ggiwmhAttach(struct gg_api *api, struct gg_stem *stem)
+ggiwmh_attach(struct gg_api *api, struct gg_stem *stem)
 {
 	struct ggi_visual *vis;
 	int rc;
@@ -215,13 +236,13 @@ _wmh_detach_prepare(struct gg_stem *stem)
 		return;
 
 	if (priv->mod) {
-		ggDelInstance(priv->mod);
+		ggClosePlugin(priv->mod);
 		priv->mod = NULL;
 	}
 }
 
 static void
-_ggiwmhDetach(struct gg_api *api, struct gg_stem *stem)
+ggiwmh_detach(struct gg_api *api, struct gg_stem *stem)
 {
 	DPRINT_CORE("_ggiwmhDetach(%p, %p)\n", api, stem);
 	_wmh_detach_prepare(stem);
@@ -258,7 +279,7 @@ observe_visuals(void *arg, uint32_t flag, void *data)
 
 
 static int
-_ggiwmhCloseModule(struct gg_api *api, struct gg_instance *instance)
+ggiwmh_unplug(struct gg_api *api, struct gg_plugin *plugin)
 {
 	struct wmh_module *wmh_mod = (struct wmh_module *)instance->module;
 
@@ -290,11 +311,12 @@ _ggiwmhCloseModule(struct gg_api *api, struct gg_instance *instance)
 	return GGI_OK;
 }
 
+
 static int
-_ggiwmhOpenModule(struct gg_api *api, struct gg_module *_module,
-		struct gg_stem *stem, 
-		const char *argstr, void *argptr,
-		struct gg_instance **res)
+ggiwmh_plug(struct gg_api *api, struct gg_module *_module,
+	    struct gg_stem *stem, 
+	    const char *argstr, void *argptr,
+	    struct gg_instance **res)
 {
 	struct wmh_module *wmh_mod;
 	wmhfunc_mod_init *mod_init;
@@ -305,7 +327,7 @@ _ggiwmhOpenModule(struct gg_api *api, struct gg_module *_module,
 	}
 
 	wmh_mod->flags = WMH_MODFLAG_OPENING;
-	wmh_mod->instance.api = api;
+	wmh_mod->instance.module->api = api;
 	wmh_mod->instance.stem = stem;
 	if(!(wmh_mod->instance.channel = ggNewChannel(wmh_mod, NULL))) {
 		DPRINT_CORE("! could not alloc channel\n");
@@ -314,7 +336,7 @@ _ggiwmhOpenModule(struct gg_api *api, struct gg_module *_module,
 	}
 
 	mod_init = (wmhfunc_mod_init *)((uintptr_t)spec->init);
-	if(mod_init(wmh_mod, spec->name, spec->argstr, spec->argptr) < 0) {
+	if(mod_init(wmh_mod, name, spec->argstr, spec->argptr) < 0) {
 		DPRINT_CORE("! init failed\n");
 		/*
 		  if init failed, close must not be called,
@@ -358,10 +380,9 @@ int ggiWmhInit(void)
 	return ggInitAPI(libggiwmh);
 }
 
-static void _ggiwmhExit(struct gg_api *api);
 
 static int
-_ggiwmhInit(struct gg_api *api)
+ggiwmh_init(struct gg_api *api)
 {
 	int err;
 	const char *str;
@@ -369,17 +390,6 @@ _ggiwmhInit(struct gg_api *api)
 	const char *confdir;
 	char *conffile;
 #endif
-
-	api->ops.exit = _ggiwmhExit;
-	api->ops.attach = _ggiwmhAttach;
-	api->ops.detach = _ggiwmhDetach;
-	api->ops.open = _ggiwmhOpenModule;
-	api->ops.close = _ggiwmhCloseModule;
-/*
-	api->ops.env = _ggiwmhGetEnv;
-	api->ops.publisher = _ggiwmhGetPublisher;
-	api->ops.dump = _ggiwmhDump;
-*/
 
 	str = getenv("WMH_DEBUGSYNC");
         if (str != NULL) {
@@ -456,7 +466,7 @@ int ggiWmhExit(void)
 /* Deinitialize the extension
  */
 static void
-_ggiwmhExit(struct gg_api *api)
+ggiwmh_exit(struct gg_api *api)
 {
 	_ggiwmhExitBuiltins();
 	
@@ -466,7 +476,7 @@ _ggiwmhExit(struct gg_api *api)
 	api->config = NULL;
 
 	return;
-}	/* ggiWmhExit */
+}
 
 
 

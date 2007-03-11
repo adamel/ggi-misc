@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.15 2007/03/11 07:55:57 cegger Exp $
+/* $Id: wmh.h,v 1.16 2007/03/11 15:59:19 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -32,75 +32,87 @@
 #include <ggi/internal/ggi.h>
 #include <ggi/wmh.h>
 
-typedef int (ggiwmhfunc_move)(struct ggi_visual *vis,int x,int y);
-typedef int (ggiwmhfunc_resize)(struct ggi_visual *vis,int x,int y);
-typedef int (ggiwmhfunc_getpos)(struct ggi_visual *vis,int *x,int *y);
-typedef int (ggiwmhfunc_getsize)(struct ggi_visual *vis,int *x,int *y);
-typedef int (ggiwmhfunc_settitle)(struct ggi_visual *vis,const char *title);
-typedef int (ggiwmhfunc_maximize)(struct ggi_visual *vis,int xperc,int yperc);
-typedef int (ggiwmhfunc_zorder)(struct ggi_visual *vis, uint32_t command);
-typedef int (ggiwmhfunc_iconify)(struct ggi_visual *vis,int icon);
-typedef int (ggiwmhfunc_moveicon)(struct ggi_visual *vis,int x,int y);
-typedef int (ggiwmhfunc_seticontitle)(struct ggi_visual *vis, const char *title);
-typedef int (ggiwmhfunc_allowresize)(struct ggi_visual *vis,int xmin,int ymin,
-					int xmax,int ymax,int xstep,int ystep);
-typedef int (ggiwmhfunc_setflags)(struct ggi_visual *vis, uint32_t flags);
+struct wmh_window;
 
-struct wmh_module;
+typedef int (wmhfunc_move)(struct wmh_window *win, int x, int y);
+typedef int (wmhfunc_resize)(struct wmh_window *win, int x, int y);
+typedef int (wmhfunc_getpos)(struct wmh_window *win, int *x, int *y);
+typedef int (wmhfunc_getsize)(struct wmh_window *win, int *x, int *y);
+typedef int (wmhfunc_settitle)(struct wmh_window *win, const char *title);
+typedef int (wmhfunc_maximize)(struct wmh_window *win, int xperc, int yperc);
+typedef int (wmhfunc_zorder)(struct wmh_window *win, uint32_t command);
+typedef int (wmhfunc_iconify)(struct wmh_window *win, int icon);
+typedef int (wmhfunc_moveicon)(struct wmh_window *win, int x, int y);
+typedef int (wmhfunc_seticontitle)(struct wmh_window *win, const char *title);
+typedef int (wmhfunc_allowresize)(struct wmh_window *win,
+				     int xmin,int ymin,
+				     int xmax,int ymax,
+				     int xstep,int ystep);
+typedef int (wmhfunc_setflags)(struct wmh_window *win, uint32_t flags);
 
-/*  Module hook.
+
+struct  wmh_window_ops {
+	wmhfunc_move *move;
+	wmhfunc_resize *resize;
+	wmhfunc_getpos *getpos;
+	wmhfunc_getsize	*getsize;
+	wmhfunc_settitle *settitle;
+	wmhfunc_maximize *maximize;
+	wmhfunc_zorder *zorder;
+	wmhfunc_iconify *iconify;
+	wmhfunc_moveicon *moveicon;
+	wmhfunc_seticontitle *seticontitle;
+	wmhfunc_allowresize *allowresize;
+	wmhfunc_setflags *setflags;
+};
+
+
+#define WMH_WINDOWFLAG_PUBLIC   0x0000ffff
+#define WMH_WINDOWFLAG_PRIVATE  0xffff0000
+
+#define WMH_WINDOWFLAG_OPENING  0x00010000
+#define WMH_WINDOWFLAG_CLOSING  0x00020000
+
+/*
+ * A window is visual augmented with the wmh API.
  */
-typedef int (wmhfunc_mod_init)(struct wmh_module *, const char *, const char *, void *);
-
-typedef int (wmhfunc_mod_close)(struct wmh_module *wmh_mod);
-
-struct wmh_module_ops {
-	wmhfunc_mod_close   *close;
-};
-
-#define WMH_MODFLAG_PUBLIC   0x0000ffff
-#define WMH_MODFLAG_PRIVATE  0xffff0000
-
-#define WMH_MODFLAG_OPENING  0x00010000
-#define WMH_MODFLAG_CLOSING  0x00020000
-
-struct wmh_module {
-	/**  A source is a instance **/
-	struct gg_instance instance;
-
-	uint32_t              flags;
-
-	/** This can safely change anytime. **/
-	struct wmh_module_ops ops;
-	void *priv;
-};
-
-
-typedef struct wmhpriv {
-	ggiwmhfunc_move		*move;
-	ggiwmhfunc_resize	*resize;
-	ggiwmhfunc_getpos	*getpos;
-	ggiwmhfunc_getsize	*getsize;
-	ggiwmhfunc_settitle	*settitle;
-	ggiwmhfunc_maximize	*maximize;
-	ggiwmhfunc_zorder	*zorder;
-	ggiwmhfunc_iconify	*iconify;
-	ggiwmhfunc_moveicon	*moveicon;
-	ggiwmhfunc_seticontitle *seticontitle;
-	ggiwmhfunc_allowresize	*allowresize;
-	ggiwmhfunc_setflags	*setflags;
-
+struct wmh_window {
+	
+	struct gg_plugin plugin;
+	
 	uint32_t flags;
-
-	struct gg_instance *mod;
-
+	
+	/* The visual that we manage */
+	struct ggi_visual *vis;
+	
+	/** This can safely change anytime. **/
+	struct wmh_window_ops ops;
+	
+	/* plugin private data */
 	void *priv;
-} wmhpriv;
+};
 
 
-#define GGIWMH_PRIV(stem)	STEM_API_PRIV(stem,(libggiwmh))
-#define LIBGGI_WMHEXT(vis)      ((wmhpriv *)(GGIWMH_PRIV(vis->instance.stem)))
+/*
+ *  MODULE
+ *
+ * A wmh_module_window if a module that defines an initializer for a
+ * wmh_window.
+ */
+typedef int (wmhfunc_window_init)(struct wmh_window *,
+				  const char *,
+				  const char *,
+				  void *);
 
-#define LIBGGIWMH_FLAGS(vis)	(LIBGGI_WMHEXT(vis)->flags)
+#define WMH_MODULE_WINDOW 0
+struct wmh_module_window {
+	
+	struct gg_module module;
+	
+	wmhfunc_window_init *init;
+};
+
+#define WMH_WINDOW(stem) STEM_API_DATA(stem, libggiwmh, struct wmh_window*)
+
 
 #endif /* _GGI_WMH_INT_H */
