@@ -1,4 +1,4 @@
-/* $Id: order.c,v 1.5 2007/03/05 19:37:41 cegger Exp $
+/* $Id: order.c,v 1.6 2007/03/12 12:57:39 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -28,7 +28,7 @@
 #include "config.h"
 #include "pseudostubswmh.h"
 
-int WMH_pseudo_stubs_zorder(struct wmh_window *vis, uint32_t command)
+int WMH_pseudo_stubs_zorder(struct wmh_window *wmh, uint32_t command)
 {
 	struct pseudo_priv *priv = wmh->priv;
 

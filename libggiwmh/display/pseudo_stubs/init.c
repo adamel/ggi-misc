@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.11 2007/03/07 23:23:21 pekberg Exp $
+/* $Id: init.c,v 1.12 2007/03/11 07:55:57 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -31,53 +31,64 @@
 #include "config.h"
 #include "pseudostubswmh.h"
 
-static int
-GGIclose(struct wmh_module *wmh_mod)
-{
-	struct gg_stem *stem = wmh_mod->instance.stem;
-	struct ggi_visual *vis = GGI_VISUAL(stem);
-	wmhpriv *priv = LIBGGI_WMHEXT(vis);
 
-	if(priv != NULL && priv->priv != NULL) {
-		ggiWmhDetach(priv->priv);
-		priv->priv = NULL;
+static struct wmh_window_ops wmh_pseudo_ops = {
+	WMH_pseudo_stubs_move,
+	WMH_pseudo_stubs_resize,
+	WMH_pseudo_stubs_getpos,
+	WMH_pseudo_stubs_getsize,
+	WMH_pseudo_stubs_settitle,
+	WMH_pseudo_stubs_maximize,
+	WMH_pseudo_stubs_zorder,
+	WMH_pseudo_stubs_iconify,
+	WMH_pseudo_stubs_moveicon,
+	WMH_pseudo_stubs_seticontitle,
+	WMH_pseudo_stubs_allowresize,
+	WMH_pseudo_stubs_setflags,
+};
+
+static int
+WMH_pseudo_stubs_exit(struct wmh_window *win)
+{
+	struct pseudo_priv *priv = win->priv;
+
+	if(priv != NULL) {
+		ggClosePlugin(priv->parent);
+		priv->parent = NULL;
 	}
 	return 0;
 }
 
-EXPORTFUNC int
-WMHdl_pseudo_stubs_wmh(struct wmh_module *wmh_mod,
-	const char *tgt, const char *args, void *argptr);
 
-int
-WMHdl_pseudo_stubs_wmh(struct wmh_module *wmh_mod,
-	const char *tgt, const char *args, void *argptr)
+static int
+WMH_pseudo_stubs_init(struct wmh_window *win,
+	const char *target, const char *args, void *argptr)
 {
-	struct gg_stem *stem = wmh_mod->instance.stem;
-	struct ggi_visual *vis = GGI_VISUAL(stem);
-	wmhpriv *priv = LIBGGI_WMHEXT(vis);
+	struct pseudo_priv *priv = win->priv;
 
-	sscanf(args, "%p", &priv->priv);
-	if(priv->priv == NULL)
+	sscanf(args, "%p", (void **)&priv->parent_stem);
+	if (priv->parent_stem == NULL)
 		return GGI_EARGREQ;
 
-	ggiWmhAttach(priv->priv);
+	ggiWmhAttach(priv->parent_stem);
 
-	priv->move     = GGIwmh_pseudo_stubs_move;
-	priv->resize   = GGIwmh_pseudo_stubs_resize;
-	priv->getpos   = GGIwmh_pseudo_stubs_getpos;
-	priv->getsize  = GGIwmh_pseudo_stubs_getsize;
-	priv->settitle = GGIwmh_pseudo_stubs_settitle;
-	priv->maximize = GGIwmh_pseudo_stubs_maximize;
-	priv->zorder   = GGIwmh_pseudo_stubs_zorder;
-	priv->iconify  = GGIwmh_pseudo_stubs_iconify;
-	priv->moveicon = GGIwmh_pseudo_stubs_moveicon;
-	priv->seticontitle = GGIwmh_pseudo_stubs_seticontitle;
-	priv->allowresize  = GGIwmh_pseudo_stubs_allowresize;
-	priv->setflags = GGIwmh_pseudo_stubs_setflags;
+	win->ops = &wmh_pseudo_ops;
 
-	LIBGGIWMH_FLAGS(vis) = ggiWmhGetFlags(priv->priv);
+	win->flags = ggiWmhGetFlags(priv->parent_stem);
 
-	wmh_mod->ops.close = GGIclose;
 	return 0;
 }
+
+
+static struct wmh_module_window _WMHdl_pseudo_stubs = {
+	GG_MODULE_INIT("display-pseudo-stubs-wmh", 0, 1, WMH_MODULE_WINDOW),
+	WMH_pseudo_stubs_init,
+	WMH_pseudo_stubs_exit
+};
+
+EXPORTVAR struct wmh_module_window *WMHdl_pseudo_stubs[];
+
+struct wmh_module_window *WMHdl_pseudo_stubs[] = {
+	&_WMHdl_pseudo_stubs,
+	NULL
+};
