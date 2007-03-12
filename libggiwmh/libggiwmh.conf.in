@@ -5,17 +5,17 @@
 # ------------			------------------------	--------
 # Displays
 
-display-x-wmh			display/X_wmh.@DLLEXT@:WMHdl_X_wmh
-display-directx-wmh		display/directx_wmh.@DLLEXT@:WMHdl_directx_wmh
-display-quartz-wmh		display/quartz_wmh.@DLLEXT@:WMHdl_quartz_wmh
+display-x-wmh			display/X_wmh.@DLLEXT@:WMHdl_x
+display-directx-wmh		display/directx_wmh.@DLLEXT@:WMHdl_directx
+display-quartz-wmh		display/quartz_wmh.@DLLEXT@:WMHdl_quartz
 
 # Stubs library - code for pseudo targets goes here
-generic-pseudo-stubs-wmh	display/pseudo_stubs_wmh.@DLLEXT@:WMHdl_pseudo_stubs_wmh
+generic-pseudo-stubs-wmh	display/pseudo_stubs_wmh.@DLLEXT@:WMHdl_pseudo_stubs
 
 
 # Builtins
-display-x-wmh			@libggiwmh:WMHdl_X_wmh
-display-directx-wmh		@libggiwmh:WMHdl_directx_wmh
-display-quartz-wmh		@libggiwmh:WMHdl_quartz_wmh
+display-x-wmh			@libggiwmh:WMH_x
+display-directx-wmh		@libggiwmh:WMH_directx
+display-quartz-wmh		@libggiwmh:WMH_quartz
 
-generic-pseudo-stubs-wmh	@libggiwmh:WMHdl_pseudo_stubs_wmh
+generic-pseudo-stubs-wmh	@libggiwmh:WMH_pseudo_stubs
