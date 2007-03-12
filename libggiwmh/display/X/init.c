@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.20 2007/03/12 11:32:34 soyt Exp $
+/* $Id: init.c,v 1.21 2007/03/12 21:08:30 soyt Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -81,9 +81,9 @@ struct wmh_module_window WMH_x = {
 	NULL /* exit */
 };
 
-EXPORTVAR struct wmh_module_window *WMHdl[];
+EXPORTVAR struct wmh_module_window *WMHdl_x[];
 
-struct wmh_module_window *WMHdl[] = {
+struct wmh_module_window *WMHdl_x[] = {
 	&WMH_x,
 	NULL
 };
