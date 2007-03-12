@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.2 2005/05/21 19:44:21 cegger Exp $
+/* $Id: texts.c,v 1.3 2007/02/23 19:07:47 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -28,23 +28,23 @@
 #include "config.h"
 #include "pseudostubswmh.h"
 
-int GGIwmh_pseudo_stubs_settitle(struct ggi_visual *vis,const char *title)
+int WMH_pseudo_stubs_settitle(struct wmh_window *wmh,const char *title)
 {
-	wmhpriv *priv = LIBGGI_WMHEXT(vis);
+	struct pseudo_priv *priv = wmh->priv;
 
-	return ggiWmhSetTitle(priv->priv, title);
+	return ggiWmhSetTitle(priv->parent_stem, title);
 }
 
-int GGIwmh_pseudo_stubs_seticontitle(struct ggi_visual *vis,const char *title)
+int WMH_pseudo_stubs_seticontitle(struct wmh_window *wmh,const char *title)
 {
-	wmhpriv *priv = LIBGGI_WMHEXT(vis);
+	struct pseudo_priv *priv = wmh->priv;
 
-	return ggiWmhSetIconTitle(priv->priv, title);
+	return ggiWmhSetIconTitle(priv->parent_stem, title);
 }
 
-int GGIwmh_pseudo_stubs_iconify(struct ggi_visual *vis,int newstate)
+int WMH_pseudo_stubs_iconify(struct wmh_window *wmh,int newstate)
 {
-	wmhpriv *priv = LIBGGI_WMHEXT(vis);
+	struct pseudo_priv *priv = wmh->priv;
 
-	return ggiWmhIconify(priv->priv, newstate);
+	return ggiWmhIconify(priv->parent_stem, newstate);
 }

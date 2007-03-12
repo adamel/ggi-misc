@@ -1,4 +1,4 @@
-/* $Id: pseudostubswmh.h,v 1.2 2005/09/26 13:53:28 cegger Exp $
+/* $Id: pseudostubswmh.h,v 1.3 2007/03/11 23:29:58 cegger Exp $
 ******************************************************************************
 
    WMH extension - pseudo_stubs sublib header
@@ -32,17 +32,22 @@
 #include <ggi/internal/ggi-dl.h>
 #include <ggi/internal/wmh.h>
 
-wmhfunc_move		GGIwmh_pseudo_stubs_move;
-wmhfunc_resize		GGIwmh_pseudo_stubs_resize;
-wmhfunc_getpos		GGIwmh_pseudo_stubs_getpos;
-wmhfunc_getsize		GGIwmh_pseudo_stubs_getsize;
-wmhfunc_settitle	GGIwmh_pseudo_stubs_settitle;
-wmhfunc_maximize	GGIwmh_pseudo_stubs_maximize;
-wmhfunc_zorder		GGIwmh_pseudo_stubs_zorder;
-wmhfunc_iconify		GGIwmh_pseudo_stubs_iconify;
-wmhfunc_moveicon	GGIwmh_pseudo_stubs_moveicon;
-wmhfunc_seticontitle	GGIwmh_pseudo_stubs_seticontitle;
-wmhfunc_allowresize	GGIwmh_pseudo_stubs_allowresize;
-wmhfunc_setflags	GGIwmh_pseudo_stubs_setflags;
+wmhfunc_move		WMH_pseudo_stubs_move;
+wmhfunc_resize		WMH_pseudo_stubs_resize;
+wmhfunc_getpos		WMH_pseudo_stubs_getpos;
+wmhfunc_getsize		WMH_pseudo_stubs_getsize;
+wmhfunc_settitle	WMH_pseudo_stubs_settitle;
+wmhfunc_maximize	WMH_pseudo_stubs_maximize;
+wmhfunc_zorder		WMH_pseudo_stubs_zorder;
+wmhfunc_iconify		WMH_pseudo_stubs_iconify;
+wmhfunc_moveicon	WMH_pseudo_stubs_moveicon;
+wmhfunc_seticontitle	WMH_pseudo_stubs_seticontitle;
+wmhfunc_allowresize	WMH_pseudo_stubs_allowresize;
+wmhfunc_setflags	WMH_pseudo_stubs_setflags;
+
+struct pseudo_priv {
+	struct gg_plugin *parent;
+	struct gg_stem *parent_stem;
+}; 
 
 #endif /* _GGI_DISPLAY_PSEUDO_STUBS_WMH_H */

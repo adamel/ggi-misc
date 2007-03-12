@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.2 2005/05/21 19:44:21 cegger Exp $
+/* $Id: move.c,v 1.3 2007/02/23 19:07:46 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -28,52 +28,53 @@
 #include "config.h"
 #include "pseudostubswmh.h"
 
-int GGIwmh_pseudo_stubs_move(struct ggi_visual *vis,int x,int y)
+int WMH_pseudo_stubs_move(struct wmh_window *wmh,int x,int y)
 {
-	wmhpriv *priv = LIBGGI_WMHEXT(vis);
+	struct pseudo_priv *priv = wmh->priv;
 
-	return ggiWmhMove(priv->priv, x, y);
+	return ggiWmhMove(priv->parent_stem, x, y);
 }
 
-int GGIwmh_pseudo_stubs_getpos(struct ggi_visual *vis,int *x,int *y)
+int WMH_pseudo_stubs_getpos(struct wmh_window *wmh,int *x,int *y)
 {
-	wmhpriv *priv = LIBGGI_WMHEXT(vis);
+	struct pseudo_priv *priv = wmh->priv;
 
-	return ggiWmhGetPos(priv->priv, x, y);
+	return ggiWmhGetPos(priv->parent_stem, x, y);
 }
 
-int GGIwmh_pseudo_stubs_getsize(struct ggi_visual *vis,int *x,int *y)
+int WMH_pseudo_stubs_getsize(struct wmh_window *wmh,int *x,int *y)
 {
-	wmhpriv *priv = LIBGGI_WMHEXT(vis);
+	struct pseudo_priv *priv = wmh->priv;
 
-	return ggiWmhGetSize(priv->priv, x, y);
+	return ggiWmhGetSize(priv->parent_stem, x, y);
 }
 
-int GGIwmh_pseudo_stubs_resize(struct ggi_visual *vis,int x,int y)
+int WMH_pseudo_stubs_resize(struct wmh_window *wmh,int x,int y)
 {
-	wmhpriv *priv = LIBGGI_WMHEXT(vis);
+	struct pseudo_priv *priv = wmh->priv;
 
-	return ggiWmhResize(priv->priv, x, y);
+	return ggiWmhResize(priv->parent_stem, x, y);
 }
 
-int GGIwmh_pseudo_stubs_allowresize(struct ggi_visual *vis, int xmin, int ymin,
+int WMH_pseudo_stubs_allowresize(struct wmh_window *wmh, int xmin, int ymin,
 			 int xmax, int ymax, int xstep, int ystep)
 {
-	wmhpriv *priv = LIBGGI_WMHEXT(vis);
+	struct pseudo_priv *priv = wmh->priv;
 
-	return ggiWmhAllowResize(priv->priv, xmin, ymin, xmax, ymax, xstep, ystep);
+	return ggiWmhAllowResize(priv->parent_stem,
+			xmin, ymin, xmax, ymax, xstep, ystep);
 }
 
-int GGIwmh_pseudo_stubs_maximize(struct ggi_visual *vis,int x,int y)
+int WMH_pseudo_stubs_maximize(struct wmh_window *wmh,int x,int y)
 {
-	wmhpriv *priv = LIBGGI_WMHEXT(vis);
+	struct pseudo_priv *priv = wmh->priv;
 
-	return ggiWmhMaximize(priv->priv, x, y);
+	return ggiWmhMaximize(priv->parent_stem, x, y);
 }
 
-int GGIwmh_pseudo_stubs_moveicon(struct ggi_visual *vis,int x,int y)
+int WMH_pseudo_stubs_moveicon(struct wmh_window *wmh,int x,int y)
 {
-	wmhpriv *priv = LIBGGI_WMHEXT(vis);
+	struct pseudo_priv *priv = wmh->priv;
 
-	return ggiWmhMoveIcon(priv->priv, x, y);
+	return ggiWmhMoveIcon(priv->parent_stem, x, y);
 }
