@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.11 2007/03/03 02:15:05 ggibecka Exp $
+/* $Id: move.c,v 1.12 2007/03/08 08:03:08 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -29,9 +29,9 @@
 #include "xwmh.h"
 
 
-int GGIwmh_x_move(struct ggi_visual *vis,int x,int y)
+int WMH_x_move(struct wmh_window *win,int x,int y)
 {
-	ggi_x_priv *priv = GGIX_PRIV(vis);
+	ggi_x_priv *priv = GGIX_PRIV(win->vis);
 
 	if (!priv->parentwin) 
 		return GGI_ENODEVICE;
@@ -44,7 +44,8 @@ int GGIwmh_x_move(struct ggi_visual *vis,int x,int y)
 	return 0;
 }
 
-static int _ggiwmh_getgeometry(struct ggi_visual *vis,int *x,int *y,int *w,int *h)
+static int _ggiwmh_getgeometry(struct wmh_window *win,
+			       int *x, int *y, int *w, int *h)
 {
 	ggi_x_priv *priv;
 	int rc=0;
@@ -52,7 +53,7 @@ static int _ggiwmh_getgeometry(struct ggi_visual *vis,int *x,int *y,int *w,int *
 	unsigned int w1,h1,bw1,d1;
 	Window root_return,child_return;
 
-	priv = GGIX_PRIV(vis);
+	priv = GGIX_PRIV(win->vis);
 
 	if (!priv->parentwin) 
 		return GGI_ENODEVICE;
@@ -76,19 +77,19 @@ static int _ggiwmh_getgeometry(struct ggi_visual *vis,int *x,int *y,int *w,int *
 	return rc;
 }
 
-int GGIwmh_x_getpos(struct ggi_visual *vis,int *x,int *y)
+int WMH_x_getpos(struct wmh_window *win, int *x, int *y)
 {
-	return _ggiwmh_getgeometry(vis,x,y,NULL,NULL);
+	return _ggiwmh_getgeometry(win, x, y, NULL, NULL);
 }
 
-int GGIwmh_x_getsize(struct ggi_visual *vis,int *x,int *y)
+int WMH_x_getsize(struct wmh_window *win, int *x, int *y)
 {
-	return _ggiwmh_getgeometry(vis,NULL,NULL,x,y);
+	return _ggiwmh_getgeometry(win, NULL, NULL, x, y);
 }
 
-int GGIwmh_x_resize(struct ggi_visual *vis,int x,int y)
+int WMH_x_resize(struct wmh_window *win, int x, int y)
 {
-	ggi_x_priv *priv = LIBGGI_PRIVATE(vis);
+	ggi_x_priv *priv = LIBGGI_PRIVATE(win->vis);
 
 	if (!priv->parentwin)
 		return GGI_ENODEVICE;
@@ -102,11 +103,11 @@ int GGIwmh_x_resize(struct ggi_visual *vis,int x,int y)
 	return 0;
 }
 
-int GGIwmh_x_allowresize(struct ggi_visual *vis, int xmin, int ymin,
+int WMH_x_allowresize(struct wmh_window *win, int xmin, int ymin,
 			 int xmax, int ymax, int xstep, int ystep)
 {
 	XSizeHints hints;
-	ggi_x_priv *priv = GGIX_PRIV(vis);
+	ggi_x_priv *priv = GGIX_PRIV(win->vis);
 
 	if (xmin<0  || ymin<0  || xstep<1 || ystep<1 || 
 	    xmin>xmax || ymin>ymax ) return GGI_ENOSPACE;
@@ -133,14 +134,14 @@ int GGIwmh_x_allowresize(struct ggi_visual *vis, int xmin, int ymin,
 	return 0;
 }
 
-int GGIwmh_x_maximize(struct ggi_visual *vis,int x,int y)
+int WMH_x_maximize(struct wmh_window *win,int x,int y)
 {
 	ggi_x_priv *priv;
 	Window w_dummy;
 	int i_dummy;
 	unsigned int ui_dummy,width,height;
 	
-	priv = GGIX_PRIV(vis);
+	priv = GGIX_PRIV(win->vis);
 
 	if (!priv->parentwin)
 		return GGI_ENODEVICE;
@@ -160,7 +161,7 @@ int GGIwmh_x_maximize(struct ggi_visual *vis,int x,int y)
 	return 0;
 }
 
-int GGIwmh_x_moveicon(struct ggi_visual *vis,int x,int y)
+int WMH_x_moveicon(struct wmh_window *win,int x,int y)
 {
 	return GGI_ENOFUNC;
 }

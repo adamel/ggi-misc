@@ -1,4 +1,4 @@
-/* $Id: xwmh.h,v 1.5 2005/09/26 13:53:28 cegger Exp $
+/* $Id: xwmh.h,v 1.6 2007/03/11 23:29:58 cegger Exp $
 ******************************************************************************
 
    WMH extension - X sublib header
@@ -33,18 +33,18 @@
 #include <ggi/internal/wmh.h>
 
 
-wmhfunc_move		GGIwmh_x_move;
-wmhfunc_resize		GGIwmh_x_resize;
-wmhfunc_getpos		GGIwmh_x_getpos;
-wmhfunc_getsize		GGIwmh_x_getsize;
-wmhfunc_settitle	GGIwmh_x_settitle;
-wmhfunc_maximize	GGIwmh_x_maximize;
-wmhfunc_zorder		GGIwmh_x_zorder;
-wmhfunc_iconify		GGIwmh_x_iconify;
-wmhfunc_moveicon	GGIwmh_x_moveicon;
-wmhfunc_seticontitle	GGIwmh_x_seticontitle;
-wmhfunc_allowresize	GGIwmh_x_allowresize;
-wmhfunc_setflags	GGIwmh_x_setflags;
+wmhfunc_move		WMH_x_move;
+wmhfunc_resize		WMH_x_resize;
+wmhfunc_getpos		WMH_x_getpos;
+wmhfunc_getsize		WMH_x_getsize;
+wmhfunc_settitle	WMH_x_settitle;
+wmhfunc_maximize	WMH_x_maximize;
+wmhfunc_zorder		WMH_x_zorder;
+wmhfunc_iconify		WMH_x_iconify;
+wmhfunc_moveicon	WMH_x_moveicon;
+wmhfunc_seticontitle	WMH_x_seticontitle;
+wmhfunc_allowresize	WMH_x_allowresize;
+wmhfunc_setflags	WMH_x_setflags;
 
 
 #endif /* _GGI_DISPLAY_XWMH_H */

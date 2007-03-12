@@ -1,4 +1,4 @@
-/* $Id: flags.c,v 1.2 2007/02/23 19:07:46 cegger Exp $
+/* $Id: flags.c,v 1.3 2007/03/04 18:43:54 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -29,15 +29,15 @@
 #include "xwmh.h"
 
 
-int GGIwmh_x_setflags(struct ggi_visual *vis, uint32_t flags)
+int WMH_x_setflags(struct wmh_window *win, uint32_t flags)
 {
-	LIBGGIWMH_FLAGS(vis) = flags;
+	win->flags = flags;
 
 	/* Unknown & unsupported flags don't take */
 #if 0
-	LIBGGIWMH_FLAGS(vis) &= GGIWMHFLAG_WITHDECORATION;
+	win->flags &= GGIWMHFLAG_WITHDECORATION;
 #endif
-	LIBGGIWMH_FLAGS(vis) &= 0x0;
-
+	win->flags &= 0x0;
+	
 	return 0;
 }

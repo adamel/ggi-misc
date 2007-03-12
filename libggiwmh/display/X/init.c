@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.18 2007/03/08 08:05:11 cegger Exp $
+/* $Id: init.c,v 1.19 2007/03/11 07:55:56 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -28,18 +28,30 @@
 #include "config.h"
 #include "xwmh.h"
 
-EXPORTFUNC int
-WMHdl_X_wmh(struct wmh_module *wmh_mod,
-	const char *tgt, const char *args, void *argptr);
+static struct wmh_window_ops wmh_x_ops = {
+	WMH_x_move,
+	WMH_x_resize,
+	WMH_x_getpos,
+	WMH_x_getsize,
+	WMH_x_settitle,
+	WMH_x_maximize,
+	WMH_x_zorder,
+	WMH_x_iconify,
+	WMH_x_moveicon,
+	WMH_x_seticontitle,
+	WMH_x_allowresize,
+	WMH_x_setflags,
+};
 
-int
-WMHdl_X_wmh(struct wmh_module *wmh_mod,
-	const char *tgt, const char *args, void *argptr)
+
+static int
+WMH_x_init(struct wmh_window *win,
+	   const char *tgt,
+	   const char *args,
+	   void *argptr)
 {
-	struct gg_stem *stem = wmh_mod->instance.stem;
-	struct ggi_visual *vis = GGI_VISUAL(stem);
-	wmhpriv *priv = LIBGGI_WMHEXT(vis);
-	ggi_x_priv *xpriv = GGIX_PRIV(vis);
+	
+	ggi_x_priv *xpriv = GGIX_PRIV(win->vis);
 
 	/* Cannot use WMH on an X window which is in the root window. */
 	if (xpriv->parentwin == 
@@ -48,25 +60,29 @@ WMHdl_X_wmh(struct wmh_module *wmh_mod,
 		return GGI_ENOFUNC;
 	}
 
-	priv->move     = GGIwmh_x_move;
-	priv->resize   = GGIwmh_x_resize;
-	priv->getpos   = GGIwmh_x_getpos;
-	priv->getsize  = GGIwmh_x_getsize;
-	priv->settitle = GGIwmh_x_settitle;
-	priv->maximize = GGIwmh_x_maximize;
-	priv->zorder   = GGIwmh_x_zorder;
-	priv->iconify  = GGIwmh_x_iconify;
-	priv->moveicon = GGIwmh_x_moveicon;
-	priv->seticontitle = GGIwmh_x_seticontitle;
-	priv->allowresize  = GGIwmh_x_allowresize;
-	priv->setflags = GGIwmh_x_setflags;
-
+	win->ops = &wmh_x_ops;
+	
 #if 0
 	Atom wm_delete = XInternAtom( xpriv->disp, "WM_DELETE_WINDOW", 1 );
 	XSetWMProtocols( xpriv->disp, xpriv->parentwin, &wm_delete, 1 );
 #endif
-
+	
 	/* window coords don't include window deco */
-	LIBGGIWMH_FLAGS(vis) = 0x0;
+	win->flags = 0;
+	
 	return 0;
 }
+
+
+static struct wmh_module_window _WMHdl_x = {
+	GG_MODULE_INIT("display-x-wmh", 0, 1, WMH_MODULE_WINDOW),
+	WMH_x_init,
+	NULL /* exit */
+};
+
+EXPORTVAR struct  wmh_module_window *WMHdl_x[];
+
+struct wmh_module_window *WMHdl_x[] = {
+	&_WMHdl_x,
+	NULL
+};

@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.8 2007/03/03 15:56:37 ggibecka Exp $
+/* $Id: texts.c,v 1.9 2007/03/08 08:08:29 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -32,9 +32,9 @@
 
 #define __UNCONST(x)	(void *)(unsigned long)(x)
 
-int GGIwmh_x_settitle(struct ggi_visual *vis,const char *title)
+int WMH_x_settitle(struct wmh_window *win, const char *title)
 {
-	ggi_x_priv *priv = GGIX_PRIV(vis);
+	ggi_x_priv *priv = GGIX_PRIV(win->vis);
 
 	if (!priv->parentwin) {
 		/* Cache early title setup */
@@ -54,9 +54,9 @@ int GGIwmh_x_settitle(struct ggi_visual *vis,const char *title)
 	return 0;
 }
 
-int GGIwmh_x_seticontitle(struct ggi_visual *vis,const char *title)
+int WMH_x_seticontitle(struct wmh_window *win, const char *title)
 {
-	ggi_x_priv *priv = GGIX_PRIV(vis);
+	ggi_x_priv *priv = GGIX_PRIV(win->vis);
 
 	if (!priv->parentwin) {
 		/* Cache early title setup */
@@ -76,9 +76,9 @@ int GGIwmh_x_seticontitle(struct ggi_visual *vis,const char *title)
 	return 0;
 }
 
-int GGIwmh_x_iconify(struct ggi_visual *vis,int newstate)
+int WMH_x_iconify(struct wmh_window *win, int newstate)
 {
-	ggi_x_priv *priv = GGIX_PRIV(vis);
+	ggi_x_priv *priv = GGIX_PRIV(win->vis);
 
 	if (!priv->parentwin) 
 		return GGI_ENODEVICE;
