@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.5 2005/09/26 13:53:28 cegger Exp $
+/* $Id: move.c,v 1.6 2007/02/23 19:07:47 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -31,10 +31,11 @@
 #include <ggi/internal/wmh_debug.h>
 
 
-int GGIwmh_quartz_move(struct ggi_visual *vis,int x,int y)
+int WMH_quartz_move(struct wmh_window *win, int x,int y)
 {
-	ggi_quartz_priv *priv;                                                   
-	priv = QUARTZ_PRIV(vis);
+	ggi_quartz_priv *priv;
+
+	priv = QUARTZ_PRIV(win->vis);
 
 	if (priv->fullscreen)
 		return GGI_ENOMATCH;
@@ -42,7 +43,7 @@ int GGIwmh_quartz_move(struct ggi_visual *vis,int x,int y)
 	/* Use MoveWindowStructure later here to
 	 * move the window with x,y include
 	 * the window decoration */
-	if (LIBGGIWMH_FLAGS(vis) & GGIWMHFLAG_WITHDECORATION) {
+	if (win->flags & GGIWMHFLAG_WITHDECORATION) {
 		MoveWindowStructure(priv->theWindow, x, y);
 	} else {
 		MoveWindow(priv->theWindow, x, y, FALSE);
@@ -51,7 +52,7 @@ int GGIwmh_quartz_move(struct ggi_visual *vis,int x,int y)
 	return GGI_OK;
 }
 
-int GGIwmh_quartz_moveicon(struct ggi_visual *vis,int x,int y)
+int WMH_quartz_moveicon(struct wmh_window *win, int x,int y)
 {
 	return GGI_ENOFUNC;
 }

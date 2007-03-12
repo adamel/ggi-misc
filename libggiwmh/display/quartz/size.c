@@ -1,4 +1,4 @@
-/* $Id: size.c,v 1.7 2007/02/23 19:07:47 cegger Exp $
+/* $Id: size.c,v 1.8 2007/02/23 23:04:33 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGIWmh. Position and Size.
@@ -32,28 +32,28 @@
 #include <ggi/internal/wmh_debug.h>
 
 
-static OSStatus _ggiwmh_getgeometry(struct ggi_visual *vis, Rect *bounds)
+static OSStatus _ggiwmh_getgeometry(struct wmh_window *win, Rect *bounds)
 {
 	ggi_quartz_priv *priv;
 
-	priv = QUARTZ_PRIV(vis);
+	priv = QUARTZ_PRIV(win->vis);
 
 	/* kWindowContentRgn gets bounds w/o and,
 	 * kWindowStructureRgn gets bounds with window decoration
 	 */
-	if (LIBGGIWMH_FLAGS(vis) & GGIWMHFLAG_WITHDECORATION) {
+	if (win->flags & GGIWMHFLAG_WITHDECORATION) {
 		return GetWindowBounds(priv->theWindow, kWindowStructureRgn, bounds);
 	} else {
 		return GetWindowBounds(priv->theWindow, kWindowContentRgn, bounds);
 	}
 }
 
-int GGIwmh_quartz_getpos(struct ggi_visual *vis,int *x,int *y)
+int WMH_quartz_getpos(struct wmh_window *win, int *x,int *y)
 {
 	int err;
 	Rect bounds;
 
-	err = _ggiwmh_getgeometry(vis, &bounds);
+	err = _ggiwmh_getgeometry(win, &bounds);
 	LIB_ASSERT(err == noErr, "Could not figure window position\n");
 
 	*x = bounds.left;
@@ -62,12 +62,12 @@ int GGIwmh_quartz_getpos(struct ggi_visual *vis,int *x,int *y)
 	return GGI_OK;
 }
 
-int GGIwmh_quartz_getsize(struct ggi_visual *vis,int *x,int *y)
+int WMH_quartz_getsize(struct wmh_window *win, int *x,int *y)
 {
 	int err;
 	Rect bounds;
 
-	err = _ggiwmh_getgeometry(vis, &bounds);
+	err = _ggiwmh_getgeometry(win, &bounds);
 	LIB_ASSERT(err == noErr, "Could not figure window size\n");
 
 	*x = bounds.right - bounds.left;
@@ -76,17 +76,17 @@ int GGIwmh_quartz_getsize(struct ggi_visual *vis,int *x,int *y)
 	return GGI_OK;
 }
 
-int GGIwmh_quartz_resize(struct ggi_visual *vis,int x,int y)
+int WMH_quartz_resize(struct wmh_window *win, int x,int y)
 {
 	ggi_quartz_priv *priv;
-	priv = QUARTZ_PRIV(vis);
+	priv = QUARTZ_PRIV(win->vis);
 
 	LIB_ASSERT(priv != NULL, "priv == NULL\n");
 
 	if (priv->fullscreen)
 		return GGI_ENOMATCH;
 
-	if (LIBGGIWMH_FLAGS(vis) & GGIWMHFLAG_WITHDECORATION) {
+	if (win->flags & GGIWMHFLAG_WITHDECORATION) {
 		Rect structureWidth;
 
 		GetWindowStructureWidths(priv->theWindow, &structureWidth);
@@ -119,14 +119,14 @@ int GGIwmh_quartz_resize(struct ggi_visual *vis,int x,int y)
 	return GGI_OK;
 }
 
-int GGIwmh_quartz_allowresize(struct ggi_visual *vis, int xmin, int ymin,
+int WMH_quartz_allowresize(struct wmh_window *win, int xmin, int ymin,
 			int xmax, int ymax, int xstep, int ystep)
 {
 	WindowAttributes winAttrs;
 	ggi_quartz_priv *priv;
 	HISize min, max;
 
-	priv = QUARTZ_PRIV(vis);
+	priv = QUARTZ_PRIV(win->vis);
 
 	LIB_ASSERT(priv != NULL, "priv == NULL\n");
 
@@ -140,7 +140,7 @@ int GGIwmh_quartz_allowresize(struct ggi_visual *vis, int xmin, int ymin,
 		return GGI_ENOSPACE;
 	}
 
-	if (LIBGGIWMH_FLAGS(vis) & GGIWMHFLAG_WITHDECORATION) {
+	if (win->flags & GGIWMHFLAG_WITHDECORATION) {
 		Rect structureWidth;
 
 		GetWindowStructureWidths(priv->theWindow, &structureWidth);
@@ -178,7 +178,7 @@ int GGIwmh_quartz_allowresize(struct ggi_visual *vis, int xmin, int ymin,
 	return GGI_OK;
 }
 
-int GGIwmh_quartz_maximize(struct ggi_visual *vis,int x,int y)
+int WMH_quartz_maximize(struct wmh_window *win, int x,int y)
 {
 	return GGI_ENOFUNC;
 }

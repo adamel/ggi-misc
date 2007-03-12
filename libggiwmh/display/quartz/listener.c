@@ -1,4 +1,4 @@
-/* $Id: listener.c,v 1.2 2006/10/14 12:54:41 cegger Exp $
+/* $Id: listener.c,v 1.1 2007/02/23 23:04:33 cegger Exp $
 ******************************************************************************
 
    LibGGI - listener for display-quartz
@@ -29,7 +29,7 @@
 #include <ggi/input/quartz.h>
 #include "quartzwmh.h"
 
-int GGIWMH_quartz_listener(void *arg, uint32_t flag, void *data)
+int _WMH_quartz_listener(void *arg, uint32_t flag, void *data)
 {
 #if 0
 	struct ggi_visual *vis = arg;
