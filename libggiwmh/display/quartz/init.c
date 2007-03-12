@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.18 2007/03/11 07:55:57 cegger Exp $
+/* $Id: init.c,v 1.19 2007/03/12 21:22:29 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -49,18 +49,15 @@ static struct wmh_window_ops wmh_quartz_ops = {
 static int
 WMH_quartz_exit(struct wmh_window *win)
 {
-	wmhpriv *priv = LIBGGI_WMHEXT(win->vis);
-	struct ggiwmh_quartz_priv *ggiwmh_qzpriv;
+	struct ggiwmh_quartz_priv *priv = win->priv;
 
 	DPRINT_LIBS("GGIclose(%p) called\n", win);
 
 	/* This function is called twice */
 	if (priv != NULL) {
-		ggiwmh_qzpriv = priv->priv;
-		DPRINT("unregister listener %p\n", ggiwmh_qzpriv->observ);
-		ggDelObserver(ggiwmh_qzpriv->observ);
-		free(priv->priv);
-		priv->priv = NULL;
+		DPRINT("unregister listener %p\n", priv->observ);
+		ggDelObserver(priv->observ);
+		priv = NULL;
 	}
 
 	return GGI_OK;
@@ -70,7 +67,6 @@ static int
 WMH_quartz_init(struct wmh_window *win,
 	const char *tgt, const char *args, void *argptr)
 {
-	wmhpriv *priv = LIBGGI_WMHEXT(win->vis);
 	ggi_quartz_priv *ggi_qzpriv = QUARTZ_PRIV(win->vis);
 	struct ggiwmh_quartz_priv *ggiwmh_qzpriv = NULL;
 
@@ -79,13 +75,13 @@ WMH_quartz_init(struct wmh_window *win,
 
 	win->ops = &wmh_quartz_ops;
 
-	LIB_ASSERT(priv->priv == NULL, "GGIopen() called the second time?\n");
+	LIB_ASSERT(win->priv == NULL, "GGIopen() called the second time?\n");
 
 	ggiwmh_qzpriv = calloc(1, sizeof(struct ggiwmh_quartz_priv));
 	if (ggiwmh_qzpriv == NULL) {
 		return GGI_ENOMEM;
 	}
-	priv->priv = ggiwmh_qzpriv;
+	win->priv = ggiwmh_qzpriv;
 
 	/* window coords don't include window deco by default */
 	win->flags = 0x0;
