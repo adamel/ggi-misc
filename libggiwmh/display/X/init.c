@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.19 2007/03/11 07:55:56 cegger Exp $
+/* $Id: init.c,v 1.20 2007/03/12 11:32:34 soyt Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -73,16 +73,17 @@ WMH_x_init(struct wmh_window *win,
 	return 0;
 }
 
+EXPORTVAR struct wmh_module_window WMH_x;
 
-static struct wmh_module_window _WMHdl_x = {
+struct wmh_module_window WMH_x = {
 	GG_MODULE_INIT("display-x-wmh", 0, 1, WMH_MODULE_WINDOW),
 	WMH_x_init,
 	NULL /* exit */
 };
 
-EXPORTVAR struct  wmh_module_window *WMHdl_x[];
+EXPORTVAR struct wmh_module_window *WMHdl[];
 
-struct wmh_module_window *WMHdl_x[] = {
-	&_WMHdl_x,
+struct wmh_module_window *WMHdl[] = {
+	&WMH_x,
 	NULL
 };

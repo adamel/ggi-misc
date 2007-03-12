@@ -1,4 +1,4 @@
-/* $Id: builtins.c,v 1.6 2007/02/26 15:03:23 pekberg Exp $
+/* $Id: builtins.c,v 1.7 2007/03/10 12:32:40 soyt Exp $
 ******************************************************************************
 
    Libggiwmh builtin targets bindings.
@@ -31,57 +31,44 @@
 #include <ggi/internal/wmh_debug.h>
 #include <string.h>
 
-typedef int (ggiwmhfunc_dlinit)(int, void **);
 
 #ifdef BUILTIN_DISPLAY
-ggiwmhfunc_dlinit WMHdl_pseudo_stubs_wmh;
+extern struct gg_module WMH_pseudo_stubs;
 #endif
 #ifdef BUILTIN_DISPLAY_X
-ggiwmhfunc_dlinit WMHdl_X_wmh;
+extern struct gg_module WMH_x;
 #endif
 #ifdef BUILTIN_DISPLAY_QUARTZ
-ggiwmhfunc_dlinit WMHdl_quartz_wmh;
+extern struct gg_module WMH_quartz;
 #endif
 #ifdef BUILTIN_DISPLAY_DIRECTX
-ggiwmhfunc_dlinit WMHdl_directx_wmh;
+extern struct gg_module WMH_directx;
 #endif
 
 
-struct target { 
-	const char     *target;
-	ggiwmhfunc_dlinit *func;
-};
-
-static struct target _targets[] = {
+static struct gg_module *modules[] = {
 
 #ifdef BUILTIN_DISPLAY
-	{ "WMHdl_pseudo_stubs_wmh", &WMHdl_pseudo_stubs_wmh },
+	&WMH_pseudo_stubs,
 #endif
 #ifdef BUILTIN_DISPLAY_X
-	{ "WMHdl_X_wmh", &WMHdl_X_wmh },
+	&WMH_x,
 #endif
 #ifdef BUILTIN_DISPLAY_QUARTZ
-	{ "WMHdl_quartz_wmh", &WMHdl_quartz_wmh },
+	&WMH_quartz,
 #endif
 #ifdef BUILTIN_DISPLAY_DIRECTX
-	{ "WMHdl_directx_wmh", &WMHdl_directx_wmh },
+	&WMH_directx,
 #endif
-	{ NULL, NULL }
+	NULL
 };
 
-
-
-
-static void * _builtins_get(void * _, const char *symbol) {
-	struct target * t;
-
-	for(t = _targets; t->target != NULL; t++) {
-		if(!strcmp(t->target, symbol)) {
-			DPRINT_LIBS("builtin symbol found: '%s'\n", symbol);
-			return t->func;
-		}
-	}
-	DPRINT_LIBS("builtin symbol '%s' not found\n", symbol);
+static void *
+_builtins_get(void *_, const char *symbol)
+{
+	if(!strcmp(symbol, "WMHdl_modules"))
+		return (void *)modules;
+	DPRINT_LIBS("! builtin symbol '%s' not found\n",symbol);
 	return NULL;
 }
 

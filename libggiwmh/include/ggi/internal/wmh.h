@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.17 2007/03/11 23:16:06 soyt Exp $
+/* $Id: wmh.h,v 1.18 2007/03/12 10:53:25 soyt Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -45,9 +45,9 @@ typedef int (wmhfunc_iconify)(struct wmh_window *win, int icon);
 typedef int (wmhfunc_moveicon)(struct wmh_window *win, int x, int y);
 typedef int (wmhfunc_seticontitle)(struct wmh_window *win, const char *title);
 typedef int (wmhfunc_allowresize)(struct wmh_window *win,
-				     int xmin,int ymin,
-				     int xmax,int ymax,
-				     int xstep,int ystep);
+				  int xmin,int ymin,
+				  int xmax,int ymax,
+				  int xstep,int ystep);
 typedef int (wmhfunc_setflags)(struct wmh_window *win, uint32_t flags);
 
 
@@ -84,7 +84,7 @@ struct wmh_window {
 	
 	/* The visual that we manage */
 	struct ggi_visual *vis;
-
+	
 	/*
 	 * I choosed to let the modules handle the ops structure
 	 * itself (usualy as a static struct), since it will probably
@@ -120,6 +120,7 @@ struct wmh_module_window {
 	wmhfunc_window_exit *exit; /* free priv */
 };
 
+#define WMH_PRIV(stem) STEM_API_PRIV(stem, libggiwmh)
 #define WMH_WINDOW(stem) STEM_API_DATA(stem, libggiwmh, struct wmh_window*)
 
 

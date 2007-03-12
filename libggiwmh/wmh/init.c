@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.41 2007/03/11 23:16:07 soyt Exp $
+/* $Id: init.c,v 1.42 2007/03/12 10:53:25 soyt Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -188,7 +188,6 @@ static int changed(struct ggi_visual *vis, int whatchanged)
 	break;
 	}	/* switch */
 
-
 	return 0;
 }	/* changed */
 
@@ -213,7 +212,7 @@ ggiwmh_attach(struct gg_api *api, struct gg_stem *stem)
 	struct wmh_window *win;
 	int rc;
 	
-	WMH_WINDOW(stem) = win = calloc(1, sizeof(*win));
+	WMH_PRIV(stem) = win = calloc(1, sizeof(*win));
 	if (!win)
 		return GGI_ENOMEM;
 
@@ -286,7 +285,7 @@ ggiwmh_detach(struct gg_api *api, struct gg_stem *stem)
 	
 	free(win);
 	
-	WMH_WINDOW(stem) = NULL;
+	WMH_PRIV(stem) = NULL;
 	ggiDetach(stem);
 }
 
