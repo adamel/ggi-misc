@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.16 2007/03/11 15:59:19 cegger Exp $
+/* $Id: wmh.h,v 1.17 2007/03/11 23:16:06 soyt Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -84,9 +84,14 @@ struct wmh_window {
 	
 	/* The visual that we manage */
 	struct ggi_visual *vis;
-	
-	/** This can safely change anytime. **/
-	struct wmh_window_ops ops;
+
+	/*
+	 * I choosed to let the modules handle the ops structure
+	 * itself (usualy as a static struct), since it will probably
+	 * not be really necessary to set up a stack of functions
+	 * implemented in different modules (as in libggi).  - eric
+	 */
+	struct wmh_window_ops *ops;
 	
 	/* plugin private data */
 	void *priv;
@@ -103,13 +108,16 @@ typedef int (wmhfunc_window_init)(struct wmh_window *,
 				  const char *,
 				  const char *,
 				  void *);
+typedef int (wmhfunc_window_exit)(struct wmh_window *);
+
 
 #define WMH_MODULE_WINDOW 0
 struct wmh_module_window {
 	
 	struct gg_module module;
 	
-	wmhfunc_window_init *init;
+	wmhfunc_window_init *init; /* alloc priv and set up win->ops */
+	wmhfunc_window_exit *exit; /* free priv */
 };
 
 #define WMH_WINDOW(stem) STEM_API_DATA(stem, libggiwmh, struct wmh_window*)

@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.40 2007/03/11 16:11:11 cegger Exp $
+/* $Id: init.c,v 1.41 2007/03/11 23:16:07 soyt Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -37,9 +37,21 @@
 #include <ggi/internal/gg_replace.h>	/* for snprintf() */
 
 
+/*
+  
+TODO
+
+- Refine the observation mechanisms.
+
+- Reconsider the ggiAttach part. I think we do not need this here.
+
+- There is currently no reason for ggPlugModule(libggwmh, ...) to be
+  called outside of wmh internals.  Do we want to enforce this with a
+  state var and assertions?
+
+*/
 
 /* The libggiwmh API */
-
 
 static ggfunc_api_op_init ggiwmh_init;
 static ggfunc_api_op_exit ggiwmh_exit;
@@ -113,61 +125,64 @@ const char *ggiWmhGetConfDir(void)
 
 /* Dummy function which returns GGI_ENOFUNC
    We use this to reset the function pointers */
-static int dummyfunc(void)
+static int
+dummyfunc(void)
 {
 	return GGI_ENOFUNC;
-}	/* dummyfunc */
+}
 
-/*-* Reset all function pointers to dummyfunc */
-static void clearfuncs(wmhpriv *priv)
+static struct wmh_window_ops wmh_noop = {
+	(wmhfunc_move *) dummyfunc,
+	(wmhfunc_resize *) dummyfunc,
+	(wmhfunc_getpos *) dummyfunc,
+	(wmhfunc_getsize *) dummyfunc,
+	(wmhfunc_settitle *) dummyfunc,
+	(wmhfunc_maximize *) dummyfunc,
+	(wmhfunc_zorder *) dummyfunc,
+	(wmhfunc_iconify *) dummyfunc,
+	(wmhfunc_moveicon *) dummyfunc,
+	(wmhfunc_seticontitle *) dummyfunc,
+	(wmhfunc_allowresize *) dummyfunc,
+	(wmhfunc_setflags *) dummyfunc,
+};
+
+/*
+ * XXX this will need to be reworked.
+ */
+static int changed(struct ggi_visual *vis, int whatchanged)
 {
-	priv->move		= (wmhfunc_move *) dummyfunc;
-	priv->resize		= (wmhfunc_resize *) dummyfunc;
-	priv->getpos		= (wmhfunc_getpos *) dummyfunc;
-	priv->getsize		= (wmhfunc_getsize *) dummyfunc;
-	priv->maximize		= (wmhfunc_maximize *) dummyfunc;
-	priv->moveicon		= (wmhfunc_moveicon *) dummyfunc;
-	priv->settitle		= (wmhfunc_settitle *) dummyfunc;
-	priv->seticontitle	= (wmhfunc_seticontitle *) dummyfunc;
-	priv->zorder		= (wmhfunc_zorder *) dummyfunc;
-	priv->iconify		= (wmhfunc_iconify *) dummyfunc;
-	priv->allowresize	= (wmhfunc_allowresize *) dummyfunc;
-	priv->setflags		= (wmhfunc_setflags *) dummyfunc;
-}	/* clearfuncs */
+	struct gg_stem *stem;
+	struct wmh_window *win;
+	struct gg_plugin *self;
+	
+	DPRINT("changed(%p, %i) called for wmh extension\n", vis, whatchanged);
 
-
-static int changed(struct ggi_visual *vis,int whatchanged)
-{
-	DPRINT("changed(%p, %i) called for wmh extension\n",
-		  vis, whatchanged);
-
+	stem = vis->instance.stem;
+	win = WMH_WINDOW(stem);
+	LIB_ASSERT(win->vis == vis, "visual mismatch");
+	
 	switch(whatchanged) {
 	case GGI_CHG_APILIST: {
 		int i;
 		char api[GGI_MAX_APILEN], args[GGI_MAX_APILEN];
-		wmhpriv *priv = LIBGGI_WMHEXT(vis);
 
 		DPRINT("changed() APILIST \n");
 
-		if (priv->mod) {
-			ggClosePlugin(priv->mod);
-			priv->mod = NULL;
+		if (win->plugin.module) {
+			/* we already have an implementation */
+			ggClosePlugin(&win->plugin);
 		}
 
-		clearfuncs(LIBGGI_WMHEXT(vis));
-
-		for(i=0; ggiGetAPI(vis->instance.stem, i, api, args) == 0; i++) {
+		for(i=0; ggiGetAPI(vis->instance.stem, i, api, args)==0; i++) {
 			ggstrlcat(api,"-wmh", sizeof(api));
 			DPRINT_LIBS("Trying #%d: %s(%s)\n", i, api, args);
 
-			priv->mod = ggPlugModule(libggiwmh,
-						 vis->instance.stem,
-						 api,
-						 args,
-						 NULL);
-
-			if (priv->mod)
+			self = ggPlugModule(libggiwmh, stem, api, args, NULL);
+			if(self) {
+				LIB_ASSERT(self == &win->plugin,
+					   "plugin mismatch");
 				break;
+			}
 		}
 	}
 	break;
@@ -177,77 +192,101 @@ static int changed(struct ggi_visual *vis,int whatchanged)
 	return 0;
 }	/* changed */
 
+
 static void
 _wmh_attach_finalize(struct gg_stem *stem)
 {
-	struct ggi_visual *vis = GGI_VISUAL(stem);
-
+	struct wmh_window *win = WMH_WINDOW(stem);
+	
 	DPRINT_CORE("attach_finalize %p\n", stem);
-
-	/* We are actually creating the primary instance. */
-	memset(LIBGGI_WMHEXT(vis), 0, sizeof(wmhpriv));
-
+	
+	win->vis = GGI_VISUAL(stem);
+	
 	/* Now fake an "API change" so the right libs get loaded */
-	changed(vis, GGI_CHG_APILIST);
+	changed(win->vis, GGI_CHG_APILIST);
 }
 
 static int
 ggiwmh_attach(struct gg_api *api, struct gg_stem *stem)
 {
 	struct ggi_visual *vis;
+	struct wmh_window *win;
 	int rc;
-
-	GGIWMH_PRIV(stem) = calloc(1, sizeof(wmhpriv));
-	if (!GGIWMH_PRIV(stem))
+	
+	WMH_WINDOW(stem) = win = calloc(1, sizeof(*win));
+	if (!win)
 		return GGI_ENOMEM;
 
+	/*
+	 * We are not really a plugin yet, until we are plugged to an
+	 * implementation.
+	 */
+
+	win->plugin.channel = ggNewChannel(win, NULL);
+	win->plugin.stem = stem;
+	win->ops = &wmh_noop;
+	
+	/*
+	 * XXX is it necessary?  do we really want to depend on ggi
+	 * now?  We could just observe and react to ggi
+	 * addition/deletion.
+	 */
 	rc = ggiAttach(stem);
 	if (rc < 0) {
-		free(GGIWMH_PRIV(stem));
-		GGIWMH_PRIV(stem) = NULL;
+		ggDelChannel(win->plugin.channel);
+		WMH_WINDOW(stem) = NULL;	
+		free(win);
 		return rc;
 	}
-
+	
 	vis = GGI_VISUAL(stem);
-
+	
 	if (!vis)
 		/* defer until visual is opened */
 		return 0;
-
+	
 	_wmh_attach_finalize(stem);
-
+	
 	return 0;
 }
+
 
 static void
 _wmh_detach_prepare(struct gg_stem *stem)
 {
-	struct ggi_visual *vis = GGI_VISUAL(stem);
-	wmhpriv *priv;
-
+	struct ggi_visual *vis;
+	struct wmh_window *win;
+	
 	DPRINT_CORE("_wmh_detach_prepare %p\n", stem);
+
+	vis = GGI_VISUAL(stem);
+	win = WMH_WINDOW(stem);
 
 	if (!vis)
 		return;
-
-	priv = LIBGGI_WMHEXT(vis);
-
-	if (!priv)
+	
+	if (!win)
 		return;
 
-	if (priv->mod) {
-		ggClosePlugin(priv->mod);
-		priv->mod = NULL;
+	if (win->plugin.module) {
+		ggClosePlugin(&win->plugin);
 	}
 }
+
 
 static void
 ggiwmh_detach(struct gg_api *api, struct gg_stem *stem)
 {
+	struct wmh_window *win;
+	
 	DPRINT_CORE("_ggiwmhDetach(%p, %p)\n", api, stem);
+	
+	win = WMH_WINDOW(stem);
 	_wmh_detach_prepare(stem);
-	free(GGIWMH_PRIV(stem));
-	GGIWMH_PRIV(stem) = NULL;
+	
+	free(win);
+	
+	WMH_WINDOW(stem) = NULL;
 	ggiDetach(stem);
 }
 
@@ -281,33 +320,30 @@ observe_visuals(void *arg, uint32_t flag, void *data)
 static int
 ggiwmh_unplug(struct gg_api *api, struct gg_plugin *plugin)
 {
-	struct wmh_module *wmh_mod = (struct wmh_module *)instance->module;
+	struct wmh_window *win;	
+	struct wmh_module_window *module;
 
-	DPRINT_CORE("_ggiwmhCloseModule(%p)\n", wmh_mod);
+	DPRINT_CORE("ggiwmh_unplug(%p)\n", plugin);
 
-	if(wmh_mod->flags & WMH_MODFLAG_CLOSING) {
-		DPRINT_CORE("! module is already being closed.\n");
+	LIB_ASSERT(plugin->module->class == WMH_MODULE_WINDOW, "bad module!");
+	module = (struct wmh_module_window *)plugin->module;
+
+	win = (struct wmh_window *)plugin;
+
+	if(win->flags & WMH_WINDOWFLAG_CLOSING) {
+		DPRINT_CORE("! plugin is already being closed.\n");
 		return GGI_EBUSY;
 	}
 
 	/* forbid further registration on this module */
-	wmh_mod->flags |= WMH_MODFLAG_CLOSING;
+	win->flags |= WMH_WINDOWFLAG_CLOSING;
+	
+	if(module->exit)
+		module->exit(win);
 
-	/* notify the observers */
-#if 0
-	ggBroadcast(api->channel, WMH_OBSERVE_MODULE_CLOSED, wmh_mod);
-	ggBroadcast(wmh_mod->module.channel, WMH_OBSERVE_MODULE_CLOSED, wmh_mod);
-#endif
-
-	if(wmh_mod->ops.close)
-		wmh_mod->ops.close(wmh_mod);
-
-	ggDelChannel(wmh_mod->instance.channel);
-	wmh_mod->instance.channel = NULL;
-
-	/* free the module */
-	free(wmh_mod);
-
+	win->ops = &wmh_noop;
+	win->plugin.module = NULL;
+	
 	return GGI_OK;
 }
 
@@ -315,56 +351,30 @@ ggiwmh_unplug(struct gg_api *api, struct gg_plugin *plugin)
 static int
 ggiwmh_plug(struct gg_api *api, struct gg_module *_module,
 	    struct gg_stem *stem, 
-	    const char *argstr, void *argptr,
+	    const char *argstr,
+	    void *argptr,
 	    struct gg_instance **res)
 {
-	struct wmh_module *wmh_mod;
-	wmhfunc_mod_init *mod_init;
+	struct wmh_module_window *module;
+	struct wmh_window *win;
+	int err;
 
-	if((wmh_mod = calloc(1, sizeof(*wmh_mod))) == NULL) {
-		DPRINT_CORE("! calloc failed\n");
-		return GGI_ENOMEM;
-	}
-
-	wmh_mod->flags = WMH_MODFLAG_OPENING;
-	wmh_mod->instance.module->api = api;
-	wmh_mod->instance.stem = stem;
-	if(!(wmh_mod->instance.channel = ggNewChannel(wmh_mod, NULL))) {
-		DPRINT_CORE("! could not alloc channel\n");
-		free(wmh_mod);
-		return GGI_ENOMEM;
-	}
-
-	mod_init = (wmhfunc_mod_init *)((uintptr_t)spec->init);
-	if(mod_init(wmh_mod, name, spec->argstr, spec->argptr) < 0) {
+	LIB_ASSERT(_module->class == WMH_MODULE_WINDOW, "bad module!");
+	module = (struct wmh_module_window *)_module;
+	
+	win = WMH_WINDOW(stem);
+	
+	LIB_ASSERT(win->plugin.module == NULL, "already plugged!");
+	
+	win->plugin.module = _module;
+	if ((err = module->init(win, _module->name, argstr, argptr)) < 0) {
 		DPRINT_CORE("! init failed\n");
-		/*
-		  if init failed, close must not be called,
-		  so we set it to NULL.further more, we need to
-		  bypass ggCloseModule because the scope will be
-		  deleted by ggOpenModule. Technically, the module
-		  is not opened until ggOpenModule returns, so
-		  it cannot be closed by ggCloseModule.
-		*/
-		wmh_mod->ops.close = NULL;
-		_ggiwmhCloseModule(libggiwmh, (struct gg_instance *)wmh_mod);
-		return GGI_EUNKNOWN;
+		win->ops = &wmh_noop;
+		win->plugin.module = NULL;
+		return err;
 	}
-
-	DPRINT_CORE("- module attached: \"%s:%s\",%p\n",
-		    spec->name, spec->argstr, spec->argptr);
-
-	wmh_mod->flags &= ~WMH_MODFLAG_OPENING;
-
-	/* notify the observers */
-#if 0
-	ggBroadcast(api->channel, WMH_OBSERVE_MODULE_OPENED, wmh_mod);
-	ggBroadcast(GG_STEM_API_CHANNEL(spec->stem, api),
-	    WMH_OBSERVE_MODULE_OPENED, wmh_mod);
-#endif
-
-	spec->result = (struct gg_module*)wmh_mod;
-
+	*res = &win->plugin;
+	
 	return GGI_OK;
 }
 
