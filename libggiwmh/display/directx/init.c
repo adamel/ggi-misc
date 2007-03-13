@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.10 2007/03/07 23:23:20 pekberg Exp $
+/* $Id: init.c,v 1.11 2007/03/11 07:55:56 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -28,39 +28,57 @@
 
 #include "config.h"
 #include "directxwmh.h"
+#include <ggi/internal/wmh_debug.h>
 #include <windows.h>
 
-EXPORTFUNC int
-WMHdl_directx_wmh(struct wmh_module *wmh_mod,
-	const char *tgt, const char *args, void *argptr);
+static struct wmh_window_ops wmh_directx_ops = {
+	GGIwmh_directx_move,
+	GGIwmh_directx_resize,
+	GGIwmh_directx_getpos,
+	GGIwmh_directx_getsize,
+	GGIwmh_directx_settitle,
+	GGIwmh_directx_maximize,
+	GGIwmh_directx_zorder,
+	GGIwmh_directx_iconify,
+	GGIwmh_directx_moveicon,
+	GGIwmh_directx_seticontitle,
+	GGIwmh_directx_allowresize,
+	GGIwmh_directx_setflags,
+};
 
-int
-WMHdl_directx_wmh(struct wmh_module *wmh_mod,
+static int
+WMH_directx_init(struct wmh_window *win,
 	const char *tgt, const char *args, void *argptr)
 {
-	struct gg_stem *stem = wmh_mod->instance.stem;
-	struct ggi_visual *vis = GGI_VISUAL(stem);
-	wmhpriv *priv = LIBGGI_WMHEXT(vis);
-	directx_priv *dxpriv = LIBGGI_PRIVATE(vis);
+	directx_priv *priv = GGIDIRECTX_PRIV(win->vis);
+
+	DPRINT_LIBS("WMH_directx_init(%p, \"%s\", %p) called\n",
+		win->vis, args, argptr);
+
+	win->ops = &wmh_directx_ops;
 
 	/* Cannot use WMH on a window which is in the root window. */
-	if (dxpriv->hParent == GetDesktopWindow())
+	if (priv->hParent == GetDesktopWindow())
 	    return GGI_ENOMATCH;
 
-	priv->move     = GGIwmh_directx_move;
-	priv->resize   = GGIwmh_directx_resize;
-	priv->getpos   = GGIwmh_directx_getpos;
-	priv->getsize  = GGIwmh_directx_getsize;
-	priv->settitle = GGIwmh_directx_settitle;
-	priv->maximize = GGIwmh_directx_maximize;
-	priv->zorder   = GGIwmh_directx_zorder;
-	priv->iconify  = GGIwmh_directx_iconify;
-	priv->moveicon = GGIwmh_directx_moveicon;
-	priv->seticontitle = GGIwmh_directx_seticontitle;
-	priv->allowresize  = GGIwmh_directx_allowresize;
-	priv->setflags = GGIwmh_directx_setflags;
+	/* window coords don't include window deco by default */
+	win->flags = 0x0;
 
-	/* window coords don't include window deco */
-	LIBGGIWMH_FLAGS(vis) = 0x0;
 	return 0;
 }
+
+
+EXPORTVAR struct wmh_module_window WMH_directx;
+
+struct wmh_module_window WMH_directx = {
+	GG_MODULE_INIT("display-directx-wmh", 0, 1, WMH_MODULE_WINDOW),
+	WMH_directx_init,
+	NULL
+};
+
+EXPORTVAR struct wmh_module_window *WMHdl_directx[];
+
+struct wmh_module_window *WMHdl_directx[] = {
+	&WMH_directx,
+	NULL
+};

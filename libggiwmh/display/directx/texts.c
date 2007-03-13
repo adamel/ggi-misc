@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.4 2005/09/05 10:45:48 pekberg Exp $
+/* $Id: texts.c,v 1.5 2007/02/23 19:38:25 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -30,10 +30,9 @@
 #include "directxwmh.h"
 
 int
-GGIwmh_directx_settitle(struct ggi_visual *vis, const char *title)
+GGIwmh_directx_settitle(struct wmh_window *win, const char *title)
 {
-	directx_priv *priv;
-	priv=LIBGGI_PRIVATE(vis);
+	directx_priv *priv = GGIDIRECTX_PRIV(win->vis);
 
 	GGI_directx_Lock(priv->cs);
 	SetWindowText(priv->hWnd, title);
@@ -43,16 +42,15 @@ GGIwmh_directx_settitle(struct ggi_visual *vis, const char *title)
 }
 
 int
-GGIwmh_directx_seticontitle(struct ggi_visual *vis, const char *title)
+GGIwmh_directx_seticontitle(struct wmh_window *win, const char *title)
 {
 	return GGI_ENOFUNC;
 }
 
 int
-GGIwmh_directx_iconify(struct ggi_visual *vis, int newstate)
+GGIwmh_directx_iconify(struct wmh_window *win, int newstate)
 {
-	directx_priv *priv;                                                   
-	priv=LIBGGI_PRIVATE(vis);
+	directx_priv *priv = GGIDIRECTX_PRIV(win->vis);
 
 	GGI_directx_Lock(priv->cs);
 	switch(newstate) {

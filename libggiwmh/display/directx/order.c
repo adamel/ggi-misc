@@ -1,4 +1,4 @@
-/* $Id: order.c,v 1.7 2007/02/23 19:38:25 pekberg Exp $
+/* $Id: order.c,v 1.8 2007/03/05 19:37:41 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -30,10 +30,9 @@
 #include "directxwmh.h"
 
 int
-GGIwmh_directx_zorder(struct ggi_visual *vis, uint32_t command)
+GGIwmh_directx_zorder(struct wmh_window *win, uint32_t command)
 {
-	directx_priv *priv;                                                   
-	priv=LIBGGI_PRIVATE(vis);
+	directx_priv *priv = GGIDIRECTX_PRIV(win->vis);
 
 	if (priv->fullscreen)
 		return GGI_ENOMATCH;
