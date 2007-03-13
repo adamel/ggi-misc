@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.42 2007/03/12 10:53:25 soyt Exp $
+/* $Id: init.c,v 1.43 2007/03/12 21:08:30 soyt Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -30,6 +30,7 @@
 #include <string.h>
 
 #include "config.h"
+#include <ggi/errors.h>
 #include <ggi/internal/wmh.h>
 #include <ggi/internal/wmh_debug.h>
 #include <ggi/ggi_ext.h>
@@ -149,6 +150,7 @@ static struct wmh_window_ops wmh_noop = {
 /*
  * XXX this will need to be reworked.
  */
+#if 0
 static int changed(struct ggi_visual *vis, int whatchanged)
 {
 	struct gg_stem *stem;
@@ -190,7 +192,34 @@ static int changed(struct ggi_visual *vis, int whatchanged)
 
 	return 0;
 }	/* changed */
+#endif
 
+static int reopen(struct wmh_window *win) {
+	int i;
+	char api[GGI_MAX_APILEN], args[GGI_MAX_APILEN];
+	struct gg_stem *stem;
+	struct gg_plugin *self;
+
+	stem = win->plugin.stem;
+	
+	if (win->plugin.module) {
+		/* we already have an implementation */
+		ggClosePlugin(&win->plugin);
+	}
+	
+	for(i=0; ggiGetAPI(stem, i, api, args)==0; i++) {
+		ggstrlcat(api, "-wmh", sizeof(api));
+		DPRINT_LIBS("Trying #%d: %s(%s)\n", i, api, args);
+		
+		self = ggPlugModule(libggiwmh, stem, api, args, NULL);
+		if(self) {
+			LIB_ASSERT(self == &win->plugin, "plugin mismatch");
+			break;
+		}
+	}
+	/* couldn't find a working implementation */
+	return GGI_ENOFUNC;
+}
 
 static void
 _wmh_attach_finalize(struct gg_stem *stem)
@@ -201,8 +230,7 @@ _wmh_attach_finalize(struct gg_stem *stem)
 	
 	win->vis = GGI_VISUAL(stem);
 	
-	/* Now fake an "API change" so the right libs get loaded */
-	changed(win->vis, GGI_CHG_APILIST);
+	reopen(win);
 }
 
 static int
@@ -233,7 +261,7 @@ ggiwmh_attach(struct gg_api *api, struct gg_stem *stem)
 	rc = ggiAttach(stem);
 	if (rc < 0) {
 		ggDelChannel(win->plugin.channel);
-		WMH_WINDOW(stem) = NULL;	
+		WMH_PRIV(stem) = NULL;	
 		free(win);
 		return rc;
 	}
@@ -293,25 +321,66 @@ ggiwmh_detach(struct gg_api *api, struct gg_stem *stem)
 static int
 observe_visuals(void *arg, uint32_t flag, void *data)
 {
-	struct ggi_visual *vis = data;
-
-	if (!STEM_HAS_API(vis->instance.stem, libggiwmh))
-		return 0;
-
+	struct gg_message_api_stem *msg;
+	struct ggi_visual *vis;
+	
 	switch (flag) {
+	case GG_MESSAGE_API_ATTACH:
+		msg = data;
+		/*
+		 * msg->api is necessarily libggi, since the observer
+		 * was registered on libggi->channel
+		 */
+		DPRINT("API \"%s\" attached to stem %p\n",
+		       msg->api->name,
+		       msg->stem);
+		if (STEM_HAS_API(msg->stem, libggiwmh)) {
+			_wmh_attach_finalize(msg->stem);
+		}
+		break;
+		
+	case GG_MESSAGE_API_DETACH:
+		msg = data;
+		DPRINT("API \"%s\" detached from stem %p\n",
+		       msg->api->name,
+		       msg->stem);
+		if (STEM_HAS_API(msg->stem, libggiwmh)) {
+			_wmh_detach_prepare(msg->stem);
+		}
+		break;
+		
+	case GG_MESSAGE_API_EXIT:
+		/* We don't care because we must have been detached already */
+		break;
+		
+		/*
+		 * Should these messages really be posted to this channel ?
+		 * XXX clarify thi sin libggi.
+		 */
+		
 	case GGI_OBSERVE_VISUAL_OPENED:
-		_wmh_attach_finalize(vis->instance.stem);
+		DPRINT("visual opened\n");
+		vis = data;
+		if (STEM_HAS_API(vis->instance.stem, libggiwmh)) {
+			_wmh_attach_finalize(vis->instance.stem);
+		}
 		break;
-
 	case GGI_OBSERVE_VISUAL_CLOSED:
-		_wmh_detach_prepare(vis->instance.stem);
+		DPRINT("visual closed\n");
+		vis = data;
+		if (STEM_HAS_API(vis->instance.stem, libggiwmh)) {
+			_wmh_detach_prepare(vis->instance.stem);
+		}
 		break;
-
 	case GGI_OBSERVE_VISUAL_APILIST:
-		changed(vis, flag);
+		DPRINT("visual apilist change\n");
+		vis = data;
+		if (STEM_HAS_API(vis->instance.stem, libggiwmh)) {
+			reopen(WMH_WINDOW(vis->instance.stem));
+		}
 		break;
 	}
-
+	
 	return 0;
 }
 

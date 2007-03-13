@@ -14,5 +14,5 @@ generic-pseudo-stubs-wmh	display/pseudo_stubs_wmh.@DLLEXT@:WMHdl_pseudo_stubs
 
 
 # Builtins
-display-*			@libggiwmh:WMHdl_modules
-generic-*			@libggiwmh:WMHdl_modules
+display-*			@libggiwmh:WMHdl
+generic-*			@libggiwmh:WMHdl

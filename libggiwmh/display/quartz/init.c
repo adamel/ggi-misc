@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.19 2007/03/12 21:22:29 cegger Exp $
+/* $Id: init.c,v 1.20 2007/03/12 22:49:22 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -95,18 +95,29 @@ WMH_quartz_init(struct wmh_window *win,
 }
 
 
-
-EXPORTVAR struct wmh_module_window WMH_quartz;
-
 struct wmh_module_window WMH_quartz = {
 	GG_MODULE_INIT("display-quartz-wmh", 0, 1, WMH_MODULE_WINDOW),
 	WMH_quartz_init,
 	WMH_quartz_exit
 };
 
-EXPORTVAR struct wmh_module_window *WMHdl_quartz[];
-
-struct wmh_module_window *WMHdl_quartz[] = {
+static struct wmh_module_window *_WMHdl_quartz[] = {
 	&WMH_quartz,
 	NULL
 };
+
+
+EXPORTFUNC
+int WMHdl_quartz(int item, void **itemptr);
+int WMHdl_quartz(int item, void **itemptr) {
+	struct wmh_module_window ***modulesptr;
+	switch(item) {
+	case GG_DLENTRY_MODULES:
+		modulesptr = (struct wmh_module_window ***)itemptr;
+		*modulesptr = _WMHdl_quartz;
+		return GGI_OK;
+	default:
+		*itemptr = NULL;
+	}
+	return GGI_ENOTFOUND;
+}

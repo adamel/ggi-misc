@@ -1,4 +1,4 @@
-/* $Id: builtins.c,v 1.7 2007/03/10 12:32:40 soyt Exp $
+/* $Id: builtins.c,v 1.8 2007/03/12 21:08:30 soyt Exp $
 ******************************************************************************
 
    Libggiwmh builtin targets bindings.
@@ -63,11 +63,28 @@ static struct gg_module *modules[] = {
 	NULL
 };
 
+
+
+static int
+WMHdl(int item, void **itemptr) {
+	struct gg_module ***modulesptr;
+	switch(item) {
+	case GG_DLENTRY_MODULES:
+		modulesptr = (struct gg_module ***)itemptr;
+		*modulesptr = modules;
+		return GGI_OK;
+	default:
+		*itemptr = NULL;
+	}
+	return GGI_ENOTFOUND;
+}
+
+
 static void *
 _builtins_get(void *_, const char *symbol)
 {
-	if(!strcmp(symbol, "WMHdl_modules"))
-		return (void *)modules;
+	if(!strcmp(symbol, "WMHdl"))
+		return (void *)WMHdl;
 	DPRINT_LIBS("! builtin symbol '%s' not found\n",symbol);
 	return NULL;
 }

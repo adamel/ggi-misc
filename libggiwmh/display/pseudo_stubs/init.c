@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.13 2007/03/12 13:26:16 cegger Exp $
+/* $Id: init.c,v 1.14 2007/03/12 21:08:30 soyt Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -80,17 +80,29 @@ WMH_pseudo_stubs_init(struct wmh_window *win,
 }
 
 
-EXPORTVAR struct wmh_module_window WMH_pseudo_stubs;
-
 struct wmh_module_window WMH_pseudo_stubs = {
 	GG_MODULE_INIT("display-pseudo-stubs-wmh", 0, 1, WMH_MODULE_WINDOW),
 	WMH_pseudo_stubs_init,
 	WMH_pseudo_stubs_exit
 };
 
-EXPORTVAR struct wmh_module_window *WMHdl_pseudo_stubs[];
-
-struct wmh_module_window *WMHdl_pseudo_stubs[] = {
+static struct wmh_module_window *_WMHdl_pseudo_stubs[] = {
 	&WMH_pseudo_stubs,
 	NULL
 };
+
+
+EXPORTFUNC
+int WMHdl_pseudo_stubs(int item, void **itemptr);
+int WMHdl_pseudo_stubs(int item, void **itemptr) {
+	struct wmh_module_window ***modulesptr;
+	switch(item) {
+	case GG_DLENTRY_MODULES:
+		modulesptr = (struct wmh_module_window ***)itemptr;
+		*modulesptr = _WMHdl_pseudo_stubs;
+		return GGI_OK;
+	default:
+		*itemptr = NULL;
+	}
+	return GGI_ENOTFOUND;
+}
