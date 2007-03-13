@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.20 2007/03/12 22:49:22 cegger Exp $
+/* $Id: init.c,v 1.21 2007/03/13 21:31:30 soyt Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -57,7 +57,7 @@ WMH_quartz_exit(struct wmh_window *win)
 	if (priv != NULL) {
 		DPRINT("unregister listener %p\n", priv->observ);
 		ggDelObserver(priv->observ);
-		priv = NULL;
+		win->priv = NULL;
 	}
 
 	return GGI_OK;
