@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.20 2006/02/04 22:29:47 soyt Exp $
+/* $Id: init.c,v 1.21 2007/03/19 16:56:51 cegger Exp $
    ******************************************************************************
 
    LIBGCP: extension initialization.
@@ -157,6 +157,8 @@ static struct gcp_context_ops gcp_noop = {
 	(gcpfunc_PackHSVColors *)dummyfunc,
 	(gcpfunc_UnpackHSVPixels *)dummyfunc,
 
+	(gcpfunc_GetHSVPalette *)dummyfunc,
+	(gcpfunc_SetHSVPalette *)dummyfunc,
 
 	/* Kodak PhotoCD */
 	(gcpfunc_MapYCCColor *)dummyfunc,
