@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.49 2007/02/02 21:18:52 cegger Exp $
+dnl $Id: configure.in,v 1.50 2007/03/19 16:56:50 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
@@ -210,6 +210,11 @@ case "${host}" in
 	ggi_sysconfdir="$static_sysconfdir/$ggi_subdir"
 	;;
 esac
+
+if test "$use_conffile" != "no"; then
+  AC_DEFINE(HAVE_CONFFILE, 1,
+	[Define to 1 to read config from GCPCONFDIR/GCPCONFFILE])
+fi
 
 AC_SUBST(ggi_subdir)
 AC_SUBST(ggi_sysconfdir_to_libdir)
