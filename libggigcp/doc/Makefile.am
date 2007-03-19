@@ -6,3 +6,5 @@ SUBDIRS = man
 EXTRA_DIST = colors.faq colors2.faq \
 	libggigcp.txt libggigcp-functions.txt libggigcp-libraries.txt \
 	libggigcp-structures.txt
+
+MAINTAINERCLEANFILES = Makefile.in

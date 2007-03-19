@@ -14,3 +14,5 @@ color_gcp_la_SOURCES =
 color_gcp_la_LDFLAGS = -rpath ${defaultlibdir} ${extra_libraries} \
 	-shared -module -no-undefined -avoid-version \
 	-export-symbols ${top_srcdir}/default/color/EXPSYMS
+
+MAINTAINERCLEANFILES = Makefile.in
