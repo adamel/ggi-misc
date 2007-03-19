@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.48 2007/01/16 21:56:54 cegger Exp $
+dnl $Id: configure.in,v 1.49 2007/02/02 21:18:52 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
@@ -65,6 +65,14 @@ GII_UNINST_PATH
 AC_ARG_ENABLE(debug,
 [  --disable-debug         don't build with run-time debugging (speed freaks)],
 use_debug=$enableval)
+
+AC_ARG_ENABLE(conffile,
+[  --disable-conffile      build with builtin configuration only],
+use_conffile=$enableval
+if test "$use_conffile" = "no"; then
+  ggi_conffile=
+fi
+)
 
 dnl TARGETS:
 

@@ -1,4 +1,4 @@
-/* $Id: luminance.c,v 1.2 2004/09/18 12:00:30 cegger Exp $
+/* $Id: luminance.c,v 1.3 2005/05/21 22:42:22 cegger Exp $
 ******************************************************************************
 
    Generic color default library implementation
@@ -41,23 +41,23 @@
  */
 
 
-ggi_float GGI_color_GetLuminance(ggi_visual_t vis, const gcp_pixel pix)
+double GCP_color_GetLuminance(struct gcp_context *ctxt, const gcp_pixel pix)
 {
 	gcp_RGBAcolor rgba;
-	ggi_float r,g,b,y;
+	double r,g,b,y;
 
 /* Formula:
  *
  *  Y = 0.212671 * R + 0.715160 * G + 0.072169 * B;
  */
 
-	gcpUnmapRGBAPixel(vis, pix, &rgba);
+	gcpUnmapRGBAPixel(ctxt->plugin.stem, pix, &rgba);
 
-	r = (ggi_float)rgba.r / 65536.0f;
-	g = (ggi_float)rgba.g / 65536.0f;
-	b = (ggi_float)rgba.b / 65536.0f;
+	r = (double)rgba.r / 65536.0f;
+	g = (double)rgba.g / 65536.0f;
+	b = (double)rgba.b / 65536.0f;
 
 	y = 0.212671 * r + 0.715160 * g + 0.072169 * b;
 
 	return y;
-}	/* GGI_color_GetLuminance */
+}	/* GCP_color_GetLuminance */

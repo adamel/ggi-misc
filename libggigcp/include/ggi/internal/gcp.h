@@ -1,4 +1,4 @@
-/* $Id: gcp.h,v 1.5 2004/09/18 12:00:32 cegger Exp $
+/* $Id: gcp.h,v 1.6 2005/07/30 16:32:00 cegger Exp $
 *****************************************************************************
    LIBGCP: extension internals
 
@@ -28,17 +28,8 @@
 #ifndef _GGI_GCP_INT_H
 #define _GGI_GCP_INT_H
 
-#include <ggi/internal/internal.h>
+#include <ggi/internal/ggi.h>
 #include <ggi/gcp.h>
-#include <ggi/gcp-defs.h>
-
-
-__BEGIN_DECLS
-
-/* Exported variables */
-GGIGCPAPIVAR ggi_extid _gcpID;
-
-__END_DECLS
 
 
 /* Data types for the API functions */
@@ -51,63 +42,63 @@ __END_DECLS
 
 
 
-
+struct gcp_context;
 
 /* Color palette manipulation
  */
 
 /* RGBA */
-typedef gcp_pixel (gcpfunc_MapRGBAColor)(ggi_visual_t vis, gcp_RGBAcolor *col);
-typedef int (gcpfunc_UnmapRGBAPixel)(ggi_visual_t vis, gcp_pixel pixel, gcp_RGBAcolor *col);
+typedef gcp_pixel (gcpfunc_MapRGBAColor)(struct gcp_context *ctxt, gcp_RGBAcolor *col);
+typedef int (gcpfunc_UnmapRGBAPixel)(struct gcp_context *ctxt, gcp_pixel pixel, gcp_RGBAcolor *col);
 
-typedef int (gcpfunc_PackRGBAColors)(ggi_visual_t vis,void *buf,gcp_RGBAcolor *cols,int len);
-typedef int (gcpfunc_UnpackRGBAPixels)(ggi_visual_t vis,void *buf,gcp_RGBAcolor *cols,int len);
-typedef int (gcpfunc_GetRGBAPalette)(ggi_visual_t vis,int s,int len,gcp_RGBAcolor *cmap);
-typedef int (gcpfunc_SetRGBAPalette)(ggi_visual_t vis,int s,int len,gcp_RGBAcolor *cmap);
+typedef int (gcpfunc_PackRGBAColors)(struct gcp_context *ctxt,void *buf,gcp_RGBAcolor *cols,int len);
+typedef int (gcpfunc_UnpackRGBAPixels)(struct gcp_context *ctxt,void *buf,gcp_RGBAcolor *cols,int len);
+typedef int (gcpfunc_GetRGBAPalette)(struct gcp_context *ctxt,int s,int len,gcp_RGBAcolor *cmap);
+typedef int (gcpfunc_SetRGBAPalette)(struct gcp_context *ctxt,int s,int len,gcp_RGBAcolor *cmap);
 
 
 /* YUV */
-typedef gcp_pixel (gcpfunc_MapYUVColor)(ggi_visual_t vis, gcp_YUVcolor *col);
-typedef int (gcpfunc_UnmapYUVPixel)(ggi_visual_t vis, gcp_pixel pixel, gcp_YUVcolor *col);
+typedef gcp_pixel (gcpfunc_MapYUVColor)(struct gcp_context *ctxt, gcp_YUVcolor *col);
+typedef int (gcpfunc_UnmapYUVPixel)(struct gcp_context *ctxt, gcp_pixel pixel, gcp_YUVcolor *col);
 
-typedef int (gcpfunc_PackYUVColors)(ggi_visual_t vis,void *buf,gcp_YUVcolor *cols,int len);
-typedef int (gcpfunc_UnpackYUVPixels)(ggi_visual_t vis,void *buf,gcp_YUVcolor *cols,int len);
+typedef int (gcpfunc_PackYUVColors)(struct gcp_context *ctxt,void *buf,gcp_YUVcolor *cols,int len);
+typedef int (gcpfunc_UnpackYUVPixels)(struct gcp_context *ctxt,void *buf,gcp_YUVcolor *cols,int len);
 
-typedef int (gcpfunc_GetYUVPalette)(ggi_visual_t vis,int s,int len,gcp_YUVcolor *cmap);
-typedef int (gcpfunc_SetYUVPalette)(ggi_visual_t vis,int s,int len,gcp_YUVcolor *cmap);
+typedef int (gcpfunc_GetYUVPalette)(struct gcp_context *ctxt,int s,int len,gcp_YUVcolor *cmap);
+typedef int (gcpfunc_SetYUVPalette)(struct gcp_context *ctxt,int s,int len,gcp_YUVcolor *cmap);
 
 
 /* CMYK */
-typedef gcp_pixel (gcpfunc_MapCMYKColor)(ggi_visual_t vis, gcp_CMYKcolor *col);
-typedef int (gcpfunc_UnmapCMYKPixel)(ggi_visual_t vis, gcp_pixel pixel, gcp_CMYKcolor *col);
+typedef gcp_pixel (gcpfunc_MapCMYKColor)(struct gcp_context *ctxt, gcp_CMYKcolor *col);
+typedef int (gcpfunc_UnmapCMYKPixel)(struct gcp_context *ctxt, gcp_pixel pixel, gcp_CMYKcolor *col);
 
-typedef int (gcpfunc_PackCMYKColors)(ggi_visual_t vis,void *buf,gcp_CMYKcolor *cols,int len);
-typedef int (gcpfunc_UnpackCMYKPixels)(ggi_visual_t vis,void *buf,gcp_CMYKcolor *cols,int len);
+typedef int (gcpfunc_PackCMYKColors)(struct gcp_context *ctxt,void *buf,gcp_CMYKcolor *cols,int len);
+typedef int (gcpfunc_UnpackCMYKPixels)(struct gcp_context *ctxt,void *buf,gcp_CMYKcolor *cols,int len);
 
-typedef int (gcpfunc_GetCMYKPalette)(ggi_visual_t vis,int s,int len,gcp_CMYKcolor *cmap);
-typedef int (gcpfunc_SetCMYKPalette)(ggi_visual_t vis,int s,int len,gcp_CMYKcolor *cmap);
+typedef int (gcpfunc_GetCMYKPalette)(struct gcp_context *ctxt,int s,int len,gcp_CMYKcolor *cmap);
+typedef int (gcpfunc_SetCMYKPalette)(struct gcp_context *ctxt,int s,int len,gcp_CMYKcolor *cmap);
 
 
 /* HSV */
-typedef gcp_pixel (gcpfunc_MapHSVColor)(ggi_visual_t vis, gcp_HSVcolor *col);
-typedef int (gcpfunc_UnmapHSVPixel)(ggi_visual_t vis, gcp_pixel pixel, gcp_HSVcolor *col);
+typedef gcp_pixel (gcpfunc_MapHSVColor)(struct gcp_context *ctxt, gcp_HSVcolor *col);
+typedef int (gcpfunc_UnmapHSVPixel)(struct gcp_context *ctxt, gcp_pixel pixel, gcp_HSVcolor *col);
 
-typedef int (gcpfunc_PackHSVColors)(ggi_visual_t vis,void *buf,gcp_HSVcolor *cols,int len);
-typedef int (gcpfunc_UnpackHSVPixels)(ggi_visual_t vis,void *buf,gcp_HSVcolor *cols,int len);
+typedef int (gcpfunc_PackHSVColors)(struct gcp_context *ctxt,void *buf,gcp_HSVcolor *cols,int len);
+typedef int (gcpfunc_UnpackHSVPixels)(struct gcp_context *ctxt,void *buf,gcp_HSVcolor *cols,int len);
 
-typedef int (gcpfunc_GetHSVPalette)(ggi_visual_t vis,int s,int len,gcp_HSVcolor *cmap);
-typedef int (gcpfunc_SetHSVPalette)(ggi_visual_t vis,int s,int len,gcp_HSVcolor *cmap);
+typedef int (gcpfunc_GetHSVPalette)(struct gcp_context *ctxt,int s,int len,gcp_HSVcolor *cmap);
+typedef int (gcpfunc_SetHSVPalette)(struct gcp_context *ctxt,int s,int len,gcp_HSVcolor *cmap);
 
 
 /* Kodak PhotoCD */
-typedef gcp_pixel (gcpfunc_MapYCCColor)(ggi_visual_t vis, gcp_YCCcolor *col);
-typedef int (gcpfunc_UnmapYCCPixel)(ggi_visual_t vis, gcp_pixel pixel, gcp_YCCcolor *col);
+typedef gcp_pixel (gcpfunc_MapYCCColor)(struct gcp_context *ctxt, gcp_YCCcolor *col);
+typedef int (gcpfunc_UnmapYCCPixel)(struct gcp_context *ctxt, gcp_pixel pixel, gcp_YCCcolor *col);
 
-typedef int (gcpfunc_PackYCCColors)(ggi_visual_t vis,void *buf,gcp_YCCcolor *cols,int len);
-typedef int (gcpfunc_UnpackYCCPixels)(ggi_visual_t vis,void *buf,gcp_YCCcolor *cols,int len);
+typedef int (gcpfunc_PackYCCColors)(struct gcp_context *ctxt,void *buf,gcp_YCCcolor *cols,int len);
+typedef int (gcpfunc_UnpackYCCPixels)(struct gcp_context *ctxt,void *buf,gcp_YCCcolor *cols,int len);
 
-typedef int (gcpfunc_GetYCCPalette)(ggi_visual_t vis,int s,int len,gcp_YCCcolor *cmap);
-typedef int (gcpfunc_SetYCCPalette)(ggi_visual_t vis,int s,int len,gcp_YCCcolor *cmap);
+typedef int (gcpfunc_GetYCCPalette)(struct gcp_context *ctxt,int s,int len,gcp_YCCcolor *cmap);
+typedef int (gcpfunc_SetYCCPalette)(struct gcp_context *ctxt,int s,int len,gcp_YCCcolor *cmap);
 
 
 
@@ -115,43 +106,53 @@ typedef int (gcpfunc_SetYCCPalette)(ggi_visual_t vis,int s,int len,gcp_YCCcolor 
  */
 
 /* RGBA */
-typedef int (gcpfunc_GetRGBAGamma)(ggi_visual_t vis,ggi_float *r,ggi_float *g,ggi_float *b);
-typedef int (gcpfunc_SetRGBAGamma)(ggi_visual_t vis,ggi_float r,ggi_float g,ggi_float b);
+typedef int (gcpfunc_GetRGBAGamma)(struct gcp_context *ctxt,
+				double *r, double *g, double *b);
+typedef int (gcpfunc_SetRGBAGamma)(struct gcp_context *ctxt,
+				double r, double g, double b);
 
-typedef int (gcpfunc_GetRGBAGammaMap)(ggi_visual_t vis,int s,int len,gcp_RGBAcolor *gammamap);
-typedef int (gcpfunc_SetRGBAGammaMap)(ggi_visual_t vis,int s,int len,gcp_RGBAcolor *gammamap);
+typedef int (gcpfunc_GetRGBAGammaMap)(struct gcp_context *ctxt,int s,int len,gcp_RGBAcolor *gammamap);
+typedef int (gcpfunc_SetRGBAGammaMap)(struct gcp_context *ctxt,int s,int len,gcp_RGBAcolor *gammamap);
 
 
 /* YUV */
-typedef int (gcpfunc_GetYUVGamma)(ggi_visual_t vis,ggi_float *y,ggi_float *u,ggi_float *v);
-typedef int (gcpfunc_SetYUVGamma)(ggi_visual_t vis,ggi_float y,ggi_float u,ggi_float v);
+typedef int (gcpfunc_GetYUVGamma)(struct gcp_context *ctxt,
+				double *y, double *u, double *v);
+typedef int (gcpfunc_SetYUVGamma)(struct gcp_context *ctxt,
+				double y, double u, double v);
 
-typedef int (gcpfunc_GetYUVGammaMap)(ggi_visual_t vis,int s,int len,gcp_YUVcolor *gammamap);
-typedef int (gcpfunc_SetYUVGammaMap)(ggi_visual_t vis,int s,int len,gcp_YUVcolor *gammamap);
+typedef int (gcpfunc_GetYUVGammaMap)(struct gcp_context *ctxt,int s,int len,gcp_YUVcolor *gammamap);
+typedef int (gcpfunc_SetYUVGammaMap)(struct gcp_context *ctxt,int s,int len,gcp_YUVcolor *gammamap);
 
 
 /* CMYK */
-typedef int (gcpfunc_GetCMYKGamma)(ggi_visual_t vis,ggi_float *c,ggi_float *m,ggi_float *y,ggi_float *k);
-typedef int (gcpfunc_SetCMYKGamma)(ggi_visual_t vis,ggi_float c,ggi_float m,ggi_float y,ggi_float k);
+typedef int (gcpfunc_GetCMYKGamma)(struct gcp_context *ctxt,
+				double *c, double *m, double *y, double *k);
+typedef int (gcpfunc_SetCMYKGamma)(struct gcp_context *ctxt,
+				double c, double m, double y, double k);
 
-typedef int (gcpfunc_GetCMYKGammaMap)(ggi_visual_t vis,int s,int len,gcp_CMYKcolor *gammamap);
-typedef int (gcpfunc_SetCMYKGammaMap)(ggi_visual_t vis,int s,int len,gcp_CMYKcolor *gammamap);
+typedef int (gcpfunc_GetCMYKGammaMap)(struct gcp_context *ctxt,int s,int len,gcp_CMYKcolor *gammamap);
+typedef int (gcpfunc_SetCMYKGammaMap)(struct gcp_context *ctxt,int s,int len,gcp_CMYKcolor *gammamap);
 
 
 /* HSV */
-typedef int (gcpfunc_GetHSVGamma)(ggi_visual_t vis,ggi_float *h,ggi_float *s,ggi_float *v);
-typedef int (gcpfunc_SetHSVGamma)(ggi_visual_t vis,ggi_float h,ggi_float s,ggi_float v);
+typedef int (gcpfunc_GetHSVGamma)(struct gcp_context *ctxt,
+				double *h, double *s, double *v);
+typedef int (gcpfunc_SetHSVGamma)(struct gcp_context *ctxt,
+				double h, double s, double v);
 
-typedef int (gcpfunc_GetHSVGammaMap)(ggi_visual_t vis,int s,int len,gcp_HSVcolor *gammamap);
-typedef int (gcpfunc_SetHSVGammaMap)(ggi_visual_t vis,int s,int len,gcp_HSVcolor *gammamap);
+typedef int (gcpfunc_GetHSVGammaMap)(struct gcp_context *ctxt,int s,int len,gcp_HSVcolor *gammamap);
+typedef int (gcpfunc_SetHSVGammaMap)(struct gcp_context *ctxt,int s,int len,gcp_HSVcolor *gammamap);
 
 
 /* Kodak PhotoCD */
-typedef int (gcpfunc_GetYCCGamma)(ggi_visual_t vis,ggi_float *y,ggi_float *c1,ggi_float *c2);
-typedef int (gcpfunc_SetYCCGamma)(ggi_visual_t vis,ggi_float y,ggi_float c1,ggi_float c2);
+typedef int (gcpfunc_GetYCCGamma)(struct gcp_context *ctxt,
+				double *y, double *c1, double *c2);
+typedef int (gcpfunc_SetYCCGamma)(struct gcp_context *ctxt,
+				double y,double c1,double c2);
 
-typedef int (gcpfunc_GetYCCGammaMap)(ggi_visual_t vis,int s,int len,gcp_YCCcolor *gammamap);
-typedef int (gcpfunc_SetYCCGammaMap)(ggi_visual_t vis,int s,int len,gcp_YCCcolor *gammamap);
+typedef int (gcpfunc_GetYCCGammaMap)(struct gcp_context *ctxt,int s,int len,gcp_YCCcolor *gammamap);
+typedef int (gcpfunc_SetYCCGammaMap)(struct gcp_context *ctxt,int s,int len,gcp_YCCcolor *gammamap);
 
 
 
@@ -159,27 +160,26 @@ typedef int (gcpfunc_SetYCCGammaMap)(ggi_visual_t vis,int s,int len,gcp_YCCcolor
  */
 
 /* Color blending */
-typedef gcp_pixel (gcpfunc_BlendColor)(ggi_visual_t vis, const gcp_pixel *pix1, const gcp_pixel *pix2, uint16_t alpha);
+typedef gcp_pixel (gcpfunc_BlendColor)(struct gcp_context *ctxt, const gcp_pixel *pix1, const gcp_pixel *pix2, uint16_t alpha);
 
 
 /* Luminance manipulation
  */
 
-typedef ggi_float (gcpfunc_GetLuminance)(ggi_visual_t vis, const gcp_pixel pix);
+typedef double (gcpfunc_GetLuminance)(struct gcp_context *ctxt, const gcp_pixel pix);
 
 
 /* Lightness manipulation
  */
 
-typedef gcp_pixel (gcpfunc_SetIntensity)(ggi_visual_t vis, const gcp_pixel *pix1, const gcp_pixel *light_color);
-typedef gcp_pixel (gcpfunc_GetIntensity)(ggi_visual_t vis, const gcp_pixel *pix1, const gcp_pixel *pix2);
+typedef gcp_pixel (gcpfunc_SetIntensity)(struct gcp_context *ctxt, const gcp_pixel *pix1, const gcp_pixel *light_color);
+typedef gcp_pixel (gcpfunc_GetIntensity)(struct gcp_context *ctxt, const gcp_pixel *pix1, const gcp_pixel *pix2);
 
 
 
 
 
-
-typedef struct gcppriv {
+struct gcp_context_ops {
 	/* Color palette manipulation
 	 */
 
@@ -299,25 +299,62 @@ typedef struct gcppriv {
 
 	gcpfunc_SetIntensity		*SetIntensity;
 	gcpfunc_GetIntensity		*GetIntensity;
+};
 
 
+#define GCP_CONTEXTFLAG_PUBLIC	0x0000ffff
+#define GCP_CONTEXTFLAG_PRIVATE	0xffff0000
 
+#define GCP_CONTEXTFLAG_OPENING	0x00010000
+#define GCP_CONTEXTFLAG_CLOSING 0x00020000
 
-	/* Here sublibs can store visual specific private data.
-	 * If you have more than one sublib (for each visual)
-	 * that needs private data, just add more pointers or
-	 * add the data fields directly in this structure.
+/*
+ * A context is a visual augmented with the gcp API.
+ */
+struct gcp_context {
+
+	struct gg_plugin plugin;
+
+	uint32_t flags;
+
+	/* The visual that we manage */
+	struct ggi_visual *vis;
+
+	/*
+	 * I choosed to let the modules handle the ops structure
+	 * itself (usually as a static struct), since it will probably
+	 * not be really necessary to set up a stack of functions
+	 * implemented in different modules (as in libggi).  - eric
 	 */
+	struct gcp_context_ops *ops;
 
+	/* plugin private data */
 	void *priv;
-
-} gcppriv;
-
+};
 
 
-/* Used to access the gcppriv structure for a particular visual. */
-#define LIBGGI_GCPEXT(vis) ((gcppriv *)LIBGGI_EXT((vis),_gcpID))
+/*
+ * MODULE
+ *
+ * A gcp_module_context if a module that defines an initializer for a
+ * gcp_context
+ */
+typedef int (gcpfunc_context_init)(struct gcp_context *,
+				const char *, const char *,
+				void *);
+typedef int (gcpfunc_context_exit)(struct gcp_context *);
 
 
+#define GCP_MODULE_CONTEXT 0
+struct gcp_module_context {
+
+	struct gg_module module;
+
+	gcpfunc_context_init *init; /* alloc priv and set up ctxt->ops */
+	gcpfunc_context_exit *exit; /* free priv */
+};
+
+#define GCP_PRIV(stem) STEM_API_PRIV(stem, libggigcp)
+#define GCP_CONTEXT(stem) STEM_API_DATA(stem, libggigcp, struct gcp_context *)
 
 #endif /* _GGI_GCP_INT_H */

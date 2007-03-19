@@ -1,4 +1,4 @@
-/* $Id: color.c,v 1.4 2004/12/13 15:18:01 cegger Exp $
+/* $Id: color.c,v 1.5 2005/05/21 22:42:21 cegger Exp $
 ******************************************************************************
 
    Generic color default library implementation
@@ -37,71 +37,71 @@
  */
 
 /* RGBA */
-gcp_pixel GGI_color_MapRGBAColor(ggi_visual_t vis, gcp_RGBAcolor *col)
+gcp_pixel GCP_color_MapRGBAColor(struct gcp_context *ctxt, gcp_RGBAcolor *col)
 {
-	return ggiMapColor(vis, col);
-}	/* GGI_color_MapRGBAColor */
+	return ggiMapColor(ctxt->plugin.stem, col);
+}	/* GCP_color_MapRGBAColor */
 
 
-int GGI_color_UnmapRGBAPixel(ggi_visual_t vis, gcp_pixel pixel, gcp_RGBAcolor *col)
+int GCP_color_UnmapRGBAPixel(struct gcp_context *ctxt, gcp_pixel pixel, gcp_RGBAcolor *col)
 {
-	return ggiUnmapPixel(vis, pixel, col);
-}	/* GGI_color_UnmapRGGAPixel */
+	return ggiUnmapPixel(ctxt->plugin.stem, pixel, col);
+}	/* GCP_color_UnmapRGGAPixel */
 
 
-int GGI_color_PackRGBAColors(ggi_visual_t vis,void *buf,gcp_RGBAcolor *cols,int len)
+int GCP_color_PackRGBAColors(struct gcp_context *ctxt,void *buf,gcp_RGBAcolor *cols,int len)
 {
-	return ggiPackColors(vis, buf, cols, len);
-}	/* GGI_color_PackRGBAColors */
+	return ggiPackColors(ctxt->plugin.stem, buf, cols, len);
+}	/* GCP_color_PackRGBAColors */
 
 
-int GGI_color_UnpackRGBAPixels(ggi_visual_t vis,void *buf,gcp_RGBAcolor *cols,int len)
+int GCP_color_UnpackRGBAPixels(struct gcp_context *ctxt,void *buf,gcp_RGBAcolor *cols,int len)
 {
-	return ggiUnpackPixels(vis, buf, cols, len);
-}	/* GGI_color_UnpackRGBA_Pixels */
+	return ggiUnpackPixels(ctxt->plugin.stem, buf, cols, len);
+}	/* GCP_color_UnpackRGBA_Pixels */
 
 
-int GGI_color_GetRGBAPalette(ggi_visual_t vis,int s,int len,gcp_RGBAcolor *cmap)
+int GCP_color_GetRGBAPalette(struct gcp_context *ctxt,int s,int len,gcp_RGBAcolor *cmap)
 {
-	return ggiGetPalette(vis, s, len, cmap);
-}	/* GGI_color_GetRGBAPalette */
+	return ggiGetPalette(ctxt->plugin.stem, s, len, cmap);
+}	/* GCP_color_GetRGBAPalette */
 
 
-int GGI_color_SetRGBAPalette(ggi_visual_t vis,int s,int len,gcp_RGBAcolor *cmap)
+int GCP_color_SetRGBAPalette(struct gcp_context *ctxt,int s,int len,gcp_RGBAcolor *cmap)
 {
-	return ggiSetPalette(vis, s, len, cmap);
-}	/* GGI_color_SetRGBAPalette */
+	return ggiSetPalette(ctxt->plugin.stem, s, len, cmap);
+}	/* GCP_color_SetRGBAPalette */
 
 
 
 
 
 /* YUV */
-gcp_pixel GGI_color_MapYUVColor(ggi_visual_t vis, gcp_YUVcolor *col)
+gcp_pixel GCP_color_MapYUVColor(struct gcp_context *ctxt, gcp_YUVcolor *col)
 {
 	int rc = 0;
 	gcp_RGBAcolor rgba;
 
-	rc = gcpYUV2RGBA(vis, col, &rgba);
+	rc = gcpYUV2RGBA(ctxt, col, &rgba);
 	LIB_ASSERT(rc == 0, "gcpYUV2RGBA() failed");
 
-	return gcpMapRGBAColor(vis, &rgba);
-}	/* GGI_color_MapYUVColor */
+	return gcpMapRGBAColor(ctxt->plugin.stem, &rgba);
+}	/* GCP_color_MapYUVColor */
 
 
-int GGI_color_UnmapYUVPixel(ggi_visual_t vis, gcp_pixel pixel, gcp_YUVcolor *col)
+int GCP_color_UnmapYUVPixel(struct gcp_context *ctxt, gcp_pixel pixel, gcp_YUVcolor *col)
 {
 	int rc = 0;
 	gcp_RGBAcolor rgba;
 
-	rc = gcpUnmapRGBAPixel(vis, pixel, &rgba);
+	rc = gcpUnmapRGBAPixel(ctxt->plugin.stem, pixel, &rgba);
 	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel() failed");
 
-	return gcpRGBA2YUV(vis, &rgba, col);
-}	/* GGI_color_UnmapYUVPixel */
+	return gcpRGBA2YUV(ctxt, &rgba, col);
+}	/* GCP_color_UnmapYUVPixel */
 
 
-int GGI_color_PackYUVColors(ggi_visual_t vis,void *buf,gcp_YUVcolor *cols,int len)
+int GCP_color_PackYUVColors(struct gcp_context *ctxt,void *buf,gcp_YUVcolor *cols,int len)
 {
 	int rc = 0;
 	int i;
@@ -111,19 +111,19 @@ int GGI_color_PackYUVColors(ggi_visual_t vis,void *buf,gcp_YUVcolor *cols,int le
 	if (!rgba) return GGI_ENOMEM;
 
 	for (i = 0; i < len; i++) {
-		rc = gcpYUV2RGBA(vis, &cols[i], &rgba[i]);
+		rc = gcpYUV2RGBA(ctxt, &cols[i], &rgba[i]);
 		LIB_ASSERT(rc == 0, "gcpYUV2RGBA() failed");
 	}	/* while */
 
-	rc = ggiPackColors(vis, buf, rgba, len);
+	rc = ggiPackColors(ctxt->plugin.stem, buf, rgba, len);
 
 	free(rgba);
 
 	return rc;
-}	/* GGI_color_PackYUVColors */
+}	/* GCP_color_PackYUVColors */
 
 
-int GGI_color_UnpackYUVPixels(ggi_visual_t vis,void *buf,gcp_YUVcolor *cols,int len)
+int GCP_color_UnpackYUVPixels(struct gcp_context *ctxt,void *buf,gcp_YUVcolor *cols,int len)
 {
 	int rc = 0;
 	int i;
@@ -132,11 +132,11 @@ int GGI_color_UnpackYUVPixels(ggi_visual_t vis,void *buf,gcp_YUVcolor *cols,int 
 	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
 	if (!rgba) return GGI_ENOMEM;
 
-	rc = ggiUnpackPixels(vis, buf, rgba, len);
+	rc = ggiUnpackPixels(ctxt->plugin.stem, buf, rgba, len);
 	if (rc != 0) goto err0;
 
 	for (i = 0; i < len; i++) {
-		rc = gcpRGBA2YUV(vis, &rgba[i], &cols[i]);
+		rc = gcpRGBA2YUV(ctxt, &rgba[i], &cols[i]);
 		LIB_ASSERT(rc == 0, "gcpRGBA2YUV() failed");
 	}	/* while */
 
@@ -145,10 +145,10 @@ err0:
 	free(rgba);
 
 	return rc;
-}	/* GGI_color_UnpackYUVPixels */
+}	/* GCP_color_UnpackYUVPixels */
 
 
-int GGI_color_GetYUVPalette(ggi_visual_t vis,int s,int len,gcp_YUVcolor *cmap)
+int GCP_color_GetYUVPalette(struct gcp_context *ctxt,int s,int len,gcp_YUVcolor *cmap)
 {
 	int rc = 0;
 	int i;
@@ -157,11 +157,11 @@ int GGI_color_GetYUVPalette(ggi_visual_t vis,int s,int len,gcp_YUVcolor *cmap)
 	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
 	if (!rgba) return GGI_ENOMEM;
 
-	rc = ggiGetPalette(vis, s, len, rgba);
+	rc = ggiGetPalette(ctxt->plugin.stem, s, len, rgba);
 	if (rc != 0) goto err0;
 
 	for (i = 0; i < len; i++) {
-		rc = gcpRGBA2YUV(vis, &rgba[i], &cmap[i]);
+		rc = gcpRGBA2YUV(ctxt, &rgba[i], &cmap[i]);
 		LIB_ASSERT(rc == 0, "gcpRGBA2YUV() failed");
 	}	/* while */
 
@@ -170,10 +170,10 @@ err0:
 	free(rgba);
 
 	return rc;
-}	/* GGI_color_GetYUVPalette */
+}	/* GCP_color_GetYUVPalette */
 
 
-int GGI_color_SetYUVPalette(ggi_visual_t vis,int s,int len,gcp_YUVcolor *cmap)
+int GCP_color_SetYUVPalette(struct gcp_context *ctxt,int s,int len,gcp_YUVcolor *cmap)
 {
 	int rc = 0;
 	int i;
@@ -183,48 +183,48 @@ int GGI_color_SetYUVPalette(ggi_visual_t vis,int s,int len,gcp_YUVcolor *cmap)
 	if (!rgba) return GGI_ENOMEM;
 
 	for (i = 0; i < len; i++) {
-		rc = gcpYUV2RGBA(vis, &cmap[i], &rgba[i]);
+		rc = gcpYUV2RGBA(ctxt, &cmap[i], &rgba[i]);
 		LIB_ASSERT(rc == 0, "gcpYUV2RGBA() failed");
 	}	/* while */
 
 
-	rc = ggiSetPalette(vis, s, len, rgba);
+	rc = ggiSetPalette(ctxt->plugin.stem, s, len, rgba);
 
 	free(rgba);
 
 	return rc;
-}	/* GGI_color_SetYUVPalette */
+}	/* GCP_color_SetYUVPalette */
 
 
 
 
 
 /* CMYK */
-gcp_pixel GGI_color_MapCMYKColor(ggi_visual_t vis, gcp_CMYKcolor *col)
+gcp_pixel GCP_color_MapCMYKColor(struct gcp_context *ctxt, gcp_CMYKcolor *col)
 {
 	int rc = 0;
 	gcp_RGBAcolor rgba;
 
-	rc = gcpCMYK2RGBA(vis, col, &rgba);
+	rc = gcpCMYK2RGBA(ctxt, col, &rgba);
 	LIB_ASSERT(rc == 0, "gcpCMYK2RGBA() failed");
 
-	return gcpMapRGBAColor(vis, &rgba);
-}	/* GGI_color_MapCMYKColor */
+	return gcpMapRGBAColor(ctxt->plugin.stem, &rgba);
+}	/* GCP_color_MapCMYKColor */
 
 
-int GGI_color_UnmapCMYKPixel(ggi_visual_t vis, gcp_pixel pixel, gcp_CMYKcolor *col)
+int GCP_color_UnmapCMYKPixel(struct gcp_context *ctxt, gcp_pixel pixel, gcp_CMYKcolor *col)
 {
 	int rc = 0;
 	gcp_RGBAcolor rgba;
 
-	rc = gcpUnmapRGBAPixel(vis, pixel, &rgba);
+	rc = gcpUnmapRGBAPixel(ctxt->plugin.stem, pixel, &rgba);
 	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel() failed");
 
-	return gcpRGBA2CMYK(vis, &rgba, col);
-}	/* GGI_color_UnmapCMYKPixel */
+	return gcpRGBA2CMYK(ctxt, &rgba, col);
+}	/* GCP_color_UnmapCMYKPixel */
 
 
-int GGI_color_PackCMYKColors(ggi_visual_t vis,void *buf,gcp_CMYKcolor *cols,int len)
+int GCP_color_PackCMYKColors(struct gcp_context *ctxt,void *buf,gcp_CMYKcolor *cols,int len)
 {
 	int rc = 0;
 	int i;
@@ -234,19 +234,19 @@ int GGI_color_PackCMYKColors(ggi_visual_t vis,void *buf,gcp_CMYKcolor *cols,int 
 	if (!rgba) return GGI_ENOMEM;
 
 	for (i = 0; i < len; i++) {
-		rc = gcpCMYK2RGBA(vis, &cols[i], &rgba[i]);
+		rc = gcpCMYK2RGBA(ctxt, &cols[i], &rgba[i]);
 		LIB_ASSERT(rc == 0, "gcpCMYK2RGBA() failed");
 	}	/* while */
 
-	rc = ggiPackColors(vis, buf, rgba, len);
+	rc = ggiPackColors(ctxt->plugin.stem, buf, rgba, len);
 
 	free(rgba);
 
 	return rc;
-}	/* GGI_color_PackCMYKColors */
+}	/* GCP_color_PackCMYKColors */
 
 
-int GGI_color_UnpackCMYKPixels(ggi_visual_t vis,void *buf,gcp_CMYKcolor *cols,int len)
+int GCP_color_UnpackCMYKPixels(struct gcp_context *ctxt,void *buf,gcp_CMYKcolor *cols,int len)
 {
 	int rc = 0;
 	int i;
@@ -255,11 +255,11 @@ int GGI_color_UnpackCMYKPixels(ggi_visual_t vis,void *buf,gcp_CMYKcolor *cols,in
 	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
 	if (!rgba) return GGI_ENOMEM;
 
-	rc = ggiUnpackPixels(vis, buf, rgba, len);
+	rc = ggiUnpackPixels(ctxt->plugin.stem, buf, rgba, len);
 	if (rc != 0) goto err0;
 
 	for (i = 0; i < len; i++) {
-		rc = gcpRGBA2CMYK(vis, &rgba[i], &cols[i]);
+		rc = gcpRGBA2CMYK(ctxt, &rgba[i], &cols[i]);
 		LIB_ASSERT(rc == 0, "gcpRGBA2CMYK() failed");
 	}	/* while */
 
@@ -268,10 +268,10 @@ err0:
 	free(rgba);
 
 	return rc;
-}	/* GGI_color_UnpackCMYKPixels */
+}	/* GCP_color_UnpackCMYKPixels */
 
 
-int GGI_color_GetCMYKPalette(ggi_visual_t vis,int s,int len,gcp_CMYKcolor *cmap)
+int GCP_color_GetCMYKPalette(struct gcp_context *ctxt,int s,int len,gcp_CMYKcolor *cmap)
 {
 	int rc = 0;
 	int i;
@@ -280,11 +280,11 @@ int GGI_color_GetCMYKPalette(ggi_visual_t vis,int s,int len,gcp_CMYKcolor *cmap)
 	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
 	if (!rgba) return GGI_ENOMEM;
 
-	rc = ggiGetPalette(vis, s, len, rgba);
+	rc = ggiGetPalette(ctxt->plugin.stem, s, len, rgba);
 	if (rc != 0) goto err0;
 
 	for (i = 0; i < len; i++) {
-		rc = gcpRGBA2CMYK(vis, &rgba[i], &cmap[i]);
+		rc = gcpRGBA2CMYK(ctxt, &rgba[i], &cmap[i]);
 		LIB_ASSERT(rc == 0, "gcpRGBA2CMYK() failed");
 	}	/* while */
 
@@ -293,10 +293,10 @@ err0:
 	free(rgba);
 
 	return rc;
-}	/* GGI_color_GetCMYKPalette */
+}	/* GCP_color_GetCMYKPalette */
 
 
-int GGI_color_SetCMYKPalette(ggi_visual_t vis,int s,int len,gcp_CMYKcolor *cmap)
+int GCP_color_SetCMYKPalette(struct gcp_context *ctxt,int s,int len,gcp_CMYKcolor *cmap)
 {
 	int rc = 0;
 	int i;
@@ -306,48 +306,48 @@ int GGI_color_SetCMYKPalette(ggi_visual_t vis,int s,int len,gcp_CMYKcolor *cmap)
 	if (!rgba) return GGI_ENOMEM;
 
 	for (i = 0; i < len; i++) {
-		rc = gcpCMYK2RGBA(vis, &cmap[i], &rgba[i]);
+		rc = gcpCMYK2RGBA(ctxt, &cmap[i], &rgba[i]);
 		LIB_ASSERT(rc == 0, "gcpCMYK2RGBA() failed");
 	}	/* while */
 
 
-	rc = ggiSetPalette(vis, s, len, rgba);
+	rc = ggiSetPalette(ctxt->plugin.stem, s, len, rgba);
 
 	free(rgba);
 
 	return rc;
-}	/* GGI_color_SetCMYKPalette */
+}	/* GCP_color_SetCMYKPalette */
 
 
 
 
 
 /* HSV */
-gcp_pixel GGI_color_MapHSVColor(ggi_visual_t vis, gcp_HSVcolor *col)
+gcp_pixel GCP_color_MapHSVColor(struct gcp_context *ctxt, gcp_HSVcolor *col)
 {
 	int rc = 0;
 	gcp_RGBAcolor rgba;
 
-	rc = gcpHSV2RGBA(vis, col, &rgba);
+	rc = gcpHSV2RGBA(ctxt, col, &rgba);
 	LIB_ASSERT(rc == 0, "gcpHSV2RGBA() failed");
 
-	return gcpMapRGBAColor(vis, &rgba);
-}	/* GGI_color_MapHSVColor */
+	return gcpMapRGBAColor(ctxt->plugin.stem, &rgba);
+}	/* GCP_color_MapHSVColor */
 
 
-int GGI_color_UnmapHSVPixel(ggi_visual_t vis, gcp_pixel pixel, gcp_HSVcolor *col)
+int GCP_color_UnmapHSVPixel(struct gcp_context *ctxt, gcp_pixel pixel, gcp_HSVcolor *col)
 {
 	int rc = 0;
 	gcp_RGBAcolor rgba;
 
-	rc = gcpUnmapRGBAPixel(vis, pixel, &rgba);
+	rc = gcpUnmapRGBAPixel(ctxt->plugin.stem, pixel, &rgba);
 	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel() failed");
 
-	return gcpRGBA2HSV(vis, &rgba, col);
-}	/* GGI_color_UnmapHSVPixel */
+	return gcpRGBA2HSV(ctxt, &rgba, col);
+}	/* GCP_color_UnmapHSVPixel */
 
 
-int GGI_color_PackHSVColors(ggi_visual_t vis,void *buf,gcp_HSVcolor *cols,int len)
+int GCP_color_PackHSVColors(struct gcp_context *ctxt,void *buf,gcp_HSVcolor *cols,int len)
 {
 	int rc = 0;
 	int i;
@@ -357,19 +357,19 @@ int GGI_color_PackHSVColors(ggi_visual_t vis,void *buf,gcp_HSVcolor *cols,int le
 	if (!rgba) return GGI_ENOMEM;
 
 	for (i = 0; i < len; i++) {
-		rc = gcpHSV2RGBA(vis, &cols[i], &rgba[i]);
+		rc = gcpHSV2RGBA(ctxt, &cols[i], &rgba[i]);
 		LIB_ASSERT(rc == 0, "gcpHSV2RGBA() failed");
 	}	/* while */
 
-	rc = ggiPackColors(vis, buf, rgba, len);
+	rc = ggiPackColors(ctxt->plugin.stem, buf, rgba, len);
 
 	free(rgba);
 
 	return rc;
-}	/* GGI_color_PackHSVColors */
+}	/* GCP_color_PackHSVColors */
 
 
-int GGI_color_UnpackHSVPixels(ggi_visual_t vis,void *buf,gcp_HSVcolor *cols,int len)
+int GCP_color_UnpackHSVPixels(struct gcp_context *ctxt,void *buf,gcp_HSVcolor *cols,int len)
 {
 	int rc = 0;
 	int i;
@@ -378,11 +378,11 @@ int GGI_color_UnpackHSVPixels(ggi_visual_t vis,void *buf,gcp_HSVcolor *cols,int 
 	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
 	if (!rgba) return GGI_ENOMEM;
 
-	rc = ggiUnpackPixels(vis, buf, rgba, len);
+	rc = ggiUnpackPixels(ctxt->plugin.stem, buf, rgba, len);
 	if (rc != 0) goto err0;
 
 	for (i = 0; i < len; i++) {
-		rc = gcpRGBA2HSV(vis, &rgba[i], &cols[i]);
+		rc = gcpRGBA2HSV(ctxt, &rgba[i], &cols[i]);
 		LIB_ASSERT(rc == 0, "gcpRGBA2HSV() failed");
 	}	/* while */
 
@@ -391,10 +391,10 @@ err0:
 	free(rgba);
 
 	return rc;
-}	/* GGI_color_UnpackHSVPixels */
+}	/* GCP_color_UnpackHSVPixels */
 
 
-int GGI_color_GetHSVPalette(ggi_visual_t vis,int s,int len,gcp_HSVcolor *cmap)
+int GCP_color_GetHSVPalette(struct gcp_context *ctxt,int s,int len,gcp_HSVcolor *cmap)
 {
 	int rc = 0;
 	int i;
@@ -403,11 +403,11 @@ int GGI_color_GetHSVPalette(ggi_visual_t vis,int s,int len,gcp_HSVcolor *cmap)
 	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
 	if (!rgba) return GGI_ENOMEM;
 
-	rc = ggiGetPalette(vis, s, len, rgba);
+	rc = ggiGetPalette(ctxt->plugin.stem, s, len, rgba);
 	if (rc != 0) goto err0;
 
 	for (i = 0; i < len; i++) {
-		rc = gcpRGBA2HSV(vis, &rgba[i], &cmap[i]);
+		rc = gcpRGBA2HSV(ctxt, &rgba[i], &cmap[i]);
 		LIB_ASSERT(rc == 0, "gcpRGBA2HSV() failed");
 	}	/* while */
 
@@ -416,10 +416,10 @@ err0:
 	free(rgba);
 
 	return rc;
-}	/* GGI_color_GetHSVPalette */
+}	/* GCP_color_GetHSVPalette */
 
 
-int GGI_color_SetHSVPalette(ggi_visual_t vis,int s,int len,gcp_HSVcolor *cmap)
+int GCP_color_SetHSVPalette(struct gcp_context *ctxt,int s,int len,gcp_HSVcolor *cmap)
 {
 	int rc = 0;
 	int i;
@@ -429,46 +429,46 @@ int GGI_color_SetHSVPalette(ggi_visual_t vis,int s,int len,gcp_HSVcolor *cmap)
 	if (!rgba) return GGI_ENOMEM;
 
 	for (i = 0; i < len; i++) {
-		rc = gcpHSV2RGBA(vis, &cmap[i], &rgba[i]);
+		rc = gcpHSV2RGBA(ctxt, &cmap[i], &rgba[i]);
 		LIB_ASSERT(rc == 0, "gcpHSV2RGBA() failed");
 	}	/* while */
 
 
-	rc = ggiSetPalette(vis, s, len, rgba);
+	rc = ggiSetPalette(ctxt->plugin.stem, s, len, rgba);
 
 	free(rgba);
 
 	return rc;
-}	/* GGI_color_SetHSVPalette */
+}	/* GCP_color_SetHSVPalette */
 
 
 
 /* Kodak PhotoCD */
-gcp_pixel GGI_color_MapYCCColor(ggi_visual_t vis, gcp_YCCcolor *col)
+gcp_pixel GCP_color_MapYCCColor(struct gcp_context *ctxt, gcp_YCCcolor *col)
 {
 	int rc = 0;
 	gcp_RGBAcolor rgba;
 
-	rc = gcpYCC2RGBA(vis, col, &rgba);
+	rc = gcpYCC2RGBA(ctxt, col, &rgba);
 	LIB_ASSERT(rc == 0, "gcpYCC2RGBA() failed");
 
-	return gcpMapRGBAColor(vis, &rgba);
-}	/* GGI_color_MapYCCColor */
+	return gcpMapRGBAColor(ctxt->plugin.stem, &rgba);
+}	/* GCP_color_MapYCCColor */
 
 
-int GGI_color_UnmapYCCPixel(ggi_visual_t vis, gcp_pixel pixel, gcp_YCCcolor *col)
+int GCP_color_UnmapYCCPixel(struct gcp_context *ctxt, gcp_pixel pixel, gcp_YCCcolor *col)
 {
 	int rc = 0;
 	gcp_RGBAcolor rgba;
 
-	rc = gcpUnmapRGBAPixel(vis, pixel, &rgba);
+	rc = gcpUnmapRGBAPixel(ctxt->plugin.stem, pixel, &rgba);
 	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel() failed");
 
-	return gcpRGBA2YCC(vis, &rgba, col);
-}	/* GGI_color_UnmapYCCPixel */
+	return gcpRGBA2YCC(ctxt, &rgba, col);
+}	/* GCP_color_UnmapYCCPixel */
 
 
-int GGI_color_PackYCCColors(ggi_visual_t vis,void *buf,gcp_YCCcolor *cols,int len)
+int GCP_color_PackYCCColors(struct gcp_context *ctxt,void *buf,gcp_YCCcolor *cols,int len)
 {
 	int rc = 0;
 	int i;
@@ -478,19 +478,19 @@ int GGI_color_PackYCCColors(ggi_visual_t vis,void *buf,gcp_YCCcolor *cols,int le
 	if (!rgba) return GGI_ENOMEM;
 
 	for (i = 0; i < len; i++) {
-		rc = gcpYCC2RGBA(vis, &cols[i], &rgba[i]);
+		rc = gcpYCC2RGBA(ctxt, &cols[i], &rgba[i]);
 		LIB_ASSERT(rc == 0, "gcpYCC2RGBA() failed");
 	}	/* while */
 
-	rc = ggiPackColors(vis, buf, rgba, len);
+	rc = ggiPackColors(ctxt->plugin.stem, buf, rgba, len);
 
 	free(rgba);
 
 	return rc;
-}	/* GGI_color_PackYCCColors */
+}	/* GCP_color_PackYCCColors */
 
 
-int GGI_color_UnpackYCCPixels(ggi_visual_t vis,void *buf,gcp_YCCcolor *cols,int len)
+int GCP_color_UnpackYCCPixels(struct gcp_context *ctxt,void *buf,gcp_YCCcolor *cols,int len)
 {
 	int rc = 0;
 	int i;
@@ -499,11 +499,11 @@ int GGI_color_UnpackYCCPixels(ggi_visual_t vis,void *buf,gcp_YCCcolor *cols,int 
 	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
 	if (!rgba) return GGI_ENOMEM;
 
-	rc = ggiUnpackPixels(vis, buf, rgba, len);
+	rc = ggiUnpackPixels(ctxt->plugin.stem, buf, rgba, len);
 	if (rc != 0) goto err0;
 
 	for (i = 0; i < len; i++) {
-		rc = gcpRGBA2YCC(vis, &rgba[i], &cols[i]);
+		rc = gcpRGBA2YCC(ctxt, &rgba[i], &cols[i]);
 		LIB_ASSERT(rc == 0, "gcpRGBA2YCC() failed");
 	}	/* while */
 
@@ -512,10 +512,10 @@ err0:
 	free(rgba);
 
 	return rc;
-}	/* GGI_color_UnpackYCCPixels */
+}	/* GCP_color_UnpackYCCPixels */
 
 
-int GGI_color_GetYCCPalette(ggi_visual_t vis,int s,int len,gcp_YCCcolor *cmap)
+int GCP_color_GetYCCPalette(struct gcp_context *ctxt,int s,int len,gcp_YCCcolor *cmap)
 {
 	int rc = 0;
 	int i;
@@ -524,11 +524,11 @@ int GGI_color_GetYCCPalette(ggi_visual_t vis,int s,int len,gcp_YCCcolor *cmap)
 	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
 	if (!rgba) return GGI_ENOMEM;
 
-	rc = ggiGetPalette(vis, s, len, rgba);
+	rc = ggiGetPalette(ctxt->plugin.stem, s, len, rgba);
 	if (rc != 0) goto err0;
 
 	for (i = 0; i < len; i++) {
-		rc = gcpRGBA2YCC(vis, &rgba[i], &cmap[i]);
+		rc = gcpRGBA2YCC(ctxt, &rgba[i], &cmap[i]);
 		LIB_ASSERT(rc == 0, "gcpRGBA2YCC() failed");
 	}	/* while */
 
@@ -537,10 +537,10 @@ err0:
 	free(rgba);
 
 	return rc;
-}	/* GGI_color_GetYCCPalette */
+}	/* GCP_color_GetYCCPalette */
 
 
-int GGI_color_SetYCCPalette(ggi_visual_t vis,int s,int len,gcp_YCCcolor *cmap)
+int GCP_color_SetYCCPalette(struct gcp_context *ctxt,int s,int len,gcp_YCCcolor *cmap)
 {
 	int rc = 0;
 	int i;
@@ -550,15 +550,15 @@ int GGI_color_SetYCCPalette(ggi_visual_t vis,int s,int len,gcp_YCCcolor *cmap)
 	if (!rgba) return GGI_ENOMEM;
 
 	for (i = 0; i < len; i++) {
-		rc = gcpYCC2RGBA(vis, &cmap[i], &rgba[i]);
+		rc = gcpYCC2RGBA(ctxt, &cmap[i], &rgba[i]);
 		LIB_ASSERT(rc == 0, "gcpYCC2RGBA() failed");
 	}	/* while */
 
 
-	rc = ggiSetPalette(vis, s, len, rgba);
+	rc = ggiSetPalette(ctxt->plugin.stem, s, len, rgba);
 
 	free(rgba);
 
 	return rc;
-}	/* GGI_color_SetYCCPalette */
+}	/* GCP_color_SetYCCPalette */
 

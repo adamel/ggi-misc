@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.19 2004/09/15 18:32:42 cegger Exp $
+/* $Id: color.h,v 1.4 2004/09/18 12:00:30 cegger Exp $
 ******************************************************************************
 
    Generic default library defines
@@ -37,57 +37,57 @@
  */
 
 /* RGBA */
-gcpfunc_MapRGBAColor		GGI_color_MapRGBAColor;
-gcpfunc_UnmapRGBAPixel		GGI_color_UnmapRGBAPixel;
+gcpfunc_MapRGBAColor		GCP_color_MapRGBAColor;
+gcpfunc_UnmapRGBAPixel		GCP_color_UnmapRGBAPixel;
 
-gcpfunc_PackRGBAColors		GGI_color_PackRGBAColors;
-gcpfunc_UnpackRGBAPixels	GGI_color_UnpackRGBAPixels;
-gcpfunc_GetRGBAPalette		GGI_color_GetRGBAPalette;
-gcpfunc_SetRGBAPalette		GGI_color_SetRGBAPalette;
+gcpfunc_PackRGBAColors		GCP_color_PackRGBAColors;
+gcpfunc_UnpackRGBAPixels	GCP_color_UnpackRGBAPixels;
+gcpfunc_GetRGBAPalette		GCP_color_GetRGBAPalette;
+gcpfunc_SetRGBAPalette		GCP_color_SetRGBAPalette;
 
 
 /* YUV */
-gcpfunc_MapYUVColor		GGI_color_MapYUVColor;
-gcpfunc_UnmapYUVPixel		GGI_color_UnmapYUVPixel;
+gcpfunc_MapYUVColor		GCP_color_MapYUVColor;
+gcpfunc_UnmapYUVPixel		GCP_color_UnmapYUVPixel;
 
-gcpfunc_PackYUVColors		GGI_color_PackYUVColors;
-gcpfunc_UnpackYUVPixels		GGI_color_UnpackYUVPixels;
+gcpfunc_PackYUVColors		GCP_color_PackYUVColors;
+gcpfunc_UnpackYUVPixels		GCP_color_UnpackYUVPixels;
 
-gcpfunc_GetYUVPalette		GGI_color_GetYUVPalette;
-gcpfunc_SetYUVPalette		GGI_color_SetYUVPalette;
+gcpfunc_GetYUVPalette		GCP_color_GetYUVPalette;
+gcpfunc_SetYUVPalette		GCP_color_SetYUVPalette;
 
 
 /* CMYK */
-gcpfunc_MapCMYKColor		GGI_color_MapCMYKColor;
-gcpfunc_UnmapCMYKPixel		GGI_color_UnmapCMYKPixel;
+gcpfunc_MapCMYKColor		GCP_color_MapCMYKColor;
+gcpfunc_UnmapCMYKPixel		GCP_color_UnmapCMYKPixel;
 
-gcpfunc_PackCMYKColors		GGI_color_PackCMYKColors;
-gcpfunc_UnpackCMYKPixels	GGI_color_UnpackCMYKPixels;
+gcpfunc_PackCMYKColors		GCP_color_PackCMYKColors;
+gcpfunc_UnpackCMYKPixels	GCP_color_UnpackCMYKPixels;
 
-gcpfunc_GetCMYKPalette		GGI_color_GetCMYKPalette;
-gcpfunc_SetCMYKPalette		GGI_color_SetCMYKPalette;
+gcpfunc_GetCMYKPalette		GCP_color_GetCMYKPalette;
+gcpfunc_SetCMYKPalette		GCP_color_SetCMYKPalette;
 
 
 /* HSV */
-gcpfunc_MapHSVColor		GGI_color_MapHSVColor;
-gcpfunc_UnmapHSVPixel		GGI_color_UnmapHSVPixel;
+gcpfunc_MapHSVColor		GCP_color_MapHSVColor;
+gcpfunc_UnmapHSVPixel		GCP_color_UnmapHSVPixel;
 
-gcpfunc_PackHSVColors		GGI_color_PackHSVColors;
-gcpfunc_UnpackHSVPixels		GGI_color_UnpackHSVPixels;
+gcpfunc_PackHSVColors		GCP_color_PackHSVColors;
+gcpfunc_UnpackHSVPixels		GCP_color_UnpackHSVPixels;
 
-gcpfunc_GetHSVPalette		GGI_color_GetHSVPalette;
-gcpfunc_SetHSVPalette		GGI_color_SetHSVPalette;
+gcpfunc_GetHSVPalette		GCP_color_GetHSVPalette;
+gcpfunc_SetHSVPalette		GCP_color_SetHSVPalette;
 
 
 /* Kodak PhotoCD */
-gcpfunc_MapYCCColor		GGI_color_MapYCCColor;
-gcpfunc_UnmapYCCPixel		GGI_color_UnmapYCCPixel;
+gcpfunc_MapYCCColor		GCP_color_MapYCCColor;
+gcpfunc_UnmapYCCPixel		GCP_color_UnmapYCCPixel;
 
-gcpfunc_PackYCCColors		GGI_color_PackYCCColors;
-gcpfunc_UnpackYCCPixels		GGI_color_UnpackYCCPixels;
+gcpfunc_PackYCCColors		GCP_color_PackYCCColors;
+gcpfunc_UnpackYCCPixels		GCP_color_UnpackYCCPixels;
 
-gcpfunc_GetYCCPalette		GGI_color_GetYCCPalette;
-gcpfunc_SetYCCPalette		GGI_color_SetYCCPalette;
+gcpfunc_GetYCCPalette		GCP_color_GetYCCPalette;
+gcpfunc_SetYCCPalette		GCP_color_SetYCCPalette;
 
 
 
@@ -96,43 +96,43 @@ gcpfunc_SetYCCPalette		GGI_color_SetYCCPalette;
  */
 
 /* RGBA */
-gcpfunc_GetRGBAGamma		GGI_color_GetRGBAGamma;
-gcpfunc_SetRGBAGamma		GGI_color_SetRGBAGamma;
+gcpfunc_GetRGBAGamma		GCP_color_GetRGBAGamma;
+gcpfunc_SetRGBAGamma		GCP_color_SetRGBAGamma;
 
-gcpfunc_GetRGBAGammaMap		GGI_color_GetRGBAGammaMap;
-gcpfunc_SetRGBAGammaMap		GGI_color_SetRGBAGammaMap;
+gcpfunc_GetRGBAGammaMap		GCP_color_GetRGBAGammaMap;
+gcpfunc_SetRGBAGammaMap		GCP_color_SetRGBAGammaMap;
 
 
 /* YUV */
-gcpfunc_GetYUVGamma		GGI_color_GetYUVGamma;
-gcpfunc_SetYUVGamma		GGI_color_SetYUVGamma;
+gcpfunc_GetYUVGamma		GCP_color_GetYUVGamma;
+gcpfunc_SetYUVGamma		GCP_color_SetYUVGamma;
 
-gcpfunc_GetYUVGammaMap		GGI_color_GetYUVGammaMap;
-gcpfunc_SetYUVGammaMap		GGI_color_SetYUVGammaMap;
+gcpfunc_GetYUVGammaMap		GCP_color_GetYUVGammaMap;
+gcpfunc_SetYUVGammaMap		GCP_color_SetYUVGammaMap;
 
 
 /* CMYK */
-gcpfunc_GetCMYKGamma		GGI_color_GetCMYKGamma;
-gcpfunc_SetCMYKGamma		GGI_color_SetCMYKGamma;
+gcpfunc_GetCMYKGamma		GCP_color_GetCMYKGamma;
+gcpfunc_SetCMYKGamma		GCP_color_SetCMYKGamma;
 
-gcpfunc_GetCMYKGammaMap		GGI_color_GetCMYKGammaMap;
-gcpfunc_SetCMYKGammaMap		GGI_color_SetCMYKGammaMap;
+gcpfunc_GetCMYKGammaMap		GCP_color_GetCMYKGammaMap;
+gcpfunc_SetCMYKGammaMap		GCP_color_SetCMYKGammaMap;
 
 
 /* HSV */
-gcpfunc_GetHSVGamma		GGI_color_GetHSVGamma;
-gcpfunc_SetHSVGamma		GGI_color_SetHSVGamma;
+gcpfunc_GetHSVGamma		GCP_color_GetHSVGamma;
+gcpfunc_SetHSVGamma		GCP_color_SetHSVGamma;
 
-gcpfunc_GetHSVGammaMap		GGI_color_GetHSVGammaMap;
-gcpfunc_SetHSVGammaMap		GGI_color_SetHSVGammaMap;
+gcpfunc_GetHSVGammaMap		GCP_color_GetHSVGammaMap;
+gcpfunc_SetHSVGammaMap		GCP_color_SetHSVGammaMap;
 
 
 /* Kodak PhotoCD */
-gcpfunc_GetYCCGamma		GGI_color_GetYCCGamma;
-gcpfunc_SetYCCGamma		GGI_color_SetYCCGamma;
+gcpfunc_GetYCCGamma		GCP_color_GetYCCGamma;
+gcpfunc_SetYCCGamma		GCP_color_SetYCCGamma;
 
-gcpfunc_GetYCCGammaMap		GGI_color_GetYCCGammaMap;
-gcpfunc_SetYCCGammaMap		GGI_color_SetYCCGammaMap;
+gcpfunc_GetYCCGammaMap		GCP_color_GetYCCGammaMap;
+gcpfunc_SetYCCGammaMap		GCP_color_SetYCCGammaMap;
 
 
 
@@ -141,20 +141,20 @@ gcpfunc_SetYCCGammaMap		GGI_color_SetYCCGammaMap;
  */
 
 /* Color blending */
-gcpfunc_BlendColor		GGI_color_BlendColor;
+gcpfunc_BlendColor		GCP_color_BlendColor;
 
 
 /* Luminance manipulation
  */
 
-gcpfunc_GetLuminance		GGI_color_GetLuminance;
+gcpfunc_GetLuminance		GCP_color_GetLuminance;
 
 
 /* Lightness manipulation
  */
 
-gcpfunc_SetIntensity		GGI_color_SetIntensity;
-gcpfunc_GetIntensity		GGI_color_GetIntensity;
+gcpfunc_SetIntensity		GCP_color_SetIntensity;
+gcpfunc_GetIntensity		GCP_color_GetIntensity;
 
 
 

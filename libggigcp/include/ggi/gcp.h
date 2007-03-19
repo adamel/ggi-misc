@@ -1,4 +1,4 @@
-/* $Id: gcp.h,v 1.4 2004/09/18 12:00:32 cegger Exp $
+/* $Id: gcp.h,v 1.5 2005/07/30 16:31:59 cegger Exp $
 *****************************************************************************
    LIBGCP: extension API header file
 
@@ -34,6 +34,8 @@
 
 __BEGIN_DECLS
 
+GGIGCPAPIVAR struct gg_api *libggigcp;
+
 /* Get the master config dir
  */
 GGIGCPAPIFUNC const char *gcpGetConfDir(void);
@@ -43,8 +45,8 @@ GGIGCPAPIFUNC const char *gcpGetConfDir(void);
 GGIGCPAPIFUNC int gcpInit(void);
 GGIGCPAPIFUNC int gcpExit(void);
 
-GGIGCPAPIFUNC int gcpAttach(ggi_visual_t vis);
-GGIGCPAPIFUNC int gcpDetach(ggi_visual_t vis);
+GGIGCPAPIFUNC int gcpAttach(struct gg_stem *);
+GGIGCPAPIFUNC int gcpDetach(struct gg_stem *);
 
 
 
@@ -56,9 +58,9 @@ GGIGCPAPIFUNC int gcpDetach(ggi_visual_t vis);
 typedef ggi_pixel gcp_pixel;
 
 typedef ggi_color gcp_RGBAcolor;
-typedef struct { ggi_float y,u,v; } gcp_YUVcolor;
+typedef struct { double y,u,v; } gcp_YUVcolor;
 typedef struct { uint16_t c,m,y,k; } gcp_CMYKcolor;
-typedef struct { ggi_float h,s,v; } gcp_HSVcolor;
+typedef struct { double h,s,v; } gcp_HSVcolor;
 typedef struct { uint16_t y,c1,c2; } gcp_YCCcolor;
 
 
@@ -165,9 +167,9 @@ GGIGCPAPIFUNC int gcpSetColorfulPalette(ggi_visual_t vis);
 
 /* RGBA */
 GGIGCPAPIFUNC int gcpGetRGBAGamma(ggi_visual_t vis,
-		ggi_float *r,ggi_float *g,ggi_float *b);
+		double *r,double *g, double *b);
 GGIGCPAPIFUNC int gcpSetRGBAGamma(ggi_visual_t vis,
-		ggi_float r,ggi_float g,ggi_float b);
+		double r, double g, double b);
 
 GGIGCPAPIFUNC int gcpGetRGBAGammaMap(ggi_visual_t vis,
 		int s,int len,gcp_RGBAcolor *gammamap);
@@ -177,9 +179,9 @@ GGIGCPAPIFUNC int gcpSetRGBAGammaMap(ggi_visual_t vis,
 
 /* YUV */
 GGIGCPAPIFUNC int gcpGetYUVGamma(ggi_visual_t vis,
-		ggi_float *y,ggi_float *u,ggi_float *v);
+		double *y,double *u, double *v);
 GGIGCPAPIFUNC int gcpSetYUVGamma(ggi_visual_t vis,
-		ggi_float y,ggi_float u,ggi_float v);
+		double y, double u, double v);
 
 GGIGCPAPIFUNC int gcpGetYUVGammaMap(ggi_visual_t vis,
 		int s,int len,gcp_YUVcolor *gammamap);
@@ -189,9 +191,9 @@ GGIGCPAPIFUNC int gcpSetYUVGammaMap(ggi_visual_t vis,
 
 /* CMYK */
 GGIGCPAPIFUNC int gcpGetCMYKGamma(ggi_visual_t vis,
-		ggi_float *c,ggi_float *m,ggi_float *y,ggi_float *k);
+		double *c, double *m, double *y, double *k);
 GGIGCPAPIFUNC int gcpSetCMYKGamma(ggi_visual_t vis,
-		ggi_float c,ggi_float m,ggi_float y,ggi_float k);
+		double c, double m, double y, double k);
 
 GGIGCPAPIFUNC int gcpGetCMYKGammaMap(ggi_visual_t vis,
 		int s,int len,gcp_CMYKcolor *gammamap);
@@ -201,9 +203,9 @@ GGIGCPAPIFUNC int gcpSetCMYKGammaMap(ggi_visual_t vis,
 
 /* HSV */
 GGIGCPAPIFUNC int gcpGetHSVGamma(ggi_visual_t vis,
-		ggi_float *h,ggi_float *s,ggi_float *v);
+		double *h, double *s, double *v);
 GGIGCPAPIFUNC int gcpSetHSVGamma(ggi_visual_t vis,
-		ggi_float h,ggi_float s,ggi_float v);
+		double h, double s, double v);
 
 GGIGCPAPIFUNC int gcpGetHSVGammaMap(ggi_visual_t vis,
 		int s,int len,gcp_HSVcolor *gammamap);
@@ -213,9 +215,9 @@ GGIGCPAPIFUNC int gcpSetHSVGammaMap(ggi_visual_t vis,
 
 /* Kodak PhotoCD */
 GGIGCPAPIFUNC int gcpGetYCCGamma(ggi_visual_t vis,
-		ggi_float *y,ggi_float *c1,ggi_float *c2);
+		double *y, double *c1, double *c2);
 GGIGCPAPIFUNC int gcpSetYCCGamma(ggi_visual_t vis,
-		ggi_float y,ggi_float c1,ggi_float c2);
+		double y, double c1, double c2);
 
 GGIGCPAPIFUNC int gcpGetYCCGammaMap(ggi_visual_t vis,
 		int s,int len,gcp_YCCcolor *gammamap);
@@ -236,7 +238,7 @@ GGIGCPAPIFUNC gcp_pixel gcpBlendColor(ggi_visual_t vis,
 /* Luminance manipulation
  */
 
-GGIGCPAPIFUNC ggi_float gcpGetLuminance(ggi_visual_t vis,
+GGIGCPAPIFUNC double gcpGetLuminance(ggi_visual_t vis,
 		const gcp_pixel pix);
 
 

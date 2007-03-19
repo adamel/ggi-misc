@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.19 2004/09/15 18:32:42 cegger Exp $
+/* $Id: gcplight.c,v 1.3 2004/09/18 12:00:30 cegger Exp $
 ******************************************************************************
 
    Demo of the GCP extension.
@@ -23,6 +23,7 @@
 #include <unistd.h>
 #include <math.h>
 
+#include <ggi/gii.h>
 #include <ggi/ggi.h>
 #include <ggi/gcp.h>
 
@@ -32,11 +33,21 @@
 #define MID(x,y,z)	MAX((x), MIN((y), (z)))
 
 
+static int
+myKbhit(ggi_visual_t vis)
+{
+	struct timeval t={0,0};
+
+	return (giiEventPoll((gii_input)vis, emKeyPress | emKeyRepeat, &t)
+		!= emZero);
+}
+
+
 static void do_demo(ggi_visual_t vis)
 {
 	int x,y;
 	int dx,dy;
-	ggi_float dist, dir;
+	double dist, dir;
 
 
 	gcp_HSVcolor hsv_light;
@@ -161,7 +172,7 @@ static void do_demo(ggi_visual_t vis)
 
 		ggiFlush(vis);
 
-		if (ggiKbhit(vis)) break;
+		if (myKbhit(vis)) break;
 
 
 		x += 20;
@@ -202,20 +213,24 @@ static void do_demo(ggi_visual_t vis)
 int main(void)
 {
 	ggi_visual_t vis;
+	ggi_mode mode;
+	int rc;
 
-	/* Initialize LibGGI */
-	if (ggiInit() != 0) {
-		fprintf(stderr, "Unable to initialize LibGGI\n");
+	/* Initialize LibGG */
+	if (ggInit() != 0) {
+		fprintf(stderr, "Unable to initialize LibGG\n");
 		exit(1);
 	}
 	
-	/* Initialize LibGCP extension */
-	if (gcpInit() != 0) {
-		ggiPanic("Unable to initialize LibGCP extension\n");
+	vis = ggNewStem(libgii, libggi, libggigcp, NULL);
+	if (vis == NULL) {
+		fprintf(stderr, "Unable to initialize stem.\n");
+		exit(1);
 	}
 
 	/* Open the default visual */
-	if ((vis = ggiOpen(NULL)) == NULL) {
+	rc = ggiOpen(vis, NULL);
+	if (rc < 0) {
 		ggiPanic("Unable to open default visual\n");
 	}
 	
@@ -223,30 +238,22 @@ int main(void)
 	ggiSetFlags(vis, GGIFLAG_ASYNC);
 	
 	/* Set the default mode */
-	if (ggiSetSimpleMode(vis, GGI_AUTO, GGI_AUTO, GGI_AUTO, GT_AUTO) < 0) {
+	ggiCheckSimpleMode(vis, GGI_AUTO, GGI_AUTO, GGI_AUTO, GT_AUTO, &mode);
+	rc = ggiSetMode(vis, &mode);
+	if (rc < 0) {
 		ggiPanic("Unable to set default mode\n");
 	}
 	
-	/* Attach the GCP extension to the visual */
-	if (gcpAttach(vis) < 0) {
-		ggiPanic("Unable to attach EDEMO extension to visual\n");
-	}
-
-
 	do_demo(vis);
 
 	
-	/* Detach extension from visual */
-	gcpDetach(vis);
-
 	/* Close visual */
 	ggiClose(vis);
 
-	/* Deinitialize LibGCP extension */
-	gcpExit();
+	ggDelStem(vis);
 
 	/* Deinitialize LibGGI */
-	ggiExit();
+	ggExit();
 
 	return 0;
 }

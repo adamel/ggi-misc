@@ -1,4 +1,4 @@
-/* $Id: gcpblend.c,v 1.4 2004/09/18 12:00:30 cegger Exp $
+/* $Id: gcpblend.c,v 1.5 2005/07/30 16:31:58 cegger Exp $
 ******************************************************************************
 
    Demo of the GCP extension.
@@ -23,7 +23,29 @@
 #include <unistd.h>
 
 #include <ggi/ggi.h>
+#include <ggi/gii.h>
 #include <ggi/gcp.h>
+
+
+static int
+myKbhit(ggi_visual_t vis)
+{
+	struct timeval t={0,0};
+
+	return (giiEventPoll((gii_input)vis, emKeyPress | emKeyRepeat, &t)
+		!= emZero);
+}
+
+static int
+myGetc(ggi_visual_t vis)
+{
+	gii_event ev;
+
+	/* Block until we get a key. */
+	giiEventRead(vis, &ev, emKeyPress | emKeyRepeat);
+
+	return ev.key.sym;
+}
 
 
 static void do_demo(ggi_visual_t vis)
@@ -137,7 +159,7 @@ static void do_demo(ggi_visual_t vis)
 	ggiFlush(vis);
 
 	for (i = 0, j = 0; i < 200; i++) {
-		j = (int)((ggi_float)(i / 200.0f) * 65536);
+		j = (int)((double)(i / 200.0f) * 65536);
 		blend_pixel = gcpBlendColor(vis, &col1_pixel,
 					&col2_pixel, (uint16_t)(j));
 
@@ -149,7 +171,7 @@ static void do_demo(ggi_visual_t vis)
 		ggiDrawVLine(vis, i, 110, 100);
 
 		ggiFlush(vis);
-		if (ggiKbhit(vis)) break;
+		if (myKbhit(vis)) break;
 	}	/* for */
 
 
@@ -160,7 +182,7 @@ static void do_demo(ggi_visual_t vis)
 
 
 	for (i = 0, j = 0; i < 200; i++) {
-		j = (int)((ggi_float)(i / 200.0f) * 65536);
+		j = (int)((double)(i / 200.0f) * 65536);
 		blend_pixel = gcpBlendColor(vis, &col2_pixel,
 					&col3_pixel, (uint16_t)(j));
 
@@ -172,7 +194,7 @@ static void do_demo(ggi_visual_t vis)
 		ggiDrawVLine(vis, i, 210, 100);
 
 		ggiFlush(vis);
-		if (ggiKbhit(vis)) break;
+		if (myKbhit(vis)) break;
 	}	/* for */
 
 	ggiSetGCForeground(vis, col3_pixel);
@@ -182,7 +204,7 @@ static void do_demo(ggi_visual_t vis)
 
 
 	for (i = 0, j = 0; i < 200; i++) {
-		j = (int)((ggi_float)(i / 200.0f) * 65536);
+		j = (int)((double)(i / 200.0f) * 65536);
 		blend_pixel = gcpBlendColor(vis, &col3_pixel,
 					&col1_pixel, (uint16_t)(j));
 
@@ -194,32 +216,36 @@ static void do_demo(ggi_visual_t vis)
 		ggiDrawVLine(vis, i, 310, 100);
 
 		ggiFlush(vis);
-		if (ggiKbhit(vis)) break;
+		if (myKbhit(vis)) break;
 	}	/* for */
 
 
-	ggiGetc(vis);
+	myGetc(vis);
 }	/* do_demo */
 
 
 
-int main(void)
+int main(int argc, const char *argv[])
 {
 	ggi_visual_t vis;
+	ggi_mode mode;
+	int rc;
 
-	/* Initialize LibGGI */
-	if (ggiInit() != 0) {
-		fprintf(stderr, "Unable to initialize LibGGI\n");
+	/* Initialize LibGG */
+	if (ggInit() != 0) {
+		fprintf(stderr, "Unable to initialize LibGG\n");
+		exit(1);
+	}
+
+	vis = ggNewStem(libgii, libggi, libggigcp, NULL);
+	if (vis == NULL) {
+		fprintf(stderr, "Unable to initialize stem\n");
 		exit(1);
 	}
 	
-	/* Initialize LibGCP extension */
-	if (gcpInit() != 0) {
-		ggiPanic("Unable to initialize LibGCP extension\n");
-	}
-
 	/* Open the default visual */
-	if ((vis = ggiOpen(NULL)) == NULL) {
+	rc = ggiOpen(vis, NULL);
+	if (rc < 0) {
 		ggiPanic("Unable to open default visual\n");
 	}
 	
@@ -227,7 +253,9 @@ int main(void)
 	ggiSetFlags(vis, GGIFLAG_ASYNC);
 	
 	/* Set the default mode */
-	if (ggiSetSimpleMode(vis, GGI_AUTO, GGI_AUTO, GGI_AUTO, GT_AUTO) < 0) {
+	ggiCheckSimpleMode(vis, GGI_AUTO, GGI_AUTO, GGI_AUTO, GT_AUTO, &mode);
+	rc = ggiSetMode(vis, &mode);
+	if (rc < 0) {
 		ggiPanic("Unable to set default mode\n");
 	}
 	

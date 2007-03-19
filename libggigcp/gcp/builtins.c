@@ -1,4 +1,4 @@
-/* $Id: builtins.c,v 1.1 2005/09/14 09:29:51 cegger Exp $
+/* $Id: builtins.c,v 1.2 2007/03/10 12:32:40 soyt Exp $
    ******************************************************************************
 
    libggigcp builtin target bindings.
@@ -30,41 +30,44 @@
 
 #include "config.h"
 #include <ggi/gg.h> /* We use LibGG to manage config files */
+#include <ggi/internal/gcp.h>
 #include <ggi/internal/gcp_debug.h>
 
 
-typedef int (ggigcpfunc_dlinit)(int, void **);
-
 #ifdef BUILTIN_DEFAULT
-ggigcpfunc_dlinit GCPdl_color_gcp;
+extern struct gg_module GCP_color;
 #endif
 
 
-struct target {
-	const char *target;
-	ggigcpfunc_dlinit *func;
-};
-
-static struct target _targets[] = {
+static struct gg_module *modules[] = {
 
 #ifdef BUILTIN_DEFAULT
-	{ "GCPdl_color_gcp", &GCPdl_color_gcp },
+	&GCP_color,
 #endif
-	{ NULL, NULL }
+	NULL
 };
 
-
-
-static void * _builtins_get(void * _, const char *symbol)
+static int
+GCPdl(int item, void **itemptr)
 {
-	struct target *t;
+	struct gg_module ***modulesptr;
 
-	for (t = _targets; t->target != NULL; t++) {
-		if (!strcmp(t->target, symbol)) {
-			DPRINT_LIBS("builtin symbol found: '%s'\n", symbol);
-			return t->func;
-		}
+	switch (item) {
+	case GG_DLENTRY_MODULES:
+		modulesptr = (struct gg_module ***)itemptr;
+		*modulesptr = modules;
+		return GGI_OK;
+	default:
+		*itemptr = NULL;
 	}
+	return GGI_ENOTFOUND;
+}
+
+static void *
+_builtins_get(void * _, const char *symbol)
+{
+	if (!strcmp(symbol, "GCPdl"))
+		return (void *)GCPdl;
 	DPRINT_LIBS("builtin symbol '%s' not found\n", symbol);
 	return NULL;
 }
@@ -83,3 +86,10 @@ void _ggigcpExitBuiltins(void)
 {
 	ggDelScope(_builtins);
 }
+
+#ifndef HAVE_CONFFILE
+const char const *_ggigcpbuiltinconf[] = {
+#include "builtins.inc"
+	NULL
+};
+#endif /* HAVE_CONFFILE */

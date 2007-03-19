@@ -1,4 +1,4 @@
-/* $Id$
+/* $Id: init.c,v 1.11 2006/02/04 22:29:47 soyt Exp $
    ******************************************************************************
 
    LIBGCP: default color
@@ -30,195 +30,139 @@
 #include <ggi/internal/gcp.h>
 #include "color.h"
 
-
-static int GGIopen(ggi_visual *vis, struct ggi_dlhandle *dlh,
-		   const char *args, void *argptr, uint32_t *dlret)
-{
-	gcppriv *priv = LIBGGI_GCPEXT(vis);
-
-	DPRINT_CORE("GGIopen(%p, %p, %s, %p, %p) called for color sublib\n",
-	       vis, dlh, args ? args : "(NULL)", argptr, dlret);
-
-#if 0
-	COLOR_PRIV(vis) = malloc(sizeof(struct colorgcp_priv));
-	if (COLOR_PRIV(vis) == NULL) return GGI_ENOMEM;
-#endif
-
-
-	/* Color palette manipulation
+static struct gcp_context_ops gcp_color_ops = {
+	/* Color and palette manipulation
 	 */
 
 	/* RGBA */
-	priv->MapRGBAColor = GGI_color_MapRGBAColor;
-	priv->UnmapRGBAPixel = GGI_color_UnmapRGBAPixel;
+	GCP_color_MapRGBAColor,
+	GCP_color_UnmapRGBAPixel,
 
-	priv->PackRGBAColors = GGI_color_PackRGBAColors;
-	priv->UnpackRGBAPixels = GGI_color_UnpackRGBAPixels;
-	priv->GetRGBAPalette = GGI_color_GetRGBAPalette;
-	priv->SetRGBAPalette = GGI_color_SetRGBAPalette;
-
+	GCP_color_PackRGBAColors,
+	GCP_color_UnpackRGBAPixels,
+	GCP_color_GetRGBAPalette,
+	GCP_color_SetRGBAPalette,
 
 	/* YUV */
-	priv->MapYUVColor = GGI_color_MapYUVColor;
-	priv->UnmapYUVPixel = GGI_color_UnmapYUVPixel;
-
-	priv->PackYUVColors = GGI_color_PackYUVColors;
-	priv->UnpackYUVPixels = GGI_color_UnpackYUVPixels;
-
-	priv->GetYUVPalette = GGI_color_GetYUVPalette;
-	priv->SetYUVPalette = GGI_color_SetYUVPalette;
-
-
+	GCP_color_MapYUVColor,
+	GCP_color_UnmapYUVPixel,
+	GCP_color_PackYUVColors,
+	GCP_color_UnpackYUVPixels,
+	GCP_color_GetYUVPalette,
+	GCP_color_SetYUVPalette,
 
 	/* CMYK */
-	priv->MapCMYKColor = GGI_color_MapCMYKColor;
-	priv->UnmapCMYKPixel = GGI_color_UnmapCMYKPixel;
-
-	priv->PackCMYKColors = GGI_color_PackCMYKColors;
-	priv->UnpackCMYKPixels = GGI_color_UnpackCMYKPixels;
-
-	priv->GetCMYKPalette = GGI_color_GetCMYKPalette;
-	priv->SetCMYKPalette = GGI_color_SetCMYKPalette;
-
-
+	GCP_color_MapCMYKColor,
+	GCP_color_UnmapCMYKPixel,
+	GCP_color_PackCMYKColors,
+	GCP_color_UnpackCMYKPixels,
+	GCP_color_GetCMYKPalette,
+	GCP_color_SetCMYKPalette,
 
 	/* HSV */
-	priv->MapHSVColor = GGI_color_MapHSVColor;
-	priv->UnmapHSVPixel = GGI_color_UnmapHSVPixel;
-
-	priv->PackHSVColors = GGI_color_PackHSVColors;
-	priv->UnpackHSVPixels = GGI_color_UnpackHSVPixels;
-
-	priv->GetHSVPalette = GGI_color_GetHSVPalette;
-	priv->SetHSVPalette = GGI_color_SetHSVPalette;
-
-
+	GCP_color_MapHSVColor,
+	GCP_color_UnmapHSVPixel,
+	GCP_color_PackHSVColors,
+	GCP_color_UnpackHSVPixels,
+	GCP_color_GetHSVPalette,
+	GCP_color_SetHSVPalette,
 
 	/* Kodak PhotoCD */
-	priv->MapYCCColor = GGI_color_MapYCCColor;
-	priv->UnmapYCCPixel = GGI_color_UnmapYCCPixel;
+	GCP_color_MapYCCColor,
+	GCP_color_UnmapYCCPixel,
+	GCP_color_PackYCCColors,
+	GCP_color_UnpackYCCPixels,
+	GCP_color_GetYCCPalette,
+	GCP_color_SetYCCPalette,
 
-	priv->PackYCCColors = GGI_color_PackYCCColors;
-	priv->UnpackYCCPixels = GGI_color_UnpackYCCPixels;
-
-	priv->GetYCCPalette = GGI_color_GetYCCPalette;
-	priv->SetYCCPalette = GGI_color_SetYCCPalette;
-
-
-
-
-        /* Gamma map manipulation
-         */
+	/* Gamma map manipulation
+	 */
 
 	/* RGBA */
-	priv->GetRGBAGamma = GGI_color_GetRGBAGamma;
-	priv->SetRGBAGamma = GGI_color_SetRGBAGamma;
-
-	priv->GetRGBAGammaMap = GGI_color_GetRGBAGammaMap;
-	priv->SetRGBAGammaMap = GGI_color_SetRGBAGammaMap;
-
-
+	GCP_color_GetRGBAGamma,
+	GCP_color_SetRGBAGamma,
+	GCP_color_GetRGBAGammaMap,
+	GCP_color_SetRGBAGammaMap,
 
 	/* YUV */
-	priv->GetYUVGamma = GGI_color_GetYUVGamma;
-	priv->SetYUVGamma = GGI_color_SetYUVGamma;
-
-	priv->GetYUVGammaMap = GGI_color_GetYUVGammaMap;
-	priv->SetYUVGammaMap = GGI_color_SetYUVGammaMap;
-
-
+	GCP_color_GetYUVGamma,
+	GCP_color_SetYUVGamma,
+	GCP_color_GetYUVGammaMap,
+	GCP_color_SetYUVGammaMap,
 
 	/* CMYK */
-	priv->GetCMYKGamma = GGI_color_GetCMYKGamma;
-	priv->SetCMYKGamma = GGI_color_SetCMYKGamma;
-
-	priv->GetCMYKGammaMap = GGI_color_GetCMYKGammaMap;
-	priv->SetCMYKGammaMap = GGI_color_SetCMYKGammaMap;
-
-
+	GCP_color_GetCMYKGamma,
+	GCP_color_SetCMYKGamma,
+	GCP_color_GetCMYKGammaMap,
+	GCP_color_SetCMYKGammaMap,
 
 	/* HSV */
-	priv->GetHSVGamma = GGI_color_GetHSVGamma;
-	priv->SetHSVGamma = GGI_color_SetHSVGamma;
-
-	priv->GetHSVGammaMap = GGI_color_GetHSVGammaMap;
-	priv->SetHSVGammaMap = GGI_color_SetHSVGammaMap;
-
-
+	GCP_color_GetHSVGamma,
+	GCP_color_SetHSVGamma,
+	GCP_color_GetHSVGammaMap,
+	GCP_color_SetHSVGammaMap,
 
 	/* Kodak PhotoCD */
-	priv->GetYCCGamma = GGI_color_GetYCCGamma;
-	priv->SetYCCGamma = GGI_color_SetYCCGamma;
-
-	priv->GetYCCGammaMap = GGI_color_GetYCCGammaMap;
-	priv->SetYCCGammaMap = GGI_color_SetYCCGammaMap;
-
-
+	GCP_color_GetYCCGamma,
+	GCP_color_SetYCCGamma,
+	GCP_color_GetYCCGammaMap,
+	GCP_color_SetYCCGammaMap,
 
 	/* Blending manipulation
 	 */
 
 	/* Color blending */
-	priv->BlendColor = GGI_color_BlendColor;
-
+	GCP_color_BlendColor,
 
 	/* Luminance manipulation
 	 */
-	priv->GetLuminance = GGI_color_GetLuminance;
-
+	GCP_color_GetLuminance,
 
 	/* Lightness manipulation
 	 */
-	priv->SetIntensity = GGI_color_SetIntensity;
-	priv->GetIntensity = GGI_color_GetIntensity;
+	GCP_color_SetIntensity,
+	GCP_color_GetIntensity,
+};
 
 
-
-	*dlret = ( GGI_DL_EXTENSION | GGI_DL_OPCOLOR );
-	return 0;
-}	/* GGIopen */
-
-
-static int GGIclose(ggi_visual *vis, struct ggi_dlhandle *dlh)
+static int
+GCP_color_init(struct gcp_context *ctxt,
+		const char *target,
+		const char *args, void *argptr)
 {
-	DPRINT_CORE("GGIclose(%p, %p) called for color sublib\n",
-	       vis, dlh);
+	DPRINT_CORE("GCP_color_init(%p, %s, %s, %p) called for color sublib\n",
+	       ctxt, target, args ? args : "(NULL)", argptr);
 
-#if 0
-	free(COLOR_PRIV(vis));
-
-	COLOR_PRIV(vis) = NULL;
-#endif
+	ctxt->ops = &gcp_color_ops;
+	ctxt->flags = 0;
 
 	return 0;
-}	/* GGIclose */
+}
 
+struct gcp_module_context GCP_color = {
+	GG_MODULE_INIT("generic-color-gcp", 0, 1, GCP_MODULE_CONTEXT),
+	GCP_color_init,
+	NULL /* GCP_color_exit */
+};
+
+static struct gcp_module_context *_GCPdl_color[] = {
+	&GCP_color,
+	NULL
+};
 
 EXPORTFUNC
-int GCPdl_color_gcp(int func, void **funcptr);
-
-int GCPdl_color_gcp(int func, void **funcptr)
+int GCPdl_color(int item, void **itemptr);
+int GCPdl_color(int item, void **itemptr)
 {
-	ggifunc_open **openptr;
-	ggifunc_close **closeptr;
+	struct gcp_module_context ***modulesptr;
 
-	DPRINT_CORE("GGIdl_color called\n");
-
-	switch (func) {
-	case GGIFUNC_open:
-		openptr = (ggifunc_open **)funcptr;
-		*openptr = GGIopen;
-		return 0;
-	case GGIFUNC_exit:
-		*funcptr = NULL;
-		return 0;
-	case GGIFUNC_close:
-		closeptr = (ggifunc_close **)funcptr;
-		*closeptr = GGIclose;
-		return 0;
+	switch (item) {
+	case GG_DLENTRY_MODULES:
+		modulesptr = (struct gcp_module_context ***)itemptr;
+		*modulesptr = _GCPdl_color;
+		return GGI_OK;
 	default:
-		*funcptr = NULL;
-	}	/* switch */
-
+		*itemptr = NULL;
+	}
 	return GGI_ENOTFOUND;
-}	/* GCPdl_color */
+} 

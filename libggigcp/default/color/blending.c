@@ -1,4 +1,4 @@
-/* $Id: blending.c,v 1.7 2005/05/21 22:42:21 cegger Exp $
+/* $Id: blending.c,v 1.8 2005/07/30 16:31:58 cegger Exp $
 ******************************************************************************
 
    Generic color default library implementation
@@ -36,7 +36,7 @@
  */
 
 /* Color blending */
-gcp_pixel GGI_color_BlendColor(ggi_visual_t vis,
+gcp_pixel GCP_color_BlendColor(struct gcp_context *ctxt,
 			const gcp_pixel *pix1,
 			const gcp_pixel *pix2, uint16_t alpha)
 {
@@ -49,9 +49,9 @@ gcp_pixel GGI_color_BlendColor(ggi_visual_t vis,
 	gcp_pixel blended_pix;
 
 
-	rc = gcpUnmapRGBAPixel(vis, *pix1, &base_col);
+	rc = gcpUnmapRGBAPixel(ctxt->plugin.stem, *pix1, &base_col);
 	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel() failed");
-	rc = gcpUnmapRGBAPixel(vis, *pix2, &color_col);
+	rc = gcpUnmapRGBAPixel(ctxt->plugin.stem, *pix2, &color_col);
 	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel() failed");
 
 
@@ -105,7 +105,7 @@ gcp_pixel GGI_color_BlendColor(ggi_visual_t vis,
 	DPRINT_CORE("blended_col: (0x%X,0x%X,0x%X,0x%X)\n",
 		color_col.r, color_col.g, color_col.b, color_col.a);
 
-	blended_pix = gcpMapRGBAColor(vis, &color_col);
+	blended_pix = gcpMapRGBAColor(ctxt->plugin.stem, &color_col);
 	DPRINT_CORE("blended_pix: %i\n", blended_pix);
 
 

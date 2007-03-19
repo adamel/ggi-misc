@@ -9,8 +9,8 @@
 #generic-stubs-gcp		default/stubs_gcp.@DLLEXT@
 
 # Color library
-generic-color-gcp		default/color_gcp.@DLLEXT@
-generic-color-gcp		@libggigcp:GCPdl_color_gcp
+generic-color-gcp		default/color_gcp.@DLLEXT@:GCPdl_color
+generic-color-gcp		@libggigcp:GCPdl_color
 
 # Linear framebuffers
 # area reserved for future developments

@@ -1,4 +1,4 @@
-/* $Id: lightness.c,v 1.3 2004/12/13 15:18:01 cegger Exp $
+/* $Id: lightness.c,v 1.4 2005/05/21 22:42:22 cegger Exp $
 ******************************************************************************
 
    Generic color default library implementation
@@ -36,7 +36,7 @@
 /* Lightness manipulation
  */
 
-gcp_pixel GGI_color_SetIntensity(ggi_visual_t vis,
+gcp_pixel GCP_color_SetIntensity(struct gcp_context *ctxt,
 			const gcp_pixel *pix1, const gcp_pixel *light_color)
 {
 	int rc;
@@ -44,10 +44,10 @@ gcp_pixel GGI_color_SetIntensity(ggi_visual_t vis,
 	gcp_RGBAcolor light_col;
 	gcp_RGBAcolor dst_col;
 
-	rc = gcpUnmapRGBAPixel(vis, *pix1, &base_col);
-	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel(vis, pix1, base_col) failed");
-	rc = gcpUnmapRGBAPixel(vis, *light_color, &light_col);
-	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel(vis, light_color, light_col) failed");
+	rc = gcpUnmapRGBAPixel(ctxt->plugin.stem, *pix1, &base_col);
+	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel(ctxt->plugin.stem, pix1, base_col) failed");
+	rc = gcpUnmapRGBAPixel(ctxt->plugin.stem, *light_color, &light_col);
+	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel(ctxt->plugin.stem, light_color, light_col) failed");
 
 
 	dst_col.r = (base_col.r * light_col.r) / 0xFFFF;
@@ -55,11 +55,11 @@ gcp_pixel GGI_color_SetIntensity(ggi_visual_t vis,
 	dst_col.b = (base_col.b * light_col.b) / 0xFFFF;
 	dst_col.a = (base_col.a * light_col.a) / 0xFFFF;
 
-	return gcpMapRGBAColor(vis, &dst_col);
-}	/* GGI_color_SetIntensity */
+	return gcpMapRGBAColor(ctxt->plugin.stem, &dst_col);
+}	/* GCP_color_SetIntensity */
 
 
-gcp_pixel GGI_color_GetIntensity(ggi_visual_t vis,
+gcp_pixel GCP_color_GetIntensity(struct gcp_context *ctxt,
 			const gcp_pixel *pix1, const gcp_pixel *pix2)
 {
 	int rc;
@@ -67,10 +67,10 @@ gcp_pixel GGI_color_GetIntensity(ggi_visual_t vis,
 	gcp_RGBAcolor light_col;
 	gcp_RGBAcolor dst_col;
 
-	rc = gcpUnmapRGBAPixel(vis, *pix1, &base_col);
-	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel(vis, pix1, base_col) failed");
-	rc = gcpUnmapRGBAPixel(vis, *pix2, &dst_col);
-	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel(vis, pix2, dst_col) failed");
+	rc = gcpUnmapRGBAPixel(ctxt->plugin.stem, *pix1, &base_col);
+	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel(ctxt->plugin.stem, pix1, base_col) failed");
+	rc = gcpUnmapRGBAPixel(ctxt->plugin.stem, *pix2, &dst_col);
+	LIB_ASSERT(rc == 0, "gcpUnmapRGBAPixel(ctxt->plugin.stem, pix2, dst_col) failed");
 
 
 	light_col.r = abs(dst_col.r - base_col.r);
@@ -78,5 +78,5 @@ gcp_pixel GGI_color_GetIntensity(ggi_visual_t vis,
 	light_col.b = abs(dst_col.b - base_col.b);
 
 
-	return gcpMapRGBAColor(vis, &light_col);
-}	/* GGI_color_GetIntensity */
+	return gcpMapRGBAColor(ctxt->plugin.stem, &light_col);
+}	/* GCP_color_GetIntensity */

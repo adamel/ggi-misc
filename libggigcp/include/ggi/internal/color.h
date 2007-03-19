@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.19 2004/09/15 18:32:42 cegger Exp $
+/* $Id: color.h,v 1.4 2004/09/18 12:00:32 cegger Exp $
 *****************************************************************************
 
    LIBGCP: extension internals
@@ -34,19 +34,18 @@
 #include <ggi/internal/gcp.h>
 
 
-
 __BEGIN_DECLS
 
 
 /*  Converts from RGBA colorspace to YUV values.
  */
-GGIGCPAPIFUNC int gcpRGBA2YUV(ggi_visual_t vis,
+GGIGCPAPIFUNC int gcpRGBA2YUV(struct gcp_context *ctxt,
 		const gcp_RGBAcolor *rgba, gcp_YUVcolor *yuv);
 
 
 /*  Converts from YUV colorspace to RGBA values.
  */
-GGIGCPAPIFUNC int gcpYUV2RGBA(ggi_visual_t vis,
+GGIGCPAPIFUNC int gcpYUV2RGBA(struct gcp_context *ctxt,
 		const gcp_YUVcolor *yuv, gcp_RGBAcolor *rgba);
 
 
@@ -54,13 +53,13 @@ GGIGCPAPIFUNC int gcpYUV2RGBA(ggi_visual_t vis,
 
 /*  Converts from RGBA colorspace to CMYK values.
  */
-GGIGCPAPIFUNC int gcpRGBA2CMYK(ggi_visual_t vis,
+GGIGCPAPIFUNC int gcpRGBA2CMYK(struct gcp_context *ctxt,
 		const gcp_RGBAcolor *rgba, gcp_CMYKcolor *cmyk);
 
 
 /*  Converts from CMYK colorspace to RGBA values.
  */
-GGIGCPAPIFUNC int gcpCMYK2RGBA(ggi_visual_t vis,
+GGIGCPAPIFUNC int gcpCMYK2RGBA(struct gcp_context *ctxt,
 		const gcp_CMYKcolor *cmyk, gcp_RGBAcolor *rgba);
 
 
@@ -68,13 +67,13 @@ GGIGCPAPIFUNC int gcpCMYK2RGBA(ggi_visual_t vis,
 
 /*  Converts from HSV colorspace to RGBA values.
  */
-GGIGCPAPIFUNC int gcpHSV2RGBA(ggi_visual_t vis,
+GGIGCPAPIFUNC int gcpHSV2RGBA(struct gcp_context *ctxt,
 		const gcp_HSVcolor *hsv, gcp_RGBAcolor *rgba);
 
 
 /*  Converts an RGBA value into the HSV colorspace.
  */
-GGIGCPAPIFUNC int gcpRGBA2HSV(ggi_visual_t vis,
+GGIGCPAPIFUNC int gcpRGBA2HSV(struct gcp_context *ctxt,
 		const gcp_RGBAcolor *rgba, gcp_HSVcolor *hsv);
 
 
@@ -82,13 +81,13 @@ GGIGCPAPIFUNC int gcpRGBA2HSV(ggi_visual_t vis,
 
 /*  Converts from YCC (Kodak PhotoCD) colorspace to RGBA values.
  */
-GGIGCPAPIFUNC int gcpYCC2RGBA(ggi_visual_t vis,
+GGIGCPAPIFUNC int gcpYCC2RGBA(struct gcp_context *ctxt,
 		const gcp_YCCcolor *ycc, gcp_RGBAcolor *rgba);
 
 
 /*  Converts an RGBA value into the YCC (Kodak PhotoCD) colorspace.
  */
-GGIGCPAPIFUNC int gcpRGBA2YCC(ggi_visual_t vis,
+GGIGCPAPIFUNC int gcpRGBA2YCC(struct gcp_context *ctxt,
 		const gcp_RGBAcolor *rgba, gcp_YCCcolor *ycc);
 
 

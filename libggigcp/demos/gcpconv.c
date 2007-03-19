@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.19 2004/09/15 18:32:42 cegger Exp $
+/* $Id: gcpconv.c,v 1.4 2004/09/18 12:00:30 cegger Exp $
 ******************************************************************************
 
    Demo of the GCP extension.
@@ -22,6 +22,7 @@
 #include <stdlib.h>
 
 #include <ggi/ggi.h>
+#include <ggi/gii.h>
 #include <ggi/gcp.h>
 
 
@@ -89,54 +90,52 @@ static void do_demo(ggi_visual_t vis)
 
 
 
-int main(void)
+int main(int argc, const char *argv[])
 {
-	ggi_visual_t vis;
+	struct gg_stem *stem;
+	ggi_mode mode;
+	int rc;
 
-	/* Initialize LibGGI */
-	if (ggiInit() != 0) {
-		fprintf(stderr, "Unable to initialize LibGGI\n");
+	/* Initialize LibGG */
+	if (ggInit() != 0) {
+		fprintf(stderr, "Unable to initialize LibGG\n");
+		exit(1);
+	}
+
+	stem = ggNewStem(libgii, libggi, libggigcp, NULL);
+	if (!stem) {
+		fprintf(stderr, "%s: unable to create new stem.\n",
+			argv[0]);
 		exit(1);
 	}
 	
-	/* Initialize LibGCP extension */
-	if (gcpInit() != 0) {
-		ggiPanic("Unable to initialize LibGCP extension\n");
-	}
-
 	/* Open the default visual */
-	if ((vis = ggiOpen(NULL)) == NULL) {
+	rc = ggiOpen(stem, NULL);
+	if (stem == NULL) {
 		ggiPanic("Unable to open default visual\n");
 	}
 	
 	/* Turn on asynchronous mode (which should always be used) */
-	ggiSetFlags(vis, GGIFLAG_ASYNC);
+	ggiSetFlags(stem, GGIFLAG_ASYNC);
 	
 	/* Set the default mode */
-	if (ggiSetSimpleMode(vis, GGI_AUTO, GGI_AUTO, GGI_AUTO, GT_AUTO) < 0) {
+	ggiCheckSimpleMode(stem, GGI_AUTO, GGI_AUTO, GGI_AUTO, GT_AUTO, &mode);
+	rc = ggiSetMode(stem, &mode);
+	if (rc < 0) {
 		ggiPanic("Unable to set default mode\n");
 	}
 	
-	/* Attach the GCP extension to the visual */
-	if (gcpAttach(vis) < 0) {
-		ggiPanic("Unable to attach EDEMO extension to visual\n");
-	}
 
-
-	do_demo(vis);
+	do_demo(stem);
 
 	
-	/* Detach extension from visual */
-	gcpDetach(vis);
-
 	/* Close visual */
-	ggiClose(vis);
+	ggiClose(stem);
 
-	/* Deinitialize LibGCP extension */
-	gcpExit();
+	ggDelStem(stem);
 
 	/* Deinitialize LibGGI */
-	ggiExit();
+	ggExit();
 
 	return 0;
 }

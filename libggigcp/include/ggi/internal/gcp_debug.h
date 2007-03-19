@@ -1,4 +1,4 @@
-/* $Id: gcp_debug.h,v 1.10 2005/07/30 16:32:00 cegger Exp $
+/* $Id: gcp_debug.h,v 1.11 2005/09/14 09:13:33 cegger Exp $
 ******************************************************************************
 
    LibGGIGCP debugging macros
@@ -32,6 +32,8 @@
 #include <ggi/gcp-defs.h>
 #include <ggi/internal/debug_macros.h>
 
+#define _gcpDebug	(libggigcp->debug)
+
 #define DEBUG_ISSYNC   (_gcpDebug&DEBUG_SYNC)
 
 #define DEBUG_CORE     (1<<1)	/*   2 */
@@ -43,8 +45,6 @@
 #define DEBUG_EVENTS   (1<<7)	/* 128 */
 
 __BEGIN_DECLS
-
-GGIGCPAPIVAR uint32_t   _gcpDebug;
 
 static inline void DPRINT(const char *form,...)        { DPRINTIF(_gcpDebug,DEBUG_ALL);    }
 static inline void DPRINT_CORE(const char *form,...)   { DPRINTIF(_gcpDebug,DEBUG_CORE);   }
