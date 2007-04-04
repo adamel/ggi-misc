@@ -306,8 +306,8 @@ code on failure.
 
 
 
-Set or get flags affectiong operation on a visual
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Set or get flags affecting operation of a visual
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. manpage:: 3 ggiWmhSetFlags ggiWmhGetFlags ggiWmhAddFlags ggiWmhRemoveFlags
 
@@ -378,6 +378,13 @@ Flags
   Visuals that support both turn this flag off during initialization
   but allow the user to turn it on and off.
 
+`GGIWMHFLAG_GRAB_HOTKEYS`
+  When turned on, the target will try to grab any hotkeys otherwise
+  affecting the system, e.g. Alt-Tab to switch application. Hotkeys
+  that are grabbed are passed on to the application.
+  When turned off, hotkeys are not passed on to the application, they
+  are instead handled by the system.
+  It may not be possible for a target to grab all hotkeys.
 
 
 See Also
