@@ -1,4 +1,4 @@
-/* $Id: flags.c,v 1.3 2007/03/04 18:43:54 cegger Exp $
+/* $Id: flags.c,v 1.4 2007/03/12 21:22:29 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -35,6 +35,7 @@ int WMH_quartz_setflags(struct wmh_window *wmh, uint32_t flags)
 
 	/* Unknown & unsupported flags don't take */
 	wmh->flags &= GGIWMHFLAG_WITHDECORATION;
+	wmh->flags &= GGIWMHFLAG_GRAB_HOTKEYS;
 
 	return 0;
 }
