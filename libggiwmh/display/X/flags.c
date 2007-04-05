@@ -1,4 +1,4 @@
-/* $Id: flags.c,v 1.3 2007/03/04 18:43:54 cegger Exp $
+/* $Id: flags.c,v 1.4 2007/03/12 11:32:34 soyt Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -31,13 +31,54 @@
 
 int WMH_x_setflags(struct wmh_window *win, uint32_t flags)
 {
+	ggi_x_priv *priv;
+	int flagdiff;
+	int rc;
+
+	flagdiff=win->flags^flags;
+	flagdiff&=GGIWMHFLAG_GRAB_HOTKEYS;
+	priv = GGIX_PRIV(win->vis);
+	
+	if (!priv->parentwin) return GGI_ENODEVICE;	
+	
+	rc=0;
+
+	if (flagdiff&GGIWMHFLAG_GRAB_HOTKEYS) {
+		/* ok, the GRAB HOTKEYS state has been changed. */
+		if (flags&GGIWMHFLAG_GRAB_HOTKEYS) {
+			/* new state is to be "grab". */
+			ggLock(priv->xliblock);
+			rc=XGrabKeyboard(priv->disp,priv->parentwin,
+				True,GrabModeAsync,GrabModeAsync,CurrentTime);
+			if (rc) {
+/* FIXME - use debug output	fprintf(stderr,"RC is %d.\n",rc); */
+				rc=GGI_EBUSY;
+			} else {
+				win->flags|=GGIWMHFLAG_GRAB_HOTKEYS;
+				rc=0;
+			}
+			ggUnlock(priv->xliblock);
+		} else {
+			/* New State is "ungrab" */
+			ggLock(priv->xliblock);
+			rc=XUngrabKeyboard(priv->disp,CurrentTime);
+			if (rc!=0&&rc!=AlreadyGrabbed) {
+/* FIXME - use debug output	fprintf(stderr,"RC is %d.\n",rc); */
+				rc=GGI_ENOTALLOC;
+			} else {
+				win->flags&=~GGIWMHFLAG_GRAB_HOTKEYS;
+				rc=0;
+			}
+			ggUnlock(priv->xliblock);
+		}
+	}
+
 	win->flags = flags;
 
 	/* Unknown & unsupported flags don't take */
 #if 0
 	win->flags &= GGIWMHFLAG_WITHDECORATION;
 #endif
-	win->flags &= 0x0;
 	
 	return 0;
 }
