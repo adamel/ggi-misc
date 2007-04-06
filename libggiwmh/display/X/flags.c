@@ -1,4 +1,4 @@
-/* $Id: flags.c,v 1.4 2007/03/12 11:32:34 soyt Exp $
+/* $Id: flags.c,v 1.5 2007/04/05 14:51:56 ggibecka Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -27,6 +27,7 @@
 
 #include "config.h"
 #include "xwmh.h"
+#include <ggi/internal/wmh_debug.h>
 
 
 int WMH_x_setflags(struct wmh_window *win, uint32_t flags)
@@ -51,7 +52,7 @@ int WMH_x_setflags(struct wmh_window *win, uint32_t flags)
 			rc=XGrabKeyboard(priv->disp,priv->parentwin,
 				True,GrabModeAsync,GrabModeAsync,CurrentTime);
 			if (rc) {
-/* FIXME - use debug output	fprintf(stderr,"RC is %d.\n",rc); */
+				DPRINT("RC is %d.\n",rc);
 				rc=GGI_EBUSY;
 			} else {
 				win->flags|=GGIWMHFLAG_GRAB_HOTKEYS;
@@ -63,7 +64,7 @@ int WMH_x_setflags(struct wmh_window *win, uint32_t flags)
 			ggLock(priv->xliblock);
 			rc=XUngrabKeyboard(priv->disp,CurrentTime);
 			if (rc!=0&&rc!=AlreadyGrabbed) {
-/* FIXME - use debug output	fprintf(stderr,"RC is %d.\n",rc); */
+				DPRINT("RC is %d.\n",rc);
 				rc=GGI_ENOTALLOC;
 			} else {
 				win->flags&=~GGIWMHFLAG_GRAB_HOTKEYS;
