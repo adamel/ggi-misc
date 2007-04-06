@@ -1,4 +1,4 @@
-/* $Id: listener.c,v 1.1 2007/02/23 23:04:33 cegger Exp $
+/* $Id: listener.c,v 1.2 2007/03/12 21:22:29 cegger Exp $
 ******************************************************************************
 
    LibGGI - listener for display-quartz
@@ -35,13 +35,13 @@ int _WMH_quartz_listener(void *arg, uint32_t flag, void *data)
 	struct ggi_visual *vis = arg;
 #endif
 
-	if (flag & GII_CMDCODE_RESIZE) {
+	if ((flag & GII_CMDCODE_RESIZE) == GII_CMDCODE_RESIZE) {
 		struct gii_cmddata_resize *resize;
 
 		resize = (struct gii_cmddata_resize *)data;
 	}
 
-	if (flag & GII_CMDCODE_QZWINCLOSE) {
+	if ((flag & GII_CMDCODE_QZWINCLOSE) == GII_CMDCODE_QZWINCLOSE) {
 		/* unregister when window closes */
 		return 1;
 	}
