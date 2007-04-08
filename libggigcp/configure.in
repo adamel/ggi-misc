@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.50 2007/03/19 16:56:50 cegger Exp $
+dnl $Id: configure.in,v 1.51 2007/03/19 17:48:07 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
@@ -70,7 +70,7 @@ AC_ARG_ENABLE(conffile,
 [  --disable-conffile      build with builtin configuration only],
 use_conffile=$enableval
 if test "$use_conffile" = "no"; then
-  ggi_conffile=
+  gcp_conffile=
 fi
 )
 
