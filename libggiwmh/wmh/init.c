@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.43 2007/03/12 21:08:30 soyt Exp $
+/* $Id: init.c,v 1.44 2007/03/13 21:31:31 soyt Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -500,10 +500,12 @@ ggiwmh_init(struct gg_api *api)
 		CONF_FORMAT, confdir, WMHCONFFILE);
 
 	err = ggLoadConfig(conffile, &api->config);
-	if (err != GGI_OK)
+	free(conffile);
+	if (err != GGI_OK) {
 		fprintf(stderr,"LibGGIWMH: couldn't open %s.\n",
 			conffile);
-	free(conffile);
+		goto err0;
+	}
 #else /* HAVE_CONFFILE */
 	do {
 		char arrayconf[40];
