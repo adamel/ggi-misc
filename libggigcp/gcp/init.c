@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.21 2007/03/19 16:56:51 cegger Exp $
+/* $Id: init.c,v 1.22 2007/03/19 17:28:27 cegger Exp $
    ******************************************************************************
 
    LIBGCP: extension initialization.
@@ -574,10 +574,12 @@ ggigcp_init(struct gg_api *api)
 		CONF_FORMAT, confdir, GCPCONFFILE);
 
 	err = ggLoadConfig(conffile, &api->config);
-	if (err != GGI_OK)
+	free(conffile);
+	if (err != GGI_OK) {
 		fprintf(stderr,"LibGCP: couldn't open %s\n",
 			conffile);
-	free(conffile);
+		goto err0;
+	}
 #else /* HAVE_CONFFILE */
 	do {
 		char arrayconf[40];
