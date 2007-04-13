@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.18 2007/03/04 11:01:32 cegger Exp $
+/* $Id: wmhtest.c,v 1.19 2007/03/30 13:04:06 pekberg Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -27,6 +27,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "config.h"
 #include <ggi/gg.h>
@@ -95,6 +96,28 @@ again:
 				if (req->request == GGI_REQSW_MODE) {
 					reqev = ev;
 					reqswitch = 1;
+				}
+			}
+			break;
+		case evSublibInfo:
+			fprintf(stderr, "Got SublibInfo Event\n");
+			if (ev.sublibinfo.api_id==libggiwmh->id) {
+				fprintf(stderr, "Got SublibInfo WMH Event\n");
+				switch (ev.sublibinfo.code) {
+				case GII_SLI_CODE_WMH_CLOSEREQUEST:
+					fprintf(stderr, "Got SublibInfo WMH CLOSEREQUEST Event\n");
+					break;
+				case GII_SLI_CODE_WMH_FOCUS:
+					{
+						struct gii_sli_data_focus focusdata;
+						/* copying is safer in case of alignment issues */
+						memcpy(&focusdata,ev.sublibinfo.data,sizeof(focusdata));
+						fprintf(stderr, "Got SublibInfo WMH FOCUS %s Event\n",focusdata.has_focus ? "In" : "Out");
+					}
+					break;
+				default:
+					fprintf(stderr, "Got SublibInfo WMH unknown Event\n");
+					break;
 				}
 			}
 			break;
@@ -259,7 +282,9 @@ int main(int argc, const char *argv[])
 	if (ggi_waitevent(vis)) goto cleanup;
 	ggUSleep(1000000);
 
-	ggiWmhSetTitle(vis,"You may now manually resize between 300 and 600 pixels !");
+	/* Try to catch close requests */
+	ggiWmhAddFlags(vis, GGIWMHFLAG_CATCH_CLOSE);
+	ggiWmhSetTitle(vis, "You may now manually resize between 300 and 600 pixels !");
 	small_window = 1;
 	ggiWmhAllowResize(vis,300,300,600,600,10,10);
 	ggiWmhResize(vis,300,300);

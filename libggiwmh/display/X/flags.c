@@ -1,4 +1,4 @@
-/* $Id: flags.c,v 1.5 2007/04/05 14:51:56 ggibecka Exp $
+/* $Id: flags.c,v 1.6 2007/04/06 14:47:53 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -37,13 +37,20 @@ int WMH_x_setflags(struct wmh_window *win, uint32_t flags)
 	int rc;
 
 	flagdiff=win->flags^flags;
-	flagdiff&=GGIWMHFLAG_GRAB_HOTKEYS;
+	flagdiff&=GGIWMHFLAG_GRAB_HOTKEYS|GGIWMHFLAG_CATCH_CLOSE;
 	priv = GGIX_PRIV(win->vis);
 	
 	if (!priv->parentwin) return GGI_ENODEVICE;	
 	
 	rc=0;
 
+	if (flagdiff&GGIWMHFLAG_CATCH_CLOSE) {
+		struct gii_xwin_cmddata_exitonclose gixceoc;
+		gixceoc.exitonclose=1;
+		if (flags&GGIWMHFLAG_CATCH_CLOSE) gixceoc.exitonclose=0;
+		ggControl(priv->inp->channel, 
+			GII_CMDCODE_EXITONCLOSE , &gixceoc );
+	}
 	if (flagdiff&GGIWMHFLAG_GRAB_HOTKEYS) {
 		/* ok, the GRAB HOTKEYS state has been changed. */
 		if (flags&GGIWMHFLAG_GRAB_HOTKEYS) {

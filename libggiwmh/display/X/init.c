@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.22 2007/03/12 22:52:41 cegger Exp $
+/* $Id: init.c,v 1.23 2007/03/13 21:31:30 soyt Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -27,6 +27,8 @@
 
 #include "config.h"
 #include "xwmh.h"
+#include <string.h>
+#include <ggi/gii-module.h>
 
 static struct wmh_window_ops wmh_x_ops = {
 	WMH_x_move,
@@ -43,6 +45,40 @@ static struct wmh_window_ops wmh_x_ops = {
 	WMH_x_setflags,
 };
 
+static int WMH_x_listener(void *arg, uint32_t flag, void *data)
+{
+	ggi_x_priv *xpriv=arg;
+
+	switch(flag) {
+	case GII_CMDCODE_CLOSE:
+		{
+			gii_event giiev;
+
+			giiev.any.size = sizeof(gii_sublibinfo_nodata_event);
+			giiev.any.type = evSublibInfo;
+			giiev.sublibinfo.api_id = libggiwmh->id;
+			giiev.sublibinfo.code   = GII_SLI_CODE_WMH_CLOSEREQUEST;
+			ggControl(xpriv->inp->channel,GII_CMDCODE_INJECT_EVENT,&giiev);
+		}
+		break;
+	case GII_CMDCODE_FOCUS:
+		{
+			gii_event giiev;
+			struct gii_sli_data_focus focusdata;
+			struct gii_xwin_cmddata_focus *inboundfocusdata=data;
+
+			focusdata.has_focus=inboundfocusdata->has_focus;
+			giiev.any.size = sizeof(gii_sublibinfo_nodata_event)+sizeof(focusdata);
+			giiev.any.type = evSublibInfo;
+			giiev.sublibinfo.api_id = libggiwmh->id;
+			giiev.sublibinfo.code   = GII_SLI_CODE_WMH_FOCUS;
+			memcpy(giiev.sublibinfo.data,&focusdata,sizeof(focusdata));
+			ggControl(xpriv->inp->channel,GII_CMDCODE_INJECT_EVENT,&giiev);
+		}
+		break;
+	}
+	return 0;
+}
 
 static int
 WMH_x_init(struct wmh_window *win,
@@ -61,6 +97,8 @@ WMH_x_init(struct wmh_window *win,
 	}
 
 	win->ops = &wmh_x_ops;
+
+	ggObserve(xpriv->inp->channel, WMH_x_listener, xpriv);
 	
 #if 0
 	Atom wm_delete = XInternAtom( xpriv->disp, "WM_DELETE_WINDOW", 1 );

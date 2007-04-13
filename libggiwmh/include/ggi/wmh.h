@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.12 2007/03/11 23:16:06 soyt Exp $
+/* $Id: wmh.h,v 1.13 2007/04/04 21:31:10 pekberg Exp $
 ******************************************************************************
 
    LibGGI WMH extension API header file
@@ -84,8 +84,9 @@ GGIWMHAPIFUNC int ggiWmhSetIconTitle (ggi_visual_t vis, const char *title);
 
 
 /* flags */
-#define GGIWMHFLAG_WITHDECORATION	0x1
-#define GGIWMHFLAG_GRAB_HOTKEYS		0x2
+#define GGIWMHFLAG_WITHDECORATION	0x01
+#define GGIWMHFLAG_GRAB_HOTKEYS		0x02
+#define GGIWMHFLAG_CATCH_CLOSE		0x04
 
 GGIWMHAPIFUNC int ggiWmhSetFlags(ggi_visual_t vis, uint32_t flags);
 GGIWMHAPIFUNC uint32_t ggiWmhGetFlags(ggi_visual_t vis);
@@ -99,6 +100,24 @@ GGIWMHAPIFUNC uint32_t ggiWmhGetFlags(ggi_visual_t vis);
 /* desktop */
 GGIWMHAPIFUNC int ggiWmhGetDesktopSize(ggi_visual_t vis, int *x, int *y);
 #endif
+
+/* These get sent as gii_sublibinfo_event, if the appropriate events
+ * occur in the visual or input.
+ */
+
+#define GII_SLI_CODE_WMH_CLOSEREQUEST	0x00001
+/* The window manager has requested to close the application.
+   No associated data. */
+
+#define GII_SLI_CODE_WMH_FOCUS		0x00002
+/* The window manager has notified us that the window of the application
+   was granted focus (has_focus=1) or it was withdrawn (has_focus=0).
+   Note, that even while we do not have focus, there may be input - e.g.
+   from IPC, Drag&Drop, etc. . */
+struct gii_sli_data_focus {
+	int has_focus;
+};
+
 
 __END_DECLS
 
