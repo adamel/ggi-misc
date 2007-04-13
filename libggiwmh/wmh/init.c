@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.44 2007/03/13 21:31:31 soyt Exp $
+/* $Id: init.c,v 1.45 2007/04/09 13:47:34 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -41,10 +41,6 @@
 /*
   
 TODO
-
-- Refine the observation mechanisms.
-
-- Reconsider the ggiAttach part. I think we do not need this here.
 
 - There is currently no reason for ggPlugModule(libggwmh, ...) to be
   called outside of wmh internals.  Do we want to enforce this with a
@@ -147,63 +143,22 @@ static struct wmh_window_ops wmh_noop = {
 	(wmhfunc_setflags *) dummyfunc,
 };
 
-/*
- * XXX this will need to be reworked.
- */
-#if 0
-static int changed(struct ggi_visual *vis, int whatchanged)
-{
-	struct gg_stem *stem;
-	struct wmh_window *win;
-	struct gg_plugin *self;
-	
-	DPRINT("changed(%p, %i) called for wmh extension\n", vis, whatchanged);
 
-	stem = vis->instance.stem;
-	win = WMH_WINDOW(stem);
-	LIB_ASSERT(win->vis == vis, "visual mismatch");
-	
-	switch(whatchanged) {
-	case GGI_CHG_APILIST: {
-		int i;
-		char api[GGI_MAX_APILEN], args[GGI_MAX_APILEN];
-
-		DPRINT("changed() APILIST \n");
-
-		if (win->plugin.module) {
-			/* we already have an implementation */
-			ggClosePlugin(&win->plugin);
-		}
-
-		for(i=0; ggiGetAPI(vis->instance.stem, i, api, args)==0; i++) {
-			ggstrlcat(api,"-wmh", sizeof(api));
-			DPRINT_LIBS("Trying #%d: %s(%s)\n", i, api, args);
-
-			self = ggPlugModule(libggiwmh, stem, api, args, NULL);
-			if(self) {
-				LIB_ASSERT(self == &win->plugin,
-					   "plugin mismatch");
-				break;
-			}
-		}
-	}
-	break;
-	}	/* switch */
-
-	return 0;
-}	/* changed */
-#endif
-
-static int reopen(struct wmh_window *win) {
+static int
+_wmh_reconfigure(struct wmh_window *win) {
 	int i;
 	char api[GGI_MAX_APILEN], args[GGI_MAX_APILEN];
 	struct gg_stem *stem;
 	struct gg_plugin *self;
 
-	stem = win->plugin.stem;
+	DPRINT_CORE("_wmh_reconfigure win=%p\n", win);
 	
+	stem = win->plugin.stem;
+
 	if (win->plugin.module) {
 		/* we already have an implementation */
+		DPRINT("Closing current implementation: %s\n",
+		       win->plugin.module->name);
 		ggClosePlugin(&win->plugin);
 	}
 	
@@ -214,31 +169,30 @@ static int reopen(struct wmh_window *win) {
 		self = ggPlugModule(libggiwmh, stem, api, args, NULL);
 		if(self) {
 			LIB_ASSERT(self == &win->plugin, "plugin mismatch");
-			break;
+			return GGI_OK;
 		}
 	}
-	/* couldn't find a working implementation */
+	
+	DPRINT_CORE("! _wmh_reconfigure win=%p FAILED!\n", win);
 	return GGI_ENOFUNC;
 }
 
-static void
-_wmh_attach_finalize(struct gg_stem *stem)
+static int
+_wmh_setup_for_ggi_visual(struct wmh_window *win, struct ggi_visual *vis)
 {
-	struct wmh_window *win = WMH_WINDOW(stem);
-	
-	DPRINT_CORE("attach_finalize %p\n", stem);
-	
-	win->vis = GGI_VISUAL(stem);
-	
-	reopen(win);
+	DPRINT_CORE("_wmh_setup_for_ggi_visual win=%p vis=%p\n", win, vis);
+	LIB_ASSERT(win != NULL, "NULL window\n");
+	LIB_ASSERT(vis != NULL, "NULL visual\n");
+	LIB_ASSERT(win->vis == NULL, "WMHWindow already bound to a visual\n");
+	win->vis = vis;
+	return GGI_OK;
 }
 
 static int
 ggiwmh_attach(struct gg_api *api, struct gg_stem *stem)
 {
-	struct ggi_visual *vis;
+	struct gg_api *_api;
 	struct wmh_window *win;
-	int rc;
 	
 	WMH_PRIV(stem) = win = calloc(1, sizeof(*win));
 	if (!win)
@@ -254,10 +208,10 @@ ggiwmh_attach(struct gg_api *api, struct gg_stem *stem)
 	win->ops = &wmh_noop;
 	
 	/*
-	 * XXX is it necessary?  do we really want to depend on ggi
-	 * now?  We could just observe and react to ggi
-	 * addition/deletion.
+	 * I think libggiwmh should not attach ggi itself, but it
+	 * should just react on ggi attachement and mode changes.
 	 */
+#if 0
 	rc = ggiAttach(stem);
 	if (rc < 0) {
 		ggDelChannel(win->plugin.channel);
@@ -265,39 +219,42 @@ ggiwmh_attach(struct gg_api *api, struct gg_stem *stem)
 		free(win);
 		return rc;
 	}
+#endif
 	
-	vis = GGI_VISUAL(stem);
-	
-	if (!vis)
-		/* defer until visual is opened */
-		return 0;
-	
-	_wmh_attach_finalize(stem);
+	_api = ggGetAPIByName("ggi");
+	if(_api != NULL &&
+	   STEM_HAS_API(stem, _api) &&
+	   GGI_VISUAL(stem) != NULL) {
+		/*
+		 * Libggi is already attached when libggiwmh was attached.
+		 * If the visual is already opened, we must (re)open the
+		 * wmh implementation.
+		 */
+		DPRINT("GGI already attached and opened\n");
+		/* XXX what if that fails? do we report it? */
+		_wmh_setup_for_ggi_visual(win, GGI_VISUAL(stem));
+		_wmh_reconfigure(win);
+	}
 	
 	return 0;
 }
 
 
 static void
-_wmh_detach_prepare(struct gg_stem *stem)
+_wmh_tear_down_ggi_visual(struct wmh_window *win, struct ggi_visual *vis)
 {
-	struct ggi_visual *vis;
-	struct wmh_window *win;
 	
-	DPRINT_CORE("_wmh_detach_prepare %p\n", stem);
-
-	vis = GGI_VISUAL(stem);
-	win = WMH_WINDOW(stem);
-
-	if (!vis)
-		return;
+	DPRINT_CORE("_wmh_tear_down_ggi_visual win=%p vis=%p\n", win, vis);
 	
-	if (!win)
-		return;
+	LIB_ASSERT(win != NULL, "NULL window\n");
+	LIB_ASSERT(vis != NULL, "NULL visual\n");
 
-	if (win->plugin.module) {
+	LIB_ASSERT(win->vis == vis, "wrong visual\n");
+	
+	if (win->plugin.module)
 		ggClosePlugin(&win->plugin);
-	}
+
+	win->vis = NULL;
 }
 
 
@@ -309,78 +266,102 @@ ggiwmh_detach(struct gg_api *api, struct gg_stem *stem)
 	DPRINT_CORE("_ggiwmhDetach(%p, %p)\n", api, stem);
 	
 	win = WMH_WINDOW(stem);
-	_wmh_detach_prepare(stem);
 	
+	if(win->vis)
+		_wmh_tear_down_ggi_visual(win, win->vis);
+			
 	free(win);
 	
 	WMH_PRIV(stem) = NULL;
-	ggiDetach(stem);
 }
 
 
 static int
-observe_visuals(void *arg, uint32_t flag, void *data)
+_wmh_observe_visual(void *arg, uint32_t msg, void *data)
 {
-	struct gg_message_api_stem *msg;
+	struct wmh_window *win;
 	struct ggi_visual *vis;
 	
-	switch (flag) {
+	win = arg;
+	
+	switch (msg) {
+
+	case GGI_OBSERVE_VISUAL_OPENED:
+		DPRINT("_wmh_observe_visual: visual opened\n");
+		vis = data;
+		_wmh_setup_for_ggi_visual(win, vis);
+		break;
+		
+	case GGI_OBSERVE_VISUAL_CLOSED:
+		DPRINT("_wmh_observe_visual: visual closed %p\n", data);
+		vis = data;
+		_wmh_tear_down_ggi_visual(win, vis);
+		break;
+
+	case GGI_OBSERVE_VISUAL_APILIST:
+		DPRINT("_wmh_observe_visual: visual apilist change\n");
+		vis = data;
+		_wmh_reconfigure(WMH_WINDOW(vis->instance.stem));
+		break;
+	}
+	return 0;
+}
+
+
+static int
+_wmh_observe_libggi(void *arg, uint32_t msg, void *data)
+{
+	struct gg_message_api_stem *apistem;
+	struct ggi_visual *vis;
+
+	switch (msg) {
 	case GG_MESSAGE_API_ATTACH:
-		msg = data;
+		apistem = data;
 		/*
-		 * msg->api is necessarily libggi, since the observer
+		 * apistem->api is necessarily libggi, since the observer
 		 * was registered on libggi->channel
 		 */
-		DPRINT("API \"%s\" attached to stem %p\n",
-		       msg->api->name,
-		       msg->stem);
-		if (STEM_HAS_API(msg->stem, libggiwmh)) {
-			_wmh_attach_finalize(msg->stem);
+		DPRINT("_wmh_observe_libggi: \"%s\" attached to stem %p\n",
+		       apistem->api->name,
+		       apistem->stem);
+		if (STEM_HAS_API(apistem->stem, libggiwmh)) {
+			_wmh_setup_for_ggi_visual(WMH_WINDOW(apistem->stem),
+						  GGI_VISUAL(apistem->stem));
 		}
 		break;
 		
 	case GG_MESSAGE_API_DETACH:
-		msg = data;
-		DPRINT("API \"%s\" detached from stem %p\n",
-		       msg->api->name,
-		       msg->stem);
-		if (STEM_HAS_API(msg->stem, libggiwmh)) {
-			_wmh_detach_prepare(msg->stem);
+		apistem = data;
+		DPRINT("_wmh_observe_libggi: \"%s\" detached from stem %p\n",
+		       apistem->api->name,
+		       apistem->stem);
+		if (STEM_HAS_API(apistem->stem, libggiwmh)) {
+			_wmh_tear_down_ggi_visual(WMH_WINDOW(apistem->stem),
+						  GGI_VISUAL(apistem->stem));
 		}
 		break;
 		
 	case GG_MESSAGE_API_EXIT:
 		/* We don't care because we must have been detached already */
 		break;
-		
-		/*
-		 * Should these messages really be posted to this channel ?
-		 * XXX clarify thi sin libggi.
-		 */
-		
+
 	case GGI_OBSERVE_VISUAL_OPENED:
-		DPRINT("visual opened\n");
-		vis = data;
-		if (STEM_HAS_API(vis->instance.stem, libggiwmh)) {
-			_wmh_attach_finalize(vis->instance.stem);
-		}
-		break;
 	case GGI_OBSERVE_VISUAL_CLOSED:
-		DPRINT("visual closed\n");
-		vis = data;
-		if (STEM_HAS_API(vis->instance.stem, libggiwmh)) {
-			_wmh_detach_prepare(vis->instance.stem);
-		}
-		break;
 	case GGI_OBSERVE_VISUAL_APILIST:
-		DPRINT("visual apilist change\n");
+		/*
+		 * XXX Should these messages really be posted to this
+		 * channel?  I think not; clarify this in libggi. For
+		 * now, we do as if the observer was installed on the
+		 * ggi attachement.
+		 */
 		vis = data;
-		if (STEM_HAS_API(vis->instance.stem, libggiwmh)) {
-			reopen(WMH_WINDOW(vis->instance.stem));
-		}
+		if (STEM_HAS_API(vis->instance.stem, libggiwmh))
+			_wmh_observe_visual(WMH_WINDOW(vis->instance.stem),
+					    msg,
+					    vis);
 		break;
 	}
-	
+
 	return 0;
 }
 
@@ -521,7 +502,7 @@ ggiwmh_init(struct gg_api *api)
 #endif /* HAVE_CONFFILE */
 
 	ggiInit();
-	observer = ggObserve(libggi->channel, observe_visuals, NULL);
+	observer = ggObserve(libggi->channel, _wmh_observe_libggi, NULL);
 
 	_ggiwmhInitBuiltins();
 
