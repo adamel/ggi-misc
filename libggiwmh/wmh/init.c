@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.45 2007/04/09 13:47:34 cegger Exp $
+/* $Id: init.c,v 1.46 2007/04/13 20:37:30 soyt Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -300,8 +300,7 @@ _wmh_observe_visual(void *arg, uint32_t msg, void *data)
 
 	case GGI_OBSERVE_VISUAL_APILIST:
 		DPRINT("_wmh_observe_visual: visual apilist change\n");
-		vis = data;
-		_wmh_reconfigure(WMH_WINDOW(vis->instance.stem));
+		_wmh_reconfigure(win);
 		break;
 	}
 	return 0;
