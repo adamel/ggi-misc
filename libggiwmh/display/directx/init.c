@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.12 2007/03/13 19:17:59 pekberg Exp $
+/* $Id: init.c,v 1.13 2007/03/13 21:31:30 soyt Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -47,6 +47,31 @@ static struct wmh_window_ops wmh_directx_ops = {
 };
 
 static int
+WMH_directx_ggi_observer(void *arg, uint32_t msg, void *data)
+{
+	directx_priv *priv = arg;
+
+	switch (msg) {
+	case GGI_CMDCODE_CLOSE:
+		{
+			gii_event ev;
+
+			if (!priv->inp)
+				break;
+
+			ev.any.size = sizeof(gii_sublibinfo_nodata_event);
+			ev.any.type = evSublibInfo;
+			ev.sublibinfo.api_id = libggiwmh->id;
+			ev.sublibinfo.code = GII_SLI_CODE_WMH_CLOSEREQUEST;
+			ggControl(priv->inp->channel,
+				GII_CMDCODE_INJECT_EVENT, &ev);
+		}
+		break;
+	}
+	return 0;
+}
+
+static int
 WMH_directx_init(struct wmh_window *win,
 	const char *tgt, const char *args, void *argptr)
 {
@@ -57,9 +82,14 @@ WMH_directx_init(struct wmh_window *win,
 
 	win->ops = &wmh_directx_ops;
 
+	win->priv = NULL;
+
 	/* Cannot use WMH on a window which is in the root window. */
 	if (priv->hParent == GetDesktopWindow())
 	    return GGI_ENOMATCH;
+
+	win->priv = ggObserve(win->vis->instance.channel,
+		WMH_directx_ggi_observer, priv);
 
 	/* window coords don't include window deco by default */
 	win->flags = 0x0;
@@ -67,11 +97,19 @@ WMH_directx_init(struct wmh_window *win,
 	return 0;
 }
 
+static int
+WMH_directx_exit(struct wmh_window *win)
+{
+	if (win->priv)
+		ggDelObserver(win->priv);
+
+	return 0;
+}
 
 struct wmh_module_window WMH_directx = {
 	GG_MODULE_INIT("display-directx-wmh", 0, 1, WMH_MODULE_WINDOW),
 	WMH_directx_init,
-	NULL	
+	WMH_directx_exit	
 };
 
 static struct wmh_module_window *_WMHdl_directx[] = {

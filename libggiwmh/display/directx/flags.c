@@ -1,4 +1,4 @@
-/* $Id: flags.c,v 1.5 2007/03/13 19:17:59 pekberg Exp $
+/* $Id: flags.c,v 1.6 2007/04/04 21:45:39 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -33,20 +33,25 @@
 int
 GGIwmh_directx_setflags(struct wmh_window *win, uint32_t flags)
 {
-	int hotkeys = 0;
-
-	if ((win->flags ^ flags) == GGIWMHFLAG_GRAB_HOTKEYS)
-		hotkeys = 1;
+	uint32_t change = win->flags ^ flags;
 
 	win->flags = flags;
 
 	/* don't take unknown & unsupported flags */
-	win->flags &= (GGIWMHFLAG_WITHDECORATION | GGIWMHFLAG_GRAB_HOTKEYS);
+	win->flags &= GGIWMHFLAG_WITHDECORATION | GGIWMHFLAG_GRAB_HOTKEYS
+		| GGIWMHFLAG_CATCH_CLOSE;
 
-	if (hotkeys) {
+	if (change & GGIWMHFLAG_GRAB_HOTKEYS) {
 		uint32_t grab_hotkeys = win->flags & GGIWMHFLAG_GRAB_HOTKEYS;
 		ggControl(win->vis->instance.channel,
 			GGI_DIRECTX_GRAB_HOTKEYS, &grab_hotkeys);
+	}
+
+	if (change & GGIWMHFLAG_CATCH_CLOSE) {
+		struct ggi_directx_cmddata_exitonclose eoc;
+		eoc.exitonclose = !(win->flags & GGIWMHFLAG_CATCH_CLOSE);
+		ggControl(win->vis->instance.channel,
+			GGI_DIRECTX_EXITONCLOSE, &eoc);
 	}
 
 	return 0;
