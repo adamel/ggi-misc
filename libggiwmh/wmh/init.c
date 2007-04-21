@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.46 2007/04/13 20:37:30 soyt Exp $
+/* $Id: init.c,v 1.47 2007/04/13 20:42:31 soyt Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -290,6 +290,7 @@ _wmh_observe_visual(void *arg, uint32_t msg, void *data)
 		DPRINT("_wmh_observe_visual: visual opened\n");
 		vis = data;
 		_wmh_setup_for_ggi_visual(win, vis);
+		_wmh_reconfigure(win);
 		break;
 		
 	case GGI_OBSERVE_VISUAL_CLOSED:
@@ -326,6 +327,7 @@ _wmh_observe_libggi(void *arg, uint32_t msg, void *data)
 		if (STEM_HAS_API(apistem->stem, libggiwmh)) {
 			_wmh_setup_for_ggi_visual(WMH_WINDOW(apistem->stem),
 						  GGI_VISUAL(apistem->stem));
+			_wmh_reconfigure(WMH_WINDOW(apistem->stem));
 		}
 		break;
 		
