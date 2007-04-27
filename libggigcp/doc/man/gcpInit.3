@@ -1,4 +1,4 @@
-.TH "gcpInit" 3 "2005-07-30" "libggigcp-current" GGI
+.TH "gcpInit" 3 "2007-04-27" "libggigcp-current" GGI
 .SH NAME
 \fBgcpInit\fR, \fBgcpExit\fR, \fBgcpAttach\fR, \fBgcpDetach\fR : Initialize and uninitialize LibGGIGCP
 .SH SYNOPSIS
@@ -32,7 +32,7 @@ providing the named visual with the LibGGIGCP API.
 \fBgcpExit\fR will free all resources associated with an instance of
 LibGGIGCP.
 .SH RETURN VALUE
-\fBgcpInit\fR returns \fB0\fR for OK, otherwise an \f(CWggi-error(3)\fR code.
+\fBgcpInit\fR returns \fB0\fR for OK, otherwise an \f(CWgg-error(3)\fR code.
 
 \fBgcpExit\fR returns:
 .TP
@@ -48,7 +48,7 @@ used in properly nested pairs, e.g. the first \fBgcpExit\fR after two
 
 .TP
 \fB<0\fR
-\f(CWggi-error(3)\fR, especially if more \fBgcpExit\fR calls have been done than
+\f(CWgg-error(3)\fR, especially if more \fBgcpExit\fR calls have been done than
 \fBgcpInit\fR calls.
 
 .PP
@@ -60,7 +60,7 @@ the number LibGGIGCP has been attached to this visual, whereas
 
 .TP
 \fB<0\fR
-indicates an \f(CWggi-error(3)\fR.
+indicates an \f(CWgg-error(3)\fR.
 
 .PP
 \fBgcpDetach\fR returns:
@@ -77,7 +77,7 @@ used in properly nested pairs, e.g. the first \fBgcpDetach\fR after two
 
 .TP
 \fB<0\fR
-\f(CWggi-error(3)\fR, especially if more \fBgcpDetach\fR calls have been done than
+\f(CWgg-error(3)\fR, especially if more \fBgcpDetach\fR calls have been done than
 \fBgcpAttach\fR calls.
 
 .PP

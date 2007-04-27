@@ -1,4 +1,4 @@
-.TH "gcpSetRGBAPalette" 3 "2005-07-30" "libggigcp-current" GGI
+.TH "gcpSetRGBAPalette" 3 "2007-04-27" "libggigcp-current" GGI
 .SH NAME
 \fBgcpSetRGBAPalette\fR, \fBgcpGetRGBAPalette\fR, \fBgcpSetYUVPalette\fR, \fBgcpGetYUVPalette\fR, \fBgcpSetCMYKPalette\fR, \fBgcpGetCMYKPalette\fR, \fBgcpSetHSVPalette\fR, \fBgcpGetHSVPalette\fR, \fBgcpSetYCCPalette\fR, \fBgcpGetYCCPalette\fR : Manipulate the palette of a visual
 .SH SYNOPSIS
@@ -48,9 +48,9 @@ and should be used if possible.
 \fIcmap\fR.
 .SH RETURN VALUE
 \fBgcpSet*Palette\fR returns the number of the first entry changed.
-\fB<0\fR indicate \f(CWggi-error(3)\fR.
+\fB<0\fR indicate \f(CWgg-error(3)\fR.
 
-\fBgcpGet*Palette\fR returns \fB0\fR for OK, otherwise an \f(CWggi-error(3)\fR
+\fBgcpGet*Palette\fR returns \fB0\fR for OK, otherwise an \f(CWgg-error(3)\fR
 code. When called with len=0 this function will not automatically
 succeed, but the return code will indicate whether there is a
 readable CLUT.
