@@ -48,7 +48,7 @@ LibGGIWmh.
 Return value
 ------------
 
-`ggiWmhInit` returns `0` for OK, otherwise an :man:`ggi-error(3)` code.
+`ggiWmhInit` returns `0` for OK, otherwise an :man:`gg-error(3)` code.
 
 
 `ggiWmhExit` returns:
@@ -63,7 +63,7 @@ Return value
     `ggiWmhInit`'s will return `1`.
 
 `<0`
-    :man:`ggi-error(3)`, especially if more `ggiWmhExit` calls have been done than
+    :man:`gg-error(3)`, especially if more `ggiWmhExit` calls have been done than
     `ggiWmhInit` calls.
 
 
@@ -74,7 +74,7 @@ Return value
     0 means the first time.
 
 `<0`
-    indicates an :man:`ggi-error(3)`.
+    indicates an :man:`gg-error(3)`.
 
 
 `ggiWmhDetach` returns:
@@ -89,7 +89,7 @@ Return value
     `ggiWmhInit`s will return `1`.
 
 `<0`
-    :man:`ggi-error(3)`, especially if more `ggiWmhDetach` calls have been
+    :man:`gg-error(3)`, especially if more `ggiWmhDetach` calls have been
     done than `ggiWmhAttach` calls.
 
 
@@ -168,7 +168,7 @@ percentage of the screen height.
 Return values
 -------------
 
-All six return `0` for success and an :man:`ggi-error(3)` code on failure.
+All six return `0` for success and an :man:`gg-error(3)` code on failure.
 
 
 See Also
@@ -204,7 +204,7 @@ Description
 Return value
 ------------
 
-`ggiWmhSetTitle` returns `0` for success, otherwise an :man:`ggi-error(3)`
+`ggiWmhSetTitle` returns `0` for success, otherwise an :man:`gg-error(3)`
 code on failure.
 
 
@@ -254,7 +254,7 @@ level up or down.
 Return value
 ------------
 
-`ggiWmhZOrder` returns `0` for success, otherwise an :man:`ggi-error(3)`
+`ggiWmhZOrder` returns `0` for success, otherwise an :man:`gg-error(3)`
 code on failure.
 
 
@@ -301,7 +301,7 @@ icon.
 Return value
 ------------
 
-All three functions return `0` for success, otherwise an :man:`ggi-error(3)`
+All three functions return `0` for success, otherwise an :man:`gg-error(3)`
 code on failure.
 
 
@@ -350,7 +350,7 @@ Return Value
 ------------
 
 `ggiWmhSetFlags`, `ggiAddFlags` and `ggiRemoveFlags` return `0` on
-success, a :man:`ggi-error(3)` code on failure. This will only
+success, a :man:`gg-error(3)` code on failure. This will only
 happen if the failure of a target to support the addition or
 removal of a flag will cause the target to behave in a way that
 the application is not expecting. As of this writing there are no
