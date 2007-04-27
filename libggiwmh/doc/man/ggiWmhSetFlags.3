@@ -1,4 +1,4 @@
-.TH "ggiWmhSetFlags" 3 "2007-04-05" "libggiwmh-current" GGI
+.TH "ggiWmhSetFlags" 3 "2007-04-27" "libggiwmh-current" GGI
 .SH NAME
 \fBggiWmhSetFlags\fR, \fBggiWmhGetFlags\fR, \fBggiWmhAddFlags\fR, \fBggiWmhRemoveFlags\fR : Set or get flags affecting operation of a visual
 .SH SYNOPSIS
@@ -31,7 +31,7 @@ Thus, it is possible to tell by reading back the flags whether or not
 each of the flags is supported by the given visual.
 .SH RETURN VALUE
 \fBggiWmhSetFlags\fR, \fBggiAddFlags(3)\fR and \fBggiRemoveFlags(3)\fR return \fB0\fR on
-success, a \f(CWggi-error(3)\fR code on failure. This will only
+success, a \f(CWgg-error(3)\fR code on failure. This will only
 happen if the failure of a target to support the addition or
 removal of a flag will cause the target to behave in a way that
 the application is not expecting. As of this writing there are no
