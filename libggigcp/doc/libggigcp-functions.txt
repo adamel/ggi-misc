@@ -48,7 +48,7 @@ LibGGIGCP.
 Return value
 ------------
 
-`gcpInit` returns `0` for OK, otherwise an :man:`ggi-error(3)` code.
+`gcpInit` returns `0` for OK, otherwise an :man:`gg-error(3)` code.
 
 
 `gcpExit` returns:
@@ -63,7 +63,7 @@ Return value
     `gcpInit`'s will return `1`.
 
 `<0`
-    :man:`ggi-error(3)`, especially if more `gcpExit` calls have been done than
+    :man:`gg-error(3)`, especially if more `gcpExit` calls have been done than
     `gcpInit` calls.
 
 `gcpAttach` returns:
@@ -73,7 +73,7 @@ Return value
     0 means the first time.
 
 `<0`
-    indicates an :man:`ggi-error(3)`.
+    indicates an :man:`gg-error(3)`.
 
 
 `gcpDetach` returns:
@@ -88,7 +88,7 @@ Return value
     `gcpInit`'s will return `1`.
 
 `<0`
-    :man:`ggi-error(3)`, especially if more `gcpDetach` calls have been done than
+    :man:`gg-error(3)`, especially if more `gcpDetach` calls have been done than
     `gcpAttach` calls.
 
 
@@ -172,7 +172,7 @@ Return value
 
 `gcpMap*Color` returns a :man:`gcp_pixel(3)`.
 
-`gcp*PackColors` returns `0` for OK, otherwise an :man:`ggi-error(3)` code.
+`gcp*PackColors` returns `0` for OK, otherwise an :man:`gg-error(3)` code.
 
 
 See Also
@@ -246,7 +246,7 @@ Return value
 ------------
 
 `gcpUnmap*Pixel` and `gcpUnpack*Pixels` return `0`
-for OK, otherwise an :man:`ggi-error(3)` code.
+for OK, otherwise an :man:`gg-error(3)` code.
 
 
 See Also
@@ -325,10 +325,10 @@ Return value
 ------------
 
 `gcpSet*Palette` returns the number of the first entry changed.
-`<0` indicate :man:`ggi-error(3)`.
+`<0` indicate :man:`gg-error(3)`.
 
 
-`gcpGet*Palette` returns `0` for OK, otherwise an :man:`ggi-error(3)`
+`gcpGet*Palette` returns `0` for OK, otherwise an :man:`gg-error(3)`
 code. When called with len=0 this function will not automatically
 succeed, but the return code will indicate whether there is a
 readable CLUT.
@@ -376,7 +376,7 @@ Return value
 ------------
 
 `gcpSetColorfulPalette` returns the number of the first entry changed.
-`<0` indicate :man:`ggi-error(3)`.
+`<0` indicate :man:`gg-error(3)`.
 
 
 See Also
@@ -473,7 +473,7 @@ undefined on read.
 Return value
 ------------
 
-All functions returns 0 for success, otherwise an :man:`ggi-error(3)` code.
+All functions returns 0 for success, otherwise an :man:`gg-error(3)` code.
 
 
 
