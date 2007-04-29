@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.25 2007/04/13 22:17:15 cegger Exp $
+/* $Id: init.c,v 1.26 2007/04/29 00:19:47 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -29,6 +29,7 @@
 #include "xwmh.h"
 #include <string.h>
 #include <ggi/gii-module.h>
+#include <ggi/internal/wmh_debug.h>
 
 static struct wmh_window_ops wmh_x_ops = {
 	WMH_x_move,
@@ -83,6 +84,25 @@ static int WMH_x_listener(void *arg, uint32_t flag, void *data)
 	return 0;
 }
 
+
+static int
+WMH_x_exit(struct wmh_window *win)
+{
+	struct ggiwmh_x_priv *priv = win->priv;
+
+	DPRINT_LIBS("GGIclose(%p) called\n", win);
+
+	if (priv != NULL) {
+		DPRINT("unregister listener %p\n", priv->observ);
+		ggDelObserver(priv->observ);
+		free(priv);
+		win->priv = NULL;
+	}
+
+	return GGI_OK;
+}
+
+
 static int
 WMH_x_init(struct wmh_window *win,
 	   const char *tgt,
@@ -91,6 +111,7 @@ WMH_x_init(struct wmh_window *win,
 {
 	
 	ggi_x_priv *xpriv = GGIX_PRIV(win->vis);
+	struct ggiwmh_x_priv *ggiwmh_xpriv = NULL;
 
 	/* Cannot use WMH on an X window which is in the root window. */
 	if (xpriv->parentwin == 
@@ -101,7 +122,18 @@ WMH_x_init(struct wmh_window *win,
 
 	win->ops = &wmh_x_ops;
 
-	ggObserve(xpriv->inp->channel, WMH_x_listener, xpriv);
+	LIB_ASSERT(win->priv == NULL, "GGIopen() called the second time?\n");
+
+	ggiwmh_xpriv = calloc(1, sizeof(struct ggiwmh_x_priv));
+	if (ggiwmh_xpriv == NULL) {
+		return GGI_ENOMEM;
+	}
+	win->priv = ggiwmh_xpriv;
+
+	if (xpriv->inp != NULL) {
+		ggiwmh_xpriv->observ = ggObserve(xpriv->inp->channel,
+			WMH_x_listener, xpriv);
+	}
 	
 #if 0
 	Atom wm_delete = XInternAtom( xpriv->disp, "WM_DELETE_WINDOW", 1 );
@@ -109,7 +141,7 @@ WMH_x_init(struct wmh_window *win,
 #endif
 	
 	/* window coords don't include window deco */
-	win->flags = 0;
+	win->flags = 0x0;
 	
 	return 0;
 }
@@ -117,7 +149,7 @@ WMH_x_init(struct wmh_window *win,
 struct wmh_module_window WMH_x = {
 	GG_MODULE_INIT("display-x-wmh", 0, 1, WMH_MODULE_WINDOW),
 	WMH_x_init,
-	NULL /* exit */
+	WMH_x_exit
 };
 
 static struct wmh_module_window *_WMHdl_x[] = {

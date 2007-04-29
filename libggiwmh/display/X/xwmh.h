@@ -1,4 +1,4 @@
-/* $Id: xwmh.h,v 1.7 2007/03/12 11:32:34 soyt Exp $
+/* $Id: xwmh.h,v 1.8 2007/04/29 00:19:47 cegger Exp $
 ******************************************************************************
 
    WMH extension - X target header
@@ -46,5 +46,8 @@ wmhfunc_seticontitle	WMH_x_seticontitle;
 wmhfunc_allowresize	WMH_x_allowresize;
 wmhfunc_setflags	WMH_x_setflags;
 
+struct ggiwmh_x_priv {
+	struct gg_observer *observ;
+};
 
 #endif /* _GGI_DISPLAY_XWMH_H */
