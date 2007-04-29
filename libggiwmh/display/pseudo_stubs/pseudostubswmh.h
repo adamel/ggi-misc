@@ -1,7 +1,7 @@
-/* $Id: pseudostubswmh.h,v 1.3 2007/03/11 23:29:58 cegger Exp $
+/* $Id: pseudostubswmh.h,v 1.4 2007/03/12 12:57:39 cegger Exp $
 ******************************************************************************
 
-   WMH extension - pseudo_stubs sublib header
+   WMH extension - pseudo_stubs target header
 
    Copyright (C) 1999 Marcus Sundberg	[marcus@ggi-project.org]
    Copyright (C) 2004 Peter Ekberg	[peda@lysator.liu.se]

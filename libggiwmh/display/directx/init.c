@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.13 2007/03/13 21:31:30 soyt Exp $
+/* $Id: init.c,v 1.14 2007/04/16 12:57:19 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -59,10 +59,10 @@ WMH_directx_ggi_observer(void *arg, uint32_t msg, void *data)
 			if (!priv->inp)
 				break;
 
-			ev.any.size = sizeof(gii_sublibinfo_nodata_event);
-			ev.any.type = evSublibInfo;
-			ev.sublibinfo.api_id = libggiwmh->id;
-			ev.sublibinfo.code = GII_SLI_CODE_WMH_CLOSEREQUEST;
+			ev.any.size = sizeof(gii_fromapi_nodata_event);
+			ev.any.type = evFromAPI;
+			ev.fromapi.api_id = libggiwmh->id;
+			ev.fromapi.code = GII_SLI_CODE_WMH_CLOSEREQUEST;
 			ggControl(priv->inp->channel,
 				GII_CMDCODE_INJECT_EVENT, &ev);
 		}

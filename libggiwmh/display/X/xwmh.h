@@ -1,7 +1,7 @@
-/* $Id: xwmh.h,v 1.6 2007/03/11 23:29:58 cegger Exp $
+/* $Id: xwmh.h,v 1.7 2007/03/12 11:32:34 soyt Exp $
 ******************************************************************************
 
-   WMH extension - X sublib header
+   WMH extension - X target header
 
    Copyright (C) 1999 Marcus Sundberg	[marcus@ggi-project.org]
 

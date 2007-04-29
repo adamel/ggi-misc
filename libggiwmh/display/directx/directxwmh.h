@@ -1,7 +1,7 @@
-/* $Id: directxwmh.h,v 1.2 2005/09/26 13:53:28 cegger Exp $
+/* $Id: directxwmh.h,v 1.3 2007/03/11 23:29:58 cegger Exp $
 ******************************************************************************
 
-   WMH extension - directx sublib header
+   WMH extension - directx target header
 
    Copyright (C) 2004 Peter Ekberg	[peda@lysator.liu.se]
    Copyright (C) 1999 Marcus Sundberg	[marcus@ggi-project.org]

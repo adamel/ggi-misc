@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.24 2007/04/13 10:16:27 ggibecka Exp $
+/* $Id: init.c,v 1.25 2007/04/13 22:17:15 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -54,10 +54,10 @@ static int WMH_x_listener(void *arg, uint32_t flag, void *data)
 		{
 			gii_event giiev;
 
-			giiev.any.size = sizeof(gii_sublibinfo_nodata_event);
-			giiev.any.type = evSublibInfo;
-			giiev.sublibinfo.api_id = libggiwmh->id;
-			giiev.sublibinfo.code   = GII_SLI_CODE_WMH_CLOSEREQUEST;
+			giiev.any.size = sizeof(gii_fromapi_nodata_event);
+			giiev.any.type = evFromAPI;
+			giiev.fromapi.api_id = libggiwmh->id;
+			giiev.fromapi.code   = GII_SLI_CODE_WMH_CLOSEREQUEST;
 			ggControl(xpriv->inp->channel,GII_CMDCODE_INJECT_EVENT,&giiev);
 		}
 		break;
@@ -68,12 +68,12 @@ static int WMH_x_listener(void *arg, uint32_t flag, void *data)
 			struct gii_xwin_cmddata_focus *inboundfocusdata=data;
 
 			focusdata.has_focus=inboundfocusdata->has_focus;
-			giiev.any.size = sizeof(gii_sublibinfo_nodata_event)
+			giiev.any.size = sizeof(gii_fromapi_nodata_event)
 						+ sizeof(focusdata);
-			giiev.any.type = evSublibInfo;
-			giiev.sublibinfo.api_id = libggiwmh->id;
-			giiev.sublibinfo.code   = GII_SLI_CODE_WMH_FOCUS;
-			memcpy(giiev.sublibinfo.data, &focusdata,
+			giiev.any.type = evFromAPI;
+			giiev.fromapi.api_id = libggiwmh->id;
+			giiev.fromapi.code   = GII_SLI_CODE_WMH_FOCUS;
+			memcpy(giiev.fromapi.data, &focusdata,
 				sizeof(focusdata));
 			ggControl(xpriv->inp->channel,
 				GII_CMDCODE_INJECT_EVENT, &giiev);

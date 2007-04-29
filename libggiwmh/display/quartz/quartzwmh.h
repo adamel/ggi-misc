@@ -1,7 +1,7 @@
-/* $Id: quartzwmh.h,v 1.7 2007/03/11 23:29:58 cegger Exp $
+/* $Id: quartzwmh.h,v 1.8 2007/03/12 21:22:29 cegger Exp $
 ******************************************************************************
 
-   WMH extension - quartz sublib header
+   WMH extension - quartz target header
 
    Copyright (C) 2004 Christoph Egger
 

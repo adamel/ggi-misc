@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.19 2007/03/30 13:04:06 pekberg Exp $
+/* $Id: wmhtest.c,v 1.20 2007/04/13 10:16:27 ggibecka Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -99,24 +99,24 @@ again:
 				}
 			}
 			break;
-		case evSublibInfo:
-			fprintf(stderr, "Got SublibInfo Event\n");
-			if (ev.sublibinfo.api_id==libggiwmh->id) {
-				fprintf(stderr, "Got SublibInfo WMH Event\n");
-				switch (ev.sublibinfo.code) {
+		case evFromAPI:
+			fprintf(stderr, "Got FromAPI Event\n");
+			if (ev.fromapi.api_id==libggiwmh->id) {
+				fprintf(stderr, "Got FromAPI WMH Event\n");
+				switch (ev.fromapi.code) {
 				case GII_SLI_CODE_WMH_CLOSEREQUEST:
-					fprintf(stderr, "Got SublibInfo WMH CLOSEREQUEST Event\n");
+					fprintf(stderr, "Got FromAPI WMH CLOSEREQUEST Event\n");
 					break;
 				case GII_SLI_CODE_WMH_FOCUS:
 					{
 						struct gii_sli_data_focus focusdata;
 						/* copying is safer in case of alignment issues */
-						memcpy(&focusdata,ev.sublibinfo.data,sizeof(focusdata));
-						fprintf(stderr, "Got SublibInfo WMH FOCUS %s Event\n",focusdata.has_focus ? "In" : "Out");
+						memcpy(&focusdata,ev.fromapi.data,sizeof(focusdata));
+						fprintf(stderr, "Got FromAPI WMH FOCUS %s Event\n",focusdata.has_focus ? "In" : "Out");
 					}
 					break;
 				default:
-					fprintf(stderr, "Got SublibInfo WMH unknown Event\n");
+					fprintf(stderr, "Got FromAPI WMH unknown Event\n");
 					break;
 				}
 			}

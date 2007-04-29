@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.13 2007/04/04 21:31:10 pekberg Exp $
+/* $Id: wmh.h,v 1.14 2007/04/13 10:16:27 ggibecka Exp $
 ******************************************************************************
 
    LibGGI WMH extension API header file
@@ -101,7 +101,7 @@ GGIWMHAPIFUNC uint32_t ggiWmhGetFlags(ggi_visual_t vis);
 GGIWMHAPIFUNC int ggiWmhGetDesktopSize(ggi_visual_t vis, int *x, int *y);
 #endif
 
-/* These get sent as gii_sublibinfo_event, if the appropriate events
+/* These get sent as gii_fromapi_event, if the appropriate events
  * occur in the visual or input.
  */
 
