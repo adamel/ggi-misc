@@ -1,4 +1,4 @@
-/* $Id: listener.c,v 1.3 2007/04/06 08:22:27 cegger Exp $
+/* $Id: listener.c,v 1.4 2007/05/10 23:35:28 cegger Exp $
 ******************************************************************************
 
    LibGGI - listener for display-quartz
@@ -47,7 +47,6 @@ int _WMH_quartz_listener(void *arg, uint32_t ctl, void *data)
 
 	case GII_CMDCODE_QZWINCLOSE:
 		do {
-			fprintf(stderr, "libggiwmh: received GII_CMDCODE_QZWINCLOSE\n");
 			if (!ggi_qzpriv->inp)
 				break;
 

@@ -1,4 +1,4 @@
-/* $Id: flags.c,v 1.5 2007/04/05 21:14:37 cegger Exp $
+/* $Id: flags.c,v 1.6 2007/05/10 23:35:28 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -41,14 +41,12 @@ int WMH_quartz_setflags(struct wmh_window *wmh, uint32_t flags)
 
 	if (change & GGIWMHFLAG_CATCH_CLOSE) {
 		if ((wmh->flags & GGIWMHFLAG_CATCH_CLOSE) == GGIWMHFLAG_CATCH_CLOSE) {
-			fprintf(stderr, "flag has been set\n");
 			/* flag has been set */
 			priv->windowAttrs |= kWindowCloseBoxAttribute;
 			if (priv->theWindow != NULL)
 				ChangeWindowAttributes(priv->theWindow,
 					kWindowCloseBoxAttribute, 0);
 		} else {
-			fprintf(stderr, "flag has been removed\n");
 			/* flag has been removed */
 			priv->windowAttrs &= ~kWindowCloseBoxAttribute;
 			if (priv->theWindow != NULL)
