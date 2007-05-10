@@ -1,4 +1,4 @@
-/* $Id: listener.c,v 1.2 2007/03/12 21:22:29 cegger Exp $
+/* $Id: listener.c,v 1.3 2007/04/06 08:22:27 cegger Exp $
 ******************************************************************************
 
    LibGGI - listener for display-quartz
@@ -27,24 +27,40 @@
 
 #include "config.h"
 #include <ggi/input/quartz.h>
+#include <ggi/gii.h>
 #include "quartzwmh.h"
 
-int _WMH_quartz_listener(void *arg, uint32_t flag, void *data)
+int _WMH_quartz_listener(void *arg, uint32_t ctl, void *data)
 {
-#if 0
-	struct ggi_visual *vis = arg;
-#endif
+	struct wmh_window *win = arg;
+	ggi_quartz_priv *ggi_qzpriv = QUARTZ_PRIV(win->vis);
+	gii_event giiev;
 
-	if ((flag & GII_CMDCODE_RESIZE) == GII_CMDCODE_RESIZE) {
-		struct gii_cmddata_resize *resize;
+	switch (ctl) {
+	case GII_CMDCODE_RESIZE:
+		do {
+			struct gii_cmddata_resize *resize;
 
-		resize = (struct gii_cmddata_resize *)data;
+			resize = (struct gii_cmddata_resize *)data;
+		} while (0);
+		break;
+
+	case GII_CMDCODE_QZWINCLOSE:
+		do {
+			fprintf(stderr, "libggiwmh: received GII_CMDCODE_QZWINCLOSE\n");
+			if (!ggi_qzpriv->inp)
+				break;
+
+			giiev.any.size = sizeof(gii_fromapi_nodata_event);
+			giiev.any.type = evFromAPI;
+			giiev.fromapi.api_id = libggiwmh->id;
+			giiev.fromapi.code = GII_SLI_CODE_WMH_CLOSEREQUEST;
+			ggControl(ggi_qzpriv->inp->channel,
+				GII_CMDCODE_INJECT_EVENT, &giiev);
+		} while (0);
+		break;
 	}
 
-	if ((flag & GII_CMDCODE_QZWINCLOSE) == GII_CMDCODE_QZWINCLOSE) {
-		/* unregister when window closes */
-		return 1;
-	}
 	return 0;
 }
 

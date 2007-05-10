@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.22 2007/03/13 22:10:34 cegger Exp $
+/* $Id: init.c,v 1.23 2007/04/29 07:40:20 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -89,7 +89,7 @@ WMH_quartz_init(struct wmh_window *win,
 
 	if (ggi_qzpriv->inp != NULL) {
 		ggiwmh_qzpriv->observ = ggObserve(ggi_qzpriv->inp->channel,
-			_WMH_quartz_listener, win->vis);
+			_WMH_quartz_listener, win);
 	}
 
 	return 0;
