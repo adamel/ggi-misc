@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.48 2007/04/21 18:11:16 soyt Exp $
+/* $Id: init.c,v 1.49 2007/05/17 17:31:49 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -247,11 +247,10 @@ _wmh_tear_down_ggi_visual(struct wmh_window *win, struct ggi_visual *vis)
 	DPRINT_CORE("_wmh_tear_down_ggi_visual win=%p vis=%p\n", win, vis);
 	
 	LIB_ASSERT(win != NULL, "NULL window\n");
+	LIB_ASSERT(win->vis == vis, "wrong visual\n");
 
 	if (vis == NULL)
 		return;
-
-	LIB_ASSERT(win->vis == vis, "wrong visual\n");
 	
 	if (win->plugin.module)
 		ggClosePlugin(&win->plugin);
