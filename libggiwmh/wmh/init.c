@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.47 2007/04/13 20:42:31 soyt Exp $
+/* $Id: init.c,v 1.48 2007/04/21 18:11:16 soyt Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -247,7 +247,9 @@ _wmh_tear_down_ggi_visual(struct wmh_window *win, struct ggi_visual *vis)
 	DPRINT_CORE("_wmh_tear_down_ggi_visual win=%p vis=%p\n", win, vis);
 	
 	LIB_ASSERT(win != NULL, "NULL window\n");
-	LIB_ASSERT(vis != NULL, "NULL visual\n");
+
+	if (vis == NULL)
+		return;
 
 	LIB_ASSERT(win->vis == vis, "wrong visual\n");
 	
