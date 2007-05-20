@@ -1,4 +1,4 @@
-/* $Id: stubs.c,v 1.9 2007/03/11 23:16:07 soyt Exp $
+/* $Id: stubs.c,v 1.10 2007/03/12 10:53:25 soyt Exp $
 ******************************************************************************
 
    Wmh extension stubs.
@@ -75,6 +75,12 @@ int ggiWmhSetTitle(ggi_visual_t vis,const char *title)
 int ggiWmhMaximize(ggi_visual_t vis,int xperc,int yperc)
 {
 	struct wmh_window *w = WMH_WINDOW(vis);
+
+	if (xperc < 0 || xperc > 100)
+		return GGI_EARGINVAL;
+	if (yperc < 0 || yperc > 100)
+		return GGI_EARGINVAL;
+
 	return w->ops->maximize(w, xperc, yperc);
 }
 
