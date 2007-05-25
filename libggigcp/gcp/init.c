@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.22 2007/03/19 17:28:27 cegger Exp $
+/* $Id: init.c,v 1.23 2007/04/09 13:49:02 cegger Exp $
    ******************************************************************************
 
    LIBGCP: extension initialization.
@@ -467,7 +467,7 @@ ggigcp_unplug(struct gg_api *api, struct gg_plugin *plugin)
 
 	DPRINT_CORE("ggigcp_unplug(%p)\n", plugin);
 
-	LIB_ASSERT(plugin->module->class == GCP_MODULE_CONTEXT, "bad module!");
+	LIB_ASSERT(plugin->module->klass == GCP_MODULE_CONTEXT, "bad module!");
 	module = (struct gcp_module_context *)plugin->module;
 
 	ctxt = (struct gcp_context *)plugin;
@@ -501,7 +501,7 @@ ggigcp_plug(struct gg_api *api, struct gg_module *_module,
 	struct gcp_context *ctxt;
 	int err;
 
-	LIB_ASSERT(_module->class == GCP_MODULE_CONTEXT, "already plugged!");
+	LIB_ASSERT(_module->klass == GCP_MODULE_CONTEXT, "already plugged!");
 	module = (struct gcp_module_context *)_module;
 
 	ctxt = GCP_CONTEXT(stem);
