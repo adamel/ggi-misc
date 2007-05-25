@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.49 2007/05/17 17:31:49 cegger Exp $
+/* $Id: init.c,v 1.50 2007/05/17 17:33:46 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -376,7 +376,7 @@ ggiwmh_unplug(struct gg_api *api, struct gg_plugin *plugin)
 
 	DPRINT_CORE("ggiwmh_unplug(%p)\n", plugin);
 
-	LIB_ASSERT(plugin->module->class == WMH_MODULE_WINDOW, "bad module!");
+	LIB_ASSERT(plugin->module->klass == WMH_MODULE_WINDOW, "bad module!");
 	module = (struct wmh_module_window *)plugin->module;
 
 	win = (struct wmh_window *)plugin;
@@ -410,7 +410,7 @@ ggiwmh_plug(struct gg_api *api, struct gg_module *_module,
 	struct wmh_window *win;
 	int err;
 
-	LIB_ASSERT(_module->class == WMH_MODULE_WINDOW, "bad module!");
+	LIB_ASSERT(_module->klass == WMH_MODULE_WINDOW, "bad module!");
 	module = (struct wmh_module_window *)_module;
 	
 	win = WMH_WINDOW(stem);
