@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.13 2005/05/12 07:57:11 pekberg Exp $
+/* $Id$
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -88,8 +88,13 @@ again:
 		switch(ev.any.type) {
 		case evCommand:
 			if (ev.cmd.code==GGICMD_REQUEST_SWITCH) {
-				reqev = ev;
-				reqswitch = 1;
+				ggi_cmddata_switchrequest *req;
+				req = (ggi_cmddata_switchrequest *)
+					&ev.cmd.data;
+				if (req->request == GGI_REQSW_MODE) {
+					reqev = ev;
+					reqswitch = 1;
+				}
 			}
 			break;
 		case evKeyPress:
