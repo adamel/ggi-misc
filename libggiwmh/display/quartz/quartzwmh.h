@@ -1,4 +1,4 @@
-/* $Id: quartzwmh.h,v 1.8 2007/03/12 21:22:29 cegger Exp $
+/* $Id: quartzwmh.h,v 1.9 2007/04/29 00:19:48 cegger Exp $
 ******************************************************************************
 
    WMH extension - quartz target header
@@ -52,5 +52,11 @@ struct ggiwmh_quartz_priv {
 };
 
 int _WMH_quartz_listener(void *arg, uint32_t flag, void *data);
+
+int _WMH_quartz_numberForKey(CFDictionaryRef desc, CFStringRef key);
+
+#define _wmh_screenwidth(desc) _WMH_quartz_numberForKey((desc), kCGDisplayWidth)
+#define _wmh_screenheight(desc) _WMH_quartz_numberForKey((desc), kCGDisplayHeight)
+
 
 #endif /* _GGI_DISPLAY_QUARTZWMH_H */

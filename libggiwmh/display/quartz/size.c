@@ -1,4 +1,4 @@
-/* $Id: size.c,v 1.8 2007/02/23 23:04:33 cegger Exp $
+/* $Id: size.c,v 1.9 2007/03/12 21:22:29 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGIWmh. Position and Size.
@@ -30,6 +30,20 @@
 #include "quartzwmh.h"
 #include <ggi/input/quartz.h>
 #include <ggi/internal/wmh_debug.h>
+
+
+int _WMH_quartz_numberForKey(CFDictionaryRef desc, CFStringRef key)
+{
+	CFNumberRef value;
+	int num = 0;
+
+	value = CFDictionaryGetValue(desc, key);
+	if (value == NULL)
+		return 0;
+
+	CFNumberGetValue(value, kCFNumberIntType, &num);
+	return num;
+}
 
 
 static OSStatus _ggiwmh_getgeometry(struct wmh_window *win, Rect *bounds)
@@ -170,6 +184,11 @@ int WMH_quartz_allowresize(struct wmh_window *win, int xmin, int ymin,
 	max.width = xmax;
 	max.height = ymax;
 
+	HISizeConvert(&min, kHICoordSpaceScreenPixel, priv->theWindow,
+		kHICoordSpace72DPIGlobal, priv->theWindow);
+	HISizeConvert(&max, kHICoordSpaceScreenPixel, priv->theWindow,
+		kHICoordSpace72DPIGlobal, priv->theWindow);
+
 	SetWindowResizeLimits(priv->theWindow, &min, &max);
 
 #if 0
@@ -180,5 +199,21 @@ int WMH_quartz_allowresize(struct wmh_window *win, int xmin, int ymin,
 
 int WMH_quartz_maximize(struct wmh_window *win, int x,int y)
 {
-	return GGI_ENOFUNC;
+	ggi_quartz_priv *priv;
+	int width, height;
+
+	priv = QUARTZ_PRIV(win->vis);
+
+	LIB_ASSERT(priv != NULL, "priv == NULL\n");
+
+	if (priv->fullscreen)
+		return GGI_ENOMATCH;
+
+	width = _wmh_screenwidth(priv->cur_mode) * x / 100;
+	height = _wmh_screenheight(priv->cur_mode) * y / 100;
+
+	fprintf(stderr, "x %i%%, y %i%%, width %i, height %i\n",
+		x,y, width, height);
+
+	return WMH_quartz_resize(win, width, height);
 }
