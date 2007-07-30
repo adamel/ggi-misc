@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.14 2007/03/12 21:08:30 soyt Exp $
+/* $Id: init.c,v 1.15 2007/03/13 21:31:30 soyt Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -30,6 +30,7 @@
 
 #include "config.h"
 #include "pseudostubswmh.h"
+#include <ggi/internal/wmh_debug.h>
 
 
 static struct wmh_window_ops wmh_pseudo_ops = {
@@ -66,6 +67,7 @@ WMH_pseudo_stubs_init(struct wmh_window *win,
 {
 	struct pseudo_priv *priv = win->priv;
 
+	LIB_ASSERT(priv != NULL, "invalid param");
 	sscanf(args, "%p", (void **)&priv->parent_stem);
 	if (priv->parent_stem == NULL)
 		return GGI_EARGREQ;
@@ -81,7 +83,7 @@ WMH_pseudo_stubs_init(struct wmh_window *win,
 
 
 struct wmh_module_window WMH_pseudo_stubs = {
-	GG_MODULE_INIT("display-pseudo-stubs-wmh", 0, 1, WMH_MODULE_WINDOW),
+	GG_MODULE_INIT("generic-pseudo-stubs-wmh", 0, 1, WMH_MODULE_WINDOW),
 	WMH_pseudo_stubs_init,
 	WMH_pseudo_stubs_exit
 };
