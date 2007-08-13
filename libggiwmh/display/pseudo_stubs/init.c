@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.15 2007/03/13 21:31:30 soyt Exp $
+/* $Id: init.c,v 1.16 2007/07/30 20:36:28 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -53,10 +53,17 @@ WMH_pseudo_stubs_exit(struct wmh_window *win)
 {
 	struct pseudo_priv *priv = win->priv;
 
-	if(priv != NULL) {
-		ggClosePlugin(priv->parent);
-		priv->parent = NULL;
+	if (!priv)
+		return 0;
+
+	if (priv->parent_stem) {
+		ggiWmhDetach(priv->parent_stem);
+		priv->parent_stem = NULL;
 	}
+
+	free(win->priv);
+	win->priv = NULL;
+
 	return 0;
 }
 
@@ -65,9 +72,14 @@ static int
 WMH_pseudo_stubs_init(struct wmh_window *win,
 	const char *target, const char *args, void *argptr)
 {
-	struct pseudo_priv *priv = win->priv;
+	struct pseudo_priv *priv;
 
-	LIB_ASSERT(priv != NULL, "invalid param");
+	priv = malloc(sizeof(*priv));
+	if (!priv)
+		return GGI_ENOMEM;
+	win->priv = priv;
+
+	priv->parent = NULL;
 	sscanf(args, "%p", (void **)&priv->parent_stem);
 	if (priv->parent_stem == NULL)
 		return GGI_EARGREQ;
