@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.3 2007/02/23 19:07:46 cegger Exp $
+/* $Id: move.c,v 1.4 2007/03/12 12:57:39 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -32,28 +32,28 @@ int WMH_pseudo_stubs_move(struct wmh_window *wmh,int x,int y)
 {
 	struct pseudo_priv *priv = wmh->priv;
 
-	return ggiWmhMove(priv->parent_stem, x, y);
+	return _ggiWmhMove(priv->parent, x, y);
 }
 
 int WMH_pseudo_stubs_getpos(struct wmh_window *wmh,int *x,int *y)
 {
 	struct pseudo_priv *priv = wmh->priv;
 
-	return ggiWmhGetPos(priv->parent_stem, x, y);
+	return _ggiWmhGetPos(priv->parent, x, y);
 }
 
 int WMH_pseudo_stubs_getsize(struct wmh_window *wmh,int *x,int *y)
 {
 	struct pseudo_priv *priv = wmh->priv;
 
-	return ggiWmhGetSize(priv->parent_stem, x, y);
+	return _ggiWmhGetSize(priv->parent, x, y);
 }
 
 int WMH_pseudo_stubs_resize(struct wmh_window *wmh,int x,int y)
 {
 	struct pseudo_priv *priv = wmh->priv;
 
-	return ggiWmhResize(priv->parent_stem, x, y);
+	return _ggiWmhResize(priv->parent, x, y);
 }
 
 int WMH_pseudo_stubs_allowresize(struct wmh_window *wmh, int xmin, int ymin,
@@ -61,7 +61,7 @@ int WMH_pseudo_stubs_allowresize(struct wmh_window *wmh, int xmin, int ymin,
 {
 	struct pseudo_priv *priv = wmh->priv;
 
-	return ggiWmhAllowResize(priv->parent_stem,
+	return _ggiWmhAllowResize(priv->parent,
 			xmin, ymin, xmax, ymax, xstep, ystep);
 }
 
@@ -69,12 +69,12 @@ int WMH_pseudo_stubs_maximize(struct wmh_window *wmh,int x,int y)
 {
 	struct pseudo_priv *priv = wmh->priv;
 
-	return ggiWmhMaximize(priv->parent_stem, x, y);
+	return _ggiWmhMaximize(priv->parent, x, y);
 }
 
 int WMH_pseudo_stubs_moveicon(struct wmh_window *wmh,int x,int y)
 {
 	struct pseudo_priv *priv = wmh->priv;
 
-	return ggiWmhMoveIcon(priv->parent_stem, x, y);
+	return _ggiWmhMoveIcon(priv->parent, x, y);
 }

@@ -1,4 +1,4 @@
-/* $Id: flags.c,v 1.3 2007/03/04 18:43:54 cegger Exp $
+/* $Id: flags.c,v 1.4 2007/03/12 12:57:39 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -34,7 +34,7 @@ int WMH_pseudo_stubs_setflags(struct wmh_window *wmh, uint32_t flags)
 	int rc;
 	struct pseudo_priv *priv = wmh->priv;
 
-	rc = ggiWmhSetFlags(priv->parent_stem, flags);
-	wmh->flags = ggiWmhGetFlags(priv->parent_stem);
+	rc = _ggiWmhSetFlags(priv->parent, flags);
+	wmh->flags = _ggiWmhGetFlags(priv->parent);
 	return rc;
 }

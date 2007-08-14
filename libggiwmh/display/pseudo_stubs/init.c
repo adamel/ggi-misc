@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.16 2007/07/30 20:36:28 cegger Exp $
+/* $Id: init.c,v 1.17 2007/08/13 04:52:14 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -79,12 +79,13 @@ WMH_pseudo_stubs_init(struct wmh_window *win,
 		return GGI_ENOMEM;
 	win->priv = priv;
 
-	priv->parent = NULL;
 	sscanf(args, "%p", (void **)&priv->parent_stem);
-	if (priv->parent_stem == NULL)
+	if (!priv->parent_stem)
 		return GGI_EARGREQ;
 
 	ggiWmhAttach(priv->parent_stem);
+	priv->parent = WMH_WINDOW(priv->parent_stem);
+	LIB_ASSERT(priv->parent, "priv->parent == NULL\n");
 
 	win->ops = &wmh_pseudo_ops;
 
