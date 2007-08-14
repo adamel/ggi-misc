@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.19 2007/03/12 21:08:30 soyt Exp $
+/* $Id: wmh.h,v 1.20 2007/08/14 11:10:29 pekberg Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -130,22 +130,22 @@ struct wmh_module_window {
 ******************************************************************************
 */
 
-#define _ggiWmhMove(wmh, x, y)      (wmh)->ops->move((wmh), (x), (y))
-#define _ggiWmhGetPos(wmh, x, y)    (wmh)->ops->getpos((wmh), (x), (y))
-#define _ggiWmhResize(wmh, x, y)    (wmh)->ops->resize((wmh), (x), (y))
-#define _ggiWmhGetSize(wmh, x, y)   (wmh)->ops->getsize((wmh), (x), (y))
-#define _ggiWmhSetTitle(wmh, title) (wmh)->ops->settitle((wmh), (title))
-#define _ggiWmhMaximize(wmh, xperc, yperc) \
-	(wmh)->ops->maximize((wmh), (xperc), (yperc))
-#define _ggiWmhZOrder(wmh, command) (wmh)->ops->zorder((wmh), (command))
-#define _ggiWmhIconify(wmh, icon)   (wmh)->ops->iconify((wmh), (icon))
-#define _ggiWmhMoveIcon(wmh, x, y)  (wmh)->ops->moveicon((wmh), (x), (y))
-#define _ggiWmhSetIconTitle(wmh, title) \
-	(wmh)->ops->seticontitle((wmh), (title))
-#define _ggiWmhAllowResize(wmh, xmin, ymin, xmax, ymax, xstep, ystep) \
-	(wmh)->ops->allowresize((wmh), \
+#define _ggiWmhMove(win, x, y)      (win)->ops->move((win), (x), (y))
+#define _ggiWmhGetPos(win, x, y)    (win)->ops->getpos((win), (x), (y))
+#define _ggiWmhResize(win, x, y)    (win)->ops->resize((win), (x), (y))
+#define _ggiWmhGetSize(win, x, y)   (win)->ops->getsize((win), (x), (y))
+#define _ggiWmhSetTitle(win, title) (win)->ops->settitle((win), (title))
+#define _ggiWmhMaximize(win, xperc, yperc) \
+	(win)->ops->maximize((win), (xperc), (yperc))
+#define _ggiWmhZOrder(win, command) (win)->ops->zorder((win), (command))
+#define _ggiWmhIconify(win, icon)   (win)->ops->iconify((win), (icon))
+#define _ggiWmhMoveIcon(win, x, y)  (win)->ops->moveicon((win), (x), (y))
+#define _ggiWmhSetIconTitle(win, title) \
+	(win)->ops->seticontitle((win), (title))
+#define _ggiWmhAllowResize(win, xmin, ymin, xmax, ymax, xstep, ystep) \
+	(win)->ops->allowresize((win), \
 		(xmin), (ymin), (xmax), (ymax), (xstep), (ystep))
-#define _ggiWmhSetFlags(wmh, flags) (wmh)->ops->setflags((wmh), (flags))
-#define _ggiWmhGetFlags(wmh)        ((wmh)->flags)
+#define _ggiWmhSetFlags(win, flags) (win)->ops->setflags((win), (flags))
+#define _ggiWmhGetFlags(win)        ((win)->flags)
 
 #endif /* _GGI_WMH_INT_H */
