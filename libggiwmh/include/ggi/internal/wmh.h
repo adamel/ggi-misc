@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.18 2007/03/12 10:53:25 soyt Exp $
+/* $Id: wmh.h,v 1.19 2007/03/12 21:08:30 soyt Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -123,5 +123,29 @@ struct wmh_module_window {
 #define WMH_PRIV(stem) STEM_API_PRIV(stem, libggiwmh)
 #define WMH_WINDOW(stem) STEM_API_DATA(stem, libggiwmh, struct wmh_window*)
 
+/*
+******************************************************************************
+ Mirror API as macros for use within targets
+ The difference is, they expect a wmh_window rather than a stem as argument
+******************************************************************************
+*/
+
+#define _ggiWmhMove(wmh, x, y)      (wmh)->ops->move((wmh), (x), (y))
+#define _ggiWmhGetPos(wmh, x, y)    (wmh)->ops->getpos((wmh), (x), (y))
+#define _ggiWmhResize(wmh, x, y)    (wmh)->ops->resize((wmh), (x), (y))
+#define _ggiWmhGetSize(wmh, x, y)   (wmh)->ops->getsize((wmh), (x), (y))
+#define _ggiWmhSetTitle(wmh, title) (wmh)->ops->settitle((wmh), (title))
+#define _ggiWmhMaximize(wmh, xperc, yperc) \
+	(wmh)->ops->maximize((wmh), (xperc), (yperc))
+#define _ggiWmhZOrder(wmh, command) (wmh)->ops->zorder((wmh), (command))
+#define _ggiWmhIconify(wmh, icon)   (wmh)->ops->iconify((wmh), (icon))
+#define _ggiWmhMoveIcon(wmh, x, y)  (wmh)->ops->moveicon((wmh), (x), (y))
+#define _ggiWmhSetIconTitle(wmh, title) \
+	(wmh)->ops->seticontitle((wmh), (title))
+#define _ggiWmhAllowResize(wmh, xmin, ymin, xmax, ymax, xstep, ystep) \
+	(wmh)->ops->allowresize((wmh), \
+		(xmin), (ymin), (xmax), (ymax), (xstep), (ystep))
+#define _ggiWmhSetFlags(wmh, flags) (wmh)->ops->setflags((wmh), (flags))
+#define _ggiWmhGetFlags(wmh)        ((wmh)->flags)
 
 #endif /* _GGI_WMH_INT_H */
