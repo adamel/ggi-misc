@@ -90,7 +90,7 @@ WMH_pseudo_stubs_init(struct wmh_window *win,
 
 	win->ops = &wmh_pseudo_ops;
 
-	win->flags = ggiWmhGetFlags(priv->parent_stem);
+	win->flags = _ggiWmhGetFlags(priv->parent);
 
 	win->priv = priv;
 	return 0;
