@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.50 2007/05/17 17:33:46 cegger Exp $
+/* $Id: init.c,v 1.51 2007/05/25 14:26:40 soyt Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -145,7 +145,8 @@ static struct wmh_window_ops wmh_noop = {
 
 
 static int
-_wmh_reconfigure(struct wmh_window *win) {
+_wmh_reconfigure(struct wmh_window *win)
+{
 	int i;
 	char api[GGI_MAX_APILEN], args[GGI_MAX_APILEN];
 	struct gg_stem *stem;
@@ -208,8 +209,8 @@ ggiwmh_attach(struct gg_api *api, struct gg_stem *stem)
 	win->ops = &wmh_noop;
 	
 	/*
-	 * I think libggiwmh should not attach ggi itself, but it
-	 * should just react on ggi attachement and mode changes.
+	 * XXX Should libggiwmh not attach ggi itself, but it
+	 * should just react on ggi attachment and mode changes.
 	 */
 #if 0
 	rc = ggiAttach(stem);
