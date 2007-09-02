@@ -9,12 +9,6 @@ displaylib_LTLIBRARIES = @DISPLAYMODULES@
 libggiwmh = ${top_builddir}/wmh/libggiwmh.la
 
 
-X_wmh_la_LIBADD = ${displaydir}/X/libX_wmh.la ${libggiwmh}
-X_wmh_la_SOURCES =
-X_wmh_la_LDFLAGS = -rpath ${displaylibdir} ${extra_libraries} \
-	-shared -module -no-undefined -avoid-version \
-	-export-symbols ${top_srcdir}/display/X/EXPSYMS
-
 directx_wmh_la_LIBADD = ${displaydir}/directx/libdirectx_wmh.la ${libggiwmh}
 directx_wmh_la_SOURCES =
 directx_wmh_la_LDFLAGS = -rpath ${displaylibdir} ${extra_libraries} \
@@ -32,5 +26,11 @@ quartz_wmh_la_SOURCES =
 quartz_wmh_la_LDFLAGS = -rpath ${displaylibdir} ${extra_libraries} \
 	-shared -module -no-undefined -avoid-version \
 	-export-symbols ${top_srcdir}/display/quartz/EXPSYMS
+
+X_wmh_la_LIBADD = ${displaydir}/X/libX_wmh.la ${libggiwmh}
+X_wmh_la_SOURCES =
+X_wmh_la_LDFLAGS = -rpath ${displaylibdir} ${extra_libraries} \
+	-shared -module -no-undefined -avoid-version \
+	-export-symbols ${top_srcdir}/display/X/EXPSYMS
 
 MAINTAINERCLEANFILES = Makefile.in
