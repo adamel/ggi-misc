@@ -32,3 +32,5 @@ quartz_wmh_la_SOURCES =
 quartz_wmh_la_LDFLAGS = -rpath ${displaylibdir} ${extra_libraries} \
 	-shared -module -no-undefined -avoid-version \
 	-export-symbols ${top_srcdir}/display/quartz/EXPSYMS
+
+MAINTAINERCLEANFILES = Makefile.in
