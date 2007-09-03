@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.51 2007/05/25 14:26:40 soyt Exp $
+/* $Id: init.c,v 1.52 2007/09/01 11:59:16 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -223,9 +223,9 @@ ggiwmh_attach(struct gg_api *api, struct gg_stem *stem)
 #endif
 	
 	_api = ggGetAPIByName("ggi");
-	if(_api != NULL &&
-	   STEM_HAS_API(stem, _api) &&
-	   GGI_VISUAL(stem) != NULL) {
+	if(_api != NULL && STEM_HAS_API(stem, _api) &&
+	   GGI_VISUAL(stem) != NULL)
+	{
 		/*
 		 * Libggi is already attached when libggiwmh was attached.
 		 * If the visual is already opened, we must (re)open the
@@ -265,7 +265,7 @@ ggiwmh_detach(struct gg_api *api, struct gg_stem *stem)
 {
 	struct wmh_window *win;
 	
-	DPRINT_CORE("_ggiwmhDetach(%p, %p)\n", api, stem);
+	DPRINT_CORE("ggiwmh_detach(%p, %p)\n", api, stem);
 	
 	win = WMH_WINDOW(stem);
 	
@@ -411,7 +411,7 @@ ggiwmh_plug(struct gg_api *api, struct gg_module *_module,
 	struct wmh_window *win;
 	int err;
 
-	LIB_ASSERT(_module->klass == WMH_MODULE_WINDOW, "bad module!");
+	LIB_ASSERT(_module->klass == WMH_MODULE_WINDOW, "already plugged!");
 	module = (struct wmh_module_window *)_module;
 	
 	win = WMH_WINDOW(stem);
