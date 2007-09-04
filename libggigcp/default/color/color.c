@@ -1,4 +1,4 @@
-/* $Id: color.c,v 1.5 2005/05/21 22:42:21 cegger Exp $
+/* $Id: color.c,v 1.6 2007/03/19 16:56:50 cegger Exp $
 ******************************************************************************
 
    Generic color default library implementation
@@ -107,7 +107,7 @@ int GCP_color_PackYUVColors(struct gcp_context *ctxt,void *buf,gcp_YUVcolor *col
 	int i;
 	gcp_RGBAcolor *rgba;
 
-	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
+	rgba = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!rgba) return GGI_ENOMEM;
 
 	for (i = 0; i < len; i++) {
@@ -129,7 +129,7 @@ int GCP_color_UnpackYUVPixels(struct gcp_context *ctxt,void *buf,gcp_YUVcolor *c
 	int i;
 	gcp_RGBAcolor *rgba;
 
-	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
+	rgba = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!rgba) return GGI_ENOMEM;
 
 	rc = ggiUnpackPixels(ctxt->plugin.stem, buf, rgba, len);
@@ -154,7 +154,7 @@ int GCP_color_GetYUVPalette(struct gcp_context *ctxt,int s,int len,gcp_YUVcolor 
 	int i;
 	gcp_RGBAcolor *rgba;
 
-	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
+	rgba = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!rgba) return GGI_ENOMEM;
 
 	rc = ggiGetPalette(ctxt->plugin.stem, s, len, rgba);
@@ -179,7 +179,7 @@ int GCP_color_SetYUVPalette(struct gcp_context *ctxt,int s,int len,gcp_YUVcolor 
 	int i;
 	gcp_RGBAcolor *rgba;
 
-	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
+	rgba = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!rgba) return GGI_ENOMEM;
 
 	for (i = 0; i < len; i++) {
@@ -230,7 +230,7 @@ int GCP_color_PackCMYKColors(struct gcp_context *ctxt,void *buf,gcp_CMYKcolor *c
 	int i;
 	gcp_RGBAcolor *rgba;
 
-	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
+	rgba = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!rgba) return GGI_ENOMEM;
 
 	for (i = 0; i < len; i++) {
@@ -252,7 +252,7 @@ int GCP_color_UnpackCMYKPixels(struct gcp_context *ctxt,void *buf,gcp_CMYKcolor 
 	int i;
 	gcp_RGBAcolor *rgba;
 
-	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
+	rgba = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!rgba) return GGI_ENOMEM;
 
 	rc = ggiUnpackPixels(ctxt->plugin.stem, buf, rgba, len);
@@ -277,7 +277,7 @@ int GCP_color_GetCMYKPalette(struct gcp_context *ctxt,int s,int len,gcp_CMYKcolo
 	int i;
 	gcp_RGBAcolor *rgba;
 
-	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
+	rgba = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!rgba) return GGI_ENOMEM;
 
 	rc = ggiGetPalette(ctxt->plugin.stem, s, len, rgba);
@@ -302,7 +302,7 @@ int GCP_color_SetCMYKPalette(struct gcp_context *ctxt,int s,int len,gcp_CMYKcolo
 	int i;
 	gcp_RGBAcolor *rgba;
 
-	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
+	rgba = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!rgba) return GGI_ENOMEM;
 
 	for (i = 0; i < len; i++) {
@@ -353,7 +353,7 @@ int GCP_color_PackHSVColors(struct gcp_context *ctxt,void *buf,gcp_HSVcolor *col
 	int i;
 	gcp_RGBAcolor *rgba;
 
-	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
+	rgba = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!rgba) return GGI_ENOMEM;
 
 	for (i = 0; i < len; i++) {
@@ -375,7 +375,7 @@ int GCP_color_UnpackHSVPixels(struct gcp_context *ctxt,void *buf,gcp_HSVcolor *c
 	int i;
 	gcp_RGBAcolor *rgba;
 
-	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
+	rgba = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!rgba) return GGI_ENOMEM;
 
 	rc = ggiUnpackPixels(ctxt->plugin.stem, buf, rgba, len);
@@ -400,7 +400,7 @@ int GCP_color_GetHSVPalette(struct gcp_context *ctxt,int s,int len,gcp_HSVcolor 
 	int i;
 	gcp_RGBAcolor *rgba;
 
-	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
+	rgba = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!rgba) return GGI_ENOMEM;
 
 	rc = ggiGetPalette(ctxt->plugin.stem, s, len, rgba);
@@ -425,7 +425,7 @@ int GCP_color_SetHSVPalette(struct gcp_context *ctxt,int s,int len,gcp_HSVcolor 
 	int i;
 	gcp_RGBAcolor *rgba;
 
-	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
+	rgba = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!rgba) return GGI_ENOMEM;
 
 	for (i = 0; i < len; i++) {
@@ -474,7 +474,7 @@ int GCP_color_PackYCCColors(struct gcp_context *ctxt,void *buf,gcp_YCCcolor *col
 	int i;
 	gcp_RGBAcolor *rgba;
 
-	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
+	rgba = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!rgba) return GGI_ENOMEM;
 
 	for (i = 0; i < len; i++) {
@@ -496,7 +496,7 @@ int GCP_color_UnpackYCCPixels(struct gcp_context *ctxt,void *buf,gcp_YCCcolor *c
 	int i;
 	gcp_RGBAcolor *rgba;
 
-	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
+	rgba = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!rgba) return GGI_ENOMEM;
 
 	rc = ggiUnpackPixels(ctxt->plugin.stem, buf, rgba, len);
@@ -521,7 +521,7 @@ int GCP_color_GetYCCPalette(struct gcp_context *ctxt,int s,int len,gcp_YCCcolor 
 	int i;
 	gcp_RGBAcolor *rgba;
 
-	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
+	rgba = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!rgba) return GGI_ENOMEM;
 
 	rc = ggiGetPalette(ctxt->plugin.stem, s, len, rgba);
@@ -546,7 +546,7 @@ int GCP_color_SetYCCPalette(struct gcp_context *ctxt,int s,int len,gcp_YCCcolor 
 	int i;
 	gcp_RGBAcolor *rgba;
 
-	rgba = malloc(sizeof(gcp_RGBAcolor) * len);
+	rgba = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!rgba) return GGI_ENOMEM;
 
 	for (i = 0; i < len; i++) {

@@ -1,4 +1,4 @@
-/* $Id: gamma.c,v 1.5 2005/05/21 22:42:22 cegger Exp $
+/* $Id: gamma.c,v 1.6 2007/03/19 16:56:50 cegger Exp $
 ******************************************************************************
 
    Generic color default library implementation
@@ -123,7 +123,7 @@ int GCP_color_GetYUVGammaMap(struct gcp_context *ctxt,int s,int len,gcp_YUVcolor
 	int i;
 	gcp_RGBAcolor *gmap;
 
-	gmap = malloc(sizeof(gcp_RGBAcolor) * len);
+	gmap = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!gmap) {
 		rc = -1;
 		goto err0;
@@ -150,7 +150,7 @@ int GCP_color_SetYUVGammaMap(struct gcp_context *ctxt,int s,int len,gcp_YUVcolor
 	int i;
 	gcp_RGBAcolor *gmap;
 
-	gmap = malloc(sizeof(gcp_RGBAcolor) * len);
+	gmap = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!gmap) {
 		rc = -1;
 		goto err0;
@@ -233,7 +233,7 @@ int GCP_color_GetCMYKGammaMap(struct gcp_context *ctxt,int s,int len,gcp_CMYKcol
 	int i;
 	gcp_RGBAcolor *gmap;
 
-	gmap = malloc(sizeof(gcp_RGBAcolor) * len);
+	gmap = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!gmap) {
 		rc = -1;
 		goto err0;
@@ -260,7 +260,7 @@ int GCP_color_SetCMYKGammaMap(struct gcp_context *ctxt,int s,int len,gcp_CMYKcol
 	int i;
 	gcp_RGBAcolor *gmap;
 
-	gmap = malloc(sizeof(gcp_RGBAcolor) * len);
+	gmap = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!gmap) {
 		rc = -1;
 		goto err0;
@@ -341,7 +341,7 @@ int GCP_color_GetHSVGammaMap(struct gcp_context *ctxt,int s,int len,gcp_HSVcolor
 	int i;
 	gcp_RGBAcolor *gmap;
 
-	gmap = malloc(sizeof(gcp_RGBAcolor) * len);
+	gmap = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!gmap) {
 		rc = -1;
 		goto err0;
@@ -368,7 +368,7 @@ int GCP_color_SetHSVGammaMap(struct gcp_context *ctxt,int s,int len,gcp_HSVcolor
 	int i;
 	gcp_RGBAcolor *gmap;
 
-	gmap = malloc(sizeof(gcp_RGBAcolor) * len);
+	gmap = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!gmap) {
 		rc = -1;
 		goto err0;
@@ -447,7 +447,7 @@ int GCP_color_GetYCCGammaMap(struct gcp_context *ctxt,int s,int len,gcp_YCCcolor
 	int i;
 	gcp_RGBAcolor *gmap;
 
-	gmap = malloc(sizeof(gcp_RGBAcolor) * len);
+	gmap = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!gmap) {
 		rc = -1;
 		goto err0;
@@ -474,7 +474,7 @@ int GCP_color_SetYCCGammaMap(struct gcp_context *ctxt,int s,int len,gcp_YCCcolor
 	int i;
 	gcp_RGBAcolor *gmap;
 
-	gmap = malloc(sizeof(gcp_RGBAcolor) * len);
+	gmap = calloc(len, sizeof(gcp_RGBAcolor));
 	if (!gmap) {
 		rc = -1;
 		goto err0;
