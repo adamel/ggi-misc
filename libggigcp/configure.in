@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.51 2007/03/19 17:48:07 cegger Exp $
+dnl $Id: configure.in,v 1.52 2007/04/08 23:13:31 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
@@ -21,7 +21,7 @@ dnl Set some defaults
 PATHTAG="pAtHTAg"
 TAGLEN="7"
 gcp_conffile="libggigcp.conf"
-ggi_subdir="ggi"
+ggi_subdir="ggi3"
 
 use_debug="yes"
 
