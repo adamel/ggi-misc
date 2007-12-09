@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.4 2004/09/19 13:04:34 cegger Exp $
+/* $Id$
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -28,14 +28,27 @@
 #include "config.h"
 #include "xwmh.h"
 
+#include <string.h>
+
+#define __UNCONST(x)	(void *)(unsigned long)(x)
 
 int GGIwmh_x_settitle(ggi_visual *vis,const char *title)
 {
 	ggi_x_priv *priv = GGIX_PRIV(vis);
 
+	if (!priv->parentwin) {
+		/* Cache early title setup */
+		if (priv->windowtitle) {
+			free(__UNCONST(priv->windowtitle));
+			priv->windowtitle=NULL;
+		}
+		priv->windowtitle=strdup(title);
+		return 0;
+	}
+
 	ggLock(priv->xliblock);
 	XStoreName(priv->disp, priv->parentwin, title);
-        XSync(priv->disp,0);
+	XSync(priv->disp,0);
 	ggUnlock(priv->xliblock);
 
 	return 0;
@@ -45,9 +58,19 @@ int GGIwmh_x_seticontitle(ggi_visual *vis,const char *title)
 {
 	ggi_x_priv *priv = GGIX_PRIV(vis);
 
+	if (!priv->parentwin) {
+		/* Cache early title setup */
+		if (priv->icontitle) {
+			free(__UNCONST(priv->icontitle));
+			priv->icontitle=NULL;
+		}
+		priv->icontitle=strdup(title);
+		return 0;
+	}
+
 	ggLock(priv->xliblock);
 	XSetIconName(priv->disp, priv->parentwin, title);
-        XSync(priv->disp,0);
+	XSync(priv->disp,0);
 	ggUnlock(priv->xliblock);
 
 	return 0;
@@ -56,6 +79,9 @@ int GGIwmh_x_seticontitle(ggi_visual *vis,const char *title)
 int GGIwmh_x_iconify(ggi_visual *vis,int newstate)
 {
 	ggi_x_priv *priv = GGIX_PRIV(vis);
+
+	if (!priv->parentwin) 
+		return GGI_ENODEVICE;
 
 	ggLock(priv->xliblock);
 	switch(newstate) {
