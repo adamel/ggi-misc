@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.52 2007/09/01 11:59:16 cegger Exp $
+/* $Id: init.c,v 1.53 2007/09/03 06:02:08 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -33,7 +33,6 @@
 #include <ggi/errors.h>
 #include <ggi/internal/wmh.h>
 #include <ggi/internal/wmh_debug.h>
-#include <ggi/ggi_ext.h>
 
 #include <ggi/internal/gg_replace.h>	/* for snprintf() */
 
