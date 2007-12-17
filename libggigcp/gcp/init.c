@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.24 2007/05/25 15:07:22 cegger Exp $
+/* $Id: init.c,v 1.25 2007/12/17 22:12:44 cegger Exp $
 ******************************************************************************
 
    libggigcp: extension initialization.
@@ -235,37 +235,6 @@ static struct gcp_context_ops gcp_noop = {
 	(gcpfunc_GetIntensity *)dummyfunc, 
 };
 
-
-#if 0
-/* This function is called by LibGGI when the API-list changes */
-static int changed(ggi_visual_t vis, int whatchanged)
-{
-	DPRINT("changed(%p, 0x%x) of LibGCP called\n",
-		vis, whatchanged);
-
-	switch (whatchanged) {
-	case GGI_CHG_APILIST: {
-		int i;
-		ggi_dlhandle *lib;
-		char api[GGI_MAX_APILEN], args[GGI_MAX_APILEN];
-
-		clearfuncs(LIBGGI_GCPEXT(vis));
-
-		for (i = 0; ggiGetAPI(vis, i, api, args) == 0; i++) {
-			ggstrlcat(api,"-gcp", sizeof(api));
-			DPRINT_LIBS("Trying #%d: %s(%s)\n", i, api, args);
-
-			lib = ggiExtensionLoadDL(vis, _gcpConfigHandle,
-					api, args, NULL, SUBLIB_PREFIX);
-			if (lib != NULL) break;
-		}	/* for */
-		}
-		break;
-	}	/* switch */
-
-	return 0;
-}	/* changed */
-#endif
 
 static int reopen(struct gcp_context *ctxt)
 {
