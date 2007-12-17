@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.20 2007/04/13 10:16:27 ggibecka Exp $
+/* $Id: wmhtest.c,v 1.21 2007/04/29 00:19:47 cegger Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -32,7 +32,6 @@
 #include "config.h"
 #include <ggi/gg.h>
 #include <ggi/ggi.h>
-#include <ggi/ggi_ext.h>
 #include <ggi/gii.h>
 
 #include <ggi/wmh.h>
