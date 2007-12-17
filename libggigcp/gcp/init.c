@@ -1,9 +1,9 @@
-/* $Id: init.c,v 1.23 2007/04/09 13:49:02 cegger Exp $
-   ******************************************************************************
+/* $Id: init.c,v 1.24 2007/05/25 15:07:22 cegger Exp $
+******************************************************************************
 
-   LIBGCP: extension initialization.
+   libggigcp: extension initialization.
 
-   Copyright (C) 2000-2001 Christoph Egger	[Christoph_Egger@t-online.de]
+   Copyright (C) 2000-2007 Christoph Egger	[Christoph_Egger@t-online.de]
 
    Permission is hereby granted, free of charge, to any person obtaining a
    copy of this software and associated documentation files (the "Software"),
@@ -22,8 +22,8 @@
    IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
    CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-   ******************************************************************************
- */
+******************************************************************************
+*/
 
 #include <stdio.h>
 #include <string.h>
