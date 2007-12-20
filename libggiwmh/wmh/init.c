@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.53 2007/09/03 06:02:08 cegger Exp $
+/* $Id: init.c,v 1.54 2007/12/17 22:09:28 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -81,9 +81,6 @@ extern const char const *_ggiwmhbuiltinconf[];
 #endif
 
 static struct gg_observer *observer;
-
-#define SUBLIB_PREFIX  "WMHdl_"
-
 
 #ifdef PIC
 /* Dynamic version */
