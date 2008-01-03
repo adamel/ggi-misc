@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.23 2007/04/29 07:40:20 cegger Exp $
+/* $Id: init.c,v 1.24 2007/05/10 23:35:28 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -30,7 +30,7 @@
 #include <ggi/internal/wmh_debug.h>
 
 
-static struct wmh_window_ops wmh_quartz_ops = {
+static struct wmh_ops wmh_quartz_ops = {
 	WMH_quartz_move,
 	WMH_quartz_resize,
 	WMH_quartz_getpos,
@@ -47,62 +47,62 @@ static struct wmh_window_ops wmh_quartz_ops = {
 
 
 static int
-WMH_quartz_exit(struct wmh_window *win)
+WMH_quartz_exit(struct wmh_context *ctxt)
 {
-	struct ggiwmh_quartz_priv *priv = win->priv;
+	struct ggiwmh_quartz_priv *priv = ctxt->priv;
 
-	DPRINT_LIBS("GGIclose(%p) called\n", win);
+	DPRINT_LIBS("GGIclose(%p) called\n", ctxt);
 
 	/* This function is called twice */
 	if (priv != NULL) {
 		DPRINT("unregister listener %p\n", priv->observ);
 		ggDelObserver(priv->observ);
 		free(priv);
-		win->priv = NULL;
+		ctxt->priv = NULL;
 	}
 
 	return GGI_OK;
 }
 
 static int
-WMH_quartz_init(struct wmh_window *win,
+WMH_quartz_init(struct wmh_context *ctxt,
 	const char *tgt, const char *args, void *argptr)
 {
-	ggi_quartz_priv *ggi_qzpriv = QUARTZ_PRIV(win->vis);
+	ggi_quartz_priv *ggi_qzpriv = QUARTZ_PRIV(ctxt->vis);
 	struct ggiwmh_quartz_priv *ggiwmh_qzpriv = NULL;
 
 	DPRINT_LIBS("GGIopen(%p, \"%s\", %p) called\n",
-		win->vis, args, argptr);
+		ctxt->vis, args, argptr);
 
-	win->ops = &wmh_quartz_ops;
+	ctxt->ops = &wmh_quartz_ops;
 
-	LIB_ASSERT(win->priv == NULL, "GGIopen() called the second time?\n");
+	LIB_ASSERT(ctxt->priv == NULL, "GGIopen() called the second time?\n");
 
 	ggiwmh_qzpriv = calloc(1, sizeof(struct ggiwmh_quartz_priv));
 	if (ggiwmh_qzpriv == NULL) {
 		return GGI_ENOMEM;
 	}
-	win->priv = ggiwmh_qzpriv;
+	ctxt->priv = ggiwmh_qzpriv;
 
 	/* window coords don't include window deco by default */
-	win->flags = 0x0;
+	ctxt->flags = 0x0;
 
 	if (ggi_qzpriv->inp != NULL) {
 		ggiwmh_qzpriv->observ = ggObserve(ggi_qzpriv->inp->channel,
-			_WMH_quartz_listener, win);
+			_WMH_quartz_listener, ctxt);
 	}
 
 	return 0;
 }
 
 
-struct wmh_module_window WMH_quartz = {
-	GG_MODULE_INIT("display-quartz-wmh", 0, 1, WMH_MODULE_WINDOW),
+struct wmh_module_context WMH_quartz = {
+	GG_MODULE_INIT("display-quartz-wmh", 0, 1, WMH_MODULE_CONTEXT),
 	WMH_quartz_init,
 	WMH_quartz_exit
 };
 
-static struct wmh_module_window *_WMHdl_quartz[] = {
+static struct wmh_module_context *_WMHdl_quartz[] = {
 	&WMH_quartz,
 	NULL
 };
@@ -111,10 +111,10 @@ static struct wmh_module_window *_WMHdl_quartz[] = {
 EXPORTFUNC
 int WMHdl_quartz(int item, void **itemptr);
 int WMHdl_quartz(int item, void **itemptr) {
-	struct wmh_module_window ***modulesptr;
+	struct wmh_module_context ***modulesptr;
 	switch(item) {
 	case GG_DLENTRY_MODULES:
-		modulesptr = (struct wmh_module_window ***)itemptr;
+		modulesptr = (struct wmh_module_context ***)itemptr;
 		*modulesptr = _WMHdl_quartz;
 		return GGI_OK;
 	default:

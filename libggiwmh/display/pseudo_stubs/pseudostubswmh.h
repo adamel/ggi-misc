@@ -1,4 +1,4 @@
-/* $Id: pseudostubswmh.h,v 1.5 2007/04/29 00:19:47 cegger Exp $
+/* $Id: pseudostubswmh.h,v 1.6 2007/08/14 11:14:12 pekberg Exp $
 ******************************************************************************
 
    WMH extension - pseudo_stubs target header
@@ -46,7 +46,7 @@ wmhfunc_allowresize	WMH_pseudo_stubs_allowresize;
 wmhfunc_setflags	WMH_pseudo_stubs_setflags;
 
 struct pseudo_priv {
-	struct wmh_window *parent;
+	struct wmh_context *parent;
 	struct gg_stem *parent_stem;
 };
 

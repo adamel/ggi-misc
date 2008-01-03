@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.11 2007/02/23 19:38:25 pekberg Exp $
+/* $Id: move.c,v 1.12 2007/03/13 19:17:59 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -30,9 +30,9 @@
 #include "directxwmh.h"
 
 int
-GGIwmh_directx_move(struct wmh_window *win, int x, int y)
+GGIwmh_directx_move(struct wmh_context *ctxt, int x, int y)
 {
-	directx_priv *priv = GGIDIRECTX_PRIV(win->vis);
+	directx_priv *priv = GGIDIRECTX_PRIV(ctxt->vis);
 	RECT r1, r2;
 	int width, height;
 	DWORD ws_flags = WS_OVERLAPPEDWINDOW & ~WS_MAXIMIZEBOX;
@@ -43,7 +43,7 @@ GGIwmh_directx_move(struct wmh_window *win, int x, int y)
 	GGI_directx_Lock(priv->cs);
 	GetWindowRect(priv->hWnd, &r1);
 	r2 = r1;
-	if (!(win->flags & GGIWMHFLAG_WITHDECORATION))
+	if (!(ctxt->flags & GGIWMHFLAG_WITHDECORATION))
 		AdjustWindowRectEx(&r2, ws_flags, FALSE, 0);
 	width    = r1.right  - r1.left;
 	height   = r1.bottom - r1.top;
@@ -58,17 +58,17 @@ GGIwmh_directx_move(struct wmh_window *win, int x, int y)
 }
 
 static int
-_ggiwmh_getgeometry(struct wmh_window *win,
+_ggiwmh_getgeometry(struct wmh_context *ctxt,
 	int *x, int *y, int *w, int *h)
 {
-	directx_priv *priv = GGIDIRECTX_PRIV(win->vis);
+	directx_priv *priv = GGIDIRECTX_PRIV(ctxt->vis);
 	RECT r1, r2;
 	DWORD ws_flags = WS_OVERLAPPEDWINDOW & ~WS_MAXIMIZEBOX;
 
 	GGI_directx_Lock(priv->cs);
 	GetWindowRect(priv->hWnd, &r1);
 	r2 = r1;
-	if (!(win->flags & GGIWMHFLAG_WITHDECORATION))
+	if (!(ctxt->flags & GGIWMHFLAG_WITHDECORATION))
 		AdjustWindowRectEx(&r2, ws_flags, FALSE, 0);
 	GGI_directx_Unlock(priv->cs);
 	if (x) *x= 2 * r1.left   - r2.left;
@@ -79,21 +79,21 @@ _ggiwmh_getgeometry(struct wmh_window *win,
 }
 
 int
-GGIwmh_directx_getpos(struct wmh_window *win, int *x, int *y)
+GGIwmh_directx_getpos(struct wmh_context *ctxt, int *x, int *y)
 {
-	return _ggiwmh_getgeometry(win,x,y,NULL,NULL);
+	return _ggiwmh_getgeometry(ctxt,x,y,NULL,NULL);
 }
 
 int
-GGIwmh_directx_getsize(struct wmh_window *win, int *x, int *y)
+GGIwmh_directx_getsize(struct wmh_context *ctxt, int *x, int *y)
 {
-	return _ggiwmh_getgeometry(win,NULL,NULL,x,y);
+	return _ggiwmh_getgeometry(ctxt,NULL,NULL,x,y);
 }
 
 int
-GGIwmh_directx_resize(struct wmh_window *win, int x, int y)
+GGIwmh_directx_resize(struct wmh_context *ctxt, int x, int y)
 {
-	directx_priv *priv = GGIDIRECTX_PRIV(win->vis);
+	directx_priv *priv = GGIDIRECTX_PRIV(ctxt->vis);
 	RECT r1, r2;
 	DWORD ws_flags = WS_OVERLAPPEDWINDOW & ~WS_MAXIMIZEBOX;
 
@@ -103,7 +103,7 @@ GGIwmh_directx_resize(struct wmh_window *win, int x, int y)
 	GGI_directx_Lock(priv->cs);
 	GetWindowRect(priv->hWnd, &r1);
 	r2 = r1;
-	if (!(win->flags & GGIWMHFLAG_WITHDECORATION))
+	if (!(ctxt->flags & GGIWMHFLAG_WITHDECORATION))
 		AdjustWindowRectEx(&r2, ws_flags, FALSE, 0);
 	MoveWindow(priv->hWnd, r1.left, r1.top,
 	           x + (r2.right - r2.left) - (r1.right - r1.left),
@@ -115,10 +115,10 @@ GGIwmh_directx_resize(struct wmh_window *win, int x, int y)
 }
 
 int
-GGIwmh_directx_allowresize(struct wmh_window *win,
+GGIwmh_directx_allowresize(struct wmh_context *ctxt,
 	int xmin, int ymin, int xmax, int ymax, int xstep, int ystep)
 {
-	directx_priv *priv = GGIDIRECTX_PRIV(win->vis);
+	directx_priv *priv = GGIDIRECTX_PRIV(ctxt->vis);
 
 	if (priv->fullscreen)
 		return GGI_ENOMATCH;
@@ -127,7 +127,7 @@ GGIwmh_directx_allowresize(struct wmh_window *win,
 	    xmin>xmax || ymin>ymax ) return GGI_ENOSPACE;
 
 	GGI_directx_Lock(priv->cs);
-	if (win->flags & GGIWMHFLAG_WITHDECORATION) {
+	if (ctxt->flags & GGIWMHFLAG_WITHDECORATION) {
 		RECT r1, r2;
 		DWORD ws_flags = WS_OVERLAPPEDWINDOW & ~WS_MAXIMIZEBOX;
 		GetWindowRect(priv->hWnd, &r1);
@@ -156,23 +156,23 @@ GGIwmh_directx_allowresize(struct wmh_window *win,
 }
 
 int
-GGIwmh_directx_maximize(struct wmh_window *win, int x, int y)
+GGIwmh_directx_maximize(struct wmh_context *ctxt, int x, int y)
 {
-	directx_priv *priv = GGIDIRECTX_PRIV(win->vis);
+	directx_priv *priv = GGIDIRECTX_PRIV(ctxt->vis);
 	RECT r;
 
 	if (priv->fullscreen)
 		return GGI_ENOMATCH;
 
 	SystemParametersInfo(SPI_GETWORKAREA, 0, &r, 0);
-	GGIwmh_directx_resize(win,
+	GGIwmh_directx_resize(ctxt,
 		x * (r.right - r.left) / 100,
 		y * (r.bottom - r.top) / 100);
 	return 0;
 }
 
 int
-GGIwmh_directx_moveicon(struct wmh_window *win, int x, int y)
+GGIwmh_directx_moveicon(struct wmh_context *ctxt, int x, int y)
 {
 	return GGI_ENOFUNC;
 }

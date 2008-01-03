@@ -1,4 +1,4 @@
-/* $Id: order.c,v 1.7 2007/03/12 13:26:16 cegger Exp $
+/* $Id: order.c,v 1.8 2007/08/14 11:14:12 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -28,9 +28,9 @@
 #include "config.h"
 #include "pseudostubswmh.h"
 
-int WMH_pseudo_stubs_zorder(struct wmh_window *wmh, uint32_t command)
+int WMH_pseudo_stubs_zorder(struct wmh_context *ctxt, uint32_t command)
 {
-	struct pseudo_priv *priv = wmh->priv;
+	struct pseudo_priv *priv = ctxt->priv;
 
 	return _ggiWmhZOrder(priv->parent, command);
 }

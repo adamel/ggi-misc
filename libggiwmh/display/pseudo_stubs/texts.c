@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.4 2007/03/12 12:57:39 cegger Exp $
+/* $Id: texts.c,v 1.5 2007/08/14 11:14:12 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -28,23 +28,23 @@
 #include "config.h"
 #include "pseudostubswmh.h"
 
-int WMH_pseudo_stubs_settitle(struct wmh_window *wmh,const char *title)
+int WMH_pseudo_stubs_settitle(struct wmh_context *ctxt,const char *title)
 {
-	struct pseudo_priv *priv = wmh->priv;
+	struct pseudo_priv *priv = ctxt->priv;
 
 	return _ggiWmhSetTitle(priv->parent, title);
 }
 
-int WMH_pseudo_stubs_seticontitle(struct wmh_window *wmh,const char *title)
+int WMH_pseudo_stubs_seticontitle(struct wmh_context *ctxt,const char *title)
 {
-	struct pseudo_priv *priv = wmh->priv;
+	struct pseudo_priv *priv = ctxt->priv;
 
 	return _ggiWmhSetIconTitle(priv->parent, title);
 }
 
-int WMH_pseudo_stubs_iconify(struct wmh_window *wmh,int newstate)
+int WMH_pseudo_stubs_iconify(struct wmh_context *ctxt,int newstate)
 {
-	struct pseudo_priv *priv = wmh->priv;
+	struct pseudo_priv *priv = ctxt->priv;
 
 	return _ggiWmhIconify(priv->parent, newstate);
 }

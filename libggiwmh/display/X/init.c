@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.26 2007/04/29 00:19:47 cegger Exp $
+/* $Id: init.c,v 1.27 2007/04/29 07:43:09 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -31,7 +31,7 @@
 #include <ggi/gii-module.h>
 #include <ggi/internal/wmh_debug.h>
 
-static struct wmh_window_ops wmh_x_ops = {
+static struct wmh_ops wmh_x_ops = {
 	WMH_x_move,
 	WMH_x_resize,
 	WMH_x_getpos,
@@ -86,17 +86,17 @@ static int WMH_x_listener(void *arg, uint32_t flag, void *data)
 
 
 static int
-WMH_x_exit(struct wmh_window *win)
+WMH_x_exit(struct wmh_context *ctxt)
 {
-	struct ggiwmh_x_priv *priv = win->priv;
+	struct ggiwmh_x_priv *priv = ctxt->priv;
 
-	DPRINT_LIBS("GGIclose(%p) called\n", win);
+	DPRINT_LIBS("GGIclose(%p) called\n", ctxt);
 
 	if (priv != NULL) {
 		DPRINT("unregister listener %p\n", priv->observ);
 		ggDelObserver(priv->observ);
 		free(priv);
-		win->priv = NULL;
+		ctxt->priv = NULL;
 	}
 
 	return GGI_OK;
@@ -104,13 +104,13 @@ WMH_x_exit(struct wmh_window *win)
 
 
 static int
-WMH_x_init(struct wmh_window *win,
+WMH_x_init(struct wmh_context *ctxt,
 	   const char *tgt,
 	   const char *args,
 	   void *argptr)
 {
 	
-	ggi_x_priv *xpriv = GGIX_PRIV(win->vis);
+	ggi_x_priv *xpriv = GGIX_PRIV(ctxt->vis);
 	struct ggiwmh_x_priv *ggiwmh_xpriv = NULL;
 
 	/* Cannot use WMH on an X window which is in the root window. */
@@ -120,15 +120,15 @@ WMH_x_init(struct wmh_window *win,
 		return GGI_ENOFUNC;
 	}
 
-	win->ops = &wmh_x_ops;
+	ctxt->ops = &wmh_x_ops;
 
-	LIB_ASSERT(win->priv == NULL, "GGIopen() called the second time?\n");
+	LIB_ASSERT(ctxt->priv == NULL, "GGIopen() called the second time?\n");
 
 	ggiwmh_xpriv = calloc(1, sizeof(struct ggiwmh_x_priv));
 	if (ggiwmh_xpriv == NULL) {
 		return GGI_ENOMEM;
 	}
-	win->priv = ggiwmh_xpriv;
+	ctxt->priv = ggiwmh_xpriv;
 
 	if (xpriv->inp != NULL) {
 		ggiwmh_xpriv->observ = ggObserve(xpriv->inp->channel,
@@ -141,18 +141,18 @@ WMH_x_init(struct wmh_window *win,
 #endif
 	
 	/* window coords don't include window deco */
-	win->flags = 0x0;
+	ctxt->flags = 0x0;
 	
 	return 0;
 }
 
-struct wmh_module_window WMH_x = {
-	GG_MODULE_INIT("display-x-wmh", 0, 1, WMH_MODULE_WINDOW),
+struct wmh_module_context WMH_x = {
+	GG_MODULE_INIT("display-x-wmh", 0, 1, WMH_MODULE_CONTEXT),
 	WMH_x_init,
 	WMH_x_exit
 };
 
-static struct wmh_module_window *_WMHdl_x[] = {
+static struct wmh_module_context *_WMHdl_x[] = {
 	&WMH_x,
 	NULL
 };
@@ -160,10 +160,10 @@ static struct wmh_module_window *_WMHdl_x[] = {
 EXPORTFUNC
 int WMHdl_x(int item, void **itemptr);
 int WMHdl_x(int item, void **itemptr) {
-	struct wmh_module_window ***modulesptr;
+	struct wmh_module_context ***modulesptr;
 	switch(item) {
 	case GG_DLENTRY_MODULES:
-		modulesptr = (struct wmh_module_window ***)itemptr;
+		modulesptr = (struct wmh_module_context ***)itemptr;
 		*modulesptr = _WMHdl_x;
 		return GGI_OK;
 	default:

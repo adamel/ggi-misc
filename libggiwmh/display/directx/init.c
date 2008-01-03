@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.14 2007/04/16 12:57:19 pekberg Exp $
+/* $Id: init.c,v 1.15 2007/04/29 00:19:47 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -31,7 +31,7 @@
 #include <ggi/internal/wmh_debug.h>
 #include <windows.h>
 
-static struct wmh_window_ops wmh_directx_ops = {
+static struct wmh_ops wmh_directx_ops = {
 	GGIwmh_directx_move,
 	GGIwmh_directx_resize,
 	GGIwmh_directx_getpos,
@@ -72,47 +72,47 @@ WMH_directx_ggi_observer(void *arg, uint32_t msg, void *data)
 }
 
 static int
-WMH_directx_init(struct wmh_window *win,
+WMH_directx_init(struct wmh_context *ctxt,
 	const char *tgt, const char *args, void *argptr)
 {
-	directx_priv *priv = GGIDIRECTX_PRIV(win->vis);
+	directx_priv *priv = GGIDIRECTX_PRIV(ctxt->vis);
 
 	DPRINT_LIBS("WMH_directx_init(%p, \"%s\", %p) called\n",
-		win->vis, args, argptr);
+		ctxt->vis, args, argptr);
 
-	win->ops = &wmh_directx_ops;
+	ctxt->ops = &wmh_directx_ops;
 
-	win->priv = NULL;
+	ctxt->priv = NULL;
 
 	/* Cannot use WMH on a window which is in the root window. */
 	if (priv->hParent == GetDesktopWindow())
 	    return GGI_ENOMATCH;
 
-	win->priv = ggObserve(win->vis->instance.channel,
+	ctxt->priv = ggObserve(ctxt->vis->instance.channel,
 		WMH_directx_ggi_observer, priv);
 
 	/* window coords don't include window deco by default */
-	win->flags = 0x0;
+	ctxt->flags = 0x0;
 
 	return 0;
 }
 
 static int
-WMH_directx_exit(struct wmh_window *win)
+WMH_directx_exit(struct wmh_context *ctxt)
 {
-	if (win->priv)
-		ggDelObserver(win->priv);
+	if (ctxt->priv)
+		ggDelObserver(ctxt->priv);
 
 	return 0;
 }
 
-struct wmh_module_window WMH_directx = {
-	GG_MODULE_INIT("display-directx-wmh", 0, 1, WMH_MODULE_WINDOW),
+struct wmh_module_context WMH_directx = {
+	GG_MODULE_INIT("display-directx-wmh", 0, 1, WMH_MODULE_CONTEXT),
 	WMH_directx_init,
 	WMH_directx_exit	
 };
 
-static struct wmh_module_window *_WMHdl_directx[] = {
+static struct wmh_module_context *_WMHdl_directx[] = {
 	&WMH_directx,
 	NULL
 };
@@ -121,10 +121,10 @@ static struct wmh_module_window *_WMHdl_directx[] = {
 EXPORTFUNC
 int WMHdl_directx(int item, void **itemptr);
 int WMHdl_directx(int item, void **itemptr) {
-	struct wmh_module_window ***modulesptr;
+	struct wmh_module_context ***modulesptr;
 	switch(item) {
 	case GG_DLENTRY_MODULES:
-		modulesptr = (struct wmh_module_window ***)itemptr;
+		modulesptr = (struct wmh_module_context ***)itemptr;
 		*modulesptr = _WMHdl_directx;
 		return GGI_OK;
 	default:

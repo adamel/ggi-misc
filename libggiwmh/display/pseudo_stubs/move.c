@@ -1,4 +1,4 @@
-/* $Id: move.c,v 1.4 2007/03/12 12:57:39 cegger Exp $
+/* $Id: move.c,v 1.5 2007/08/14 11:14:12 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -28,53 +28,53 @@
 #include "config.h"
 #include "pseudostubswmh.h"
 
-int WMH_pseudo_stubs_move(struct wmh_window *wmh,int x,int y)
+int WMH_pseudo_stubs_move(struct wmh_context *ctxt,int x,int y)
 {
-	struct pseudo_priv *priv = wmh->priv;
+	struct pseudo_priv *priv = ctxt->priv;
 
 	return _ggiWmhMove(priv->parent, x, y);
 }
 
-int WMH_pseudo_stubs_getpos(struct wmh_window *wmh,int *x,int *y)
+int WMH_pseudo_stubs_getpos(struct wmh_context *ctxt,int *x,int *y)
 {
-	struct pseudo_priv *priv = wmh->priv;
+	struct pseudo_priv *priv = ctxt->priv;
 
 	return _ggiWmhGetPos(priv->parent, x, y);
 }
 
-int WMH_pseudo_stubs_getsize(struct wmh_window *wmh,int *x,int *y)
+int WMH_pseudo_stubs_getsize(struct wmh_context *ctxt,int *x,int *y)
 {
-	struct pseudo_priv *priv = wmh->priv;
+	struct pseudo_priv *priv = ctxt->priv;
 
 	return _ggiWmhGetSize(priv->parent, x, y);
 }
 
-int WMH_pseudo_stubs_resize(struct wmh_window *wmh,int x,int y)
+int WMH_pseudo_stubs_resize(struct wmh_context *ctxt,int x,int y)
 {
-	struct pseudo_priv *priv = wmh->priv;
+	struct pseudo_priv *priv = ctxt->priv;
 
 	return _ggiWmhResize(priv->parent, x, y);
 }
 
-int WMH_pseudo_stubs_allowresize(struct wmh_window *wmh, int xmin, int ymin,
+int WMH_pseudo_stubs_allowresize(struct wmh_context *ctxt, int xmin, int ymin,
 			 int xmax, int ymax, int xstep, int ystep)
 {
-	struct pseudo_priv *priv = wmh->priv;
+	struct pseudo_priv *priv = ctxt->priv;
 
 	return _ggiWmhAllowResize(priv->parent,
 			xmin, ymin, xmax, ymax, xstep, ystep);
 }
 
-int WMH_pseudo_stubs_maximize(struct wmh_window *wmh,int x,int y)
+int WMH_pseudo_stubs_maximize(struct wmh_context *ctxt,int x,int y)
 {
-	struct pseudo_priv *priv = wmh->priv;
+	struct pseudo_priv *priv = ctxt->priv;
 
 	return _ggiWmhMaximize(priv->parent, x, y);
 }
 
-int WMH_pseudo_stubs_moveicon(struct wmh_window *wmh,int x,int y)
+int WMH_pseudo_stubs_moveicon(struct wmh_context *ctxt,int x,int y)
 {
-	struct pseudo_priv *priv = wmh->priv;
+	struct pseudo_priv *priv = ctxt->priv;
 
 	return _ggiWmhMoveIcon(priv->parent, x, y);
 }

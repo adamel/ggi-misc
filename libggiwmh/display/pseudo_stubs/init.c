@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.18 2007/08/14 11:14:12 pekberg Exp $
+/* $Id: init.c,v 1.20 2007/08/14 11:18:13 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -33,7 +33,7 @@
 #include <ggi/internal/wmh_debug.h>
 
 
-static struct wmh_window_ops wmh_pseudo_ops = {
+static struct wmh_ops wmh_pseudo_ops = {
 	WMH_pseudo_stubs_move,
 	WMH_pseudo_stubs_resize,
 	WMH_pseudo_stubs_getpos,
@@ -49,9 +49,9 @@ static struct wmh_window_ops wmh_pseudo_ops = {
 };
 
 static int
-WMH_pseudo_stubs_exit(struct wmh_window *win)
+WMH_pseudo_stubs_exit(struct wmh_context *ctxt)
 {
-	struct pseudo_priv *priv = win->priv;
+	struct pseudo_priv *priv = ctxt->priv;
 
 	if (!priv)
 		return 0;
@@ -61,15 +61,15 @@ WMH_pseudo_stubs_exit(struct wmh_window *win)
 		priv->parent_stem = NULL;
 	}
 
-	free(win->priv);
-	win->priv = NULL;
+	free(ctxt->priv);
+	ctxt->priv = NULL;
 
 	return 0;
 }
 
 
 static int
-WMH_pseudo_stubs_init(struct wmh_window *win,
+WMH_pseudo_stubs_init(struct wmh_context *ctxt,
 	const char *target, const char *args, void *argptr)
 {
 	struct pseudo_priv *priv;
@@ -85,25 +85,25 @@ WMH_pseudo_stubs_init(struct wmh_window *win,
 	}
 
 	ggiWmhAttach(priv->parent_stem);
-	priv->parent = WMH_WINDOW(priv->parent_stem);
+	priv->parent = WMH_CONTEXT(priv->parent_stem);
 	LIB_ASSERT(priv->parent, "priv->parent == NULL\n");
 
-	win->ops = &wmh_pseudo_ops;
+	ctxt->ops = &wmh_pseudo_ops;
 
-	win->flags = _ggiWmhGetFlags(priv->parent);
+	ctxt->flags = _ggiWmhGetFlags(priv->parent);
 
-	win->priv = priv;
+	ctxt->priv = priv;
 	return 0;
 }
 
 
-struct wmh_module_window WMH_pseudo_stubs = {
-	GG_MODULE_INIT("generic-pseudo-stubs-wmh", 0, 1, WMH_MODULE_WINDOW),
+struct wmh_module_context WMH_pseudo_stubs = {
+	GG_MODULE_INIT("generic-pseudo-stubs-wmh", 0, 1, WMH_MODULE_CONTEXT),
 	WMH_pseudo_stubs_init,
 	WMH_pseudo_stubs_exit
 };
 
-static struct wmh_module_window *_WMHdl_pseudo_stubs[] = {
+static struct wmh_module_context *_WMHdl_pseudo_stubs[] = {
 	&WMH_pseudo_stubs,
 	NULL
 };
@@ -112,10 +112,10 @@ static struct wmh_module_window *_WMHdl_pseudo_stubs[] = {
 EXPORTFUNC
 int WMHdl_pseudo_stubs(int item, void **itemptr);
 int WMHdl_pseudo_stubs(int item, void **itemptr) {
-	struct wmh_module_window ***modulesptr;
+	struct wmh_module_context ***modulesptr;
 	switch(item) {
 	case GG_DLENTRY_MODULES:
-		modulesptr = (struct wmh_module_window ***)itemptr;
+		modulesptr = (struct wmh_module_context ***)itemptr;
 		*modulesptr = _WMHdl_pseudo_stubs;
 		return GGI_OK;
 	default:

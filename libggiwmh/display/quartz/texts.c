@@ -1,4 +1,4 @@
-/* $Id: texts.c,v 1.5 2007/03/03 17:42:39 cegger Exp $
+/* $Id: texts.c,v 1.6 2007/03/12 22:49:22 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff. Texts, titles and stuff.
@@ -29,14 +29,14 @@
 #include "quartzwmh.h"
 #include <ggi/internal/wmh_debug.h>
 
-int WMH_quartz_settitle(struct wmh_window *win, const char *title)
+int WMH_quartz_settitle(struct wmh_context *ctxt, const char *title)
 {
 	ggi_quartz_priv *priv;
 	CFStringRef titleKey;
 	CFStringRef windowTitle;
 	OSStatus result;
 
-	priv = QUARTZ_PRIV(win->vis);
+	priv = QUARTZ_PRIV(ctxt->vis);
 
 	if (priv->theWindow == NULL) {
 		/* Cache early title setup */
@@ -60,15 +60,15 @@ int WMH_quartz_settitle(struct wmh_window *win, const char *title)
 	return GGI_OK;
 }
 
-int WMH_quartz_seticontitle(struct wmh_window *win, const char *title)
+int WMH_quartz_seticontitle(struct wmh_context *ctxt, const char *title)
 {
 	return GGI_ENOFUNC;
 }
 
-int WMH_quartz_iconify(struct wmh_window *win, int newstate)
+int WMH_quartz_iconify(struct wmh_context *ctxt, int newstate)
 {
 	ggi_quartz_priv *priv;                                                   
-	priv = QUARTZ_PRIV(win->vis);
+	priv = QUARTZ_PRIV(ctxt->vis);
 
 	switch(newstate) {
 	case GGI_WMH_MAPSTATE_NORMAL:

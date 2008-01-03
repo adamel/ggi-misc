@@ -1,4 +1,4 @@
-/* $Id: flags.c,v 1.6 2007/04/06 14:47:53 pekberg Exp $
+/* $Id: flags.c,v 1.7 2007/04/13 10:16:27 ggibecka Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -30,15 +30,15 @@
 #include <ggi/internal/wmh_debug.h>
 
 
-int WMH_x_setflags(struct wmh_window *win, uint32_t flags)
+int WMH_x_setflags(struct wmh_context *ctxt, uint32_t flags)
 {
 	ggi_x_priv *priv;
 	int flagdiff;
 	int rc;
 
-	flagdiff=win->flags^flags;
+	flagdiff=ctxt->flags^flags;
 	flagdiff&=GGIWMHFLAG_GRAB_HOTKEYS|GGIWMHFLAG_CATCH_CLOSE;
-	priv = GGIX_PRIV(win->vis);
+	priv = GGIX_PRIV(ctxt->vis);
 	
 	if (!priv->parentwin) return GGI_ENODEVICE;	
 	
@@ -62,7 +62,7 @@ int WMH_x_setflags(struct wmh_window *win, uint32_t flags)
 				DPRINT("RC is %d.\n",rc);
 				rc=GGI_EBUSY;
 			} else {
-				win->flags|=GGIWMHFLAG_GRAB_HOTKEYS;
+				ctxt->flags|=GGIWMHFLAG_GRAB_HOTKEYS;
 				rc=0;
 			}
 			ggUnlock(priv->xliblock);
@@ -74,18 +74,18 @@ int WMH_x_setflags(struct wmh_window *win, uint32_t flags)
 				DPRINT("RC is %d.\n",rc);
 				rc=GGI_ENOTALLOC;
 			} else {
-				win->flags&=~GGIWMHFLAG_GRAB_HOTKEYS;
+				ctxt->flags&=~GGIWMHFLAG_GRAB_HOTKEYS;
 				rc=0;
 			}
 			ggUnlock(priv->xliblock);
 		}
 	}
 
-	win->flags = flags;
+	ctxt->flags = flags;
 
 	/* Unknown & unsupported flags don't take */
 #if 0
-	win->flags &= GGIWMHFLAG_WITHDECORATION;
+	ctxt->flags &= GGIWMHFLAG_WITHDECORATION;
 #endif
 	
 	return 0;

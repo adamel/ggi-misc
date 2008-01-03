@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.54 2007/12/17 22:09:28 cegger Exp $
+/* $Id: init.c,v 1.55 2007/12/20 21:47:11 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -124,7 +124,7 @@ dummyfunc(void)
 	return GGI_ENOFUNC;
 }
 
-static struct wmh_window_ops wmh_noop = {
+static struct wmh_ops wmh_noop = {
 	(wmhfunc_move *) dummyfunc,
 	(wmhfunc_resize *) dummyfunc,
 	(wmhfunc_getpos *) dummyfunc,
@@ -141,22 +141,22 @@ static struct wmh_window_ops wmh_noop = {
 
 
 static int
-_wmh_reconfigure(struct wmh_window *win)
+_wmh_reconfigure(struct wmh_context *ctxt)
 {
 	int i;
 	char api[GGI_MAX_APILEN], args[GGI_MAX_APILEN];
 	struct gg_stem *stem;
 	struct gg_plugin *self;
 
-	DPRINT_CORE("_wmh_reconfigure win=%p\n", win);
+	DPRINT_CORE("_wmh_reconfigure ctxt=%p\n", ctxt);
 	
-	stem = win->plugin.stem;
+	stem = ctxt->plugin.stem;
 
-	if (win->plugin.module) {
+	if (ctxt->plugin.module) {
 		/* we already have an implementation */
 		DPRINT("Closing current implementation: %s\n",
-		       win->plugin.module->name);
-		ggClosePlugin(&win->plugin);
+		       ctxt->plugin.module->name);
+		ggClosePlugin(&ctxt->plugin);
 	}
 	
 	for(i=0; ggiGetAPI(stem, i, api, args)==0; i++) {
@@ -165,23 +165,23 @@ _wmh_reconfigure(struct wmh_window *win)
 		
 		self = ggPlugModule(libggiwmh, stem, api, args, NULL);
 		if(self) {
-			LIB_ASSERT(self == &win->plugin, "plugin mismatch");
+			LIB_ASSERT(self == &ctxt->plugin, "plugin mismatch");
 			return GGI_OK;
 		}
 	}
 	
-	DPRINT_CORE("! _wmh_reconfigure win=%p FAILED!\n", win);
+	DPRINT_CORE("! _wmh_reconfigure ctxt=%p FAILED!\n", ctxt);
 	return GGI_ENOFUNC;
 }
 
 static int
-_wmh_setup_for_ggi_visual(struct wmh_window *win, struct ggi_visual *vis)
+_wmh_setup_for_ggi_visual(struct wmh_context *ctxt, struct ggi_visual *vis)
 {
-	DPRINT_CORE("_wmh_setup_for_ggi_visual win=%p vis=%p\n", win, vis);
-	LIB_ASSERT(win != NULL, "NULL window\n");
+	DPRINT_CORE("_wmh_setup_for_ggi_visual ctxt=%p vis=%p\n", ctxt, vis);
+	LIB_ASSERT(ctxt != NULL, "NULL window\n");
 	LIB_ASSERT(vis != NULL, "NULL visual\n");
-	LIB_ASSERT(win->vis == NULL, "WMHWindow already bound to a visual\n");
-	win->vis = vis;
+	LIB_ASSERT(ctxt->vis == NULL, "WMHWindow already bound to a visual\n");
+	ctxt->vis = vis;
 	return GGI_OK;
 }
 
@@ -189,10 +189,10 @@ static int
 ggiwmh_attach(struct gg_api *api, struct gg_stem *stem)
 {
 	struct gg_api *_api;
-	struct wmh_window *win;
+	struct wmh_context *ctxt;
 	
-	WMH_PRIV(stem) = win = calloc(1, sizeof(*win));
-	if (!win)
+	WMH_PRIV(stem) = ctxt = calloc(1, sizeof(*ctxt));
+	if (!ctxt)
 		return GGI_ENOMEM;
 
 	/*
@@ -200,9 +200,9 @@ ggiwmh_attach(struct gg_api *api, struct gg_stem *stem)
 	 * implementation.
 	 */
 
-	win->plugin.channel = ggNewChannel(win, NULL);
-	win->plugin.stem = stem;
-	win->ops = &wmh_noop;
+	ctxt->plugin.channel = ggNewChannel(ctxt, NULL);
+	ctxt->plugin.stem = stem;
+	ctxt->ops = &wmh_noop;
 	
 	/*
 	 * XXX Should libggiwmh not attach ggi itself, but it
@@ -211,9 +211,9 @@ ggiwmh_attach(struct gg_api *api, struct gg_stem *stem)
 #if 0
 	rc = ggiAttach(stem);
 	if (rc < 0) {
-		ggDelChannel(win->plugin.channel);
+		ggDelChannel(ctxt->plugin.channel);
 		WMH_PRIV(stem) = NULL;	
-		free(win);
+		free(ctxt);
 		return rc;
 	}
 #endif
@@ -229,8 +229,8 @@ ggiwmh_attach(struct gg_api *api, struct gg_stem *stem)
 		 */
 		DPRINT("GGI already attached and opened\n");
 		/* XXX what if that fails? do we report it? */
-		_wmh_setup_for_ggi_visual(win, GGI_VISUAL(stem));
-		_wmh_reconfigure(win);
+		_wmh_setup_for_ggi_visual(ctxt, GGI_VISUAL(stem));
+		_wmh_reconfigure(ctxt);
 	}
 	
 	return 0;
@@ -238,37 +238,37 @@ ggiwmh_attach(struct gg_api *api, struct gg_stem *stem)
 
 
 static void
-_wmh_tear_down_ggi_visual(struct wmh_window *win, struct ggi_visual *vis)
+_wmh_tear_down_ggi_visual(struct wmh_context *ctxt, struct ggi_visual *vis)
 {
 	
-	DPRINT_CORE("_wmh_tear_down_ggi_visual win=%p vis=%p\n", win, vis);
+	DPRINT_CORE("_wmh_tear_down_ggi_visual ctxt=%p vis=%p\n", ctxt, vis);
 	
-	LIB_ASSERT(win != NULL, "NULL window\n");
-	LIB_ASSERT(win->vis == vis, "wrong visual\n");
+	LIB_ASSERT(ctxt != NULL, "NULL window\n");
+	LIB_ASSERT(ctxt->vis == vis, "wrong visual\n");
 
 	if (vis == NULL)
 		return;
 	
-	if (win->plugin.module)
-		ggClosePlugin(&win->plugin);
+	if (ctxt->plugin.module)
+		ggClosePlugin(&ctxt->plugin);
 
-	win->vis = NULL;
+	ctxt->vis = NULL;
 }
 
 
 static void
 ggiwmh_detach(struct gg_api *api, struct gg_stem *stem)
 {
-	struct wmh_window *win;
+	struct wmh_context *ctxt;
 	
 	DPRINT_CORE("ggiwmh_detach(%p, %p)\n", api, stem);
 	
-	win = WMH_WINDOW(stem);
+	ctxt = WMH_CONTEXT(stem);
 	
-	if(win->vis)
-		_wmh_tear_down_ggi_visual(win, win->vis);
+	if(ctxt->vis)
+		_wmh_tear_down_ggi_visual(ctxt, ctxt->vis);
 			
-	free(win);
+	free(ctxt);
 	
 	WMH_PRIV(stem) = NULL;
 }
@@ -277,29 +277,29 @@ ggiwmh_detach(struct gg_api *api, struct gg_stem *stem)
 static int
 _wmh_observe_visual(void *arg, uint32_t msg, void *data)
 {
-	struct wmh_window *win;
+	struct wmh_context *ctxt;
 	struct ggi_visual *vis;
 	
-	win = arg;
+	ctxt = arg;
 	
 	switch (msg) {
 
 	case GGI_OBSERVE_VISUAL_OPENED:
 		DPRINT("_wmh_observe_visual: visual opened\n");
 		vis = data;
-		_wmh_setup_for_ggi_visual(win, vis);
-		_wmh_reconfigure(win);
+		_wmh_setup_for_ggi_visual(ctxt, vis);
+		_wmh_reconfigure(ctxt);
 		break;
 		
 	case GGI_OBSERVE_VISUAL_CLOSED:
 		DPRINT("_wmh_observe_visual: visual closed %p\n", data);
 		vis = data;
-		_wmh_tear_down_ggi_visual(win, vis);
+		_wmh_tear_down_ggi_visual(ctxt, vis);
 		break;
 
 	case GGI_OBSERVE_VISUAL_APILIST:
 		DPRINT("_wmh_observe_visual: visual apilist change\n");
-		_wmh_reconfigure(win);
+		_wmh_reconfigure(ctxt);
 		break;
 	}
 	return 0;
@@ -323,9 +323,9 @@ _wmh_observe_libggi(void *arg, uint32_t msg, void *data)
 		       apistem->api->name,
 		       apistem->stem);
 		if (STEM_HAS_API(apistem->stem, libggiwmh)) {
-			_wmh_setup_for_ggi_visual(WMH_WINDOW(apistem->stem),
+			_wmh_setup_for_ggi_visual(WMH_CONTEXT(apistem->stem),
 						  GGI_VISUAL(apistem->stem));
-			_wmh_reconfigure(WMH_WINDOW(apistem->stem));
+			_wmh_reconfigure(WMH_CONTEXT(apistem->stem));
 		}
 		break;
 		
@@ -335,7 +335,7 @@ _wmh_observe_libggi(void *arg, uint32_t msg, void *data)
 		       apistem->api->name,
 		       apistem->stem);
 		if (STEM_HAS_API(apistem->stem, libggiwmh)) {
-			_wmh_tear_down_ggi_visual(WMH_WINDOW(apistem->stem),
+			_wmh_tear_down_ggi_visual(WMH_CONTEXT(apistem->stem),
 						  GGI_VISUAL(apistem->stem));
 		}
 		break;
@@ -355,7 +355,7 @@ _wmh_observe_libggi(void *arg, uint32_t msg, void *data)
 		 */
 		vis = data;
 		if (STEM_HAS_API(vis->instance.stem, libggiwmh))
-			_wmh_observe_visual(WMH_WINDOW(vis->instance.stem),
+			_wmh_observe_visual(WMH_CONTEXT(vis->instance.stem),
 					    msg,
 					    vis);
 		break;
@@ -368,29 +368,29 @@ _wmh_observe_libggi(void *arg, uint32_t msg, void *data)
 static int
 ggiwmh_unplug(struct gg_api *api, struct gg_plugin *plugin)
 {
-	struct wmh_window *win;	
-	struct wmh_module_window *module;
+	struct wmh_context *ctxt;	
+	struct wmh_module_context *module;
 
 	DPRINT_CORE("ggiwmh_unplug(%p)\n", plugin);
 
-	LIB_ASSERT(plugin->module->klass == WMH_MODULE_WINDOW, "bad module!");
-	module = (struct wmh_module_window *)plugin->module;
+	LIB_ASSERT(plugin->module->klass == WMH_MODULE_CONTEXT, "bad module!");
+	module = (struct wmh_module_context *)plugin->module;
 
-	win = (struct wmh_window *)plugin;
+	ctxt = (struct wmh_context *)plugin;
 
-	if(win->flags & WMH_WINDOWFLAG_CLOSING) {
+	if(ctxt->flags & WMH_CONTEXTFLAG_CLOSING) {
 		DPRINT_CORE("! plugin is already being closed.\n");
 		return GGI_EBUSY;
 	}
 
 	/* forbid further registration on this module */
-	win->flags |= WMH_WINDOWFLAG_CLOSING;
+	ctxt->flags |= WMH_CONTEXTFLAG_CLOSING;
 	
 	if(module->exit)
-		module->exit(win);
+		module->exit(ctxt);
 
-	win->ops = &wmh_noop;
-	win->plugin.module = NULL;
+	ctxt->ops = &wmh_noop;
+	ctxt->plugin.module = NULL;
 	
 	return GGI_OK;
 }
@@ -403,25 +403,25 @@ ggiwmh_plug(struct gg_api *api, struct gg_module *_module,
 	    void *argptr,
 	    struct gg_instance **res)
 {
-	struct wmh_module_window *module;
-	struct wmh_window *win;
+	struct wmh_module_context *module;
+	struct wmh_context *ctxt;
 	int err;
 
-	LIB_ASSERT(_module->klass == WMH_MODULE_WINDOW, "already plugged!");
-	module = (struct wmh_module_window *)_module;
+	LIB_ASSERT(_module->klass == WMH_MODULE_CONTEXT, "already plugged!");
+	module = (struct wmh_module_context *)_module;
 	
-	win = WMH_WINDOW(stem);
+	ctxt = WMH_CONTEXT(stem);
 	
-	LIB_ASSERT(win->plugin.module == NULL, "already plugged!");
+	LIB_ASSERT(ctxt->plugin.module == NULL, "already plugged!");
 	
-	win->plugin.module = _module;
-	if ((err = module->init(win, _module->name, argstr, argptr)) < 0) {
+	ctxt->plugin.module = _module;
+	if ((err = module->init(ctxt, _module->name, argstr, argptr)) < 0) {
 		DPRINT_CORE("! init failed\n");
-		win->ops = &wmh_noop;
-		win->plugin.module = NULL;
+		ctxt->ops = &wmh_noop;
+		ctxt->plugin.module = NULL;
 		return err;
 	}
-	*res = &win->plugin;
+	*res = &ctxt->plugin;
 	
 	return GGI_OK;
 }

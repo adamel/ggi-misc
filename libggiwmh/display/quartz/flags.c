@@ -1,4 +1,4 @@
-/* $Id: flags.c,v 1.6 2007/05/10 23:35:28 cegger Exp $
+/* $Id: flags.c,v 1.7 2007/05/10 23:46:17 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -29,18 +29,18 @@
 #include "quartzwmh.h"
 
 
-int WMH_quartz_setflags(struct wmh_window *wmh, uint32_t flags)
+int WMH_quartz_setflags(struct wmh_context *ctxt, uint32_t flags)
 {
-	uint32_t change = wmh->flags ^ flags;
-	ggi_quartz_priv *priv = QUARTZ_PRIV(wmh->vis);
+	uint32_t change = ctxt->flags ^ flags;
+	ggi_quartz_priv *priv = QUARTZ_PRIV(ctxt->vis);
 
-	wmh->flags = flags;
+	ctxt->flags = flags;
 
 	/* Unknown & unsupported flags don't take */
-	wmh->flags &= (GGIWMHFLAG_WITHDECORATION | GGIWMHFLAG_CATCH_CLOSE);
+	ctxt->flags &= (GGIWMHFLAG_WITHDECORATION | GGIWMHFLAG_CATCH_CLOSE);
 
 	if (change & GGIWMHFLAG_CATCH_CLOSE) {
-		if ((wmh->flags & GGIWMHFLAG_CATCH_CLOSE) == GGIWMHFLAG_CATCH_CLOSE) {
+		if ((ctxt->flags & GGIWMHFLAG_CATCH_CLOSE) == GGIWMHFLAG_CATCH_CLOSE) {
 			/* flag has been set */
 			priv->windowAttrs |= kWindowCloseBoxAttribute;
 			if (priv->theWindow != NULL)

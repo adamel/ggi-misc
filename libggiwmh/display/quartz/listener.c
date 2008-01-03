@@ -1,4 +1,4 @@
-/* $Id: listener.c,v 1.4 2007/05/10 23:35:28 cegger Exp $
+/* $Id: listener.c,v 1.5 2007/05/10 23:46:17 cegger Exp $
 ******************************************************************************
 
    LibGGI - listener for display-quartz
@@ -32,8 +32,8 @@
 
 int _WMH_quartz_listener(void *arg, uint32_t ctl, void *data)
 {
-	struct wmh_window *win = arg;
-	ggi_quartz_priv *ggi_qzpriv = QUARTZ_PRIV(win->vis);
+	struct wmh_context *ctxt = arg;
+	ggi_quartz_priv *ggi_qzpriv = QUARTZ_PRIV(ctxt->vis);
 	gii_event giiev;
 
 	switch (ctl) {

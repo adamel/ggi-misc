@@ -1,4 +1,4 @@
-/* $Id: stubs.c,v 1.10 2007/03/12 10:53:25 soyt Exp $
+/* $Id: stubs.c,v 1.11 2007/05/20 15:34:02 cegger Exp $
 ******************************************************************************
 
    Wmh extension stubs.
@@ -34,7 +34,7 @@
  */
 int ggiWmhMove(ggi_visual_t vis,int x,int y)
 {
-	struct wmh_window *w = WMH_WINDOW(vis);
+	struct wmh_context *w = WMH_CONTEXT(vis);
 	return w->ops->move(w, x, y);
 }
 
@@ -42,7 +42,7 @@ int ggiWmhMove(ggi_visual_t vis,int x,int y)
  */
 int ggiWmhGetPos(ggi_visual_t vis,int *x,int *y)
 {
-	struct wmh_window *w = WMH_WINDOW(vis);
+	struct wmh_context *w = WMH_CONTEXT(vis);
 	return w->ops->getpos(w, x, y);
 }
 
@@ -50,7 +50,7 @@ int ggiWmhGetPos(ggi_visual_t vis,int *x,int *y)
  */
 int ggiWmhResize(ggi_visual_t vis,int x,int y)
 {
-	struct wmh_window *w = WMH_WINDOW(vis);
+	struct wmh_context *w = WMH_CONTEXT(vis);
 	return w->ops->resize(w, x, y);
 }
 
@@ -58,7 +58,7 @@ int ggiWmhResize(ggi_visual_t vis,int x,int y)
  */
 int ggiWmhGetSize(ggi_visual_t vis,int *x,int *y)
 {
-	struct wmh_window *w = WMH_WINDOW(vis);
+	struct wmh_context *w = WMH_CONTEXT(vis);
 	return w->ops->getsize(w, x, y);
 }
 
@@ -66,7 +66,7 @@ int ggiWmhGetSize(ggi_visual_t vis,int *x,int *y)
  */
 int ggiWmhSetTitle(ggi_visual_t vis,const char *title)
 {
-	struct wmh_window *w = WMH_WINDOW(vis);
+	struct wmh_context *w = WMH_CONTEXT(vis);
 	return w->ops->settitle(w, title);
 }
 
@@ -74,7 +74,7 @@ int ggiWmhSetTitle(ggi_visual_t vis,const char *title)
  */
 int ggiWmhMaximize(ggi_visual_t vis,int xperc,int yperc)
 {
-	struct wmh_window *w = WMH_WINDOW(vis);
+	struct wmh_context *w = WMH_CONTEXT(vis);
 
 	if (xperc < 0 || xperc > 100)
 		return GGI_EARGINVAL;
@@ -88,7 +88,7 @@ int ggiWmhMaximize(ggi_visual_t vis,int xperc,int yperc)
  */
 int ggiWmhZOrder(ggi_visual_t vis, uint32_t command)
 {
-	struct wmh_window *w = WMH_WINDOW(vis);
+	struct wmh_context *w = WMH_CONTEXT(vis);
 	return w->ops->zorder(w, command);
 }
 
@@ -96,19 +96,19 @@ int ggiWmhZOrder(ggi_visual_t vis, uint32_t command)
  */
 int ggiWmhIconify(ggi_visual_t vis,int icon)
 {
-	struct wmh_window *w = WMH_WINDOW(vis);
+	struct wmh_context *w = WMH_CONTEXT(vis);
 	return w->ops->iconify(w, icon);
 }
 
 int ggiWmhMoveIcon(ggi_visual_t vis,int x,int y)
 {
-	struct wmh_window *w = WMH_WINDOW(vis);
+	struct wmh_context *w = WMH_CONTEXT(vis);
 	return w->ops->moveicon(w, x, y);
 }
 
 int ggiWmhSetIconTitle(ggi_visual_t vis, const char *title)
 {
-	struct wmh_window *w = WMH_WINDOW(vis);
+	struct wmh_context *w = WMH_CONTEXT(vis);
 	return w->ops->seticontitle(w, title);
 }
 
@@ -116,7 +116,7 @@ int ggiWmhAllowResize(ggi_visual_t vis,
 			int xmin, int ymin, int xmax, int ymax,
 			int xstep, int ystep)
 {
-	struct wmh_window *w = WMH_WINDOW(vis);
+	struct wmh_context *w = WMH_CONTEXT(vis);
 	return w->ops->allowresize(w, xmin, ymin, xmax, ymax, xstep, ystep);
 }
 
@@ -126,12 +126,12 @@ int ggiWmhAllowResize(ggi_visual_t vis,
 
 int ggiWmhSetFlags(ggi_visual_t vis, uint32_t flags)
 {
-	struct wmh_window *w = WMH_WINDOW(vis);
+	struct wmh_context *w = WMH_CONTEXT(vis);
 	return w->ops->setflags(w, flags);
 }
 
 uint32_t ggiWmhGetFlags(ggi_visual_t vis)
 {
-	struct wmh_window *w = WMH_WINDOW(vis);
+	struct wmh_context *w = WMH_CONTEXT(vis);
 	return w->flags;
 }

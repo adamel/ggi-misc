@@ -1,4 +1,4 @@
-/* $Id: flags.c,v 1.6 2007/04/04 21:45:39 pekberg Exp $
+/* $Id: flags.c,v 1.7 2007/04/16 12:57:19 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -31,26 +31,26 @@
 
 
 int
-GGIwmh_directx_setflags(struct wmh_window *win, uint32_t flags)
+GGIwmh_directx_setflags(struct wmh_context *ctxt, uint32_t flags)
 {
-	uint32_t change = win->flags ^ flags;
+	uint32_t change = ctxt->flags ^ flags;
 
-	win->flags = flags;
+	ctxt->flags = flags;
 
 	/* don't take unknown & unsupported flags */
-	win->flags &= GGIWMHFLAG_WITHDECORATION | GGIWMHFLAG_GRAB_HOTKEYS
+	ctxt->flags &= GGIWMHFLAG_WITHDECORATION | GGIWMHFLAG_GRAB_HOTKEYS
 		| GGIWMHFLAG_CATCH_CLOSE;
 
 	if (change & GGIWMHFLAG_GRAB_HOTKEYS) {
-		uint32_t grab_hotkeys = win->flags & GGIWMHFLAG_GRAB_HOTKEYS;
-		ggControl(win->vis->instance.channel,
+		uint32_t grab_hotkeys = ctxt->flags & GGIWMHFLAG_GRAB_HOTKEYS;
+		ggControl(ctxt->vis->instance.channel,
 			GGI_DIRECTX_GRAB_HOTKEYS, &grab_hotkeys);
 	}
 
 	if (change & GGIWMHFLAG_CATCH_CLOSE) {
 		struct ggi_directx_cmddata_exitonclose eoc;
-		eoc.exitonclose = !(win->flags & GGIWMHFLAG_CATCH_CLOSE);
-		ggControl(win->vis->instance.channel,
+		eoc.exitonclose = !(ctxt->flags & GGIWMHFLAG_CATCH_CLOSE);
+		ggControl(ctxt->vis->instance.channel,
 			GGI_DIRECTX_EXITONCLOSE, &eoc);
 	}
 
