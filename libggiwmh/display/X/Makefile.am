@@ -7,3 +7,5 @@ noinst_LTLIBRARIES = libX_wmh.la
 libX_wmh_la_SOURCES = flags.c init.c move.c order.c texts.c
 
 EXTRA_DIST = EXPSYMS xwmh.h
+
+MAINTAINERCLEANFILES = Makefile.in
