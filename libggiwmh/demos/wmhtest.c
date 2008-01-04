@@ -1,4 +1,4 @@
-/* $Id: wmhtest.c,v 1.21 2007/04/29 00:19:47 cegger Exp $
+/* $Id: wmhtest.c,v 1.22 2007/12/17 22:21:49 cegger Exp $
 ******************************************************************************
 
    Test program for the "wmh" i.e. WindowManagerHints extension.
@@ -159,7 +159,7 @@ int main(int argc, const char *argv[])
 	/* Open the default visual */
 	rc = ggiOpen(vis, NULL);
 	if (rc < 0) {
-		ggiPanic("Unable to open default visual\n");
+		ggPanic("Unable to open default visual\n");
 	}	/* if */
 
 	/* set an title that appears the window appears */
@@ -169,13 +169,15 @@ int main(int argc, const char *argv[])
 	ggiSetFlags(vis, GGIFLAG_ASYNC);
 	
 	/* Check the default mode */
-	if (ggiCheckSimpleMode(vis, GGI_AUTO, GGI_AUTO, GGI_AUTO, GT_AUTO, &mode) < 0) {
-		ggiPanic("Unable to check default mode\n");
+	if (ggiCheckSimpleMode(vis, GGI_AUTO, GGI_AUTO,
+				GGI_AUTO, GT_AUTO, &mode) < 0)
+	{
+		ggPanic("Unable to check default mode\n");
 	}	/* if */
 
 	/* Set the default mode */
 	if (ggiSetMode(vis, &mode) < 0) {
-		ggiPanic("Unable to set default mode\n");
+		ggPanic("Unable to set default mode\n");
 	}	/* if */
 
 	/* Set foreground color to white */
