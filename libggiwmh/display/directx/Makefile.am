@@ -7,3 +7,5 @@ noinst_LTLIBRARIES = libdirectx_wmh.la
 libdirectx_wmh_la_SOURCES = flags.c init.c move.c order.c texts.c
 
 EXTRA_DIST = EXPSYMS directxwmh.h
+
+MAINTAINERCLEANFILES = Makefile.in
