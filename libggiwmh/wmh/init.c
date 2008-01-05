@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.55 2007/12/20 21:47:11 cegger Exp $
+/* $Id: init.c,v 1.56 2008/01/03 20:26:00 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -159,7 +159,7 @@ _wmh_reconfigure(struct wmh_context *ctxt)
 		ggClosePlugin(&ctxt->plugin);
 	}
 	
-	for(i=0; ggiGetAPI(stem, i, api, args)==0; i++) {
+	for(i = 0; ggiGetAPI(stem, i, api, args) == 0; i++) {
 		ggstrlcat(api, "-wmh", sizeof(api));
 		DPRINT_LIBS("Trying #%d: %s(%s)\n", i, api, args);
 		
@@ -233,7 +233,7 @@ ggiwmh_attach(struct gg_api *api, struct gg_stem *stem)
 		_wmh_reconfigure(ctxt);
 	}
 	
-	return 0;
+	return GGI_OK;
 }
 
 
@@ -302,7 +302,7 @@ _wmh_observe_visual(void *arg, uint32_t msg, void *data)
 		_wmh_reconfigure(ctxt);
 		break;
 	}
-	return 0;
+	return GGI_OK;
 }
 
 
@@ -361,7 +361,7 @@ _wmh_observe_libggi(void *arg, uint32_t msg, void *data)
 		break;
 	}
 
-	return 0;
+	return GGI_OK;
 }
 
 
