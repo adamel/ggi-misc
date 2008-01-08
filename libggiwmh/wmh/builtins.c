@@ -1,4 +1,4 @@
-/* $Id: builtins.c,v 1.8 2007/03/12 21:08:30 soyt Exp $
+/* $Id: builtins.c,v 1.9 2007/03/13 21:31:31 soyt Exp $
 ******************************************************************************
 
    Libggiwmh builtin targets bindings.
@@ -41,6 +41,9 @@ extern struct gg_module WMH_x;
 #ifdef BUILTIN_DISPLAY_QUARTZ
 extern struct gg_module WMH_quartz;
 #endif
+#ifdef BUILTIN_DISPLAY_VNC
+extern struct gg_module WMH_vnc;
+#endif
 #ifdef BUILTIN_DISPLAY_DIRECTX
 extern struct gg_module WMH_directx;
 #endif
@@ -56,6 +59,9 @@ static struct gg_module *modules[] = {
 #endif
 #ifdef BUILTIN_DISPLAY_QUARTZ
 	&WMH_quartz,
+#endif
+#ifdef BUILTIN_DISPLAY_VNC
+	&WMH_vnc,
 #endif
 #ifdef BUILTIN_DISPLAY_DIRECTX
 	&WMH_directx,

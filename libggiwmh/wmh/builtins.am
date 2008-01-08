@@ -10,3 +10,6 @@ endif
 if BUILTIN_DISPLAY_QUARTZ
   builtins_libs += $(top_builddir)/display/quartz/libquartz_wmh.la
 endif
+if BUILTIN_DISPLAY_VNC
+  builtins_libs += $(top_builddir)/display/vnc/libvnc_wmh.la
+endif

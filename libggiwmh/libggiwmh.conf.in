@@ -8,6 +8,7 @@
 display-x-wmh			display/X_wmh.@DLLEXT@:WMHdl_x
 display-directx-wmh		display/directx_wmh.@DLLEXT@:WMHdl_directx
 display-quartz-wmh		display/quartz_wmh.@DLLEXT@:WMHdl_quartz
+display-vnc-wmh			display/vnc_wmh.@DLLEXT@:WMHdl_vnc
 
 # Stubs library - code for pseudo targets goes here
 generic-pseudo-stubs-wmh	display/pseudo_stubs_wmh.@DLLEXT@:WMHdl_pseudo_stubs
