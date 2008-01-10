@@ -1,4 +1,4 @@
-/* $Id: builtins.c,v 1.9 2007/03/13 21:31:31 soyt Exp $
+/* $Id: builtins.c,v 1.10 2008/01/08 13:38:13 pekberg Exp $
 ******************************************************************************
 
    Libggiwmh builtin targets bindings.
@@ -72,8 +72,10 @@ static struct gg_module *modules[] = {
 
 
 static int
-WMHdl(int item, void **itemptr) {
+WMHdl(int item, void **itemptr)
+{
 	struct gg_module ***modulesptr;
+
 	switch(item) {
 	case GG_DLENTRY_MODULES:
 		modulesptr = (struct gg_module ***)itemptr;
@@ -82,6 +84,7 @@ WMHdl(int item, void **itemptr) {
 	default:
 		*itemptr = NULL;
 	}
+
 	return GGI_ENOTFOUND;
 }
 
