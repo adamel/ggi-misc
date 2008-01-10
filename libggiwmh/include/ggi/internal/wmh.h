@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.21 2007/08/14 11:25:58 pekberg Exp $
+/* $Id: wmh.h,v 1.22 2008/01/03 20:25:59 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -74,7 +74,7 @@ struct wmh_ops {
 #define WMH_CONTEXTFLAG_CLOSING  0x00020000
 
 /*
- * A window is visual augmented with the wmh API.
+ * A context is visual augmented with the wmh API.
  */
 struct wmh_context {
 	struct gg_plugin plugin;
