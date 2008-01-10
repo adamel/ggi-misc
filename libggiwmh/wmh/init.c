@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.56 2008/01/03 20:26:00 cegger Exp $
+/* $Id: init.c,v 1.57 2008/01/05 07:48:06 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -178,9 +178,9 @@ static int
 _wmh_setup_for_ggi_visual(struct wmh_context *ctxt, struct ggi_visual *vis)
 {
 	DPRINT_CORE("_wmh_setup_for_ggi_visual ctxt=%p vis=%p\n", ctxt, vis);
-	LIB_ASSERT(ctxt != NULL, "NULL window\n");
+	LIB_ASSERT(ctxt != NULL, "NULL context\n");
 	LIB_ASSERT(vis != NULL, "NULL visual\n");
-	LIB_ASSERT(ctxt->vis == NULL, "WMHWindow already bound to a visual\n");
+	LIB_ASSERT(ctxt->vis == NULL, "wmh context already bound to a visual\n");
 	ctxt->vis = vis;
 	return GGI_OK;
 }
