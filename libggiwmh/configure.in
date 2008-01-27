@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.55 2007/11/12 21:46:19 pekberg Exp $
+dnl $Id: configure.in,v 1.56 2008/01/08 13:38:12 pekberg Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
@@ -123,8 +123,9 @@ AC_HEADER_STDC
 
 GGI_NEED_INTTYPES
 
-AC_CHECK_HEADERS(windows.h \
-ApplicationServices/ApplicationServices.h, [], [], [AC_INCLUDES_DEFAULT])
+AC_CHECK_HEADERS(ApplicationServices/ApplicationServices.h \
+Carbon/Carbon.h windows.h,
+[], [], [AC_INCLUDES_DEFAULT])
 
 AC_CHECK_HEADERS(ddraw.h, [], [],
 	[#ifdef HAVE_WINDOWS_H
@@ -182,14 +183,19 @@ if test "x$build_x_target" != "xno"; then
   fi
 fi
 
-if test "x$build_quartz_target" != "xno"; then
-  if test "$ac_cv_header_ApplicationServices_ApplicationServices_h" = "yes"; then
-    build_quartz_target="yes"
-  else
-    build_quartz_target="no"
-  fi
-fi
-
+GGI_TEST_TARGET([quartz], [build_quartz_target],
+[
+#ifdef HAVE_APPLICATIONSERVICES_APPLICATIONSERVICES_H
+#include <ApplicationServices/ApplicationServices.h>
+#endif
+#ifdef HAVE_CARBON_CARBON_H
+#include <Carbon/Carbon.h>
+#endif
+], [
+WindowRef win;
+Rect contentRgn;
+GetWindowBounds(win, kWindowContentRgn, &contentRgn);
+])
 
 dnl ========================================================================
 dnl Check for targets
