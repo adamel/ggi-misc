@@ -1,0 +1,81 @@
+.TH "ggiWmhClipboardOpen" 3 "2008-02-07" "libggiwmh-current" GGI
+.SH NAME
+\fBggiWmhClipboardOpen\fR, \fBggiWmhClipboardClose\fR, \fBggiWmhClipboardAdd\fR, \fBggiWmhClipboardAddCB\fR, \fBggiWmhClipboardGet\fR, \fBggiWmhClipboardTypeIter\fR : Clipboard handling
+.SH SYNOPSIS
+.nb
+.nf
+#include <ggi/wmh.h>
+
+typedef int (ggiwmh_clipboard_callback)(
+     void *user, const char *mime_type, void *data, size_t *size);
+
+int ggiWmhClipboardOpen(ggi_visual_t vis, uint32_t flags);
+
+int ggiWmhClipboardClose(ggi_visual_t vis);
+
+int ggiWmhClipboardAdd(ggi_visual_t vis,
+             const char *mime_type, void *data, size_t size);
+
+int ggiWmhClipboardAddCB(ggi_visual_t vis,
+             const char *mime_type,
+             ggiwmh_clipboard_callback *callback, void *user);
+
+int ggiWmhClipboardGet(ggi_visual_t vis,
+             const char *mime_type, void *data, size_t *size);
+
+int ggiWmhClipboardTypeIter(ggi_visual_t vis,
+             struct ggiwmh_clipboard_type_iter *iter);
+.fi
+
+.SH DESCRIPTION
+\fBggiWmhClipboardOpen\fR opens the clipboard. Use the flag \fBGGIWMH_CLIPBOARD_ADD\fR
+when about to store data on the clipboard (cut or copy), and
+\fBGGIWMH_CLIPBOARD_GET\fR when getting data from the clipboard (paste). Do not
+keep the clipboard open for extensive periods of time, the system might
+misbehave if you do.
+
+\fBggiWmhClipboardClose\fR closes the clipboard after opening it and performing
+the desired operations.
+
+\fBggiWmhClipboardAdd\fR adds \fBdata\fR of the given \fBsize\fR to the clipboard
+formatted according to the indicated \fBmime_type\fR. Several versions of the same
+data (but with different types) may be added to the clipboard, but has to be
+added inside the same open/close transaction.
+
+\fBggiWmhClipboardAddCB\fR adds a \fBmime_type\fR without data to the clipboard. The
+data for this type need only be generated in case someone requests it. In
+order to free resources, the application may listen for events of type
+\fBGII_SLI_CODE_WMH_CLIPBOARD_DESTROY\fR, as this indicates when someone else has
+become clipboard owner. When someone does request the data, the \fBcallback\fR
+function is called with \fBuser\fR and \fBmime_type\fR as the two first arguments. The
+other two arguments in the \fBcallback\fR function (\fBdata\fR and \fBsize\fR) should be
+implemented to follow the same rules as in the \fBggiWmhClipboardGet\fR function
+described below.
+
+\fBggiWmhClipboardGet\fR retrieves the clipboard content of the indicated
+\fBmime_type\fR. By setting \fBdata\fR to NULL, the application may query the \fBsize\fR
+of the clipboard contents. If \fBdata\fR is not NULL, the clipboard content is
+copied, but possibly truncated.
+
+\fBggiWmhClipboardTypeIter\fR is used to iterate over the available content types
+on the clipboard.
+
+When adding text content to the clipboard, notice that since MIME prescribes
+line endings to be encoded as CR/NL pairs, this implementation also expects
+that. Further, if you do specify a \fBsize\fR instead of using the
+\fBGGIWMH_CLIPBOARD_STRLEN\fR define, make sure that a string terminator (NUL) is
+included when you add data, but do not count on it being present when you get
+data from the clipboard.
+.SH RETURN VALUE
+All the above functions return \fBGGI_OK\fR on success. If something fails, they
+return a \f(CWgg-error(3)\fR code.
+
+\fBggiWmhClipboardGet\fR returns \fBGGI_ENOSPACE\fR if the content has been truncated.
+It still updates \fB*size\fR in this case.
+
+\fBggiWmhClipboardGet\fR returns \fBGGI_ENOMATCH\fR if the requested \fBmime_type\fR
+is not available.
+
+\fBggiWmhClipboardAdd\fR, \fBggiWmhClipboardAddCB\fR and \fBggiWmhClipboardGet\fR return
+\fBGGI_ENOTALLOC\fR if the clipboard has not been previously opened with the
+appropriate flag.

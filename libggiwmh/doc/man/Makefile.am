@@ -20,6 +20,12 @@ man_MANS = \
            ggiWmhSetFlags.3 \
            ggiWmhGetFlags.3 \
            ggiWmhAddFlags.3 \
-           ggiWmhRemoveFlags.3
+           ggiWmhRemoveFlags.3 \
+           ggiWmhClipboardOpen.3 \
+           ggiWmhClipboardClose.3 \
+           ggiWmhClipboardAdd.3 \
+           ggiWmhClipboardAddCB.3 \
+           ggiWmhClipboardGet.3 \
+           ggiWmhClipboardTypeIter.3
 
 EXTRA_DIST = $(man_MANS)
