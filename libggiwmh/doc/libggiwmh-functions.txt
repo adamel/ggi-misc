@@ -409,6 +409,9 @@ Synopsis
 
    #include <ggi/wmh.h>
 
+   typedef int (ggiwmh_clipboard_callback)(
+	void *user, const char *mime_type, void *data, size_t *size);
+
    int ggiWmhClipboardOpen(ggi_visual_t vis, uint32_t flags);
 
    int ggiWmhClipboardClose(ggi_visual_t vis);
@@ -425,6 +428,7 @@ Synopsis
 
    int ggiWmhClipboardTypeIter(ggi_visual_t vis,
 		struct ggiwmh_clipboard_type_iter *iter);
+
 
 Description
 -----------
@@ -447,7 +451,11 @@ added inside the same open/close transaction.
 data for this type need only be generated in case someone requests it. In
 order to free resources, the application may listen for events of type
 `GII_SLI_CODE_WMH_CLIPBOARD_DESTROY`, as this indicates when someone else has
-become clipboard owner.
+become clipboard owner. When someone does request the data, the `callback`
+function is called with `user` and `mime_type` as the two first arguments. The
+other two arguments in the `callback` function (`data` and `size`) should be
+implemented to follow the same rules as in the `ggiWmhClipboardGet` function
+described below.
 
 `ggiWmhClipboardGet` retrieves the clipboard content of the indicated
 `mime_type`. By setting `data` to NULL, the application may query the `size`
@@ -456,6 +464,13 @@ copied, but possibly truncated.
 
 `ggiWmhClipboardTypeIter` is used to iterate over the available content types
 on the clipboard.
+
+When adding text content to the clipboard, notice that since MIME prescribes
+line endings to be encoded as CR/NL pairs, this implementation also expects
+that. Further, if you do specify a `size` instead of using the
+`GGIWMH_CLIPBOARD_STRLEN` define, make sure that a string terminator (NUL) is
+included when you add data, but do not count on it being present when you get
+data from the clipboard.
 
 
 Return Value
