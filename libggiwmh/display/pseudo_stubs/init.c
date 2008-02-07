@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.21 2008/01/03 20:25:58 cegger Exp $
+/* $Id: init.c,v 1.22 2008/02/07 11:14:43 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -33,13 +33,6 @@
 #include <ggi/internal/wmh_debug.h>
 
 
-/* Dummy function which returns GGI_ENOFUNC */
-static int
-dummyfunc(void)
-{
-	return GGI_ENOFUNC;
-}
-
 static struct wmh_ops wmh_pseudo_ops = {
 	WMH_pseudo_stubs_move,
 	WMH_pseudo_stubs_resize,
@@ -53,11 +46,11 @@ static struct wmh_ops wmh_pseudo_ops = {
 	WMH_pseudo_stubs_seticontitle,
 	WMH_pseudo_stubs_allowresize,
 	WMH_pseudo_stubs_setflags,
-	(wmhfunc_clipopen *) dummyfunc,
-	(wmhfunc_clipclose *) dummyfunc,
-	(wmhfunc_clipadd *) dummyfunc,
-	(wmhfunc_clipaddcb *) dummyfunc,
-	(wmhfunc_clipget *) dummyfunc
+	WMH_pseudo_stubs_clipopen,
+	WMH_pseudo_stubs_clipclose,
+	WMH_pseudo_stubs_clipadd,
+	WMH_pseudo_stubs_clipaddcb,
+	WMH_pseudo_stubs_clipget
 };
 
 static int

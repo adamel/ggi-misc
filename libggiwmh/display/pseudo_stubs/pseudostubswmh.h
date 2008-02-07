@@ -1,4 +1,4 @@
-/* $Id: pseudostubswmh.h,v 1.6 2007/08/14 11:14:12 pekberg Exp $
+/* $Id: pseudostubswmh.h,v 1.7 2008/01/03 20:25:58 cegger Exp $
 ******************************************************************************
 
    WMH extension - pseudo_stubs target header
@@ -44,6 +44,11 @@ wmhfunc_moveicon	WMH_pseudo_stubs_moveicon;
 wmhfunc_seticontitle	WMH_pseudo_stubs_seticontitle;
 wmhfunc_allowresize	WMH_pseudo_stubs_allowresize;
 wmhfunc_setflags	WMH_pseudo_stubs_setflags;
+wmhfunc_clipopen	WMH_pseudo_stubs_clipopen;
+wmhfunc_clipclose	WMH_pseudo_stubs_clipclose;
+wmhfunc_clipadd		WMH_pseudo_stubs_clipadd;
+wmhfunc_clipaddcb	WMH_pseudo_stubs_clipaddcb;
+wmhfunc_clipget		WMH_pseudo_stubs_clipget;
 
 struct pseudo_priv {
 	struct wmh_context *parent;
