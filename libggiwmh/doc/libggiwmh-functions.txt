@@ -386,8 +386,90 @@ Flags
   are instead handled by the system.
   It may not be possible for a target to grab all hotkeys.
 
+`GGIWMHFLAG_CLIPBOARD_CHANGE`
+  When turned on, the target notifies when the clipboard contents
+  change.
+
 
 See Also
 --------
 
 :man:`ggiSetFlags(3)`, :man:`ggiGetFlags(3)`
+
+
+Clipboard handling
+~~~~~~~~~~~~~~~~~~
+
+.. manpage:: 3 ggiWmhClipboardOpen ggiWmhClipboardClose ggiWmhClipboardAdd ggiWmhClipboardAddCB ggiWmhClipboardGet ggiWmhClipboardTypeIter
+
+Synopsis
+--------
+
+::
+
+   #include <ggi/wmh.h>
+
+   int ggiWmhClipboardOpen(ggi_visual_t vis, uint32_t flags);
+
+   int ggiWmhClipboardClose(ggi_visual_t vis);
+
+   int ggiWmhClipboardAdd(ggi_visual_t vis,
+		const char *mime_type, void *data, size_t size);
+
+   int ggiWmhClipboardAddCB(ggi_visual_t vis,
+		const char *mime_type,
+		ggiwmh_clipboard_callback *callback, void *user);
+
+   int ggiWmhClipboardGet(ggi_visual_t vis,
+		const char *mime_type, void *data, size_t *size);
+
+   int ggiWmhClipboardTypeIter(ggi_visual_t vis,
+		struct ggiwmh_clipboard_type_iter *iter);
+
+Description
+-----------
+
+`ggiWmhClipboardOpen` opens the clipboard. Use the flag `GGIWMH_CLIPBOARD_ADD`
+when about to store data on the clipboard (cut or copy), and
+`GGIWMH_CLIPBOARD_GET` when getting data from the clipboard (paste). Do not
+keep the clipboard open for extensive periods of time, the system might
+misbehave if you do.
+
+`ggiWmhClipboardClose` closes the clipboard after opening it and performing
+the desired operations.
+
+`ggiWmhClipboardAdd` adds `data` of the given `size` to the clipboard
+formatted according to the indicated `mime_type`. Several versions of the same
+data (but with different types) may be added to the clipboard, but has to be
+added inside the same open/close transaction.
+
+`ggiWmhClipboardAddCB` adds a `mime_type` without data to the clipboard. The
+data for this type need only be generated in case someone requests it. In
+order to free resources, the application may listen for events of type
+`GII_SLI_CODE_WMH_CLIPBOARD_DESTROY`, as this indicates when someone else has
+become clipboard owner.
+
+`ggiWmhClipboardGet` retrieves the clipboard content of the indicated
+`mime_type`. By setting `data` to NULL, the application may query the `size`
+of the clipboard contents. If `data` is not NULL, the clipboard content is
+copied, but possibly truncated.
+
+`ggiWmhClipboardTypeIter` is used to iterate over the available content types
+on the clipboard.
+
+
+Return Value
+------------
+
+All the above functions return `GGI_OK` on success. If something fails, they
+return a :man:`gg-error(3)` code.
+
+`ggiWmhClipboardGet` returns `GGI_ENOSPACE` if the content has been truncated.
+It still updates `*size` in this case.
+
+`ggiWmhClipboardGet` returns `GGI_ENOMATCH` if the requested `mime_type`
+is not available.
+
+`ggiWmhClipboardAdd`, `ggiWmhClipboardAddCB` and `ggiWmhClipboardGet` return
+`GGI_ENOTALLOC` if the clipboard has not been previously opened with the
+appropriate flag.

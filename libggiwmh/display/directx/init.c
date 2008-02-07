@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.15 2007/04/29 00:19:47 cegger Exp $
+/* $Id: init.c,v 1.16 2008/01/03 20:25:58 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -31,6 +31,13 @@
 #include <ggi/internal/wmh_debug.h>
 #include <windows.h>
 
+/* Dummy function which returns GGI_ENOFUNC */
+static int
+dummyfunc(void)
+{
+	return GGI_ENOFUNC;
+}
+
 static struct wmh_ops wmh_directx_ops = {
 	GGIwmh_directx_move,
 	GGIwmh_directx_resize,
@@ -44,6 +51,11 @@ static struct wmh_ops wmh_directx_ops = {
 	GGIwmh_directx_seticontitle,
 	GGIwmh_directx_allowresize,
 	GGIwmh_directx_setflags,
+	(wmhfunc_clipopen *) dummyfunc,
+	(wmhfunc_clipclose *) dummyfunc,
+	(wmhfunc_clipadd *) dummyfunc,
+	(wmhfunc_clipaddcb *) dummyfunc,
+	(wmhfunc_clipget *) dummyfunc
 };
 
 static int

@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.24 2007/05/10 23:35:28 cegger Exp $
+/* $Id: init.c,v 1.25 2008/01/03 20:25:59 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -30,6 +30,13 @@
 #include <ggi/internal/wmh_debug.h>
 
 
+/* Dummy function which returns GGI_ENOFUNC */
+static int
+dummyfunc(void)
+{
+	return GGI_ENOFUNC;
+}
+
 static struct wmh_ops wmh_quartz_ops = {
 	WMH_quartz_move,
 	WMH_quartz_resize,
@@ -43,6 +50,11 @@ static struct wmh_ops wmh_quartz_ops = {
 	WMH_quartz_seticontitle,
 	WMH_quartz_allowresize,
 	WMH_quartz_setflags,
+	(wmhfunc_clipopen *) dummyfunc,
+	(wmhfunc_clipclose *) dummyfunc,
+	(wmhfunc_clipadd *) dummyfunc,
+	(wmhfunc_clipaddcb *) dummyfunc,
+	(wmhfunc_clipget *) dummyfunc
 };
 
 

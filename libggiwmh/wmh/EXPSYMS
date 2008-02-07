@@ -1,6 +1,12 @@
 ggiWmhInit
 ggiWmhExit
 ggiWmhAttach
+ggiWmhClipboardAdd
+ggiWmhClipboardAddCB
+ggiWmhClipboardClose
+ggiWmhClipboardGet
+ggiWmhClipboardOpen
+ggiWmhClipboardTypeIter
 ggiWmhDetach
 ggiWmhMove
 ggiWmhResize

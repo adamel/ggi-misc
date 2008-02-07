@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.57 2008/01/05 07:48:06 cegger Exp $
+/* $Id: init.c,v 1.58 2008/01/10 00:19:57 cegger Exp $
 ******************************************************************************
 
    Wmh extension initialization.
@@ -137,6 +137,11 @@ static struct wmh_ops wmh_noop = {
 	(wmhfunc_seticontitle *) dummyfunc,
 	(wmhfunc_allowresize *) dummyfunc,
 	(wmhfunc_setflags *) dummyfunc,
+	(wmhfunc_clipopen *) dummyfunc,
+	(wmhfunc_clipclose *) dummyfunc,
+	(wmhfunc_clipadd *) dummyfunc,
+	(wmhfunc_clipaddcb *) dummyfunc,
+	(wmhfunc_clipget *) dummyfunc
 };
 
 
@@ -203,6 +208,7 @@ ggiwmh_attach(struct gg_api *api, struct gg_stem *stem)
 	ctxt->plugin.channel = ggNewChannel(ctxt, NULL);
 	ctxt->plugin.stem = stem;
 	ctxt->ops = &wmh_noop;
+	wmh_INIT_CLIP_TYPES(ctxt);
 	
 	/*
 	 * XXX Should libggiwmh not attach ggi itself, but it

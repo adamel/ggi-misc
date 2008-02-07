@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.22 2008/01/03 20:25:59 cegger Exp $
+/* $Id: wmh.h,v 1.23 2008/01/10 00:18:17 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension internals
@@ -49,6 +49,18 @@ typedef int (wmhfunc_allowresize)(struct wmh_context *ctxt,
 				  int xmax,int ymax,
 				  int xstep,int ystep);
 typedef int (wmhfunc_setflags)(struct wmh_context *ctxt, uint32_t flags);
+typedef int (wmhfunc_clipopen)(struct wmh_context *ctxt, uint32_t flags);
+typedef int (wmhfunc_clipclose)(struct wmh_context *ctxt);
+typedef int (wmhfunc_clipadd)(struct wmh_context *ctxt,
+			      const char *mime_type,
+			      const void *data, size_t size);
+typedef int (wmhfunc_clipaddcb)(struct wmh_context *ctxt,
+				const char *mime_type,
+				ggiwmh_clipboard_callback *callback,
+				void *user);
+typedef int (wmhfunc_clipget)(struct wmh_context *ctxt,
+			      const char *mime_type,
+			      void *data, size_t *size);
 
 
 struct wmh_ops {
@@ -64,6 +76,11 @@ struct wmh_ops {
 	wmhfunc_seticontitle *seticontitle;
 	wmhfunc_allowresize *allowresize;
 	wmhfunc_setflags *setflags;
+	wmhfunc_clipopen *clipopen;
+	wmhfunc_clipclose *clipclose;
+	wmhfunc_clipadd *clipadd;
+	wmhfunc_clipaddcb *clipaddcb;
+	wmhfunc_clipget *clipget;
 };
 
 
@@ -72,6 +89,21 @@ struct wmh_ops {
 
 #define WMH_CONTEXTFLAG_OPENING  0x00010000
 #define WMH_CONTEXTFLAG_CLOSING  0x00020000
+
+GG_TAILQ_HEAD(wmh_clipboard_types, wmh_clipboard_type);
+
+struct wmh_clipboard_type {
+	char *mime_type;
+	GG_TAILQ_ENTRY(wmh_clipboard_type) list;
+};
+
+#define wmh_INIT_CLIP_TYPES(ctxt)   GG_TAILQ_INIT(&(ctxt)->clip_types)
+#define wmh_FIRST_CLIP_TYPE(ctxt)   GG_TAILQ_FIRST(&(ctxt)->clip_types)
+#define wmh_NEXT_CLIP_TYPE(ctxt,v)  GG_TAILQ_NEXT((v), list)
+#define wmh_ADD_CLIP_TYPE(ctxt,v) \
+                GG_TAILQ_INSERT_TAIL(&(ctxt)->clip_types, (v), list)
+#define wmh_DEL_CLIP_TYPE(ctxt,v) \
+                GG_TAILQ_REMOVE(&(ctxt)->clip_types, (v), list)
 
 /*
  * A context is visual augmented with the wmh API.
@@ -83,7 +115,9 @@ struct wmh_context {
 	
 	/* The visual that we manage */
 	struct ggi_visual *vis;
-	
+
+	struct wmh_clipboard_types clip_types;
+
 	/*
 	 * I choosed to let the modules handle the ops structure
 	 * itself (usualy as a static struct), since it will probably
@@ -145,5 +179,15 @@ struct wmh_module_context {
 		(xmin), (ymin), (xmax), (ymax), (xstep), (ystep))
 #define _ggiWmhSetFlags(ctxt, flags) (ctxt)->ops->setflags((ctxt), (flags))
 #define _ggiWmhGetFlags(ctxt)        ((ctxt)->flags)
+#define _ggiWmhClipboardOpen(ctxt, flags) \
+	(ctxt)->ops->clipopen((ctxt), (flags))
+#define _ggiWmhClipboardClose(ctxt) \
+	(ctxt)->ops->clipclose((ctxt))
+#define _ggiWmhClipboardAdd(ctxt, type, data, size) \
+	(ctxt)->ops->clipadd((ctxt), (type), (data), (size))
+#define _ggiWmhClipboardAddCB(ctxt, type, callback, user) \
+	(ctxt)->ops->clipaddcb((ctxt), (type), (callback), (user))
+#define _ggiWmhClipboardGet(ctxt, type, data, size) \
+	(ctxt)->ops->clipget((ctxt), (type), (data), (size))
 
 #endif /* _GGI_WMH_INT_H */

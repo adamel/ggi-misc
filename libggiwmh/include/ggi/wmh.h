@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.14 2007/04/13 10:16:27 ggibecka Exp $
+/* $Id: wmh.h,v 1.15 2007/04/29 00:19:48 cegger Exp $
 ******************************************************************************
 
    LibGGI WMH extension API header file
@@ -87,6 +87,7 @@ GGIWMHAPIFUNC int ggiWmhSetIconTitle (ggi_visual_t vis, const char *title);
 #define GGIWMHFLAG_WITHDECORATION	0x01
 #define GGIWMHFLAG_GRAB_HOTKEYS		0x02
 #define GGIWMHFLAG_CATCH_CLOSE		0x04
+#define GGIWMHFLAG_CLIPBOARD_CHANGE	0x08
 
 GGIWMHAPIFUNC int ggiWmhSetFlags(ggi_visual_t vis, uint32_t flags);
 GGIWMHAPIFUNC uint32_t ggiWmhGetFlags(ggi_visual_t vis);
@@ -95,6 +96,65 @@ GGIWMHAPIFUNC uint32_t ggiWmhGetFlags(ggi_visual_t vis);
 		ggiWmhSetFlags((vis), ggiWmhGetFlags((vis)) | (flags))
 #define ggiWmhRemoveFlags(vis,flags) \
 		ggiWmhSetFlags((vis), ggiWmhGetFlags((vis)) & ~(flags))
+
+/* clipboard */
+
+typedef int (ggiwmh_clipboard_callback)(
+	void *user, const char *mime_type, void *data, size_t *size);
+
+#define GGIWMH_CLIPBOARD_ADD (0x01)
+#define GGIWMH_CLIPBOARD_GET (0x02)
+
+GGIWMHAPIFUNC int ggiWmhClipboardOpen(ggi_visual_t vis, uint32_t flags);
+GGIWMHAPIFUNC int ggiWmhClipboardClose(ggi_visual_t vis);
+
+#define GGIWMH_MIME_TEXT             "text/plain;charset=us-ascii"
+#define GGIWMH_MIME_TEXT_UTF8        "text/plain;charset=utf-8"
+#define GGIWMH_MIME_TEXT_UTF16       "text/plain;charset=utf-16"
+#define GGIWMH_MIME_TEXT_UTF32       "text/plain;charset=utf-32"
+#define GGIWMH_MIME_TEXT_ISO_8859_1  "text/plain;charset=iso-8859-1"
+#define GGIWMH_MIME_TEXT_ISO_8859_2  "text/plain;charset=iso-8859-2"
+#define GGIWMH_MIME_TEXT_ISO_8859_3  "text/plain;charset=iso-8859-3"
+#define GGIWMH_MIME_TEXT_ISO_8859_4  "text/plain;charset=iso-8859-4"
+#define GGIWMH_MIME_TEXT_ISO_8859_5  "text/plain;charset=iso-8859-5"
+#define GGIWMH_MIME_TEXT_ISO_8859_6  "text/plain;charset=iso-8859-6"
+#define GGIWMH_MIME_TEXT_ISO_8859_7  "text/plain;charset=iso-8859-7"
+#define GGIWMH_MIME_TEXT_ISO_8859_8  "text/plain;charset=iso-8859-8"
+#define GGIWMH_MIME_TEXT_ISO_8859_9  "text/plain;charset=iso-8859-9"
+#define GGIWMH_MIME_TEXT_ISO_8859_13 "text/plain;charset=iso-8859-13"
+#define GGIWMH_MIME_TEXT_ISO_8859_15 "text/plain;charset=iso-8859-15"
+#define GGIWMH_MIME_TEXT_WIN_1252    "text/plain;charset=windows-1252"
+#define GGIWMH_MIME_HTML             "text/html;charset=us-ascii"
+#define GGIWMH_MIME_HTML_UTF8        "text/html;charset=utf-8"
+#define GGIWMH_MIME_HTML_UTF16       "text/html;charset=utf-16"
+#define GGIWMH_MIME_HTML_UTF32       "text/html;charset=utf-32"
+#define GGIWMH_MIME_IMAGE_JPEG       "image/jpeg"
+#define GGIWMH_MIME_VIDEO_MPEG       "video/mpeg"
+
+#define GGIWMH_CLIPBOARD_STRLEN ((size_t)-1)
+
+GGIWMHAPIFUNC int ggiWmhClipboardAdd(ggi_visual_t vis,
+	const char *mime_type, const void *data, size_t size);
+GGIWMHAPIFUNC int ggiWmhClipboardAddCB(ggi_visual_t vis,
+	const char *mime_type,
+	ggiwmh_clipboard_callback *callback, void *user);
+GGIWMHAPIFUNC int ggiWmhClipboardGet(ggi_visual_t vis,
+	const char *mime_type, void *data, size_t *size);
+
+struct ggiwmh_clipboard_type_iter {
+	struct gg_iter iter;
+
+	/* Placeholder for result */
+	char *mime_type;
+
+	/* Internal */
+	void *_state;
+	void *_ctxt;
+};
+
+GGIWMHAPIFUNC int ggiWmhClipboardTypeIter(ggi_visual_t vis,
+	struct ggiwmh_clipboard_type_iter *iter);
+
 
 #if 0
 /* desktop */
@@ -117,6 +177,13 @@ GGIWMHAPIFUNC int ggiWmhGetDesktopSize(ggi_visual_t vis, int *x, int *y);
 struct gii_sli_data_focus {
 	int has_focus;
 };
+
+#define GII_SLI_CODE_WMH_CLIPBOARD_DESTROY	(0x00003)
+/* Some other application has taken over the clipboard, any resources
+   allocated to satisfy clipboard callbacks may be released. */
+
+#define GII_SLI_CODE_WMH_CLIPBOARD_CHANGE	(0x00004)
+/* The window manager has detected a clipboard change. */
 
 
 __END_DECLS

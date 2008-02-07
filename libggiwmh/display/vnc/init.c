@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.21 2008/01/03 20:25:58 cegger Exp $
+/* $Id: init.c,v 1.1 2008/01/08 13:38:12 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -53,6 +53,11 @@ static struct wmh_ops wmh_vnc_ops = {
 	(wmhfunc_seticontitle *) dummyfunc,
 	(wmhfunc_allowresize *) dummyfunc,
 	WMH_vnc_setflags,
+	(wmhfunc_clipopen *) dummyfunc,
+	(wmhfunc_clipclose *) dummyfunc,
+	(wmhfunc_clipadd *) dummyfunc,
+	(wmhfunc_clipaddcb *) dummyfunc,
+	(wmhfunc_clipget *) dummyfunc
 };
 
 static int

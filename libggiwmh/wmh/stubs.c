@@ -1,4 +1,4 @@
-/* $Id: stubs.c,v 1.12 2008/01/03 20:26:00 cegger Exp $
+/* $Id: stubs.c,v 1.13 2008/01/04 17:22:19 cegger Exp $
 ******************************************************************************
 
    Wmh extension stubs.
@@ -134,4 +134,46 @@ uint32_t ggiWmhGetFlags(ggi_visual_t vis)
 {
 	struct wmh_context *ctxt = WMH_CONTEXT(vis);
 	return ctxt->flags;
+}
+
+
+/* Clipboard */
+
+int
+ggiWmhClipboardOpen(ggi_visual_t vis, uint32_t flags)
+{
+	struct wmh_context *ctxt = WMH_CONTEXT(vis);
+	return _ggiWmhClipboardOpen(ctxt, flags);
+}
+
+int
+ggiWmhClipboardClose(ggi_visual_t vis)
+{
+	struct wmh_context *ctxt = WMH_CONTEXT(vis);
+	return _ggiWmhClipboardClose(ctxt);
+}
+
+int
+ggiWmhClipboardAdd(ggi_visual_t vis,
+	const char *mime_type, const void *data, size_t size)
+{
+	struct wmh_context *ctxt = WMH_CONTEXT(vis);
+	return _ggiWmhClipboardAdd(ctxt, mime_type, data, size);
+}
+
+int
+ggiWmhClipboardAddCB(ggi_visual_t vis,
+	const char *mime_type,
+	ggiwmh_clipboard_callback *callback, void *user)
+{
+	struct wmh_context *ctxt = WMH_CONTEXT(vis);
+	return _ggiWmhClipboardAddCB(ctxt, mime_type, callback, user);
+}
+
+int
+ggiWmhClipboardGet(ggi_visual_t vis,
+	const char *mime_type, void *data, size_t *size)
+{
+	struct wmh_context *ctxt = WMH_CONTEXT(vis);
+	return _ggiWmhClipboardGet(ctxt, mime_type, data, size);
 }
