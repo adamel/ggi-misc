@@ -386,6 +386,10 @@ Flags
   are instead handled by the system.
   It may not be possible for a target to grab all hotkeys.
 
+`GGIWMHFLAG_CATCH_CLOSE`
+  When turned on, the target notifies when the user wants to exit the
+  application with an event of type `GII_SLI_CODE_WMH_CLOSEREQUEST`.
+
 `GGIWMHFLAG_CLIPBOARD_CHANGE`
   When turned on, the target notifies when the clipboard contents
   change with an event of type `GII_SLI_CODE_WMH_CLIPBOARD_CHANGE`.
