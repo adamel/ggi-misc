@@ -388,7 +388,7 @@ Flags
 
 `GGIWMHFLAG_CLIPBOARD_CHANGE`
   When turned on, the target notifies when the clipboard contents
-  change.
+  change with an event of type `GII_SLI_CODE_WMH_CLIPBOARD_CHANGE`.
 
 
 See Also
