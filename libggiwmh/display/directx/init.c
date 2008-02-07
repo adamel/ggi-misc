@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.16 2008/01/03 20:25:58 cegger Exp $
+/* $Id: init.c,v 1.17 2008/02/07 11:14:43 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -31,13 +31,6 @@
 #include <ggi/internal/wmh_debug.h>
 #include <windows.h>
 
-/* Dummy function which returns GGI_ENOFUNC */
-static int
-dummyfunc(void)
-{
-	return GGI_ENOFUNC;
-}
-
 static struct wmh_ops wmh_directx_ops = {
 	GGIwmh_directx_move,
 	GGIwmh_directx_resize,
@@ -51,35 +44,55 @@ static struct wmh_ops wmh_directx_ops = {
 	GGIwmh_directx_seticontitle,
 	GGIwmh_directx_allowresize,
 	GGIwmh_directx_setflags,
-	(wmhfunc_clipopen *) dummyfunc,
-	(wmhfunc_clipclose *) dummyfunc,
-	(wmhfunc_clipadd *) dummyfunc,
-	(wmhfunc_clipaddcb *) dummyfunc,
-	(wmhfunc_clipget *) dummyfunc
+	GGIwmh_directx_clipopen,
+	GGIwmh_directx_clipclose,
+	GGIwmh_directx_clipadd,
+	GGIwmh_directx_clipaddcb,
+	GGIwmh_directx_clipget
 };
 
 static int
 WMH_directx_ggi_observer(void *arg, uint32_t msg, void *data)
 {
-	directx_priv *priv = arg;
+	struct wmh_context *ctxt = arg;
+	directx_priv *priv = GGIDIRECTX_PRIV(ctxt->vis);
+	uint32_t code = 0;
 
 	switch (msg) {
 	case GGI_CMDCODE_CLOSE:
+		code = GII_SLI_CODE_WMH_CLOSEREQUEST;
+		break;
+
+	case GGI_DIRECTX_CLIPBOARDUPDATE:
+		code = GII_SLI_CODE_WMH_CLIPBOARD_CHANGE;
+		break;
+
+	case GGI_DIRECTX_RENDERCLIPBOARD:
 		{
-			gii_event ev;
-
-			if (!priv->inp)
-				break;
-
-			ev.any.size = sizeof(gii_fromapi_nodata_event);
-			ev.any.type = evFromAPI;
-			ev.fromapi.api_id = libggiwmh->id;
-			ev.fromapi.code = GII_SLI_CODE_WMH_CLOSEREQUEST;
-			ggControl(priv->inp->channel,
-				GII_CMDCODE_INJECT_EVENT, &ev);
+		struct ggi_directx_cmddata_render_cb *format = data;
+		GGIwmh_directx_cliprender(ctxt, format->format);
 		}
 		break;
+
+	case GGI_DIRECTX_DESTROYCLIPBOARD:
+		code = GII_SLI_CODE_WMH_CLIPBOARD_DESTROY;
+		break;
 	}
+
+	if (code) {
+		gii_event ev;
+
+		if (!priv->inp)
+			return 0;
+
+		ev.any.size = sizeof(gii_fromapi_nodata_event);
+		ev.any.type = evFromAPI;
+		ev.fromapi.api_id = libggiwmh->id;
+		ev.fromapi.code = code;
+		ggControl(priv->inp->channel,
+			GII_CMDCODE_INJECT_EVENT, &ev);
+	}
+
 	return 0;
 }
 
@@ -88,34 +101,66 @@ WMH_directx_init(struct wmh_context *ctxt,
 	const char *tgt, const char *args, void *argptr)
 {
 	directx_priv *priv = GGIDIRECTX_PRIV(ctxt->vis);
+	struct wmh_dx_priv *wmh_priv;
 
 	DPRINT_LIBS("WMH_directx_init(%p, \"%s\", %p) called\n",
 		ctxt->vis, args, argptr);
 
+	/* Cannot use WMH on a window which is in the root window. */
+	if (priv->hParent == GetDesktopWindow()) {
+		DPRINT_LIBS("in root window, disable wmh\n");
+		return GGI_ENOMATCH;
+	}
+
+	wmh_priv = calloc(1, sizeof(*wmh_priv));
+	if (!wmh_priv)
+		return GGI_ENOMEM;
+	ctxt->priv = wmh_priv;
+
 	ctxt->ops = &wmh_directx_ops;
 
-	ctxt->priv = NULL;
-
-	/* Cannot use WMH on a window which is in the root window. */
-	if (priv->hParent == GetDesktopWindow())
-	    return GGI_ENOMATCH;
-
-	ctxt->priv = ggObserve(ctxt->vis->instance.channel,
-		WMH_directx_ggi_observer, priv);
+	wmh_priv->observer = ggObserve(ctxt->vis->instance.channel,
+		WMH_directx_ggi_observer, ctxt);
+	INIT_REG_CLIP_TYPES(wmh_priv);
+	INIT_CALLBACKS(wmh_priv);
 
 	/* window coords don't include window deco by default */
 	ctxt->flags = 0x0;
 
-	return 0;
+	DPRINT_LIBS("WMH_directx_init success\n");
+	return GGI_OK;
 }
 
 static int
 WMH_directx_exit(struct wmh_context *ctxt)
 {
-	if (ctxt->priv)
-		ggDelObserver(ctxt->priv);
+	struct wmh_dx_priv *wmh_priv = ctxt->priv;
+	struct wmh_dx_clipboard_type *type;
+	struct wmh_dx_callback *cb;
 
-	return 0;
+	if (!wmh_priv)
+		return GGI_OK;
+
+	if (wmh_priv->observer)
+		ggDelObserver(wmh_priv->observer);
+
+	while (FIRST_REG_CLIP_TYPE(wmh_priv)) {
+		type = FIRST_REG_CLIP_TYPE(wmh_priv);
+		DEL_HEAD_REG_CLIP_TYPE(wmh_priv);
+		free(type->mime_type);
+		free(type);
+	}
+
+	while (FIRST_CALLBACK(wmh_priv)) {
+		cb = FIRST_CALLBACK(wmh_priv);
+		DEL_HEAD_CALLBACK(wmh_priv);
+		free(cb->mime_type);
+		free(cb);
+	}
+
+	free(wmh_priv);
+
+	return GGI_OK;
 }
 
 struct wmh_module_context WMH_directx = {
