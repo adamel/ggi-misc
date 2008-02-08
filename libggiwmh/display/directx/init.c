@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.17 2008/02/07 11:14:43 pekberg Exp $
+/* $Id: init.c,v 1.18 2008/02/07 11:41:45 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -75,6 +75,9 @@ WMH_directx_ggi_observer(void *arg, uint32_t msg, void *data)
 		break;
 
 	case GGI_DIRECTX_DESTROYCLIPBOARD:
+		if (GetClipboardOwner() == priv->hWnd)
+			/* I'm still the owner... */
+			return 0;
 		code = GII_SLI_CODE_WMH_CLIPBOARD_DESTROY;
 		break;
 	}
