@@ -1,4 +1,4 @@
-/* $Id: clipboard.c,v 1.1 2008/02/07 11:14:42 pekberg Exp $
+/* $Id: clipboard.c,v 1.2 2008/02/08 02:18:42 pekberg Exp $
 ******************************************************************************
 
    Test program for the clipboard part of the WindowManagerHints extension.
@@ -99,7 +99,7 @@ paste(ggi_visual_t vis)
 	GG_ITER_DONE(&cb_type_iter);
 	ggiWmhClipboardClose(vis);
 	if (data) {
-		printf("data: %s\n", data);
+		printf("data: %s\n", (char *)data);
 		free(data);
 		data = NULL;
 	}
