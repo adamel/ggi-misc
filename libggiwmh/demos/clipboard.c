@@ -1,4 +1,4 @@
-/* $Id: $
+/* $Id: clipboard.c,v 1.1 2008/02/07 11:14:42 pekberg Exp $
 ******************************************************************************
 
    Test program for the clipboard part of the WindowManagerHints extension.
@@ -80,7 +80,7 @@ paste(ggi_visual_t vis)
 	/* loop once more to grab a text, if available */
 	ggiWmhClipboardTypeIter(vis, &cb_type_iter);
 	GG_ITER_FOREACH(&cb_type_iter) {
-		if (strcmp(cb_type_iter.mime_type, GGIWMH_MIME_TEXT))
+		if (strcmp(cb_type_iter.mime_type, GGIWMH_MIME_TEXT_UTF8))
 			continue;
 		rc = ggiWmhClipboardGet(vis, cb_type_iter.mime_type,
 			NULL, &size);
