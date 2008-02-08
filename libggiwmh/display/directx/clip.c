@@ -1,4 +1,4 @@
-/* $Id: clip.c,v 1.1 2008/02/07 11:41:45 pekberg Exp $
+/* $Id: clip.c,v 1.2 2008/02/08 02:20:49 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. Windows clipboard stuff.
@@ -353,8 +353,6 @@ handle_clipboard_format(struct wmh_context *ctxt, UINT format)
 			if (code_pages[i].cp != acp)
 				continue;
 			mime_type = code_pages[i].mime_type;
-			if (acp == CP_UTF8)
-				wmh_priv->emu_utf8 |= 1;
 			break;
 		}
 		if (i != NUM_CONV)
@@ -388,17 +386,16 @@ handle_clipboard_format(struct wmh_context *ctxt, UINT format)
 					sizeof(clip_windows) + len);
 			}
 		}
-		else {
-			if (!strcmp(name, GGIWMH_MIME_TEXT_UTF8))
-				wmh_priv->emu_utf8 |= 1;
+		else
 			type->mime_type = strdup(name);
-		}
 	}
 
 	if (!type->mime_type) {
 		free(type);
 		return;
 	}
+	if (!strcmp(type->mime_type, GGIWMH_MIME_TEXT_UTF8))
+		wmh_priv->emu_utf8 |= 1;
 	wmh_ADD_CLIP_TYPE(ctxt, type);
 }
 
