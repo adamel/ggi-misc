@@ -1,4 +1,4 @@
-/* $Id: directxwmh.h,v 1.4 2007/04/29 00:19:47 cegger Exp $
+/* $Id: directxwmh.h,v 1.5 2008/02/07 11:41:45 pekberg Exp $
 ******************************************************************************
 
    WMH extension - directx target header
@@ -105,6 +105,7 @@ struct wmh_dx_priv {
 	int utf16;
 	int utf16_conv;
 	HGLOBAL utf16_handle;
+	int emu_utf8;
 };
 
 int GGIwmh_directx_cliprender(struct wmh_context *ctxt, UINT format);

@@ -1,4 +1,4 @@
-/* $Id: $
+/* $Id: clip.c,v 1.1 2008/02/07 11:41:45 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. Windows clipboard stuff.
@@ -91,7 +91,7 @@ mb2wc(void *data,
 
 #define UNICODE_CONVERTERS \
 	CONV(utf16_usascii,    TEXT,             20127, mb2wc, wc2mb) \
-	CONV(utf16_utf8,       TEXT_UTF8,        65001, mb2wc, wc2mb) \
+	CONV(utf16_utf8,       TEXT_UTF8,      CP_UTF8, mb2wc, wc2mb) \
 	CONV(utf16_iso8859_1,  TEXT_ISO_8859_1,  28591, mb2wc, wc2mb) \
 	CONV(utf16_iso8859_2,  TEXT_ISO_8859_2,  28592, mb2wc, wc2mb) \
 	CONV(utf16_iso8859_3,  TEXT_ISO_8859_3,  28593, mb2wc, wc2mb) \
@@ -231,6 +231,13 @@ lookup_format_get(struct wmh_context *ctxt, const char *mime_type, int *conv)
 		}
 	}
 
+	if (wmh_priv->emu_utf8 == 2) {
+		if (!strcmp(GGIWMH_MIME_TEXT_UTF8, mime_type)) {
+			*conv = CONV_utf16_utf8;
+			return CF_UNICODETEXT;
+		}
+	}
+
 	FOREACH_REG_CLIP_TYPE(type, wmh_priv) {
 		if (!strcmp(type->mime_type, mime_type))
 			return type->format;
@@ -328,6 +335,7 @@ is_mime_type(const char *name)
 static void
 handle_clipboard_format(struct wmh_context *ctxt, UINT format)
 {
+	struct wmh_dx_priv *wmh_priv = ctxt->priv;
 	const char *mime_type;
 	struct wmh_clipboard_type *type;
 	char name[200];
@@ -336,6 +344,7 @@ handle_clipboard_format(struct wmh_context *ctxt, UINT format)
 
 	switch (format) {
 	case CF_UNICODETEXT:
+		wmh_priv->emu_utf8 |= 2;
 		mime_type = GGIWMH_MIME_TEXT_UTF16;
 		break;
 	case CF_TEXT:
@@ -344,6 +353,8 @@ handle_clipboard_format(struct wmh_context *ctxt, UINT format)
 			if (code_pages[i].cp != acp)
 				continue;
 			mime_type = code_pages[i].mime_type;
+			if (acp == CP_UTF8)
+				wmh_priv->emu_utf8 |= 1;
 			break;
 		}
 		if (i != NUM_CONV)
@@ -377,8 +388,11 @@ handle_clipboard_format(struct wmh_context *ctxt, UINT format)
 					sizeof(clip_windows) + len);
 			}
 		}
-		else
+		else {
+			if (!strcmp(name, GGIWMH_MIME_TEXT_UTF8))
+				wmh_priv->emu_utf8 |= 1;
 			type->mime_type = strdup(name);
+		}
 	}
 
 	if (!type->mime_type) {
@@ -409,8 +423,22 @@ clipopen_get(struct wmh_context *ctxt)
 		free(type);
 	}
 
+	wmh_priv->emu_utf8 = 0;
+
 	while ((format = EnumClipboardFormats(format)))
 		handle_clipboard_format(ctxt, format);
+
+	if (wmh_priv->emu_utf8 == 2) {
+		// Add implicit utf-8 clipboard type */
+		type = calloc(1, sizeof(*type));
+		if (type) {
+			type->mime_type = strdup(GGIWMH_MIME_TEXT_UTF8);
+			if (type->mime_type)
+				wmh_ADD_CLIP_TYPE(ctxt, type);
+			else
+				free(type);
+		}
+	}
 
 	if (GetLastError() != ERROR_SUCCESS) {
 		DPRINT_MISC("EnumClipboardFormats failed %d\n",
