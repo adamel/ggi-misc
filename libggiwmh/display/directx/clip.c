@@ -1,4 +1,4 @@
-/* $Id: clip.c,v 1.2 2008/02/08 02:20:49 pekberg Exp $
+/* $Id: clip.c,v 1.3 2008/02/08 02:53:46 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. Windows clipboard stuff.
@@ -688,7 +688,7 @@ GGIwmh_directx_clipclose(struct wmh_context *ctxt)
 
 	wmh_priv->opened = 0;
 
-	return GGI_ENOFUNC;
+	return GGI_OK;
 }
 
 int
