@@ -1,4 +1,4 @@
-/* $Id: flags.c,v 1.6 2008/01/03 20:25:58 cegger Exp $
+/* $Id: flags.c,v 1.1 2008/01/08 13:38:12 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH stuff.
@@ -31,5 +31,9 @@
 
 int WMH_vnc_setflags(struct wmh_context *ctxt, uint32_t flags)
 {
+	flags &= GGIWMHFLAG_CLIPBOARD_CHANGE;
+
+	ctxt->flags = flags;
+
 	return 0;
 }

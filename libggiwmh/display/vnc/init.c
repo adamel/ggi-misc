@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.1 2008/01/08 13:38:12 pekberg Exp $
+/* $Id: init.c,v 1.2 2008/02/07 11:14:43 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -27,6 +27,7 @@
 */
 
 #include <stdio.h>
+#include <string.h>
 
 #include "config.h"
 #include "vncwmh.h"
@@ -53,26 +54,132 @@ static struct wmh_ops wmh_vnc_ops = {
 	(wmhfunc_seticontitle *) dummyfunc,
 	(wmhfunc_allowresize *) dummyfunc,
 	WMH_vnc_setflags,
-	(wmhfunc_clipopen *) dummyfunc,
-	(wmhfunc_clipclose *) dummyfunc,
-	(wmhfunc_clipadd *) dummyfunc,
-	(wmhfunc_clipaddcb *) dummyfunc,
-	(wmhfunc_clipget *) dummyfunc
+	WMH_vnc_clipopen,
+	WMH_vnc_clipclose,
+	WMH_vnc_clipadd,
+	WMH_vnc_clipaddcb,
+	WMH_vnc_clipget
 };
 
 static int
 WMH_vnc_exit(struct wmh_context *ctxt)
 {
-	if (ctxt->priv)
-		ggDelObserver(ctxt->priv);
+	struct wmh_vnc_priv *wmh_priv = ctxt->priv;
 
-	return 0;
+	if (!wmh_priv)
+		return GGI_OK;
+
+	if (wmh_priv->observer)
+		ggDelObserver(wmh_priv->observer);
+
+	while (FIRST_CLIP(wmh_priv)) {
+		struct wmh_vnc_clip *c = FIRST_CLIP(wmh_priv);
+		DEL_CLIP(wmh_priv, c);
+		free(c->mime_type);
+		free(c->data);
+		free(c);
+	}
+
+	/* Zap previous list */
+	while (wmh_FIRST_CLIP_TYPE(ctxt)) {
+		struct wmh_clipboard_type *type;
+		type = wmh_FIRST_CLIP_TYPE(ctxt);
+		wmh_DEL_CLIP_TYPE(ctxt, type);
+		free(type->mime_type);
+		free(type);
+	}
+
+	return GGI_OK;
 }
 
 
 static int
 vnc_observer(void *arg, uint32_t msg, void *data)
 {
+	struct wmh_context *ctxt = arg;
+	ggi_vnc_priv *priv = VNC_PRIV(ctxt->vis);
+	struct wmh_vnc_priv *wmh_priv = ctxt->priv;
+	uint32_t code = 0;
+
+	switch (msg) {
+	case GGI_VNC_CLIPBOARD:
+		{
+		struct ggi_vnc_cmddata_clipboard *clip = data;
+		struct wmh_vnc_clip *content;
+		size_t i;
+		size_t j;
+
+		if (wmh_priv->opened)
+			/* should perhaps remember the new data when
+			 * the clipboard is opened for getting, but the
+			 * app shouldn't be keeping the clipboard open
+			 * "for long", which should include not polling
+			 * for input while the clipboard is opened.
+			 * So, just drop new clip in case of conflict...
+			 */
+			break;
+
+		if (!clip->size)
+			break;
+
+		for (i = j = 0; i < clip->size; ++i) {
+			if (clip->data[i] == '\n')
+				++j;
+		}
+
+		content = malloc(sizeof(*content));
+		if (!content)
+			break;
+		content->mime_type = strdup(GGIWMH_MIME_TEXT);
+		if (!content->mime_type) {
+			free(content);
+			break;
+		}
+		content->data = malloc(clip->size + j + 1);
+		if (!content->data) {
+			free(content->mime_type);
+			free(content);
+			break;
+		}
+		for (i = j = 0; i < clip->size; ++i) {
+			if (clip->data[i] == '\n')
+				content->data[j++] = '\r';
+			content->data[j++] = clip->data[i];
+		}
+		if (content->data[j - 1])
+			content->data[j++] = '\0';
+		content->size = j;
+
+		while (FIRST_CLIP(wmh_priv)) {
+			struct wmh_vnc_clip *c = FIRST_CLIP(wmh_priv);
+			DEL_CLIP(wmh_priv, c);
+			free(c->mime_type);
+			free(c->data);
+			free(c);
+		}
+
+		ADD_CLIP(wmh_priv, content);
+
+		if (_ggiWmhGetFlags(ctxt) & GGIWMHFLAG_CLIPBOARD_CHANGE)
+			code = GII_SLI_CODE_WMH_CLIPBOARD_CHANGE;
+		}
+		break;
+	}
+
+	if (code) {
+		gii_event ev;
+
+		if (!priv->inp)
+			return 0;
+
+		ev.any.size = sizeof(gii_fromapi_nodata_event);
+		ev.any.type = evFromAPI;
+		ev.fromapi.api_id = libggiwmh->id;
+		ev.fromapi.code = code;
+		ggControl(priv->inp->channel,
+			GII_VNC_INJECT_EVENT, &ev);
+	}
+
 	return 0;
 }
 
@@ -81,19 +188,26 @@ static int
 WMH_vnc_init(struct wmh_context *ctxt,
 	const char *target, const char *args, void *argptr)
 {
-	ggi_vnc_priv *priv = VNC_PRIV(ctxt->vis);
+	struct wmh_vnc_priv *wmh_priv;
 
-	DPRINT_LIBS("WMH_vnc_init(%p, \"%s\", %p) called\n",
+	DPRINT_MISC("WMH_vnc_init(%p, \"%s\", %p) called\n",
 		ctxt->vis, args, argptr);
+
+	wmh_priv = calloc(1, sizeof(*wmh_priv));
+	if (!wmh_priv)
+		return GGI_ENOMEM;
+	ctxt->priv = wmh_priv;
 
 	ctxt->ops = &wmh_vnc_ops;
 
-	ctxt->priv = ggObserve(ctxt->vis->instance.channel,
-		vnc_observer, priv);
+	INIT_CLIPS(wmh_priv);
+
+	wmh_priv->observer = ggObserve(ctxt->vis->instance.channel,
+		vnc_observer, ctxt);
 
 	ctxt->flags = 0x0;
 
-	return 0;
+	return GGI_OK;
 }
 
 

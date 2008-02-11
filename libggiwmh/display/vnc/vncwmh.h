@@ -1,4 +1,4 @@
-/* $Id: pseudostubswmh.h,v 1.7 2008/01/03 20:25:58 cegger Exp $
+/* $Id: vncwmh.h,v 1.1 2008/01/08 13:38:13 pekberg Exp $
 ******************************************************************************
 
    WMH extension - pseudo_stubs target header
@@ -49,5 +49,36 @@ wmhfunc_seticontitle	WMH_vnc_seticontitle;
 wmhfunc_allowresize	WMH_vnc_allowresize;
 */
 wmhfunc_setflags	WMH_vnc_setflags;
+wmhfunc_clipopen	WMH_vnc_clipopen;
+wmhfunc_clipclose	WMH_vnc_clipclose;
+wmhfunc_clipadd		WMH_vnc_clipadd;
+wmhfunc_clipaddcb	WMH_vnc_clipaddcb;
+wmhfunc_clipget		WMH_vnc_clipget;
+
+GG_TAILQ_HEAD(wmh_vnc_clips, wmh_vnc_clip);
+
+struct wmh_vnc_clip {
+	char *mime_type;
+	uint8_t *data;
+	size_t size;
+	GG_TAILQ_ENTRY(wmh_vnc_clip) list;
+};
+
+#define INIT_CLIPS(vncpriv)   GG_TAILQ_INIT(&(vncpriv)->clips)
+#define FIRST_CLIP(vncpriv)   GG_TAILQ_FIRST(&(vncpriv)->clips)
+#define NEXT_CLIP(vncpriv,v)  GG_TAILQ_NEXT((v), list)
+#define ADD_CLIP(vncpriv,v) \
+                GG_TAILQ_INSERT_TAIL(&(vncpriv)->clips, (v), list)
+#define DEL_CLIP(vncpriv,v) \
+                GG_TAILQ_REMOVE(&(vncpriv)->clips, (v), list)
+#define FOREACH_CLIP(v,vncpriv) \
+                GG_TAILQ_FOREACH((v), &(vncpriv)->clips, list)
+
+struct wmh_vnc_priv {
+	uint32_t opened;
+	struct gg_observer *observer;
+	struct wmh_vnc_clips clips;
+	int emu_utf8;
+};
 
 #endif /* _GGI_DISPLAY_VNC_WMH_H */
