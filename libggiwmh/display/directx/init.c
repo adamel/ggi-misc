@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.18 2008/02/07 11:41:45 pekberg Exp $
+/* $Id: init.c,v 1.19 2008/02/08 00:33:57 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -138,8 +138,6 @@ static int
 WMH_directx_exit(struct wmh_context *ctxt)
 {
 	struct wmh_dx_priv *wmh_priv = ctxt->priv;
-	struct wmh_dx_clipboard_type *type;
-	struct wmh_dx_callback *cb;
 
 	if (!wmh_priv)
 		return GGI_OK;
@@ -148,6 +146,7 @@ WMH_directx_exit(struct wmh_context *ctxt)
 		ggDelObserver(wmh_priv->observer);
 
 	while (FIRST_REG_CLIP_TYPE(wmh_priv)) {
+		struct wmh_dx_clipboard_type *type;
 		type = FIRST_REG_CLIP_TYPE(wmh_priv);
 		DEL_HEAD_REG_CLIP_TYPE(wmh_priv);
 		free(type->mime_type);
@@ -155,10 +154,20 @@ WMH_directx_exit(struct wmh_context *ctxt)
 	}
 
 	while (FIRST_CALLBACK(wmh_priv)) {
+		struct wmh_dx_callback *cb;
 		cb = FIRST_CALLBACK(wmh_priv);
 		DEL_HEAD_CALLBACK(wmh_priv);
 		free(cb->mime_type);
 		free(cb);
+	}
+
+	/* Zap previous list */
+	while (wmh_FIRST_CLIP_TYPE(ctxt)) {
+		struct wmh_clipboard_type *type;
+		type = wmh_FIRST_CLIP_TYPE(ctxt);
+		wmh_DEL_CLIP_TYPE(ctxt, type);
+		free(type->mime_type);
+		free(type);
 	}
 
 	free(wmh_priv);
