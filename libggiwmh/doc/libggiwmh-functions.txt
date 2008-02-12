@@ -519,7 +519,7 @@ available on the clipboard::
    ggiWmhClipboardOpen(stem, GGIWMH_CLIPBOARD_GET);
    ggiWmhClipboardTypeIter(stem, &clip_iter);
    GG_ITER_FOREACH(&clip_iter) {
-	printf("type: %s\n", clip_iter->mime_type);
+	printf("type: %s\n", clip_iter.mime_type);
    }
    GG_ITER_DONE(&clip_iter);
    ggiWmhClipboardClose(stem);
