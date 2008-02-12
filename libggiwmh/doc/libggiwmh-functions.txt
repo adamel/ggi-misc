@@ -413,8 +413,11 @@ Synopsis
 
    #include <ggi/wmh.h>
 
-   typedef int (ggiwmh_clipboard_callback)(
-	void *user, const char *mime_type, void *data, size_t *size);
+   typedef int (ggiwmh_clipboard_callback)(void *user,
+		const char *mime_type, void *data, size_t *size);
+
+   #define GGIWMH_CLIPBOARD_ADD (0x01)
+   #define GGIWMH_CLIPBOARD_GET (0x02)
 
    int ggiWmhClipboardOpen(ggi_visual_t vis, uint32_t flags);
 
@@ -429,6 +432,17 @@ Synopsis
 
    int ggiWmhClipboardGet(ggi_visual_t vis,
 		const char *mime_type, void *data, size_t *size);
+
+   struct ggiwmh_clipboard_type_iter {
+		struct gg_iter iter;
+
+		/* Placeholder for result */
+		char *mime_type;
+
+		/* Internal */
+		void *_state;
+		void *_ctxt;
+   };
 
    int ggiWmhClipboardTypeIter(ggi_visual_t vis,
 		struct ggiwmh_clipboard_type_iter *iter);
@@ -492,3 +506,30 @@ is not available.
 `ggiWmhClipboardAdd`, `ggiWmhClipboardAddCB` and `ggiWmhClipboardGet` return
 `GGI_ENOTALLOC` if the clipboard has not been previously opened with the
 appropriate flag.
+
+
+Examples
+--------
+
+The following demonstrates how to list all available mime types currently
+available on the clipboard::
+
+   struct gg_stem *stem;
+   struct ggiwmh_clipboard_type_iter clip_iter;
+   ggiWmhClipboardOpen(stem, GGIWMH_CLIPBOARD_GET);
+   ggiWmhClipboardTypeIter(stem, &clip_iter);
+   GG_ITER_FOREACH(&clip_iter) {
+	printf("type: %s\n", clip_iter->mime_type);
+   }
+   GG_ITER_DONE(&clip_iter);
+   ggiWmhClipboardClose(stem);
+
+
+The following demonstrates how to add text content to the clipboard::
+
+   struct gg_stem *stem;
+   ggiWmhClipboardOpen(stem, GGIWMH_CLIPBOARD_ADD);
+   ggiWmhClipboardAdd(stem, GGIWMH_MIME_TEXT,
+	"This is a clipboard example\r\n"
+	"with two lines", GGIWMH_CLIPBOARD_STRLEN);
+   ggiWmhClipboardClose(stem);
