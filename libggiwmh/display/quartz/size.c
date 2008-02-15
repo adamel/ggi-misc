@@ -1,4 +1,4 @@
-/* $Id: size.c,v 1.10 2007/06/15 22:19:00 cegger Exp $
+/* $Id: size.c,v 1.11 2008/01/03 20:25:59 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGIWmh. Position and Size.
@@ -56,9 +56,11 @@ static OSStatus _ggiwmh_getgeometry(struct wmh_context *ctxt, Rect *bounds)
 	 * kWindowStructureRgn gets bounds with window decoration
 	 */
 	if (ctxt->flags & GGIWMHFLAG_WITHDECORATION) {
-		return GetWindowBounds(priv->theWindow, kWindowStructureRgn, bounds);
+		return GetWindowBounds(priv->theWindow,
+					kWindowStructureRgn, bounds);
 	} else {
-		return GetWindowBounds(priv->theWindow, kWindowContentRgn, bounds);
+		return GetWindowBounds(priv->theWindow,
+					kWindowContentRgn, bounds);
 	}
 }
 
