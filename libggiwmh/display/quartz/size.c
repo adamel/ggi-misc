@@ -1,4 +1,4 @@
-/* $Id: size.c,v 1.12 2008/02/15 22:56:03 cegger Exp $
+/* $Id: size.c,v 1.13 2008/02/21 07:48:04 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGIWmh. Position and Size.
@@ -163,7 +163,8 @@ int WMH_quartz_allowresize(struct wmh_context *ctxt, int xmin, int ymin,
 	}
 
 
-	winAttrs = kWindowLiveResizeAttribute | kWindowResizableAttribute;
+	winAttrs = kWindowLiveResizeAttribute | kWindowResizableAttribute
+			| kWindowFullZoomAttribute;
 
 	priv->windowAttrs |= winAttrs;
 
@@ -202,9 +203,6 @@ int WMH_quartz_maximize(struct wmh_context *ctxt, int x,int y)
 
 	width = _wmh_screenwidth(priv->cur_mode) * x / 100;
 	height = _wmh_screenheight(priv->cur_mode) * y / 100;
-
-	fprintf(stderr, "x %i%%, y %i%%, width %i, height %i\n",
-		x,y, width, height);
 
 	return WMH_quartz_resize(ctxt, width, height);
 }
