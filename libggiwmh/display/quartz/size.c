@@ -1,4 +1,4 @@
-/* $Id: size.c,v 1.11 2008/01/03 20:25:59 cegger Exp $
+/* $Id: size.c,v 1.12 2008/02/15 22:56:03 cegger Exp $
 ******************************************************************************
 
    Graphics library for GGIWmh. Position and Size.
@@ -118,20 +118,9 @@ int WMH_quartz_resize(struct wmh_context *ctxt, int x,int y)
 	}
 
 
+	/* SizeWindow() triggers a kEventClassWindow:kEventWindowBoundsChaning
+	 * event, catched by input-quartz. */
 	SizeWindow(priv->theWindow, x, y, 1);
-//	if (!priv->enableUserResize && priv->inp) {
-	if (priv->inp) {
-		struct gii_cmddata_resize resize;
-
-		resize.window = priv->theWindow;
-		resize.curRect.left = 0;
-		resize.curRect.top = 0;
-		resize.curRect.right = x;
-		resize.curRect.bottom = y;
-
-		ggBroadcast(priv->inp->channel,
-			GII_CMDCODE_RESIZE, &resize);
-	}
 	return GGI_OK;
 }
 
