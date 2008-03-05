@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.56 2008/01/08 13:38:12 pekberg Exp $
+dnl $Id: configure.in,v 1.57 2008/01/27 20:08:41 cegger Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
@@ -295,6 +295,20 @@ if test "x$use_debug" != "xno"; then
     esac
   fi
 fi
+
+
+dnl the gcc-builtin __PRETTY_FUNCTION__ is a non portable GNU extension
+dnl but is used throughout the regression tests.
+dnl only a few gcc-compatible compilers support __PRETTY_FUNCTION__
+AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[
+#include <stdio.h>
+]], [[
+int main(void) {
+  printf("Hello, %s !\n", __PRETTY_FUNCTION__);
+  return 0;
+}
+]])],[],[AM_CFLAGS="$AM_CFLAGS -D__PRETTY_FUNCTION__=\\\"?\\\""])
+
 
 dnl ========================================================================
 dnl Write output
