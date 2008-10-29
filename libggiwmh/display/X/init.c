@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.28 2008/01/03 20:25:57 cegger Exp $
+/* $Id: init.c,v 1.29 2008/02/07 11:14:42 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -67,6 +67,8 @@ static int WMH_x_listener(void *arg, uint32_t flag, void *data)
 		{
 			gii_event giiev;
 
+			giiEventBlank(&giiev, sizeof(giiev));
+
 			giiev.any.size = sizeof(gii_fromapi_nodata_event);
 			giiev.any.type = evFromAPI;
 			giiev.fromapi.api_id = libggiwmh->id;
@@ -81,6 +83,7 @@ static int WMH_x_listener(void *arg, uint32_t flag, void *data)
 			struct gii_xwin_cmddata_focus *inboundfocusdata=data;
 
 			focusdata.has_focus=inboundfocusdata->has_focus;
+			giiEventBlank(&giiev, sizeof(giiev));
 			giiev.any.size = sizeof(gii_fromapi_nodata_event)
 						+ sizeof(focusdata);
 			giiev.any.type = evFromAPI;
