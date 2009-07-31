@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.30 2008/10/29 19:27:56 ggibecka Exp $
+/* $Id: init.c,v 1.31 2008/10/29 22:24:39 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -31,13 +31,6 @@
 #include <ggi/gii-module.h>
 #include <ggi/internal/wmh_debug.h>
 
-/* Dummy function which returns GGI_ENOFUNC */
-static int
-dummyfunc(void)
-{
-	return GGI_ENOFUNC;
-}
-
 static struct wmh_ops wmh_x_ops = {
 	WMH_x_move,
 	WMH_x_resize,
@@ -51,16 +44,17 @@ static struct wmh_ops wmh_x_ops = {
 	WMH_x_seticontitle,
 	WMH_x_allowresize,
 	WMH_x_setflags,
-	(wmhfunc_clipopen *) dummyfunc,
-	(wmhfunc_clipclose *) dummyfunc,
-	(wmhfunc_clipadd *) dummyfunc,
-	(wmhfunc_clipaddcb *) dummyfunc,
-	(wmhfunc_clipget *) dummyfunc
+	WMH_x_clipopen,
+	WMH_x_clipclose,
+	WMH_x_clipadd,
+	WMH_x_clipaddcb,
+	WMH_x_clipget
 };
 
 static int WMH_x_listener(void *arg, uint32_t flag, void *data)
 {
-	ggi_x_priv *xpriv=arg;
+	struct wmh_context *ctxt = arg;
+	ggi_x_priv *xpriv = GGIX_PRIV(ctxt->vis);
 
 	switch(flag) {
 	case GII_CMDCODE_CLOSE:
@@ -92,6 +86,18 @@ static int WMH_x_listener(void *arg, uint32_t flag, void *data)
 				GII_CMDCODE_INJECT_EVENT, &giiev);
 		}
 		break;
+	case GII_CMDCODE_SELECTION_REQUEST:
+		{
+			struct gii_xwin_cmddata_selection *selection = data;
+			WMH_x_cliprender(ctxt, selection);
+		}
+		break;
+	case GII_CMDCODE_SELECTION_CLEAR:
+		{
+			struct gii_xwin_cmddata_selection *selection = data;
+			WMH_x_clipclear(ctxt, selection);
+		}
+		break;
 	}
 	return 0;
 }
@@ -104,12 +110,23 @@ WMH_x_exit(struct wmh_context *ctxt)
 
 	DPRINT_LIBS("GGIclose(%p) called\n", ctxt);
 
-	if (priv != NULL) {
-		DPRINT("unregister listener %p\n", priv->observ);
-		ggDelObserver(priv->observ);
-		free(priv);
-		ctxt->priv = NULL;
+	if (!priv)
+		return GGI_OK;
+
+	DPRINT("unregister listener %p\n", priv->observ);
+	ggDelObserver(priv->observ);
+
+	while (FIRST_CLIP(priv)) {
+		struct WMH_x_clip *clip;
+		clip = FIRST_CLIP(priv);
+		DEL_HEAD_CLIP(priv);
+		free(clip->mime_type);
+		free(clip->data);
+		free(clip);
 	}
+
+	free(priv);
+	ctxt->priv = NULL;
 
 	return GGI_OK;
 }
@@ -140,11 +157,12 @@ WMH_x_init(struct wmh_context *ctxt,
 	if (ggiwmh_xpriv == NULL) {
 		return GGI_ENOMEM;
 	}
+	INIT_CLIPS(ggiwmh_xpriv);
 	ctxt->priv = ggiwmh_xpriv;
 
 	if (xpriv->inp != NULL) {
 		ggiwmh_xpriv->observ = ggObserve(xpriv->inp->channel,
-			WMH_x_listener, xpriv);
+			WMH_x_listener, ctxt);
 	}
 	
 #if 0
