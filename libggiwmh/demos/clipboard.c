@@ -1,4 +1,4 @@
-/* $Id: clipboard.c,v 1.2 2008/02/08 02:18:42 pekberg Exp $
+/* $Id: clipboard.c,v 1.3 2008/02/08 06:32:48 cegger Exp $
 ******************************************************************************
 
    Test program for the clipboard part of the WindowManagerHints extension.
@@ -86,13 +86,15 @@ paste(ggi_visual_t vis)
 			NULL, &size);
 		if (rc != GGI_OK)
 			continue;
-		data = malloc(size);
+		data = malloc(size + 1);
 		if (!data)
 			continue;
 		rc = ggiWmhClipboardGet(vis, cb_type_iter.mime_type,
 			data, &size);
-		if (rc == GGI_OK)
+		if (rc == GGI_OK) {
+			((char *)data)[size] = 0;
 			break;
+		}
 		free(data);
 		data = NULL;
 	}
