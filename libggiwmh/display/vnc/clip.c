@@ -1,4 +1,4 @@
-/* $Id: clip.c,v 1.1 2008/02/11 22:28:45 pekberg Exp $
+/* $Id: clip.c,v 1.2 2009/07/31 12:48:57 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH/Clipboard stuff.
@@ -142,6 +142,8 @@ WMH_vnc_clipclose(struct wmh_context *ctxt)
 	struct ggi_vnc_cmddata_clipboard clip;
 	size_t i;
 	uint32_t opened;
+	uint8_t *data = NULL;
+	size_t size;
 
 	DPRINT_MISC("clip_close\n");
 
@@ -168,18 +170,37 @@ WMH_vnc_clipclose(struct wmh_context *ctxt)
 	if (!best)
 		return GGI_OK;
 
-	clip.data = malloc(best->size);
+	if (best->callback) {
+		int rc;
+		rc = best->callback(best->user, best->mime_type, NULL, &size);
+		if (rc)
+			return GGI_OK;
+		data = malloc(size);
+		if (!data)
+			return GGI_OK;
+		rc = best->callback(best->user, best->mime_type, data, &size);
+		if (rc) {
+			free(data);
+			return GGI_OK;
+		}
+	}
+	else {
+		data = best->data;
+		size = best->size;
+	}
+
+	clip.data = malloc(size);
 	if (!clip.data)
 		 /* Don't want to return GGI_ENOMEM, what is the
 		  * app supposed to do in that case?
 		  */
 		return GGI_OK;
 
-	for (i = clip.size = 0; i < best->size; ++i) {
-		if (!best->data[i])
+	for (i = clip.size = 0; i < size; ++i) {
+		if (!data[i])
 			break;
-		if (!(best->data[i] & 0x80))
-			clip.data[clip.size++] = best->data[i];
+		if (!(data[i] & 0x80))
+			clip.data[clip.size++] = data[i];
 	}
 
 	if (clip.size)
@@ -187,6 +208,8 @@ WMH_vnc_clipclose(struct wmh_context *ctxt)
 			GGI_VNC_CLIPBOARD, &clip);
 
 	free(clip.data);
+	if (best->callback)
+		free(data);
 
 	return GGI_OK;
 }
@@ -212,6 +235,7 @@ WMH_vnc_clipadd(struct wmh_context *ctxt,
 	c = malloc(sizeof(*c));
 	if (!c)
 		return GGI_ENOMEM;
+	c->callback = NULL;
 	c->mime_type = strdup(mime_type);
 	if (!c) {
 		free(c);
@@ -242,7 +266,30 @@ WMH_vnc_clipaddcb(struct wmh_context *ctxt,
 	const char *mime_type,
 	ggiwmh_clipboard_callback *callback, void *user)
 {
-	return GGI_ENOFUNC;
+	struct wmh_vnc_priv *wmh_priv = ctxt->priv;
+	struct wmh_vnc_clip *c;
+
+	DPRINT_MISC("clip_addcb, type \"%s\"\n", mime_type);
+
+	if (!(wmh_priv->opened & GGIWMH_CLIPBOARD_ADD))
+		return GGI_ENOTALLOC;
+
+	c = malloc(sizeof(*c));
+	if (!c)
+		return GGI_ENOMEM;
+	c->data = NULL;
+	c->size = 0;
+	c->mime_type = strdup(mime_type);
+	if (!c) {
+		free(c);
+		return GGI_ENOMEM;
+	}
+	c->callback = callback;
+	c->user = user;
+
+	ADD_CLIP(wmh_priv, c);
+
+	return GGI_OK;
 }
 
 int
@@ -274,6 +321,9 @@ WMH_vnc_clipget(struct wmh_context *ctxt,
 
 	if (!best)
 		return GGI_ENOMATCH;
+
+	if (best->callback)
+		return best->callback(best->user, mime_type, data, size);
 
 	if (!data) {
 		*size = best->size;

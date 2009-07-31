@@ -1,4 +1,4 @@
-/* $Id: vncwmh.h,v 1.1 2008/01/08 13:38:13 pekberg Exp $
+/* $Id: vncwmh.h,v 1.2 2008/02/11 22:27:54 pekberg Exp $
 ******************************************************************************
 
    WMH extension - pseudo_stubs target header
@@ -61,6 +61,8 @@ struct wmh_vnc_clip {
 	char *mime_type;
 	uint8_t *data;
 	size_t size;
+	ggiwmh_clipboard_callback *callback;
+	void *user;
 	GG_TAILQ_ENTRY(wmh_vnc_clip) list;
 };
 
