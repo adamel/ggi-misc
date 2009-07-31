@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.2 2008/02/07 11:14:43 pekberg Exp $
+/* $Id: init.c,v 1.3 2008/02/11 22:27:54 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -107,7 +107,6 @@ vnc_observer(void *arg, uint32_t msg, void *data)
 		struct ggi_vnc_cmddata_clipboard *clip = data;
 		struct wmh_vnc_clip *content;
 		size_t i;
-		size_t j;
 
 		if (wmh_priv->opened)
 			/* should perhaps remember the new data when
@@ -122,11 +121,6 @@ vnc_observer(void *arg, uint32_t msg, void *data)
 		if (!clip->size)
 			break;
 
-		for (i = j = 0; i < clip->size; ++i) {
-			if (clip->data[i] == '\n')
-				++j;
-		}
-
 		content = malloc(sizeof(*content));
 		if (!content)
 			break;
@@ -135,20 +129,16 @@ vnc_observer(void *arg, uint32_t msg, void *data)
 			free(content);
 			break;
 		}
-		content->data = malloc(clip->size + j + 1);
+		content->data = malloc(clip->size + 1);
 		if (!content->data) {
 			free(content->mime_type);
 			free(content);
 			break;
 		}
-		for (i = j = 0; i < clip->size; ++i) {
-			if (clip->data[i] == '\n')
-				content->data[j++] = '\r';
-			content->data[j++] = clip->data[i];
-		}
-		if (content->data[j - 1])
-			content->data[j++] = '\0';
-		content->size = j;
+		memcpy(content->data, clip->data, clip->size);
+		content->size = clip->size;
+		if (content->data[content->size - 1])
+			content->data[content->size++] = '\0';
 
 		while (FIRST_CLIP(wmh_priv)) {
 			struct wmh_vnc_clip *c = FIRST_CLIP(wmh_priv);

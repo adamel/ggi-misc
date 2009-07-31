@@ -1,4 +1,4 @@
-/* $Id: clip.c,v 1.3 2008/02/08 02:53:46 pekberg Exp $
+/* $Id: clip.c,v 1.4 2008/02/10 17:33:20 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. Windows clipboard stuff.
@@ -303,6 +303,9 @@ clipopen_add(struct wmh_context *ctxt)
 	}
 
 	wmh_priv->opened = GGIWMH_CLIPBOARD_ADD;
+	wmh_priv->utf16_conv = NO_CONV;
+	wmh_priv->utf16_handle = NULL;
+	wmh_priv->utf16 = 0;
 
 	return GGI_OK;
 }
@@ -336,7 +339,7 @@ static void
 handle_clipboard_format(struct wmh_context *ctxt, UINT format)
 {
 	struct wmh_dx_priv *wmh_priv = ctxt->priv;
-	const char *mime_type;
+	const char *mime_type = NULL;
 	struct wmh_clipboard_type *type;
 	char name[200];
 	int i;
@@ -464,6 +467,7 @@ add_implicit_utf16(struct wmh_context *ctxt)
 	struct wmh_dx_callback *cb;
 
 	if (wmh_priv->utf16_handle) {
+		DPRINT_MISC("- add_implicit_utf16\n");
 		size = GlobalSize(wmh_priv->utf16_handle);
 		if (!size)
 			return;
@@ -495,6 +499,8 @@ add_implicit_utf16(struct wmh_context *ctxt)
 		return;
 	}
 
+	DPRINT_MISC("- add_implicit_utf16 from callback\n");
+
 	FOREACH_CALLBACK(cb_orig, wmh_priv) {
 		if (strcmp(cb_orig->mime_type,
 			converters[wmh_priv->utf16_conv].mime_type))
@@ -522,12 +528,98 @@ add_implicit_utf16(struct wmh_context *ctxt)
 	}
 }
 
+static size_t
+count_nl(const char *mime_type, const void *data, size_t size)
+{
+	size_t i;
+	size_t extra = 0;
+
+	if (strncmp(mime_type, "text/", 5))
+		;
+	else if (!strcmp(mime_type, GGIWMH_MIME_TEXT_UTF16) ||
+		!strcmp(mime_type, GGIWMH_MIME_HTML_UTF16))
+	{
+		/* count NL */
+		const uint16_t *text = data;
+		for (i = 0; i < size / sizeof(text[0]); ++i) {
+			if (text[i] == '\n')
+				extra += sizeof(text[0]);
+		}
+	}
+	else if (!strcmp(mime_type, GGIWMH_MIME_TEXT_UTF32) ||
+		!strcmp(mime_type, GGIWMH_MIME_HTML_UTF32))
+	{
+		/* count NL */
+		const uint32_t *text = data;
+		for (i = 0; i < size / sizeof(text[0]); ++i) {
+			if (text[i] == '\n')
+				extra += sizeof(text[0]);
+		}
+	}
+	else {
+		/* count NL */
+		const uint8_t *text = data;
+		for (i = 0; i < size; ++i) {
+			if (text[i] == '\n')
+				++extra;
+		}
+	}
+
+	return extra;
+}
+
+static void
+insert_cr(const char *mime_type, void *dst, size_t extra,
+	const void *data, size_t size)
+{
+	size_t i = 0;
+	size_t j = 0;
+
+	if (!extra)
+		memcpy(dst, data, size);
+	else if (!strcmp(mime_type, GGIWMH_MIME_TEXT_UTF16) ||
+		!strcmp(mime_type, GGIWMH_MIME_HTML_UTF16))
+	{
+		/* add CR before every NL */
+		const uint16_t *nltext = data;
+		uint16_t *crtext = dst;
+		while (i < size / sizeof(nltext[0])) {
+			if (nltext[i] == '\n')
+				crtext[j++] = '\r';
+			crtext[j++] = nltext[i++];
+		}
+	}
+	else if (!strcmp(mime_type, GGIWMH_MIME_TEXT_UTF32) ||
+		!strcmp(mime_type, GGIWMH_MIME_HTML_UTF32))
+	{
+		/* add CR before every NL */
+		const uint32_t *nltext = data;
+		uint32_t *crtext = dst;
+		while (i < size / sizeof(nltext[0])) {
+			if (nltext[i] == '\n')
+				crtext[j++] = '\r';
+			crtext[j++] = nltext[i++];
+		}
+	}
+	else {
+		/* add CR before every NL */
+		const uint8_t *nltext = data;
+		uint8_t *crtext = dst;
+		while (i < size) {
+			if (nltext[i] == '\n')
+				crtext[j++] = '\r';
+			crtext[j++] = nltext[i++];
+		}
+	}
+}
+
 static int
 render_convert(struct wmh_context *ctxt, struct wmh_dx_callback *cb)
 {
 	int res;
 	void *mem;
 	size_t size;
+	size_t extra;
 	void *clip_conv;
 	size_t clip_size;
 	HGLOBAL h;
@@ -555,9 +647,10 @@ render_convert(struct wmh_context *ctxt, struct wmh_dx_callback *cb)
 		free(clip_conv);
 		return res;
 	}
+	extra = count_nl(cb->mime_type, clip_conv, clip_size);
 
-	DPRINT_MISC("- conv size %d\n", clip_size);
-	h = GlobalAlloc(GMEM_MOVEABLE, clip_size);
+	DPRINT_MISC("- conv size %d\n", clip_size + extra);
+	h = GlobalAlloc(GMEM_MOVEABLE, clip_size + extra);
 	if (!h) {
 		free(clip_conv);
 		return GGI_ENOMEM;
@@ -570,7 +663,7 @@ render_convert(struct wmh_context *ctxt, struct wmh_dx_callback *cb)
 	}
 
 	DPRINT_MISC("- conv address %p\n", clip);
-	memcpy(clip, clip_conv, clip_size);
+	insert_cr(cb->mime_type, clip, extra, clip_conv, clip_size);
 	GlobalUnlock(h);
 	if (!SetClipboardData(CF_UNICODETEXT, h)) {
 		DPRINT_MISC("- SetClipboardData failed %d\n", GetLastError());
@@ -700,6 +793,7 @@ GGIwmh_directx_clipadd(struct wmh_context *ctxt,
 	void *mem;
 	UINT format;
 	int conv;
+	size_t extra;
 
 	DPRINT_MISC("clip_add, type \"%s\"\n", mime_type);
 
@@ -709,7 +803,9 @@ GGIwmh_directx_clipadd(struct wmh_context *ctxt,
 	if (size == GGIWMH_CLIPBOARD_STRLEN)
 		size = strlen(data) + 1;
 
-	h = GlobalAlloc(GMEM_MOVEABLE, size);
+	extra = count_nl(mime_type, data, size);
+
+	h = GlobalAlloc(GMEM_MOVEABLE, size + extra);
 	if (!h)
 		return GGI_ENOMEM;
 	mem = GlobalLock(h);
@@ -717,7 +813,7 @@ GGIwmh_directx_clipadd(struct wmh_context *ctxt,
 		GlobalFree(h);
 		return GGI_ENOMEM;
 	}
-	memcpy(mem, data, size);
+	insert_cr(mime_type, mem, extra, data, size);
 	GlobalUnlock(h);
 
 	format = lookup_format_add(ctxt, mime_type, &conv);
@@ -738,6 +834,7 @@ GGIwmh_directx_clipadd(struct wmh_context *ctxt,
 	DPRINT_MISC("- added\n");
 
 	if (conv != NO_CONV) {
+		DPRINT("- implicit utf16 converter: %d\n", conv);
 		wmh_priv->utf16_conv = conv;
 		wmh_priv->utf16_handle = h;
 	}
@@ -786,11 +883,96 @@ GGIwmh_directx_clipaddcb(struct wmh_context *ctxt,
 	ADD_CALLBACK(wmh_priv, cb);
 
 	if (conv != NO_CONV) {
+		DPRINT("- implicit utf16 converter: %d\n", conv);
 		wmh_priv->utf16_conv = conv;
 		wmh_priv->utf16_handle = NULL;
 	}
 
 	return GGI_OK;
+}
+
+static size_t
+remove_cr(const char *mime_type, void *mem, size_t old_size)
+{
+	size_t new_size = 0;
+	size_t i;
+
+	if (strncmp(mime_type, "text/", 5))
+		return old_size;
+
+	if (!strcmp(mime_type, GGIWMH_MIME_TEXT_UTF16) ||
+		!strcmp(mime_type, GGIWMH_MIME_HTML_UTF16))
+	{
+		uint16_t *src = mem;
+		uint16_t *dst;
+		i = old_size / sizeof(src[0]);
+		while (i && *src != '\r') {
+			++src;
+			--i;
+			++new_size;
+		}
+		dst = src;
+		while (i) {
+			while (i && *src == '\r') {
+				++src;
+				--i;
+			}
+			while (i && *src != '\r') {
+				*dst++ = *src++;
+				--i;
+				++new_size;
+			}
+		}
+		return new_size * sizeof(src[0]);
+	}
+	else if (!strcmp(mime_type, GGIWMH_MIME_TEXT_UTF32) ||
+		!strcmp(mime_type, GGIWMH_MIME_HTML_UTF32))
+	{
+		uint32_t *src = mem;
+		uint32_t *dst;
+		i = old_size / sizeof(src[0]);
+		while (i && *src != '\r') {
+			++src;
+			--i;
+			++new_size;
+		}
+		dst = src;
+		while (i) {
+			while (i && *src == '\r') {
+				++src;
+				--i;
+			}
+			while (i && *src != '\r') {
+				*dst++ = *src++;
+				--i;
+				++new_size;
+			}
+		}
+		return new_size * sizeof(src[0]);
+	}
+	else {
+		uint8_t *src = mem;
+		uint8_t *dst;
+		i = old_size;
+		while (i && *src != '\r') {
+			++src;
+			--i;
+			++new_size;
+		}
+		dst = src;
+		while (i) {
+			while (i && *src == '\r') {
+				++src;
+				--i;
+			}
+			while (i && *src != '\r') {
+				*dst++ = *src++;
+				--i;
+				++new_size;
+			}
+		}
+		return new_size;
+	}
 }
 
 int
@@ -839,6 +1021,7 @@ GGIwmh_directx_clipget(struct wmh_context *ctxt,
 			GlobalUnlock(h);
 			return res;
 		}
+		app_size = remove_cr(mime_type, app_conv, app_size);
 		clip_size = app_size;
 		if (*size < clip_size) {
 			clip_size = *size;

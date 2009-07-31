@@ -483,9 +483,10 @@ copied, but possibly truncated.
 `ggiWmhClipboardTypeIter` is used to iterate over the available content types
 on the clipboard.
 
-When adding text content to the clipboard, notice that since MIME prescribes
-line endings to be encoded as CR/NL pairs, this implementation also expects
-that. Further, if you do specify a `size` instead of using the
+When adding text content to the clipboard, notice that even though MIME
+prescribes line endings to be encoded as CR/NL pairs, this implementation does
+not expects that. Just use a single NL character to mark a line ending.
+Further, if you do specify a `size` instead of using the
 `GGIWMH_CLIPBOARD_STRLEN` define, make sure that a string terminator (NUL) is
 included when you add data, but do not count on it being present when you get
 data from the clipboard.

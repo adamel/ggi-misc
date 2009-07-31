@@ -1,4 +1,4 @@
-/* $Id: $
+/* $Id: clip.c,v 1.1 2008/02/11 22:28:45 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. WMH/Clipboard stuff.
@@ -178,7 +178,7 @@ WMH_vnc_clipclose(struct wmh_context *ctxt)
 	for (i = clip.size = 0; i < best->size; ++i) {
 		if (!best->data[i])
 			break;
-		if (best->data[i] != '\r' && !(best->data[i] & 0x80))
+		if (!(best->data[i] & 0x80))
 			clip.data[clip.size++] = best->data[i];
 	}
 
