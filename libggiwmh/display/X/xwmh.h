@@ -1,4 +1,4 @@
-/* $Id: xwmh.h,v 1.9 2007/04/29 07:43:09 cegger Exp $
+/* $Id: xwmh.h,v 1.10 2009/07/31 12:51:31 pekberg Exp $
 ******************************************************************************
 
    WMH extension - X target header
@@ -77,6 +77,7 @@ struct WMH_x_clip {
 
 struct ggiwmh_x_priv {
 	uint32_t opened;
+	Time acquire_time;
 	struct gg_observer *observ;
 	struct WMH_x_clips clips;
 	Time time;

@@ -1,4 +1,4 @@
-/* $Id: clip.c,v 1.4 2008/02/10 17:33:20 pekberg Exp $
+/* $Id: clip.c,v 1.1 2009/07/31 12:51:31 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. X11 clipboard stuff.
@@ -93,6 +93,8 @@ clipopen_add(struct wmh_context *ctxt)
 		DPRINT_MISC("XSetSelectionOwner failed\n");
 		return GGI_EUNKNOWN;
 	}
+
+	wmh_priv->acquire_time = xev.xproperty.time;
 
 	while (FIRST_CLIP(wmh_priv)) {
 		clip = FIRST_CLIP(wmh_priv);
@@ -379,6 +381,15 @@ WMH_x_cliprender(struct wmh_context *ctxt,
 	xev.xselection.property = selection->property;
 	xev.xselection.time = selection->time;
 
+	if (!wmh_priv->acquire_time) {
+		xev.xselection.property = None;
+		goto done;
+	}
+	if (selection->time < wmh_priv->acquire_time) {
+		xev.xselection.property = None;
+		goto done;
+	}
+
 	if (selection->selection != XA_PRIMARY) {
 		DPRINT_MISC("Not the primary selection\n");
 		xev.xselection.property = None;
@@ -469,6 +480,7 @@ int
 WMH_x_clipclear(struct wmh_context *ctxt,
 	struct gii_xwin_cmddata_selection *selection)
 {
+	struct ggiwmh_x_priv *wmh_priv = ctxt->priv;
 	ggi_x_priv *priv = GGIX_PRIV(ctxt->vis);
 	gii_event ev;
 
@@ -477,6 +489,8 @@ WMH_x_clipclear(struct wmh_context *ctxt,
 
 	if (!priv->inp)
 		return 0;
+
+	wmh_priv->acquire_time = 0;
 
 	ev.any.size = sizeof(gii_fromapi_nodata_event);
 	ev.any.type = evFromAPI;
