@@ -1,4 +1,4 @@
-/* $Id: clip.c,v 1.1 2009/07/31 12:51:31 pekberg Exp $
+/* $Id: clip.c,v 1.2 2009/08/02 18:44:51 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. X11 clipboard stuff.
@@ -385,7 +385,9 @@ WMH_x_cliprender(struct wmh_context *ctxt,
 		xev.xselection.property = None;
 		goto done;
 	}
-	if (selection->time < wmh_priv->acquire_time) {
+	if (selection->time != CurrentTime &&
+		selection->time < wmh_priv->acquire_time)
+	{
 		xev.xselection.property = None;
 		goto done;
 	}
