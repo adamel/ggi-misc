@@ -1,4 +1,4 @@
-/* $Id: clip.c,v 1.4 2009/08/03 16:04:33 pekberg Exp $
+/* $Id: clip.c,v 1.5 2009/08/03 17:38:34 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. X11 clipboard stuff.
@@ -418,14 +418,13 @@ add_implicit(struct wmh_context *ctxt)
 	}
 }
 
-int
-WMH_x_cliprender(struct wmh_context *ctxt,
+static int
+handle_selection_request(struct wmh_context *ctxt,
 	struct gii_xwin_cmddata_selection *selection)
 {
 	struct ggiwmh_x_priv *wmh_priv = ctxt->priv;
 	ggi_x_priv *priv = GGIX_PRIV(ctxt->vis);
 	struct WMH_x_clip *clip;
-	XEvent xev;
 	struct ggiwmh_x_selection *clipboard;
 
 	char *sel = XGetAtomName(priv->disp, selection->selection);
@@ -443,13 +442,6 @@ WMH_x_cliprender(struct wmh_context *ctxt,
 	if (property)
 		XFree(property);
 
-	xev.type = SelectionNotify;
-	xev.xselection.requestor = selection->requestor;
-	xev.xselection.selection = selection->selection;
-	xev.xselection.target = selection->target;
-	xev.xselection.property = selection->property;
-	xev.xselection.time = selection->time;
-
 	if (selection->selection == XA_PRIMARY) {
 		if (wmh_priv->mirrored) {
 			DPRINT_MISC("clipboard is mirrored to primary\n");
@@ -462,29 +454,23 @@ WMH_x_cliprender(struct wmh_context *ctxt,
 		clipboard = &wmh_priv->clipboard;
 	else {
 		DPRINT_MISC("Selection not active\n");
-		xev.xselection.property = None;
-		goto done;
+		return GGI_ENOTALLOC;
 	}
 
 	if (!clipboard->acquire_time) {
 		DPRINT_MISC("no acquire time\n");
-		xev.xselection.property = None;
-		goto done;
+		return GGI_ENOTALLOC;
 	}
 	if (selection->time != CurrentTime &&
 		selection->time < clipboard->acquire_time)
 	{
 		DPRINT_MISC("request from before acquire time\n");
-		xev.xselection.property = None;
-		goto done;
-	}
-
-	FOREACH_CLIP(clip, clipboard) {
-		if (selection->target == clip->target)
-			break;
+		return GGI_ENOMATCH;
 	}
 
 	if (selection->property == None) {
+		if (selection->target == wmh_priv->xa_multiple)
+			return GGI_EARGINVAL;
 		DPRINT_MISC("Old requestor detected, store in target...\n");
 		selection->property = selection->target;
 	}
@@ -494,10 +480,8 @@ WMH_x_cliprender(struct wmh_context *ctxt,
 		int i = 0;
 
 		targets = malloc((2 + clipboard->targets) * sizeof(Atom));
-		if (!targets) {
-			xev.xselection.property = None;
-			goto done;
-		}
+		if (!targets)
+			return GGI_ENOMEM;
 		targets[i++] = wmh_priv->xa_targets;
 		targets[i++] = wmh_priv->xa_multiple;
 		FOREACH_CLIP(clip, clipboard)
@@ -506,19 +490,72 @@ WMH_x_cliprender(struct wmh_context *ctxt,
 		XChangeProperty(priv->disp, selection->requestor,
 			selection->property, XA_ATOM, 32, PropModeReplace,
 			(uint8_t *)targets, 2 + clipboard->targets);
+		return GGI_OK;
 	}
-	else if (selection->target == wmh_priv->xa_multiple) {
-		/* Anybody using this? How? */
-		xev.xselection.property = None;
+
+	if (selection->target == wmh_priv->xa_multiple) {
+		Atom type;
+		int format;
+		unsigned long nitems;
+		unsigned long tail;
+		unsigned char *value = NULL;
+		Atom *pairs;
+		unsigned long i;
+		if (XGetWindowProperty(priv->disp, selection->requestor,
+			selection->property, 0, 0, False, AnyPropertyType,
+			&type, &format, &nitems, &tail, &value))
+		{
+			return GGI_EUNKNOWN;
+		}
+		if (value)
+			XFree(value);
+		value = NULL;
+		if (XGetWindowProperty(priv->disp, selection->requestor,
+			selection->property, 0, (tail + 3) / 4, False,
+			wmh_priv->xa_atom_pair,
+			&type, &format, &nitems, &tail, &value))
+		{
+			return GGI_EUNKNOWN;
+		}
+		if (format != 32) {
+			XFree(value);
+			return GGI_EARGINVAL;
+		}
+		if (nitems % 2) {
+			XFree(value);
+			return GGI_EARGINVAL;
+		}
+		pairs = (Atom *)value;
+		for (i = 0; i < nitems; i += 2) {
+			struct gii_xwin_cmddata_selection one_selection;
+
+			one_selection = *selection;
+			one_selection.target = pairs[i];
+			one_selection.property = pairs[i + 1];
+
+			if (one_selection.property == None)
+				continue;
+
+			if (handle_selection_request(ctxt, &one_selection))
+				pairs[i + 1] = None;
+
+			XChangeProperty(priv->disp, selection->requestor,
+				selection->property, wmh_priv->xa_atom_pair,
+				32, PropModeReplace, value, nitems);
+		}
+		XFree(pairs);
+		return GGI_OK;
 	}
-	else if (!clip)
-		xev.xselection.property = None;
-	else if (!clip->callback) {
-		XChangeProperty(priv->disp, selection->requestor,
-			selection->property, selection->target, 8,
-			PropModeReplace, clip->data, clip->size);
+
+	FOREACH_CLIP(clip, clipboard) {
+		if (selection->target == clip->target)
+			break;
 	}
-	else {
+
+	if (!clip)
+		return GGI_ENOTFOUND;
+
+	if (clip->callback) {
 		int res;
 		size_t size;
 		void *data;
@@ -526,37 +563,59 @@ WMH_x_cliprender(struct wmh_context *ctxt,
 		DPRINT_MISC("- render callback\n");
 		res = clip->callback(clip->user, clip->mime_type,
 			NULL, &size);
-		if (res < 0) {
-			xev.xselection.property = None;
-			goto done;
-		}
+		if (res < 0)
+			return res;
 		DPRINT_MISC("- size %d\n", size);
 		data = malloc(size);
-		if (!data) {
-			xev.xselection.property = None;
-			goto done;
-		}
+		if (!data)
+			return GGI_ENOMEM;
 		DPRINT_MISC("- address %p\n", data);
 
 		res = clip->callback(clip->user, clip->mime_type,
 			data, &size);
 		if (res < 0) {
 			DPRINT_MISC("- callback failed %d\n", res);
-			xev.xselection.property = None;
-			goto done;
+			return res;
 		}
 		XChangeProperty(priv->disp, selection->requestor,
 			selection->property, selection->target, 8,
 			PropModeReplace, data, size);
 		free(data);
+		return GGI_OK;
 	}
 
-done:
+	XChangeProperty(priv->disp, selection->requestor,
+		selection->property, selection->target, 8,
+		PropModeReplace, clip->data, clip->size);
+	return GGI_OK;
+}
+
+int
+WMH_x_cliprender(struct wmh_context *ctxt,
+	struct gii_xwin_cmddata_selection *selection)
+{
+	ggi_x_priv *priv = GGIX_PRIV(ctxt->vis);
+	XEvent xev;
+	int res;
+
+	xev.type = SelectionNotify;
+	xev.xselection.requestor = selection->requestor;
+	xev.xselection.selection = selection->selection;
+	xev.xselection.target = selection->target;
+	xev.xselection.property = selection->property;
+	xev.xselection.time = selection->time;
+
+	res = handle_selection_request(ctxt, selection);
+
+	if (res)
+		xev.xselection.property = None;
+	else if (selection->property == None)
+		xev.xselection.property = selection->target;
+
 	XSendEvent(priv->disp, selection->requestor,
 		False, NoEventMask, &xev);
 	XFlush(priv->disp);
-
-	return GGI_OK;
+	return res;
 }
 
 int

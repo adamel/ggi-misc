@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.32 2009/07/31 12:51:31 pekberg Exp $
+/* $Id: init.c,v 1.33 2009/08/03 16:04:34 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -191,6 +191,8 @@ WMH_x_init(struct wmh_context *ctxt,
 		XInternAtom(xpriv->disp, "TARGETS", False);
 	ggiwmh_xpriv->xa_multiple =
 		XInternAtom(xpriv->disp, "MULTIPLE", False);
+	ggiwmh_xpriv->xa_atom_pair =
+		XInternAtom(xpriv->disp, "ATOM_PAIR", False);
 	ggiwmh_xpriv->xa_utf8_string =
 		XInternAtom(xpriv->disp, "UTF8_STRING", False);
 	ggiwmh_xpriv->xa_text =

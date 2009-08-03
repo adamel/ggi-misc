@@ -1,4 +1,4 @@
-/* $Id: xwmh.h,v 1.11 2009/08/02 18:44:51 pekberg Exp $
+/* $Id: xwmh.h,v 1.12 2009/08/03 16:04:34 pekberg Exp $
 ******************************************************************************
 
    WMH extension - X target header
@@ -94,6 +94,7 @@ struct ggiwmh_x_priv {
 	Atom xa_clipboard;
 	Atom xa_targets;
 	Atom xa_multiple;
+	Atom xa_atom_pair;
 	Atom xa_utf8_string;
 	Atom xa_text;
 };
