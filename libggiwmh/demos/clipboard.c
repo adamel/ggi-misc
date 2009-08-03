@@ -1,4 +1,4 @@
-/* $Id: clipboard.c,v 1.4 2009/07/31 06:32:27 pekberg Exp $
+/* $Id: clipboard.c,v 1.5 2009/08/03 16:04:34 pekberg Exp $
 ******************************************************************************
 
    Test program for the clipboard part of the WindowManagerHints extension.
@@ -114,12 +114,28 @@ paste(ggi_visual_t vis)
 }
 
 static void
+only(ggi_visual_t vis)
+{
+	int rc;
+
+	printf("manipulate only clipboard\n");
+	rc = ggiWmhClipboardOpen(vis, GGIWMH_CLIPBOARD_ADD);
+	if (rc < 0)
+		return;
+	ggiWmhClipboardAdd(vis, GGIWMH_MIME_TEXT,
+		"wmh-only-clipboard", GGIWMH_CLIPBOARD_STRLEN);
+	ggiWmhClipboardAdd(vis, "application/x-wmh-clipboard-demo",
+		"only data", GGIWMH_CLIPBOARD_STRLEN);
+	ggiWmhClipboardClose(vis);
+}
+
+static void
 copy(ggi_visual_t vis)
 {
 	int rc;
 
-	printf("manipulate clipboard\n");
-	rc = ggiWmhClipboardOpen(vis, GGIWMH_CLIPBOARD_ADD);
+	printf("manipulate all clipboards\n");
+	rc = ggiWmhClipboardOpen(vis, GGIWMH_CLIPBOARD_ADD_ALL);
 	if (rc < 0)
 		return;
 	ggiWmhClipboardAdd(vis, GGIWMH_MIME_TEXT,
@@ -256,6 +272,8 @@ main(int argc, const char *argv[])
 			case evKeyPress:
 				if (tolower(ev.key.sym) == 'p')
 					paste(vis);
+				if (tolower(ev.key.sym) == 'o')
+					only(vis);
 				if (tolower(ev.key.sym) == 'c')
 					copy(vis);
 				if (tolower(ev.key.sym) == 'd')

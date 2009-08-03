@@ -1,4 +1,4 @@
-/* $Id: clip.c,v 1.2 2009/08/02 18:44:51 pekberg Exp $
+/* $Id: clip.c,v 1.4 2009/08/03 16:04:33 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI. X11 clipboard stuff.
@@ -81,10 +81,34 @@ clipopen_add(struct wmh_context *ctxt, uint32_t flags)
 	struct ggiwmh_x_selection *clipboard;
 	Atom selection;
 
-	if (flags & GGIWMH_CLIPBOARD_ADD) {
+	if ((flags & GGIWMH_CLIPBOARD_ADD_ALL) == GGIWMH_CLIPBOARD_ADD_ALL) {
 		selection = wmh_priv->xa_clipboard;
 		clipboard = &wmh_priv->clipboard;
 		wmh_priv->mirrored = 1;
+	}
+	else if (flags & GGIWMH_CLIPBOARD_ADD) {
+		selection = wmh_priv->xa_clipboard;
+		clipboard = &wmh_priv->clipboard;
+		if (wmh_priv->mirrored) {
+			struct ggiwmh_x_selection *primary;
+			primary = &wmh_priv->primary;
+			primary->acquire_time = clipboard->acquire_time;
+			while (FIRST_CLIP(primary)) {
+				clip = FIRST_CLIP(primary);
+				DEL_HEAD_CLIP(primary);
+				free(clip->mime_type);
+				free(clip->data);
+				free(clip);
+			}
+			while (FIRST_CLIP(clipboard)) {
+				clip = FIRST_CLIP(clipboard);
+				DEL_HEAD_CLIP(clipboard);
+				ADD_CLIP(primary, clip);
+			}
+			primary->time = clipboard->time;
+			primary->targets = clipboard->targets;
+		}
+		wmh_priv->mirrored = 0;
 	}
 	else if (flags & GGIWMH_SELECTION_ADD) {
 		selection = XA_PRIMARY;
@@ -128,6 +152,7 @@ clipopen_add(struct wmh_context *ctxt, uint32_t flags)
 		free(clip->data);
 		free(clip);
 	}
+	clipboard->targets = 0;
 
 	wmh_priv->opened = flags;
 
@@ -593,14 +618,12 @@ WMH_x_clipopen(struct wmh_context *ctxt, uint32_t flags)
 		GGIWMH_SELECTION_ADD | GGIWMH_SELECTION_GET;
 	if (!flags)
 		return ret;
-	if ((flags & (GGIWMH_CLIPBOARD_ADD | GGIWMH_SELECTION_ADD)) ==
-		(GGIWMH_CLIPBOARD_ADD | GGIWMH_SELECTION_ADD))
-		flags &= ~GGIWMH_SELECTION_ADD;
-	if (flags & GGIWMH_CLIPBOARD_ADD && flags & ~GGIWMH_CLIPBOARD_ADD)
+	if (flags & GGIWMH_CLIPBOARD_ADD_ALL &&
+		flags & ~GGIWMH_CLIPBOARD_ADD_ALL)
+	{
 		return ret;
+	}
 	if (flags & GGIWMH_CLIPBOARD_GET && flags & ~GGIWMH_CLIPBOARD_GET)
-		return ret;
-	if (flags & GGIWMH_SELECTION_ADD && flags & ~GGIWMH_SELECTION_ADD)
 		return ret;
 	if (flags & GGIWMH_SELECTION_GET && flags & ~GGIWMH_SELECTION_GET)
 		return ret;
@@ -610,7 +633,7 @@ WMH_x_clipopen(struct wmh_context *ctxt, uint32_t flags)
 		return GGI_EBUSY;
 	}
 
-	if (flags & (GGIWMH_CLIPBOARD_ADD | GGIWMH_SELECTION_ADD))
+	if (flags & GGIWMH_CLIPBOARD_ADD_ALL)
 		ret = clipopen_add(ctxt, flags);
 	else if (flags & (GGIWMH_CLIPBOARD_GET | GGIWMH_SELECTION_GET))
 		ret = clipopen_get(ctxt, flags);

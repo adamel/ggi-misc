@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.16 2008/02/07 11:14:44 pekberg Exp $
+/* $Id: wmh.h,v 1.17 2009/08/03 16:04:34 pekberg Exp $
 ******************************************************************************
 
    LibGGI WMH extension API header file
@@ -106,6 +106,7 @@ typedef int (ggiwmh_clipboard_callback)(
 #define GGIWMH_CLIPBOARD_GET (0x02)
 #define GGIWMH_SELECTION_ADD (0x04)
 #define GGIWMH_SELECTION_GET (0x08)
+#define GGIWMH_CLIPBOARD_ADD_ALL (GGIWMH_CLIPBOARD_ADD | GGIWMH_SELECTION_ADD)
 
 GGIWMHAPIFUNC int ggiWmhClipboardOpen(ggi_visual_t vis, uint32_t flags);
 GGIWMHAPIFUNC int ggiWmhClipboardClose(ggi_visual_t vis);
