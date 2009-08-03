@@ -1,4 +1,4 @@
-.TH "ggiWmhClipboardOpen" 3 "2008-02-12" "libggiwmh-current" GGI
+.TH "ggiWmhClipboardOpen" 3 "2009-08-03" "libggiwmh-current" GGI
 .SH NAME
 \fBggiWmhClipboardOpen\fR, \fBggiWmhClipboardClose\fR, \fBggiWmhClipboardAdd\fR, \fBggiWmhClipboardAddCB\fR, \fBggiWmhClipboardGet\fR, \fBggiWmhClipboardTypeIter\fR : Clipboard handling
 .SH SYNOPSIS
@@ -11,6 +11,9 @@ typedef int (ggiwmh_clipboard_callback)(void *user,
 
 #define GGIWMH_CLIPBOARD_ADD (0x01)
 #define GGIWMH_CLIPBOARD_GET (0x02)
+#define GGIWMH_SELECTION_ADD (0x04)
+#define GGIWMH_SELECTION_GET (0x08)
+#define GGIWMH_CLIPBOARD_ADD_ALL (0x05)
 
 int ggiWmhClipboardOpen(ggi_visual_t vis, uint32_t flags);
 
@@ -42,11 +45,18 @@ int ggiWmhClipboardTypeIter(ggi_visual_t vis,
 .fi
 
 .SH DESCRIPTION
-\fBggiWmhClipboardOpen\fR opens the clipboard. Use the flag \fBGGIWMH_CLIPBOARD_ADD\fR
-when about to store data on the clipboard (cut or copy), and
-\fBGGIWMH_CLIPBOARD_GET\fR when getting data from the clipboard (paste). Do not
-keep the clipboard open for extensive periods of time, the system might
-misbehave if you do.
+\fBggiWmhClipboardOpen\fR opens the clipboard. Use the flag
+\fBGGIWMH_CLIPBOARD_ADD_ALL\fR when about to store data on the clipboard (cut or
+copy), and \fBGGIWMH_CLIPBOARD_GET\fR when getting data from the clipboard
+(paste). Do not keep the clipboard open for extensive periods of time, the
+system might misbehave if you do.
+
+For applications wishing to support the X11 behaviour or pasting the currently
+marked selection when the middle pointer button is pressed should open the
+clipboard with \fBGGIWMH_SELECTION_ADD\fR when something is selected, and with
+\fBGGIWMH_SELECTION_ADD\fR when the middle pointer button is pressed. It may also
+(optionally) open the clipboard with \fBGGIWMH_CLIPBOARD_ADD\fR (instead of
+\fBGGIWMH_CLIPBOARD_ADD_ALL\fR) when Cut or Copy is used in an Edit menu.
 
 \fBggiWmhClipboardClose\fR closes the clipboard after opening it and performing
 the desired operations.
@@ -59,12 +69,12 @@ added inside the same open/close transaction.
 \fBggiWmhClipboardAddCB\fR adds a \fBmime_type\fR without data to the clipboard. The
 data for this type need only be generated in case someone requests it. In
 order to free resources, the application may listen for events of type
-\fBGII_SLI_CODE_WMH_CLIPBOARD_DESTROY\fR, as this indicates when someone else has
-become clipboard owner. When someone does request the data, the \fBcallback\fR
-function is called with \fBuser\fR and \fBmime_type\fR as the two first arguments. The
-other two arguments in the \fBcallback\fR function (\fBdata\fR and \fBsize\fR) should be
-implemented to follow the same rules as in the \fBggiWmhClipboardGet\fR function
-described below.
+\fBGII_SLI_CODE_WMH_CLIPBOARD_DESTROY\fR or \fBGII_SLI_CODE_WMH_SELECTION_DESTROY\fR,
+as this indicates when someone else has become clipboard owner. When someone
+does request the data, the \fBcallback\fR function is called with \fBuser\fR and
+\fBmime_type\fR as the two first arguments. The other two arguments in the
+\fBcallback\fR function (\fBdata\fR and \fBsize\fR) should be implemented to follow the
+same rules as in the \fBggiWmhClipboardGet\fR function described below.
 
 \fBggiWmhClipboardGet\fR retrieves the clipboard content of the indicated
 \fBmime_type\fR. By setting \fBdata\fR to NULL, the application may query the \fBsize\fR
@@ -74,9 +84,10 @@ copied, but possibly truncated.
 \fBggiWmhClipboardTypeIter\fR is used to iterate over the available content types
 on the clipboard.
 
-When adding text content to the clipboard, notice that since MIME prescribes
-line endings to be encoded as CR/NL pairs, this implementation also expects
-that. Further, if you do specify a \fBsize\fR instead of using the
+When adding text content to the clipboard, notice that even though MIME
+prescribes line endings to be encoded as CR/NL pairs, this interface does
+not expects that. Just use a single NL character to mark a line ending.
+Further, if you do specify a \fBsize\fR instead of using the
 \fBGGIWMH_CLIPBOARD_STRLEN\fR define, make sure that a string terminator (NUL) is
 included when you add data, but do not count on it being present when you get
 data from the clipboard.
@@ -115,7 +126,7 @@ The following demonstrates how to add text content to the clipboard:
 .nb
 .nf
 struct gg_stem *stem;
-ggiWmhClipboardOpen(stem, GGIWMH_CLIPBOARD_ADD);
+ggiWmhClipboardOpen(stem, GGIWMH_CLIPBOARD_ADD_ALL);
 ggiWmhClipboardAdd(stem, GGIWMH_MIME_TEXT,
      "This is a clipboard example\er\en"
      "with two lines", GGIWMH_CLIPBOARD_STRLEN);
