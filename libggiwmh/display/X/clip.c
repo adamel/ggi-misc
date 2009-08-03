@@ -41,16 +41,16 @@ static const char clip_x11[] = "x-ggiclipboard-x11/";
 static Atom
 lookup_target_add(struct wmh_context *ctxt, const char *mime_type)
 {
-//	struct WMH_x_priv *wmh_priv = ctxt->priv;
+	struct ggiwmh_x_priv *wmh_priv = ctxt->priv;
 	ggi_x_priv *priv = GGIX_PRIV(ctxt->vis);
 	const char *atom = mime_type;
 
 	if (!strncmp(clip_x11, mime_type, sizeof(clip_x11) - 1))
 		atom += sizeof(clip_x11) - 1;
 	else if (!strcmp(GGIWMH_MIME_TEXT_UTF8, mime_type))
-		return XInternAtom(priv->disp, "UTF8_STRING", False);
+		return wmh_priv->xa_utf8_string;
 	else if (!strcmp(GGIWMH_MIME_TEXT, mime_type))
-		return XInternAtom(priv->disp, "TEXT", False);
+		return wmh_priv->xa_text;
 	else if (!strcmp(GGIWMH_MIME_TEXT_ISO_8859_1, mime_type))
 		return XA_STRING;
 
@@ -71,40 +71,65 @@ property_notify(Display *disp, XEvent *event, XPointer arg)
 }
 
 static int
-clipopen_add(struct wmh_context *ctxt)
+clipopen_add(struct wmh_context *ctxt, uint32_t flags)
 {
 	struct ggiwmh_x_priv *wmh_priv = ctxt->priv;
 	struct WMH_x_clip *clip;
 	ggi_x_priv *priv = GGIX_PRIV(ctxt->vis);
-	Atom XA_GGIWMH;
 	XEvent xev;
 	uint8_t x = 'x';
+	struct ggiwmh_x_selection *clipboard;
+	Atom selection;
+
+	if (flags & GGIWMH_CLIPBOARD_ADD) {
+		selection = wmh_priv->xa_clipboard;
+		clipboard = &wmh_priv->clipboard;
+		wmh_priv->mirrored = 1;
+	}
+	else if (flags & GGIWMH_SELECTION_ADD) {
+		selection = XA_PRIMARY;
+		clipboard = &wmh_priv->primary;
+		wmh_priv->mirrored = 0;
+	}
+	else
+		return GGI_ENOTALLOC;
 
 	/* get server timestamp */
-	XA_GGIWMH = XInternAtom(priv->disp, "GGIWMH", False);
-	XChangeProperty(priv->disp, priv->win, XA_GGIWMH, XA_STRING, 8,
-		PropModeReplace, &x, 1);
-	XIfEvent(priv->disp, &xev, property_notify, (XPointer)&XA_GGIWMH);
+	XChangeProperty(priv->disp, priv->win, wmh_priv->xa_ggiwmh, XA_STRING,
+		8, PropModeReplace, &x, 1);
+	XIfEvent(priv->disp, &xev, property_notify,
+		(XPointer)&wmh_priv->xa_ggiwmh);
 
 	/* claim selection ownership */
-	XSetSelectionOwner(priv->disp, XA_PRIMARY, priv->win,
+	XSetSelectionOwner(priv->disp, selection, priv->win,
 		xev.xproperty.time);
-	if (priv->win != XGetSelectionOwner(priv->disp, XA_PRIMARY)) {
+	if (priv->win != XGetSelectionOwner(priv->disp, selection)) {
 		DPRINT_MISC("XSetSelectionOwner failed\n");
 		return GGI_EUNKNOWN;
 	}
 
-	wmh_priv->acquire_time = xev.xproperty.time;
+	if (wmh_priv->mirrored) {
+		XSetSelectionOwner(priv->disp, XA_PRIMARY, priv->win,
+			xev.xproperty.time);
+		if (priv->win != XGetSelectionOwner(priv->disp, XA_PRIMARY)) {
+			DPRINT_MISC("XSetSelectionOwner failed\n");
+			XSetSelectionOwner(priv->disp, selection, priv->win,
+				xev.xproperty.time);
+			return GGI_EUNKNOWN;
+		}
+	}
 
-	while (FIRST_CLIP(wmh_priv)) {
-		clip = FIRST_CLIP(wmh_priv);
-		DEL_HEAD_CLIP(wmh_priv);
+	clipboard->acquire_time = xev.xproperty.time;
+
+	while (FIRST_CLIP(clipboard)) {
+		clip = FIRST_CLIP(clipboard);
+		DEL_HEAD_CLIP(clipboard);
 		free(clip->mime_type);
 		free(clip->data);
 		free(clip);
 	}
 
-	wmh_priv->opened = GGIWMH_CLIPBOARD_ADD;
+	wmh_priv->opened = flags;
 
 	return GGI_OK;
 }
@@ -137,24 +162,21 @@ is_mime_type(const char *name)
 static void
 handle_clipboard_target(struct wmh_context *ctxt, Atom target)
 {
+	struct ggiwmh_x_priv *wmh_priv = ctxt->priv;
 	ggi_x_priv *priv = GGIX_PRIV(ctxt->vis);
 	const char *mime_type = NULL;
 	struct wmh_clipboard_type *ctype;
 	char *name;
-	Atom XA_TARGETS = XInternAtom(priv->disp, "TARGETS", False);
-	Atom XA_MULTIPLE = XInternAtom(priv->disp, "MULTIPLE", False);
-	Atom XA_UTF8_STRING = XInternAtom(priv->disp, "UTF8_STRING", False);
-	Atom XA_TEXT = XInternAtom(priv->disp, "TEXT", False);
 
-	if (target == XA_TARGETS)
+	if (target == wmh_priv->xa_targets)
 		return;
-	else if (target == XA_MULTIPLE)
+	else if (target == wmh_priv->xa_multiple)
 		return;
-	else if (target == XA_UTF8_STRING)
+	else if (target == wmh_priv->xa_utf8_string)
 		mime_type = GGIWMH_MIME_TEXT_UTF8;
 	else if (target == XA_STRING)
 		mime_type = GGIWMH_MIME_TEXT_ISO_8859_1;
-	else if (target == XA_TEXT)
+	else if (target == wmh_priv->xa_text)
 		mime_type = GGIWMH_MIME_TEXT;
 
 	ctype = calloc(1, sizeof(*ctype));
@@ -189,6 +211,7 @@ handle_clipboard_target(struct wmh_context *ctxt, Atom target)
 
 struct selection_match {
 	Window requestor;
+	Atom selection;
 	Atom target;
 	Time time;
 };
@@ -202,7 +225,7 @@ selection_notify(Display *disp, XEvent *event, XPointer arg)
 		return False;
 	if (event->xselection.requestor != sel->requestor)
 		return False;
-	if (event->xselection.selection != XA_PRIMARY)
+	if (event->xselection.selection != sel->selection)
 		return False;
 	if (event->xselection.target != sel->target)
 		return False;
@@ -213,15 +236,12 @@ selection_notify(Display *disp, XEvent *event, XPointer arg)
 }
 
 static int
-clipopen_get(struct wmh_context *ctxt)
+clipopen_get(struct wmh_context *ctxt, uint32_t flags)
 {
 	struct ggiwmh_x_priv *wmh_priv = ctxt->priv;
 	ggi_x_priv *priv = GGIX_PRIV(ctxt->vis);
 	struct WMH_x_clip *clip;
 	int res;
-	Atom XA_GGIWMH = XInternAtom(priv->disp, "GGIWMH", False);
-	Atom XA_GGIWMH_CLIP = XInternAtom(priv->disp, "GGIWMH_CLIP", False);
-	Atom XA_TARGETS = XInternAtom(priv->disp, "TARGETS", False);
 	uint8_t x = 'x';
 	XEvent xev;
 	struct timeval end;
@@ -232,6 +252,22 @@ clipopen_get(struct wmh_context *ctxt)
 	unsigned long tail;
 	unsigned long i;
 	uint8_t *prop;
+	struct ggiwmh_x_selection *clipboard;
+	Atom selection;
+
+	if (flags & GGIWMH_CLIPBOARD_GET) {
+		selection = wmh_priv->xa_clipboard;
+		clipboard = &wmh_priv->clipboard;
+	}
+	else if (flags & GGIWMH_SELECTION_GET) {
+		selection = XA_PRIMARY;
+		if (wmh_priv->mirrored)
+			clipboard = &wmh_priv->clipboard;
+		else
+			clipboard = &wmh_priv->primary;
+	}
+	else
+		return GGI_ENOTALLOC;
 
 	/* Zap previous list */
 	while (wmh_FIRST_CLIP_TYPE(ctxt)) {
@@ -241,10 +277,10 @@ clipopen_get(struct wmh_context *ctxt)
 		free(ctype);
 	}
 
-	if (priv->win == XGetSelectionOwner(priv->disp, XA_PRIMARY)) {
+	if (priv->win == XGetSelectionOwner(priv->disp, selection)) {
 		/* I'm clipboard owner, grab a local copy... */
 		struct wmh_clipboard_type *ctype;
-		FOREACH_CLIP(clip, wmh_priv) {
+		FOREACH_CLIP(clip, clipboard) {
 			ctype = calloc(1, sizeof(*ctype));
 			if (!ctype)
 				continue;
@@ -259,20 +295,21 @@ clipopen_get(struct wmh_context *ctxt)
 	}
 
 	/* get server timestamp */
-	XA_GGIWMH = XInternAtom(priv->disp, "GGIWMH", False);
-	XChangeProperty(priv->disp, priv->win, XA_GGIWMH, XA_STRING, 8,
-		PropModeReplace, &x, 1);
-	XIfEvent(priv->disp, &xev, property_notify, (XPointer)&XA_GGIWMH);
+	XChangeProperty(priv->disp, priv->win, wmh_priv->xa_ggiwmh, XA_STRING,
+		8, PropModeReplace, &x, 1);
+	XIfEvent(priv->disp, &xev, property_notify,
+		(XPointer)&wmh_priv->xa_ggiwmh);
 
-	wmh_priv->time = xev.xproperty.time;
+	clipboard->time = xev.xproperty.time;
 
 	/* request selection */
-	XDeleteProperty(priv->disp, priv->win, XA_GGIWMH_CLIP);
-	XConvertSelection(priv->disp, XA_PRIMARY, XA_TARGETS, XA_GGIWMH_CLIP,
-		priv->win, xev.xproperty.time);
+	XDeleteProperty(priv->disp, priv->win, wmh_priv->xa_ggiwmh_clip);
+	XConvertSelection(priv->disp, selection, wmh_priv->xa_targets,
+		wmh_priv->xa_ggiwmh_clip, priv->win, xev.xproperty.time);
 
 	sel.requestor = priv->win;
-	sel.target = XA_TARGETS;
+	sel.selection = selection;
+	sel.target = wmh_priv->xa_targets;
 	sel.time = xev.xproperty.time;
 
 	ggCurTime(&end);
@@ -290,10 +327,10 @@ clipopen_get(struct wmh_context *ctxt)
 	if (xev.xselection.property == None)
 		goto done;
 
-	res = XGetWindowProperty(priv->disp, priv->win, XA_GGIWMH_CLIP,
-		0, 400, False, XA_ATOM,
+	res = XGetWindowProperty(priv->disp, priv->win,
+		wmh_priv->xa_ggiwmh_clip, 0, 400, False, XA_ATOM,
 		&type, &format, &nitems, &tail, &prop);
-	XDeleteProperty(priv->disp, priv->win, XA_GGIWMH_CLIP);
+	XDeleteProperty(priv->disp, priv->win, wmh_priv->xa_ggiwmh_clip);
 	if (res != Success || type == None || format != 32)
 		goto done;
 	for (i = 0; i < nitems; ++i)
@@ -302,7 +339,7 @@ clipopen_get(struct wmh_context *ctxt)
 		XFree(prop);
 
 done:
-	wmh_priv->opened = GGIWMH_CLIPBOARD_GET;
+	wmh_priv->opened = flags;
 	return GGI_OK;
 }
 
@@ -313,8 +350,16 @@ add_implicit(struct wmh_context *ctxt)
 	struct WMH_x_clip *clip;
 	int implicit = 3;
 	struct WMH_x_clip *ascii = NULL;
+	struct ggiwmh_x_selection *clipboard;
 
-	FOREACH_CLIP(clip, wmh_priv) {
+	if (wmh_priv->opened & GGIWMH_CLIPBOARD_ADD)
+		clipboard = &wmh_priv->clipboard;
+	else if (wmh_priv->opened & GGIWMH_SELECTION_ADD)
+		clipboard = &wmh_priv->primary;
+	else
+		return;
+
+	FOREACH_CLIP(clip, clipboard) {
 		if (!strcmp(clip->mime_type, GGIWMH_MIME_TEXT_UTF8))
 			implicit &= ~1;
 		if (!strcmp(clip->mime_type, GGIWMH_MIME_TEXT_ISO_8859_1))
@@ -354,10 +399,9 @@ WMH_x_cliprender(struct wmh_context *ctxt,
 {
 	struct ggiwmh_x_priv *wmh_priv = ctxt->priv;
 	ggi_x_priv *priv = GGIX_PRIV(ctxt->vis);
-	Atom XA_TARGETS = XInternAtom(priv->disp, "TARGETS", False);
-	Atom XA_MULTIPLE = XInternAtom(priv->disp, "MULTIPLE", False);
 	struct WMH_x_clip *clip;
 	XEvent xev;
+	struct ggiwmh_x_selection *clipboard;
 
 	char *sel = XGetAtomName(priv->disp, selection->selection);
 	char *target = XGetAtomName(priv->disp, selection->target);
@@ -381,24 +425,36 @@ WMH_x_cliprender(struct wmh_context *ctxt,
 	xev.xselection.property = selection->property;
 	xev.xselection.time = selection->time;
 
-	if (!wmh_priv->acquire_time) {
+	if (selection->selection == XA_PRIMARY) {
+		if (wmh_priv->mirrored) {
+			DPRINT_MISC("clipboard is mirrored to primary\n");
+			clipboard = &wmh_priv->clipboard;
+		}
+		else
+			clipboard = &wmh_priv->primary;
+	}
+	else if (selection->selection == wmh_priv->xa_clipboard)
+		clipboard = &wmh_priv->clipboard;
+	else {
+		DPRINT_MISC("Selection not active\n");
+		xev.xselection.property = None;
+		goto done;
+	}
+
+	if (!clipboard->acquire_time) {
+		DPRINT_MISC("no acquire time\n");
 		xev.xselection.property = None;
 		goto done;
 	}
 	if (selection->time != CurrentTime &&
-		selection->time < wmh_priv->acquire_time)
+		selection->time < clipboard->acquire_time)
 	{
+		DPRINT_MISC("request from before acquire time\n");
 		xev.xselection.property = None;
 		goto done;
 	}
 
-	if (selection->selection != XA_PRIMARY) {
-		DPRINT_MISC("Not the primary selection\n");
-		xev.xselection.property = None;
-		goto done;
-	}
-
-	FOREACH_CLIP(clip, wmh_priv) {
+	FOREACH_CLIP(clip, clipboard) {
 		if (selection->target == clip->target)
 			break;
 	}
@@ -408,25 +464,25 @@ WMH_x_cliprender(struct wmh_context *ctxt,
 		selection->property = selection->target;
 	}
 
-	if (selection->target == XA_TARGETS) {
+	if (selection->target == wmh_priv->xa_targets) {
 		Atom *targets;
 		int i = 0;
 
-		targets = malloc((2 + wmh_priv->targets) * sizeof(Atom));
+		targets = malloc((2 + clipboard->targets) * sizeof(Atom));
 		if (!targets) {
 			xev.xselection.property = None;
 			goto done;
 		}
-		targets[i++] = XA_TARGETS;
-		targets[i++] = XA_MULTIPLE;
-		FOREACH_CLIP(clip, wmh_priv)
+		targets[i++] = wmh_priv->xa_targets;
+		targets[i++] = wmh_priv->xa_multiple;
+		FOREACH_CLIP(clip, clipboard)
 			targets[i++] = clip->target;
 
 		XChangeProperty(priv->disp, selection->requestor,
 			selection->property, XA_ATOM, 32, PropModeReplace,
-			(uint8_t *)targets, 2 + wmh_priv->targets);
+			(uint8_t *)targets, 2 + clipboard->targets);
 	}
-	else if (selection->target == XA_MULTIPLE) {
+	else if (selection->target == wmh_priv->xa_multiple) {
 		/* Anybody using this? How? */
 		xev.xselection.property = None;
 	}
@@ -485,6 +541,8 @@ WMH_x_clipclear(struct wmh_context *ctxt,
 	struct ggiwmh_x_priv *wmh_priv = ctxt->priv;
 	ggi_x_priv *priv = GGIX_PRIV(ctxt->vis);
 	gii_event ev;
+	struct ggiwmh_x_selection *clipboard = NULL;
+	int code;
 
 	if (priv->win != selection->owner)
 		return 0;
@@ -492,14 +550,33 @@ WMH_x_clipclear(struct wmh_context *ctxt,
 	if (!priv->inp)
 		return 0;
 
-	wmh_priv->acquire_time = 0;
+	if (selection->selection == XA_PRIMARY) {
+		code = GII_SLI_CODE_WMH_SELECTION_DESTROY;
+		if (wmh_priv->mirrored)
+			wmh_priv->mirrored = 0;
+		else
+			clipboard = &wmh_priv->primary;
+	}
+	else if (selection->selection == wmh_priv->xa_clipboard) {
+		code = GII_SLI_CODE_WMH_CLIPBOARD_DESTROY;
+		clipboard = &wmh_priv->clipboard;
+	}
+	else
+		return 0;
+
+	if (clipboard)
+		clipboard->acquire_time = 0;
 
 	ev.any.size = sizeof(gii_fromapi_nodata_event);
 	ev.any.type = evFromAPI;
 	ev.fromapi.api_id = libggiwmh->id;
-	ev.fromapi.code = GII_SLI_CODE_WMH_CLIPBOARD_DESTROY;
-	ggControl(priv->inp->channel,
-		GII_CMDCODE_INJECT_EVENT, &ev);
+	ev.fromapi.code = code;
+	ggControl(priv->inp->channel, GII_CMDCODE_INJECT_EVENT, &ev);
+
+	if (wmh_priv->mirrored) {
+		ev.fromapi.code = GII_SLI_CODE_WMH_SELECTION_DESTROY;
+		ggControl(priv->inp->channel, GII_CMDCODE_INJECT_EVENT, &ev);
+	}
 
 	return 0;
 }
@@ -512,8 +589,20 @@ WMH_x_clipopen(struct wmh_context *ctxt, uint32_t flags)
 
 	DPRINT_MISC("clip_open %u\n", flags);
 
-	flags &= GGIWMH_CLIPBOARD_ADD | GGIWMH_CLIPBOARD_GET;
-	if (!flags || flags == (GGIWMH_CLIPBOARD_ADD | GGIWMH_CLIPBOARD_GET))
+	flags &= GGIWMH_CLIPBOARD_ADD | GGIWMH_CLIPBOARD_GET |
+		GGIWMH_SELECTION_ADD | GGIWMH_SELECTION_GET;
+	if (!flags)
+		return ret;
+	if ((flags & (GGIWMH_CLIPBOARD_ADD | GGIWMH_SELECTION_ADD)) ==
+		(GGIWMH_CLIPBOARD_ADD | GGIWMH_SELECTION_ADD))
+		flags &= ~GGIWMH_SELECTION_ADD;
+	if (flags & GGIWMH_CLIPBOARD_ADD && flags & ~GGIWMH_CLIPBOARD_ADD)
+		return ret;
+	if (flags & GGIWMH_CLIPBOARD_GET && flags & ~GGIWMH_CLIPBOARD_GET)
+		return ret;
+	if (flags & GGIWMH_SELECTION_ADD && flags & ~GGIWMH_SELECTION_ADD)
+		return ret;
+	if (flags & GGIWMH_SELECTION_GET && flags & ~GGIWMH_SELECTION_GET)
 		return ret;
 
 	if (wmh_priv->opened) {
@@ -521,10 +610,10 @@ WMH_x_clipopen(struct wmh_context *ctxt, uint32_t flags)
 		return GGI_EBUSY;
 	}
 
-	if (flags & GGIWMH_CLIPBOARD_ADD)
-		ret = clipopen_add(ctxt);
-	else if (flags & GGIWMH_CLIPBOARD_GET)
-		ret = clipopen_get(ctxt);
+	if (flags & (GGIWMH_CLIPBOARD_ADD | GGIWMH_SELECTION_ADD))
+		ret = clipopen_add(ctxt, flags);
+	else if (flags & (GGIWMH_CLIPBOARD_GET | GGIWMH_SELECTION_GET))
+		ret = clipopen_get(ctxt, flags);
 
 	return ret;
 }
@@ -536,7 +625,7 @@ WMH_x_clipclose(struct wmh_context *ctxt)
 
 	DPRINT_MISC("clip_close\n");
 
-	if (wmh_priv->opened & GGIWMH_CLIPBOARD_ADD)
+	if (wmh_priv->opened & (GGIWMH_CLIPBOARD_ADD | GGIWMH_SELECTION_ADD))
 		add_implicit(ctxt);
 
 	if (!wmh_priv->opened)
@@ -554,10 +643,15 @@ WMH_x_clipadd(struct wmh_context *ctxt,
 	struct ggiwmh_x_priv *wmh_priv = ctxt->priv;
 	struct WMH_x_clip *clip;
 	Atom target;
+	struct ggiwmh_x_selection *clipboard;
 
 	DPRINT_MISC("clip_add, type \"%s\"\n", mime_type);
 
-	if (!(wmh_priv->opened & GGIWMH_CLIPBOARD_ADD))
+	if (wmh_priv->opened & GGIWMH_CLIPBOARD_ADD)
+		clipboard = &wmh_priv->clipboard;
+	else if (wmh_priv->opened & GGIWMH_SELECTION_ADD)
+		clipboard = &wmh_priv->primary;
+	else
 		return GGI_ENOTALLOC;
 
 	if (size == GGIWMH_CLIPBOARD_STRLEN)
@@ -589,9 +683,9 @@ WMH_x_clipadd(struct wmh_context *ctxt,
 	memcpy(clip->data, data, size);
 	clip->data[size] = 0;
 	clip->size = size;
-	++wmh_priv->targets;
+	++clipboard->targets;
 
-	ADD_CLIP(wmh_priv, clip);
+	ADD_CLIP(clipboard, clip);
 	return GGI_OK;
 }
 
@@ -603,10 +697,15 @@ WMH_x_clipaddcb(struct wmh_context *ctxt,
 	struct ggiwmh_x_priv *wmh_priv = ctxt->priv;
 	struct WMH_x_clip *clip;
 	Atom target;
+	struct ggiwmh_x_selection *clipboard;
 
 	DPRINT_MISC("clip_addcb, type \"%s\"\n", mime_type);
 
-	if (!(wmh_priv->opened & GGIWMH_CLIPBOARD_ADD))
+	if (wmh_priv->opened & GGIWMH_CLIPBOARD_ADD)
+		clipboard = &wmh_priv->clipboard;
+	else if (wmh_priv->opened & GGIWMH_SELECTION_ADD)
+		clipboard = &wmh_priv->primary;
+	else
 		return GGI_ENOTALLOC;
 
 	target = lookup_target_add(ctxt, mime_type);
@@ -629,9 +728,9 @@ WMH_x_clipaddcb(struct wmh_context *ctxt,
 	}
 	clip->callback = callback;
 	clip->user = user;
-	++wmh_priv->targets;
+	++clipboard->targets;
 
-	ADD_CLIP(wmh_priv, clip);
+	ADD_CLIP(clipboard, clip);
 	return GGI_OK;
 }
 
@@ -645,7 +744,6 @@ WMH_x_clipget(struct wmh_context *ctxt,
 	size_t copy;
 	int res;
 	Atom target;
-	Atom XA_GGIWMH_CLIP = XInternAtom(priv->disp, "GGIWMH_CLIP", False);
 	XEvent xev;
 	struct timeval end;
 	struct selection_match sel;
@@ -654,15 +752,29 @@ WMH_x_clipget(struct wmh_context *ctxt,
 	unsigned long nitems;
 	unsigned long tail;
 	uint8_t *prop = NULL;
+	struct ggiwmh_x_selection *clipboard;
+	Atom selection;
 
 	DPRINT_MISC("clip_get, type \"%s\"\n", mime_type);
 
-	if (!(wmh_priv->opened & GGIWMH_CLIPBOARD_GET))
+	if (wmh_priv->opened & GGIWMH_CLIPBOARD_GET) {
+		selection = wmh_priv->xa_clipboard;
+		clipboard = &wmh_priv->clipboard;
+	}
+	else if (wmh_priv->opened & GGIWMH_SELECTION_GET) {
+		selection = XA_PRIMARY;
+		if (wmh_priv->mirrored)
+			clipboard = &wmh_priv->clipboard;
+		else
+			clipboard = &wmh_priv->primary;
+	}
+	else
 		return GGI_ENOTALLOC;
 
-	if (priv->win == XGetSelectionOwner(priv->disp, XA_PRIMARY)) {
-		/* I'm clipboard owner, grab a local copy... */
-		FOREACH_CLIP(clip, wmh_priv) {
+	if (priv->win == XGetSelectionOwner(priv->disp, selection))
+	{
+		/* I'm selection owner, grab a local copy... */
+		FOREACH_CLIP(clip, clipboard) {
 			if (!strcmp(mime_type, clip->mime_type))
 				break;
 		}
@@ -700,13 +812,14 @@ WMH_x_clipget(struct wmh_context *ctxt,
 	DPRINT_MISC("- target %d\n", target);
 
 	/* request selection */
-	XDeleteProperty(priv->disp, priv->win, XA_GGIWMH_CLIP);
-	XConvertSelection(priv->disp, XA_PRIMARY, target, XA_GGIWMH_CLIP,
-		priv->win, wmh_priv->time);
+	XDeleteProperty(priv->disp, priv->win, wmh_priv->xa_ggiwmh_clip);
+	XConvertSelection(priv->disp, selection, target,
+		wmh_priv->xa_ggiwmh_clip, priv->win, clipboard->time);
 
 	sel.requestor = priv->win;
+	sel.selection = selection;
 	sel.target = target;
-	sel.time = wmh_priv->time;
+	sel.time = clipboard->time;
 
 	ggCurTime(&end);
 	end.tv_sec += 3;
@@ -725,11 +838,12 @@ WMH_x_clipget(struct wmh_context *ctxt,
 
 	if (!data)
 		*size = 0;
-	res = XGetWindowProperty(priv->disp, priv->win, XA_GGIWMH_CLIP,
-		0, (*size + 3) / 4, False, AnyPropertyType,
-		&type, &format, &nitems, &tail, &prop);
+	res = XGetWindowProperty(priv->disp, priv->win,
+		wmh_priv->xa_ggiwmh_clip, 0, (*size + 3) / 4, False,
+		AnyPropertyType, &type, &format, &nitems, &tail, &prop);
 	if (res != Success || type == None) {
-		XDeleteProperty(priv->disp, priv->win, XA_GGIWMH_CLIP);
+		XDeleteProperty(priv->disp, priv->win,
+			wmh_priv->xa_ggiwmh_clip);
 		return GGI_EUNKNOWN;
 	}
 	if (!data) {
@@ -744,6 +858,6 @@ WMH_x_clipget(struct wmh_context *ctxt,
 out:
 	if (prop)
 		XFree(prop);
-	XDeleteProperty(priv->disp, priv->win, XA_GGIWMH_CLIP);
+	XDeleteProperty(priv->disp, priv->win, wmh_priv->xa_ggiwmh_clip);
 	return tail || nitems > *size ? GGI_ENOSPACE : GGI_OK;
 }

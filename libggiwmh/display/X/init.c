@@ -1,4 +1,4 @@
-/* $Id: init.c,v 1.31 2008/10/29 22:24:39 pekberg Exp $
+/* $Id: init.c,v 1.32 2009/07/31 12:51:31 pekberg Exp $
 ******************************************************************************
 
    Graphics library for GGI.
@@ -116,10 +116,19 @@ WMH_x_exit(struct wmh_context *ctxt)
 	DPRINT("unregister listener %p\n", priv->observ);
 	ggDelObserver(priv->observ);
 
-	while (FIRST_CLIP(priv)) {
+	while (FIRST_CLIP(&priv->clipboard)) {
 		struct WMH_x_clip *clip;
-		clip = FIRST_CLIP(priv);
-		DEL_HEAD_CLIP(priv);
+		clip = FIRST_CLIP(&priv->clipboard);
+		DEL_HEAD_CLIP(&priv->clipboard);
+		free(clip->mime_type);
+		free(clip->data);
+		free(clip);
+	}
+
+	while (FIRST_CLIP(&priv->primary)) {
+		struct WMH_x_clip *clip;
+		clip = FIRST_CLIP(&priv->primary);
+		DEL_HEAD_CLIP(&priv->primary);
 		free(clip->mime_type);
 		free(clip->data);
 		free(clip);
@@ -157,7 +166,8 @@ WMH_x_init(struct wmh_context *ctxt,
 	if (ggiwmh_xpriv == NULL) {
 		return GGI_ENOMEM;
 	}
-	INIT_CLIPS(ggiwmh_xpriv);
+	INIT_CLIPS(&ggiwmh_xpriv->clipboard);
+	INIT_CLIPS(&ggiwmh_xpriv->primary);
 	ctxt->priv = ggiwmh_xpriv;
 
 	if (xpriv->inp != NULL) {
@@ -169,6 +179,22 @@ WMH_x_init(struct wmh_context *ctxt,
 	Atom wm_delete = XInternAtom( xpriv->disp, "WM_DELETE_WINDOW", 1 );
 	XSetWMProtocols( xpriv->disp, xpriv->parentwin, &wm_delete, 1 );
 #endif
+	ggiwmh_xpriv->xa_ggiwmh =
+		XInternAtom(xpriv->disp, "GGIWMH", False);
+	ggiwmh_xpriv->xa_ggiwmh_primary =
+		XInternAtom(xpriv->disp, "GGIWMH_PRIMARY", False);
+	ggiwmh_xpriv->xa_ggiwmh_clip =
+		XInternAtom(xpriv->disp, "GGIWMH_CLIP", False);
+	ggiwmh_xpriv->xa_clipboard =
+		XInternAtom(xpriv->disp, "CLIPBOARD", False);
+	ggiwmh_xpriv->xa_targets =
+		XInternAtom(xpriv->disp, "TARGETS", False);
+	ggiwmh_xpriv->xa_multiple =
+		XInternAtom(xpriv->disp, "MULTIPLE", False);
+	ggiwmh_xpriv->xa_utf8_string =
+		XInternAtom(xpriv->disp, "UTF8_STRING", False);
+	ggiwmh_xpriv->xa_text =
+		XInternAtom(xpriv->disp, "TEXT", False);
 	
 	/* window coords don't include window deco */
 	ctxt->flags = 0x0;

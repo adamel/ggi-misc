@@ -1,4 +1,4 @@
-/* $Id: clipboard.c,v 1.3 2008/02/08 06:32:48 cegger Exp $
+/* $Id: clipboard.c,v 1.4 2009/07/31 06:32:27 pekberg Exp $
 ******************************************************************************
 
    Test program for the clipboard part of the WindowManagerHints extension.
@@ -58,15 +58,14 @@ clipboard_callback(void *user, const char *mime_type,
 }
 
 static void
-paste(ggi_visual_t vis)
+get(ggi_visual_t vis, uint32_t flag)
 {
 	int rc;
 	struct ggiwmh_clipboard_type_iter cb_type_iter;
 	void *data = NULL;
 	size_t size;
 
-	printf("examine clipboard\n");
-	rc = ggiWmhClipboardOpen(vis, GGIWMH_CLIPBOARD_GET);
+	rc = ggiWmhClipboardOpen(vis, flag);
 	if (rc < 0)
 		return;
 
@@ -108,6 +107,13 @@ paste(ggi_visual_t vis)
 }
 
 static void
+paste(ggi_visual_t vis)
+{
+	printf("examine clipboard\n");
+	get(vis, GGIWMH_CLIPBOARD_GET);
+}
+
+static void
 copy(ggi_visual_t vis)
 {
 	int rc;
@@ -135,6 +141,29 @@ copy_delayed(ggi_visual_t vis)
 	ggiWmhClipboardAddCB(vis, GGIWMH_MIME_TEXT,
 		clipboard_callback, NULL);
 	ggiWmhClipboardClose(vis);
+}
+
+static void
+selection(ggi_visual_t vis)
+{
+	int rc;
+
+	printf("manipulate selection\n");
+	rc = ggiWmhClipboardOpen(vis, GGIWMH_SELECTION_ADD);
+	if (rc < 0)
+		return;
+	ggiWmhClipboardAdd(vis, GGIWMH_MIME_TEXT,
+		"wmh-selection", GGIWMH_CLIPBOARD_STRLEN);
+	ggiWmhClipboardAdd(vis, "application/x-wmh-clipboard-demo",
+		"selection data", GGIWMH_CLIPBOARD_STRLEN);
+	ggiWmhClipboardClose(vis);
+}
+
+static void
+middle(ggi_visual_t vis)
+{
+	printf("examine selection\n");
+	get(vis, GGIWMH_SELECTION_GET);
 }
 
 int
@@ -216,6 +245,12 @@ main(int argc, const char *argv[])
 				case GII_SLI_CODE_WMH_CLIPBOARD_CHANGE:
 					printf("clipboard change\n");
 					break;
+				case GII_SLI_CODE_WMH_SELECTION_DESTROY:
+					printf("no longer selection owner\n");
+					break;
+				case GII_SLI_CODE_WMH_SELECTION_CHANGE:
+					printf("selection change\n");
+					break;
 				}
 				break;
 			case evKeyPress:
@@ -225,8 +260,16 @@ main(int argc, const char *argv[])
 					copy(vis);
 				if (tolower(ev.key.sym) == 'd')
 					copy_delayed(vis);
+				if (tolower(ev.key.sym) == 'm')
+					middle(vis);
+				if (tolower(ev.key.sym) == 's')
+					selection(vis);
 				if (tolower(ev.key.sym) == 'q')
 					running = 0;
+				break;
+			case evPtrButtonPress:
+				if (ev.pbutton.button == GII_PBUTTON_MIDDLE)
+					middle(vis);
 				break;
 			}
 		}

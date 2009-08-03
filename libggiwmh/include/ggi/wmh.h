@@ -1,4 +1,4 @@
-/* $Id: wmh.h,v 1.15 2007/04/29 00:19:48 cegger Exp $
+/* $Id: wmh.h,v 1.16 2008/02/07 11:14:44 pekberg Exp $
 ******************************************************************************
 
    LibGGI WMH extension API header file
@@ -104,6 +104,8 @@ typedef int (ggiwmh_clipboard_callback)(
 
 #define GGIWMH_CLIPBOARD_ADD (0x01)
 #define GGIWMH_CLIPBOARD_GET (0x02)
+#define GGIWMH_SELECTION_ADD (0x04)
+#define GGIWMH_SELECTION_GET (0x08)
 
 GGIWMHAPIFUNC int ggiWmhClipboardOpen(ggi_visual_t vis, uint32_t flags);
 GGIWMHAPIFUNC int ggiWmhClipboardClose(ggi_visual_t vis);
@@ -184,6 +186,13 @@ struct gii_sli_data_focus {
 
 #define GII_SLI_CODE_WMH_CLIPBOARD_CHANGE	(0x00004)
 /* The window manager has detected a clipboard change. */
+
+#define GII_SLI_CODE_WMH_SELECTION_DESTROY	(0x00005)
+/* Some other application has taken over the selection, any resources
+   allocated to satisfy selection callbacks may be released. */
+
+#define GII_SLI_CODE_WMH_SELECTION_CHANGE	(0x00006)
+/* The window manager has detected a selection change. */
 
 
 __END_DECLS
