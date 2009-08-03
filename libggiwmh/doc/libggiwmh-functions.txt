@@ -418,6 +418,9 @@ Synopsis
 
    #define GGIWMH_CLIPBOARD_ADD (0x01)
    #define GGIWMH_CLIPBOARD_GET (0x02)
+   #define GGIWMH_SELECTION_ADD (0x04)
+   #define GGIWMH_SELECTION_GET (0x08)
+   #define GGIWMH_CLIPBOARD_ADD_ALL (0x05)
 
    int ggiWmhClipboardOpen(ggi_visual_t vis, uint32_t flags);
 
@@ -451,11 +454,18 @@ Synopsis
 Description
 -----------
 
-`ggiWmhClipboardOpen` opens the clipboard. Use the flag `GGIWMH_CLIPBOARD_ADD`
-when about to store data on the clipboard (cut or copy), and
-`GGIWMH_CLIPBOARD_GET` when getting data from the clipboard (paste). Do not
-keep the clipboard open for extensive periods of time, the system might
-misbehave if you do.
+`ggiWmhClipboardOpen` opens the clipboard. Use the flag
+`GGIWMH_CLIPBOARD_ADD_ALL` when about to store data on the clipboard (cut or
+copy), and `GGIWMH_CLIPBOARD_GET` when getting data from the clipboard
+(paste). Do not keep the clipboard open for extensive periods of time, the
+system might misbehave if you do.
+
+For applications wishing to support the X11 behaviour or pasting the currently
+marked selection when the middle pointer button is pressed should open the
+clipboard with `GGIWMH_SELECTION_ADD` when something is selected, and with
+`GGIWMH_SELECTION_ADD` when the middle pointer button is pressed. It may also
+(optionally) open the clipboard with `GGIWMH_CLIPBOARD_ADD` (instead of
+`GGIWMH_CLIPBOARD_ADD_ALL`) when Cut or Copy is used in an Edit menu.
 
 `ggiWmhClipboardClose` closes the clipboard after opening it and performing
 the desired operations.
@@ -468,12 +478,12 @@ added inside the same open/close transaction.
 `ggiWmhClipboardAddCB` adds a `mime_type` without data to the clipboard. The
 data for this type need only be generated in case someone requests it. In
 order to free resources, the application may listen for events of type
-`GII_SLI_CODE_WMH_CLIPBOARD_DESTROY`, as this indicates when someone else has
-become clipboard owner. When someone does request the data, the `callback`
-function is called with `user` and `mime_type` as the two first arguments. The
-other two arguments in the `callback` function (`data` and `size`) should be
-implemented to follow the same rules as in the `ggiWmhClipboardGet` function
-described below.
+`GII_SLI_CODE_WMH_CLIPBOARD_DESTROY` or `GII_SLI_CODE_WMH_SELECTION_DESTROY`,
+as this indicates when someone else has become clipboard owner. When someone
+does request the data, the `callback` function is called with `user` and
+`mime_type` as the two first arguments. The other two arguments in the
+`callback` function (`data` and `size`) should be implemented to follow the
+same rules as in the `ggiWmhClipboardGet` function described below.
 
 `ggiWmhClipboardGet` retrieves the clipboard content of the indicated
 `mime_type`. By setting `data` to NULL, the application may query the `size`
@@ -484,7 +494,7 @@ copied, but possibly truncated.
 on the clipboard.
 
 When adding text content to the clipboard, notice that even though MIME
-prescribes line endings to be encoded as CR/NL pairs, this implementation does
+prescribes line endings to be encoded as CR/NL pairs, this interface does
 not expects that. Just use a single NL character to mark a line ending.
 Further, if you do specify a `size` instead of using the
 `GGIWMH_CLIPBOARD_STRLEN` define, make sure that a string terminator (NUL) is
@@ -529,7 +539,7 @@ available on the clipboard::
 The following demonstrates how to add text content to the clipboard::
 
    struct gg_stem *stem;
-   ggiWmhClipboardOpen(stem, GGIWMH_CLIPBOARD_ADD);
+   ggiWmhClipboardOpen(stem, GGIWMH_CLIPBOARD_ADD_ALL);
    ggiWmhClipboardAdd(stem, GGIWMH_MIME_TEXT,
 	"This is a clipboard example\r\n"
 	"with two lines", GGIWMH_CLIPBOARD_STRLEN);
