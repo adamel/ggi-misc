@@ -463,7 +463,7 @@ system might misbehave if you do.
 For applications wishing to support the X11 behaviour or pasting the currently
 marked selection when the middle pointer button is pressed should open the
 clipboard with `GGIWMH_SELECTION_ADD` when something is selected, and with
-`GGIWMH_SELECTION_ADD` when the middle pointer button is pressed. It may also
+`GGIWMH_SELECTION_GET` when the middle pointer button is pressed. It may also
 (optionally) open the clipboard with `GGIWMH_CLIPBOARD_ADD` (instead of
 `GGIWMH_CLIPBOARD_ADD_ALL`) when Cut or Copy is used in an Edit menu.
 
