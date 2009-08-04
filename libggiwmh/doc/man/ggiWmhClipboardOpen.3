@@ -1,4 +1,4 @@
-.TH "ggiWmhClipboardOpen" 3 "2009-08-03" "libggiwmh-current" GGI
+.TH "ggiWmhClipboardOpen" 3 "2009-08-04" "libggiwmh-current" GGI
 .SH NAME
 \fBggiWmhClipboardOpen\fR, \fBggiWmhClipboardClose\fR, \fBggiWmhClipboardAdd\fR, \fBggiWmhClipboardAddCB\fR, \fBggiWmhClipboardGet\fR, \fBggiWmhClipboardTypeIter\fR : Clipboard handling
 .SH SYNOPSIS
@@ -54,7 +54,7 @@ system might misbehave if you do.
 For applications wishing to support the X11 behaviour or pasting the currently
 marked selection when the middle pointer button is pressed should open the
 clipboard with \fBGGIWMH_SELECTION_ADD\fR when something is selected, and with
-\fBGGIWMH_SELECTION_ADD\fR when the middle pointer button is pressed. It may also
+\fBGGIWMH_SELECTION_GET\fR when the middle pointer button is pressed. It may also
 (optionally) open the clipboard with \fBGGIWMH_CLIPBOARD_ADD\fR (instead of
 \fBGGIWMH_CLIPBOARD_ADD_ALL\fR) when Cut or Copy is used in an Edit menu.
 
