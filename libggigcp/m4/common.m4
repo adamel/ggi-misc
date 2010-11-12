@@ -8,7 +8,9 @@ dnl    CFLAGS if available
 dnl    Defaults to true, if not specified
 
 dnl compatibility for autoconf 2.59-2.62
-m4_ifndef([AS_VAR_COPY], m4_define([AS_VAR_COPY], [$1=AS_VAR_GET([$2])]))
+m4_ifndef([AS_VAR_COPY],
+	[m4_define([AS_VAR_COPY],
+        	[AS_LITERAL_IF([$1[]$2], [$1=$$2], [eval $1=\$$2])])])
 
 AC_DEFUN([GGI_CC_CHECK4_OPTION],
 [
