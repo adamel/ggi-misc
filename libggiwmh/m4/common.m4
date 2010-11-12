@@ -7,10 +7,13 @@ dnl    whether the option should be activated in
 dnl    CFLAGS if available
 dnl    Defaults to true, if not specified
 
+dnl compatibility for autoconf 2.59-2.62
+m4_ifndef([AS_VAR_COPY], m4_define([AS_VAR_COPY], [$1=AS_VAR_GET([$2])]))
+
 AC_DEFUN([GGI_CC_CHECK4_OPTION],
 [
 
-AS_VAR_PUSHDEF([ggi_Option], [AS_TR_SH(m4_tolower([ggi_cv_cc_has_$1]))])dnl
+AS_VAR_PUSHDEF([ggi_Option], [AS_TR_SH([m4_tolower([ggi_cv_cc_has_$1])])])dnl
 AC_CACHE_CHECK([if $CC has -$1 option], [ggi_Option],
 [
 save_CFLAGS="$CFLAGS"
@@ -30,11 +33,12 @@ if test -n "$2"; then
 	activate=$2
 fi
 
-if test $activate -ne 0 -a AS_VAR_GET([ggi_Option]) = yes; then
+AS_VAR_COPY([ggi_option], [ggi_Option])
+if test "$activate" -ne 0 -a "$ggi_option" = yes; then
 	AM_CFLAGS="$AM_CFLAGS -$1"
 fi
 
-AS_VAR_SET(AS_TR_SH(m4_tolower([cc_has_$1])), AS_VAR_GET([ggi_Option]))
+AS_VAR_SET([AS_TR_SH([m4_tolower([cc_has_$1])])], [$ggi_option])
 
 AS_VAR_POPDEF([ggi_Option])dnl
 
@@ -509,7 +513,7 @@ done
 AS_VAR_SET_IF([ggi_Search], , [AS_VAR_SET([ggi_Search], [no])])
 rm conftest.$ac_ext
 LIBS=$ggi_func_search_save_LIBS])
-ggi_res=AS_VAR_GET([ggi_Search])
+AS_VAR_COPY([ggi_res], [ggi_Search])
 AS_IF([test "$ggi_res" != no],
 	[test "$ggi_res" = "none required" || LIBS="$ggi_res $LIBS"
 	$3],
