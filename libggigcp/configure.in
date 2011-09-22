@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.52 2007/04/08 23:13:31 cegger Exp $
+dnl $Id: configure.in,v 1.53 2007/11/12 21:46:19 pekberg Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
@@ -34,6 +34,7 @@ dnl Checks for programs.
 
 AC_PROG_AWK  
 AC_PROG_CC
+AM_PROG_CC_C_O
 AC_PROG_CPP
 AC_PROG_INSTALL
 AC_PROG_LN_S
