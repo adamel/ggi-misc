@@ -2,8 +2,11 @@ builtins_libs =
 
 include $(srcdir)/builtins.am
 
-AM_CPPFLAGS += -DBUILDING_LIBWMH  -DDEBUG_NAMESPACE='"libggiwmh"'
-INCLUDES  = -I$(top_srcdir)/include
+AM_CPPFLAGS =
+AM_CPPFLAGS += -DBUILDING_LIBWMH
+AM_CPPFLAGS += -DDEBUG_NAMESPACE='"libggiwmh"'
+AM_CPPFLAGS += -I${top_srcdir}/include
+AM_CPPFLAGS += @AM_CPPFLAGS@
 
 libggiwmh_la_LIBADD = $(builtins_libs) -lggi -lgg
 lib_LTLIBRARIES = libggiwmh.la

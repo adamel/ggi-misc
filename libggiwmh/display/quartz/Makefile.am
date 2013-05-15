@@ -1,5 +1,9 @@
-AM_CPPFLAGS += -no-cpp-precomp -I/System/Library/Frameworks -DDEBUG_NAMESPACE='"libggiwmh.display.quartz"'
-INCLUDES = -I$(top_srcdir)/include
+AM_CPPFLAGS =
+AM_CPPFLAGS += -no-cpp-precomp
+AM_CPPFLAGS += -I/System/Library/Frameworks
+AM_CPPFLAGS += -DDEBUG_NAMESPACE='"libggiwmh.display.quartz"'
+AM_CPPFLAGS += -I${top_srcdir}/include
+AM_CPPFLAGS += @AM_CPPFLAGS@
 
 noinst_LTLIBRARIES = libquartz_wmh.la
 
