@@ -1,5 +1,8 @@
+AM_CPPFLAGS =
 AM_CPPFLAGS += -DDEBUG_NAMESPACE='"libggigcp.default.color"'
-INCLUDES = -I$(top_srcdir)/include
+AM_CPPFLAGS += -I${top_srcdir}/include
+AM_CPPFLAGS += @AM_CPPFLAGS@
+
 libcolor_gcp_la_LIBADD = -lm
 
 noinst_LTLIBRARIES = libcolor_gcp.la
