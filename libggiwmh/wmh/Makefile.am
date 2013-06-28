@@ -14,7 +14,7 @@ lib_LTLIBRARIES = libggiwmh.la
 libggiwmh_la_SOURCES = builtins.c clip.c init.c stubs.c
 BUILT_SOURCES = $(top_builddir)/wmh/builtins.inc
 libggiwmh_la_LDFLAGS = $(extra_libraries) -version-info 1:0:0 -no-undefined \
-	-export-symbols $(srcdir)/EXPSYMS
+	-export-symbols $(srcdir)/EXPSYMS $(AM_LDFLAGS)
 
 EXTRA_DIST = EXPSYMS
 
