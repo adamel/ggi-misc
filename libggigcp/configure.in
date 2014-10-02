@@ -1,4 +1,4 @@
-dnl $Id: configure.in,v 1.53 2007/11/12 21:46:19 pekberg Exp $
+dnl $Id: configure.in,v 1.54 2011/09/22 06:41:28 pekberg Exp $
 dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.59)
@@ -189,6 +189,7 @@ until test "$static_libdir" = "$old_val"; do
 	old_val="$static_libdir"
 	eval static_libdir="$static_libdir"
 done
+static_libdir=$($ECHO "$static_libdir" | $SED "s%^$lt_sysroot%%")
 
 eval static_sysconfdir="$sysconfdir"
 old_val=""
@@ -196,6 +197,7 @@ until test "$static_sysconfdir" = "$old_val"; do
       old_val="$static_sysconfdir"
       eval static_sysconfdir="$static_sysconfdir"
 done
+static_sysconfdir=$($ECHO "$static_sysconfdir" | $SED "s%^$lt_sysroot%%")
 
 case "${host}" in
  *-*-mingw*)
