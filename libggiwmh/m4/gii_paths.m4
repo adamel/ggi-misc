@@ -5,16 +5,11 @@ AC_DEFUN([GII_INST_PATH],
 
 AC_ARG_WITH([gii],
 [  --with-gii=DIR          use the LibGII installed DIR],
-AM_CPPFLAGS="$AM_CPPFLAGS -I$withval/include"
+[AM_CPPFLAGS="$AM_CPPFLAGS -I$withval/include"
   AM_LDFLAGS="$AM_LDFLAGS -L$withval/lib"
   CPPFLAGS="$CPPFLAGS -I$withval/include"
   LDFLAGS="$LDFLAGS -L$withval/lib"
-  DISTCHECK_CONFIGURE_FLAGS="$DISTCHECK_CONFIGURE_FLAGS --with-gii=$withval",
-AM_CPPFLAGS="$AM_CPPFLAGS -I$prefix/include"
-  AM_LDFLAGS="$AM_LDFLAGS -L$prefix/lib"
-  CPPFLAGS="$CPPFLAGS -I$prefix/include"
-  LDFLAGS="$LDFLAGS -L$prefix/lib"
-  DISTCHECK_CONFIGURE_FLAGS="$DISTCHECK_CONFIGURE_FLAGS --with-gii=$prefix")
+  DISTCHECK_CONFIGURE_FLAGS="$DISTCHECK_CONFIGURE_FLAGS --with-gii=$withval"])
 
 ])
 
