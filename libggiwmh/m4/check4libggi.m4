@@ -24,9 +24,9 @@ AC_DEFUN([GGI_UNINST_PATH],
 AC_ARG_WITH([uninst-ggi],
 [  --with-uninst-ggi=DIR   use uninstalled copy of LibGGI found in DIR],
 [[if test -d "$withval" ; then
-     ggi_top_builddir="`cd "$withval" ; pwd`"
-     ggi_top_srcdir="$gii_top_builddir/`cd "$withval" ; sed -n -e 's/^top_srcdir[       ]*=[    ]*//p' Makefile`"
-     ggi_top_srcdir="`cd $gii_top_srcdir ; pwd`"
+     ggi_top_builddir=`cd "$withval"; pwd`
+     ggi_top_srcdir="$ggi_top_builddir"/`cd "$withval"; sed -n -e 's/^top_srcdir[ 	]*=[ 	]*//p' Makefile`
+     ggi_top_srcdir=`cd "$ggi_top_srcdir"; pwd`
      DISTCHECK_CONFIGURE_FLAGS="$DISTCHECK_CONFIGURE_FLAGS --with-uninst-ggi=$ggi_top_builddir"
   fi
   if test -d "$ggi_top_builddir" -a -d "$ggi_top_srcdir" ; then
